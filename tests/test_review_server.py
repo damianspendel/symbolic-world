@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""tools/review/server.py, run as the installed copy would run it.
+
+Starts the server on a free port with a temporary data dir holding the three
+committed sample files and a synthetic reading_text.json (no corpus text), and
+checks the routes, the headers, that /api/state carries no text, the device
+field, the answer rules of the note's part 2, and save and resume.
+"""
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.error
+import urllib.request
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SERVER = os.path.join(ROOT, "tools", "review", "server.py")
+REVIEW = os.path.join(ROOT, "pipeline", "review")
+SAMPLES = ("v3_reference_sample.json", "v3_recall_sample.json", "v3_stages_sample.json")
+MARK = "SYNTHETIC-PARAGRAPH"
+QMARK = "SYNTHETIC-QUOTE"
+READER = "smoke-test"
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+def make_data_dir(d):
+    samples = {}
+    for name in SAMPLES:
+        shutil.copy(os.path.join(REVIEW, name), d)
+        samples[name] = json.load(open(os.path.join(d, name)))
+    paragraphs, claims = {}, {}
+    for s in samples.values():
+        for it in s["items"]:
+            k = f"{it['volume']}|{int(it['paragraph'])}"
+            paragraphs[k] = {"text": f"{MARK} {k}. Second sentence here.", "page": 1}
+    for it in samples["v3_stages_sample.json"]["items"]:
+        c = {"proposal": {"subject": "subj-p", "relation": "rel-p", "object": "obj-p"},
+             "quote": f"{QMARK} {it['item']}", "source": None}
+        if it.get("ab_order"):
+            c["correction"] = {"subject": "subj-c", "relation": "rel-c", "object": "obj-c"}
+        claims[it["id"]] = c
+    with open(os.path.join(d, "reading_text.json"), "w") as f:
+        json.dump({"paragraphs": paragraphs, "stage_claims": claims}, f)
+    return samples
+
+
+class Server:
+    def __init__(self, data_dir, *extra):
+        self.port = free_port()
+        self.proc = subprocess.Popen([sys.executable, SERVER, "--data-dir", data_dir, "--port", str(self.port), *extra],
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for _ in range(100):
+            try:
+                socket.create_connection(("127.0.0.1", self.port), timeout=0.2).close()
+                return
+            except OSError:
+                time.sleep(0.05)
+        self.stop()
+        raise RuntimeError(self.proc.stderr.read().decode())
+
+    def stop(self):
+        self.proc.terminate()
+        self.proc.wait(timeout=5)
+        for f in (self.proc.stdout, self.proc.stderr):
+            f.close()
+
+    def req(self, path, method="GET", body=None, headers=None):
+        data = json.dumps(body).encode() if body is not None else None
+        r = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data=data, method=method,
+                                   headers={"Content-Type": "application/json", **(headers or {})})
+        try:
+            with urllib.request.urlopen(r, timeout=5) as resp:
+                return resp.status, dict(resp.headers), resp.read()
+        except urllib.error.HTTPError as e:
+            out = (e.code, dict(e.headers), e.read())
+            e.close()
+            return out
+
+
+class ReadingServer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.samples = make_data_dir(cls.tmp)
+        cls.srv = Server(cls.tmp)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.stop()
+        shutil.rmtree(cls.tmp)
+
+    def get_json(self, path):
+        code, _, body = self.srv.req(path)
+        self.assertEqual(code, 200, body)
+        return json.loads(body)
+
+    def save(self, body, headers=None):
+        code, _, out = self.srv.req("/api/save", "POST", {"reader": READER, **body}, headers)
+        return code, json.loads(out)
+
+    def records(self, name):
+        p = os.path.join(self.tmp, name)
+        return {r["item"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
+
+    # ---- routes and headers ----
+
+    def test_headers_on_every_response(self):
+        for path, method in (("/", "GET"), (f"/api/state?reading=A&reader={READER}", "GET"),
+                             (f"/api/item/A/1?reader={READER}", "GET"), ("/nothing", "GET"),
+                             ("/", "HEAD"), ("/api/save", "POST")):
+            code, h, _ = self.srv.req(path, method, {} if method == "POST" else None)
+            self.assertEqual(h.get("Cache-Control"), "no-store", (path, method, code))
+            self.assertEqual(h.get("X-Robots-Tag"), "noindex, nofollow", (path, method, code))
+
+    def test_page_has_robots_meta(self):
+        code, h, body = self.srv.req("/")
+        self.assertEqual(code, 200)
+        self.assertIn(b'<meta name="robots" content="noindex, nofollow">', body)
+        self.assertIn(b'name="viewport"', body)
+        self.assertNotIn(MARK.encode(), body)
+
+    def test_unknown_paths_404(self):
+        for path in ("/favicon.ico", "/index.html", "/server.py", "/reading_text.json", "/v3_reference_sample.json",
+                     "/api/item/A/0", "/api/item/A/101", "/api/item/E/1", "/api/item/B/41", "/api/item/C/186",
+                     "/api/item/D/26", "/api/item/A/1/", "/api/items", "/api/save", "/../server.py", "/%2e%2e/server.py",
+                     "/api/state/", "/api"):
+            code, _, _ = self.srv.req(path)
+            self.assertEqual(code, 404, path)
+        for method in ("HEAD", "PUT", "DELETE", "OPTIONS"):
+            self.assertEqual(self.srv.req("/", method)[0], 404, method)
+        self.assertEqual(self.srv.req(f"/api/state?reading=A&reader={READER}", "POST", {})[0], 404)
+
+    def test_state_carries_no_text(self):
+        for reading in "ABCD":
+            code, _, body = self.srv.req(f"/api/state?reading={reading}&reader={READER}")
+            self.assertEqual(code, 200)
+            text = body.decode()
+            for bad in (MARK, QMARK, "subj-p", "paragraph_text", "quote", "subject", "graph_claims", "group",
+                        "gates_flagged", "pipeline_", "ab_order", "weight", "stratum", "studyb"):
+                self.assertNotIn(bad, text, (reading, bad))
+            st = json.loads(body)
+            self.assertEqual(set(st["items"][0]), {"item", "saved"})
+        self.assertEqual(len(self.get_json(f"/api/state?reading=A&reader={READER}")["items"]), 100)
+        self.assertEqual(len(self.get_json(f"/api/state?reading=B&reader={READER}")["items"]), 40)
+        self.assertEqual(len(self.get_json(f"/api/state?reading=C&reader={READER}")["items"]), 185)
+        self.assertEqual(len(self.get_json(f"/api/state?reading=D&reader={READER}")["items"]), 25)
+
+    def test_bad_reader_is_refused(self):
+        for r in ("Author", "a%20b", "x-reread", "", "..%2Fx", "a" * 41):
+            self.assertEqual(self.srv.req(f"/api/state?reading=A&reader={r}")[0], 400, r)
+        self.assertEqual(self.save({"reader": "x-reread", "reading": "A", "item": 1, "support": "supported",
+                                    "voice": "jung-asserts", "hedge": "no"})[0], 400)
+
+    def test_item_is_one_item_and_blind(self):
+        for reading, n in (("A", 3), ("C", 1), ("D", 2)):
+            it = self.get_json(f"/api/item/{reading}/{n}?reader={READER}")
+            self.assertIn(MARK, it["paragraph_text"])
+            for k in ("pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "group", "id", "batch",
+                      "ab_order", "gates_flagged", "label_proposed", "label_corrected", "studyb_n"):
+                self.assertNotIn(k, it, (reading, k))
+        stages = self.samples["v3_stages_sample.json"]["items"]
+        ab = next(x for x in stages if x.get("ab_order"))
+        it = self.get_json(f"/api/item/C/{ab['item']}?reader={READER}")
+        self.assertEqual(it["kind"], "ab")
+        self.assertEqual([c["label"] for c in it["claims"]], ["A", "B"])
+        sb = next(x for x in stages if x["group"] == "studyb-control")
+        it = self.get_json(f"/api/item/C/{sb['item']}?reader={READER}")
+        self.assertEqual(it["kind"], "single")
+        self.assertEqual(set(it), {"item", "volume", "paragraph", "page", "paragraph_text", "quote", "source",
+                                   "claims", "kind", "record"})
+        rec = self.get_json(f"/api/item/B/1?reader={READER}")
+        self.assertEqual(rec["kind"], "recall")
+        self.assertTrue(rec["sentences"][0].startswith(MARK))
+
+    # ---- saving ----
+
+    def test_device_field(self):
+        cases = [({"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148",
+                   "Cf-Connecting-Ip": "192.0.2.1", "Cf-Ray": "abc-ZRH"}, "mobile-tunnel"),
+                 ({"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0)"}, "desktop-local"),
+                 ({"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0)", "Cf-Ray": "abc"}, "desktop-tunnel"),
+                 ({"User-Agent": "Mozilla/5.0 (Linux; Android 15) Mobile"}, "mobile-local")]
+        for n, (headers, want) in enumerate(cases, start=60):
+            code, out = self.save({"reading": "A", "item": n, "support": "supported", "voice": "jung-asserts",
+                                   "hedge": "no", "device": "forged"}, headers)
+            self.assertEqual(code, 200, out)
+            rec = self.records(f"v3_refs_{READER}.json")[n]
+            self.assertEqual(rec["device"], want)
+            self.assertFalse({"ip", "Cf-Connecting-Ip", "user_agent"} & set(rec))
+            self.assertNotIn("192.0.2.1", json.dumps(rec))
+
+    def test_answer_rules(self):
+        base = {"reading": "A", "item": 40, "voice": "jung-reports-parallel"}
+        self.assertEqual(self.save({**base, "support": "supported"})[0], 400)  # no hedge
+        self.assertEqual(self.save({**base, "support": "partly", "hedge": "no"})[0], 400)  # no fault
+        self.assertEqual(self.save({**base, "support": "not-supported", "fault": "other"})[0], 400)  # Other, no note
+        self.assertEqual(self.save({**base, "support": "partly", "hedge": "maybe", "fault": "other", "notes": "x"})[0], 400)
+        code, _ = self.save({**base, "support": "not-supported", "fault": "other", "notes": "why", "hedge": "yes"})
+        self.assertEqual(code, 200)
+        rec = self.records(f"v3_refs_{READER}.json")[40]
+        self.assertNotIn("hedge", rec)  # not asked after Not supported
+        code, _ = self.save({**base, "support": "supported", "hedge": "yes", "fault": "other"})
+        self.assertEqual(code, 200)
+        self.assertNotIn("fault", self.records(f"v3_refs_{READER}.json")[40])
+        self.assertEqual(self.save({"reading": "A", "item": 101, "support": "supported", "voice": "jung-asserts",
+                                    "hedge": "no"})[0], 400)
+        self.assertEqual(self.save({"reading": "D", "item": 26, "support": "supported", "voice": "jung-asserts",
+                                    "hedge": "no"})[0], 400)
+        self.assertEqual(self.save({"reading": "A", "item": True, "support": "supported", "voice": "jung-asserts",
+                                    "hedge": "no"})[0], 400)
+
+    def test_save_and_resume(self):
+        code, out = self.save({"reading": "A", "item": 1, "support": "partly", "voice": "jung-asserts",
+                               "hedge": "yes", "fault": "neighbouring-node", "notes": "first", "seconds": 30,
+                               "subject": "forged", "pipeline_claim_type": "forged"})
+        self.assertEqual(code, 200, out)
+        st = self.get_json(f"/api/state?reading=A&reader={READER}")
+        self.assertTrue(next(x for x in st["items"] if x["item"] == 1)["saved"])
+        it = self.get_json(f"/api/item/A/1?reader={READER}")
+        self.assertEqual(it["record"]["fault"], "neighbouring-node")
+        self.assertEqual(set(it["record"]), {"support", "voice", "hedge", "fault", "notes", "seconds", "saved"})
+        # change the answer: one record per item, the new one
+        self.save({"reading": "A", "item": 1, "support": "supported", "voice": "jung-reports-parallel",
+                   "hedge": "no", "notes": "changed"})
+        recs = json.load(open(os.path.join(self.tmp, f"v3_refs_{READER}.json")))
+        ones = [r for r in recs if r["item"] == 1]
+        self.assertEqual(len(ones), 1)
+        r = ones[0]
+        self.assertEqual((r["support"], r["voice"], r["hedge"], r["notes"]), ("supported", "jung-reports-parallel",
+                                                                              "no", "changed"))
+        self.assertNotIn("fault", r)
+        sample = next(x for x in self.samples["v3_reference_sample.json"]["items"] if x["item"] == 1)
+        self.assertEqual(r["subject"], sample["subject"])  # ids from the sample, never from the browser
+        self.assertNotIn("pipeline_claim_type", r)
+        self.assertEqual(r["annotator"], READER)
+        self.assertNotIn(MARK, json.dumps(recs))
+        # a fresh server on the same data dir resumes from the file
+        other = Server(self.tmp)
+        try:
+            code, _, body = other.req(f"/api/item/A/1?reader={READER}")
+            self.assertEqual(json.loads(body)["record"]["notes"], "changed")
+        finally:
+            other.stop()
+
+    def test_reading_c_records(self):
+        stages = self.samples["v3_stages_sample.json"]["items"]
+        ab = next(x for x in stages if x.get("ab_order"))
+        code, out = self.save({"reading": "C", "item": ab["item"], "support_A": "supported", "support_B": "partly",
+                               "voice": "jung-asserts", "prefer": "A", "hedge": "yes", "fault": "other"})
+        self.assertEqual(code, 200, out)
+        rec = self.records(f"v3_stages_{READER}.json")[ab["item"]]
+        self.assertEqual(rec["ab_order"], ab["ab_order"])
+        self.assertFalse({"hedge", "fault"} & set(rec))  # questions 3 and 4 do not apply to A/B items
+        it = self.get_json(f"/api/item/C/{ab['item']}?reader={READER}")
+        self.assertNotIn("ab_order", it["record"])
+        sb = next(x for x in stages if x["group"] == "studyb-control")
+        code, out = self.save({"reading": "C", "item": sb["item"], "support": "partly", "voice": "jung-asserts",
+                               "hedge": "no", "fault": "subject-widened"})
+        self.assertEqual(code, 200, out)
+        rec = self.records(f"v3_stages_{READER}.json")[sb["item"]]
+        self.assertEqual(rec["id"], sb["id"])
+        self.assertFalse({"gates_flagged", "group", "studyb_stratum"} & set(rec))
+        self.assertNotIn(QMARK, json.dumps(rec))
+
+    def test_reading_d_writes_the_reread_file(self):
+        code, out = self.save({"reading": "D", "item": 5, "support": "supported", "voice": "jung-asserts",
+                               "hedge": "no"})
+        self.assertEqual(code, 200, out)
+        rec = self.records(f"v3_refs_{READER}-reread.json")[5]
+        self.assertEqual((rec["annotator"], rec["scope_first"]), (f"{READER}-reread", 25))
+        self.assertIsNone(self.get_json(f"/api/item/A/5?reader={READER}")["record"])  # D never shows A's answers
+        self.assertIsNone(self.get_json(f"/api/item/D/6?reader={READER}")["record"])
+
+    def test_recall_save(self):
+        it = next(x for x in self.samples["v3_recall_sample.json"]["items"] if x["item"] == 2)
+        rows = [{"subject": "a", "relation": "b", "object": "c", "voice": "jung-asserts", "sentence": "1",
+                 "match": "missing"}]
+        code, out = self.save({"reading": "B", "item": 2, "no_relation": False, "blind_list": rows, "listed": rows,
+                               "graph_judgements": {f"G{i + 1}": "supported" for i in range(len(it["graph_claims"]))},
+                               "graph_claim_ids": [], "revealed_at_seconds": 3, "notes": ""})
+        self.assertEqual(code, 200, out)
+        self.assertEqual(self.records(f"v3_recall_{READER}.json")[2]["sentence_splitter"], "v1")
+
+
+class FirstN(unittest.TestCase):
+    def test_first_50(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            make_data_dir(tmp)
+            srv = Server(tmp, "--first", "50")
+            try:
+                code, _, body = srv.req(f"/api/state?reading=A&reader={READER}")
+                st = json.loads(body)
+                self.assertEqual([x["item"] for x in st["items"]], list(range(1, 51)))
+                self.assertEqual(st["readings"]["A"]["n"], 50)
+                self.assertEqual(st["readings"]["C"]["n"], 185)
+                self.assertEqual(srv.req(f"/api/item/A/51?reader={READER}")[0], 404)
+                self.assertEqual(srv.req(f"/api/item/A/50?reader={READER}")[0], 200)
+                code, _, out = srv.req("/api/save", "POST", {"reader": READER, "reading": "A", "item": 50,
+                                                             "support": "supported", "voice": "jung-asserts",
+                                                             "hedge": "no"})
+                self.assertEqual(code, 200, out)
+                rec = json.load(open(os.path.join(tmp, f"v3_refs_{READER}.json")))[0]
+                self.assertEqual(rec["scope_first"], 50)
+            finally:
+                srv.stop()
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

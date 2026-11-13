@@ -1,27 +1,40 @@
 #!/usr/bin/env python3
-"""Local reading app for the v3.0.0 samples (backlog v3.0.0, items 5 and 6).
+"""The reading app for the v3.0.0 readings: one server, one port, four readings.
 
-  python3 tools/review/server.py --mode refs                       # 100 references
-  python3 tools/review/server.py --mode refs --annotator <name>    # blind second reader
-  python3 tools/review/server.py --mode recall                     # 40 paragraphs
-  python3 tools/review/server.py --mode stages                     # reading C, 110 proposals
+  python3 tools/review/server.py                      # from the repo checkout
+  python3 tools/review/server.py --first 50           # a second reader: the first 50 items of reading A
+  python3 <copy>/server.py --data-dir <copy>          # a local installed copy
 
-then open http://127.0.0.1:8792. Binds to 127.0.0.1 only. The paragraph text
-comes from data/paragraphs.jsonl at serve time and never leaves this machine.
-Records go to pipeline/review/v3_<mode>_<annotator>.json and hold no paragraph
-text, only answers, ids and sentence numbers.
+then open http://127.0.0.1:8792. The page has a tab for each reading:
 
-Blinding. The browser never receives the pipeline's voice label, its confidence
-or the sample stratum (which names the voice). In stages mode it never receives
-the proposal's group (what the pipeline did with it), its batch or ids, and for
-a gate correction it gets the two versions as A and B without saying which is
-the proposal.
+  A  published references    pipeline/review/v3_reference_sample.json
+  B  recall                  pipeline/review/v3_recall_sample.json
+  C  stage decisions and Study B controls   pipeline/review/v3_stages_sample.json
+  D  re-read: the first 25 items of A, saved under <reader>-reread
 
-Stages mode reads each proposal (triple and quote) from the local pipeline/work
-record named in the sample, checks it against the sample's item id, and reads a
-gate correction from the window's gate file. None of it is written to a record. A reader sees only their own
-records: the server opens no other annotator's file. The protocol for both
-samples is docs/READING_PROTOCOL_v3.md.
+The reader name is chosen in the page, default `author`. Records go to
+v3_<mode>_<reader>.json (mode refs, recall or stages; reading D writes
+v3_refs_<reader>-reread.json) in pipeline/review/, or in the data dir for the
+installed copy. They hold answers, ids, sentence numbers, notes, seconds and a
+`device` field set by the server, and no paragraph text. The protocol is
+docs/READING_PROTOCOL_v3.md, the registration note fixes the questions.
+
+Text. The server binds 127.0.0.1 only. From the repo it reads paragraph text from
+data/paragraphs.jsonl, reading C's proposals from the local pipeline/work
+records and the Study B controls from pipeline/work/study_b/items.json, all at
+start-up and into memory. The installed copy reads the same from one file,
+reading_text.json, which `--export-bundle` writes with only what the samples
+need. /api/state returns ids and progress, never text. /api/item/<reading>/<n>
+returns one item's text when the reader opens it.
+
+Routes. GET / (the page), GET /api/state, GET /api/item/<reading>/<n>, POST
+/api/save. Everything else is 404, and nothing else is served from disk. Every
+response carries Cache-Control: no-store and X-Robots-Tag: noindex, nofollow.
+
+Blinding. The browser never receives the pipeline's voice label, its confidence,
+the sample stratum, or in reading C the group, the batch, the ids, the gate
+flags or which of A and B is the proposal. A record sent back for a resumed item
+carries the reader's answers only.
 
 Successor to tools/review_server.py (the July 2026 gold-set tool, experiment
 E10), which stays as it was so that record keeps its instrument.
@@ -33,51 +46,67 @@ import datetime
 import json
 import os
 import re
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-REVIEW = os.path.join(ROOT, "pipeline", "review")
-CORPUS = os.path.join(ROOT, "data", "paragraphs.jsonl")
 SAMPLES = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json",
            "stages": "v3_stages_sample.json"}
+BUNDLE = "reading_text.json"
+# reading -> (mode, title, record-name suffix, fixed scope)
+READINGS = {
+    "A": ("refs", "A. Published references", "", None),
+    "B": ("recall", "B. Recall", "", None),
+    "C": ("stages", "C. Stage decisions and study controls", "", None),
+    "D": ("refs", "D. Re-read", "-reread", 25),
+}
 HIDDEN = {"pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "in_july_sample"}
-# stages mode sends only these fields of a sample item to the browser
-STAGES_SHOWN = ("item", "volume", "paragraph")
 SPLITTER = "v1"  # sentence numbering; recorded with every recall record
 SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]?\s+(?=["“‘(]?[A-Z0-9])')
+READER = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
+
+SUPPORT = ("supported", "partly", "not-supported")
+VOICE = ("jung-asserts", "jung-reports-parallel", "jung-quotes-source")
+HEDGE = ("yes", "no")
+FAULT = ("analogy-made-identity", "neighbouring-node", "subject-widened", "unrelated-node",
+         "direction-reversed", "relation-otherwise-wrong", "other")
+PREFER = ("A", "B", "both", "neither")
+HEDGE_ASKED = {"supported", "partly"}
+FAULT_ASKED = {"partly", "not-supported"}
+CF_HEADERS = ("Cf-Connecting-Ip", "Cf-Ray", "Cf-Ipcountry", "Cf-Visitor", "Cf-Access-Jwt-Assertion")
+MOBILE_UA = re.compile(r"Mobi|Android|iPhone|iPad|iPod", re.I)
 
 
 def sentences(text: str) -> list[str]:
     return [s for s in SENTENCE_END.split(text.strip()) if s]
 
 
-def load_corpus():
-    paras = {}
-    for line in open(CORPUS):
-        p = json.loads(line)
-        paras[(str(p["volume"]), int(p["paragraph"]))] = (p["text"], p.get("page"))
-    return paras
+def pkey(volume, paragraph) -> str:
+    return f"{volume}|{int(paragraph)}"
 
 
-def resolve_proposals(sample):
-    """Item -> (subject, relation, object, quote, source) as proposed, and the gate's
-    corrected triple for a node or relation correction. Read from pipeline/work at
-    serve time; the item id in the sample must match the record."""
-    import sys
-    sys.path.insert(0, os.path.join(ROOT, "tools", "findings"))
+# ---------- reading the local records (repo checkout only) ----------
+
+def resolve_proposals(items, root=ROOT):
+    """Stage item id -> the proposal as the miner wrote it (triple, quote, source),
+    its claim type and confidence, and, where the gate corrected it, the corrected
+    triple and labels. Read from pipeline/work; every item id is checked against
+    the record it names."""
+    sys.path.insert(0, os.path.join(root, "tools", "findings"))
     from extract_stage_items import flat_refs, item_id  # the table's own id rule
     cache, out, bad = {}, {}, []
 
     def load(path):
         if path not in cache:
-            cache[path] = json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
+            cache[path] = json.load(open(os.path.join(root, path), encoding="utf-8"))
         return cache[path]
 
-    for it in sample["items"]:
+    for it in items:
         flat = flat_refs(load(it["proposal_record"]))
         i = it["proposal_index"]
         if i >= len(flat):
-            bad.append(it["item"])
+            bad.append(it["id"])
             continue
         e, r = flat[i]
         vol = str(r.get("volume") or it["volume"])
@@ -86,322 +115,660 @@ def resolve_proposals(sample):
                   if (e2["subject"], e2["relation"], e2["object"], str(r2.get("volume") or it["volume"]),
                       int(r2["paragraph"])) == prop)
         if item_id(it["batch"], *prop, rep) != it["id"]:
-            bad.append(it["item"])
+            bad.append(it["id"])
             continue
+        label = {"claim_type": r.get("claim_type"), "confidence": r.get("confidence")}
         res = {"proposal": {"subject": prop[0], "relation": prop[1], "object": prop[2]},
-               "quote": r.get("quote", ""), "source": r.get("source_author") or r.get("source")}
-        if it.get("ab_order"):
+               "quote": r.get("quote", ""), "source": r.get("source_author") or r.get("source"),
+               "label_proposed": label}
+        if it["group"].startswith("corrected-"):
             base = it["batch"][:-len("-pass2")] if it["batch"].endswith("-pass2") else it["batch"]
             gate = load(f"pipeline/work/{base}_gate.json")
             g = next((v for v in gate["verdicts"] if (v["subject"], v["relation"], v["object"], int(v["paragraph"]))
                       == (prop[0], prop[1], prop[2], prop[4]) and v["verdict"] == "CORRECTED"), None)
             if g is None:
-                bad.append(it["item"])
+                bad.append(it["id"])
                 continue
             c = g.get("corrections") or {}
-            res["correction"] = {k: c.get(k, res["proposal"][k]) for k in ("subject", "relation", "object")}
-        out[it["item"]] = res
+            if it.get("ab_order"):
+                res["correction"] = {k: c.get(k, res["proposal"][k]) for k in ("subject", "relation", "object")}
+            res["label_corrected"] = {k: c.get(k, label[k]) for k in ("claim_type", "confidence")}
+        out[it["id"]] = res
     if bad:
         raise SystemExit(f"stages: items {bad} do not match their local records; is pipeline/work the one "
                          "the sample was drawn from?")
     return out
 
 
-def public_stage_item(item, res, paras):
-    out = {k: item[k] for k in STAGES_SHOWN}
-    text, page = paras.get((item["volume"], int(item["paragraph"])), ("(paragraph not found)", None))
-    out.update({"page": page, "paragraph_text": text, "quote": res["quote"], "source": res["source"]})
-    if item.get("ab_order"):
-        a, b = ((res["proposal"], res["correction"]) if item["ab_order"] == "proposal-A"
-                else (res["correction"], res["proposal"]))
-        out["claims"] = [{"label": "A", **a}, {"label": "B", **b}]
-    else:
-        out["claims"] = [{"label": None, **res["proposal"]}]
+def resolve_studyb(items, root=ROOT):
+    """Study B control id -> the claim as Study B presented it, from the local
+    pipeline/work/study_b/items.json, checked against the sample's locator."""
+    doc = json.load(open(os.path.join(root, "pipeline", "work", "study_b", "items.json"), encoding="utf-8"))
+    by_n = {int(i["n"]): i for i in doc["items"]}
+    out, bad = {}, []
+    for it in items:
+        s = by_n.get(int(it["studyb_n"]))
+        if s is None or (str(s["volume"]), int(s["paragraph"])) != (str(it["volume"]), int(it["paragraph"])):
+            bad.append(it["id"])
+            continue
+        out[it["id"]] = {"proposal": {k: s[k] for k in ("subject", "relation", "object")},
+                         "quote": s["quote"], "source": s.get("source")}
+    if bad:
+        raise SystemExit(f"stages: Study B controls {bad} do not match pipeline/work/study_b/items.json")
     return out
 
 
-def public_item(item, paras, mode):
-    out = {k: v for k, v in item.items() if k not in HIDDEN}
-    text, page = paras.get((item["volume"], int(item["paragraph"])), ("(paragraph not found)", None))
-    out["page"] = page
-    if mode == "refs":
-        out["paragraph_text"] = text
-    else:
-        out["sentences"] = sentences(text)
-        out["graph_claims"] = [{k: v for k, v in c.items() if k not in HIDDEN}
-                               for c in item["graph_claims"]]
-    return out
+def build_bundle(samples, root=ROOT):
+    """Everything the four readings show that is not in the sample files: the
+    paragraph text of every sampled item and reading C's claims. Nothing else."""
+    need = set()
+    for mode in ("refs", "recall", "stages"):
+        for it in samples[mode]["items"]:
+            need.add(pkey(it["volume"], it["paragraph"]))
+    paragraphs = {}
+    for line in open(os.path.join(root, "data", "paragraphs.jsonl"), encoding="utf-8"):
+        p = json.loads(line)
+        k = pkey(p["volume"], p["paragraph"])
+        if k in need:
+            paragraphs[k] = {"text": p["text"], "page": p.get("page")}
+    missing = sorted(need - set(paragraphs))
+    if missing:
+        raise SystemExit(f"paragraphs not in the corpus: {missing}")
+    st = samples["stages"]["items"]
+    claims = resolve_proposals([it for it in st if not it["id"].startswith("studyb-")], root)
+    claims.update(resolve_studyb([it for it in st if it["id"].startswith("studyb-")], root))
+    keep = ("proposal", "correction", "quote", "source")  # labels stay out: the browser never needs them
+    return {"made_by": "tools/review/server.py --export-bundle", "local_only": True,
+            "paragraphs": paragraphs,
+            "stage_claims": {i: {k: v for k, v in c.items() if k in keep} for i, c in claims.items()}}
 
 
-def make_handler(mode, annotator, sample, out_path):
-    paras = load_corpus()
+# ---------- what the browser may see ----------
+
+def public_item(mode, item, bundle):
+    p = bundle["paragraphs"].get(pkey(item["volume"], item["paragraph"]), {"text": "(paragraph not found)"})
     if mode == "stages":
-        res = resolve_proposals(sample)
-        items = [public_stage_item(it, res[it["item"]], paras) for it in sample["items"]]
+        c = bundle["stage_claims"][item["id"]]
+        out = {"item": item["item"], "volume": item["volume"], "paragraph": item["paragraph"],
+               "page": p.get("page"), "paragraph_text": p["text"], "quote": c["quote"], "source": c["source"]}
+        if item.get("ab_order"):
+            a, b = ((c["proposal"], c["correction"]) if item["ab_order"] == "proposal-A"
+                    else (c["correction"], c["proposal"]))
+            out["claims"] = [{"label": "A", **a}, {"label": "B", **b}]
+        else:
+            out["claims"] = [{"label": None, **c["proposal"]}]
+        return out
+    out = {k: v for k, v in item.items() if k not in HIDDEN}
+    out["page"] = p.get("page")
+    if mode == "refs":
+        out["paragraph_text"] = p["text"]
+        out["claims"] = [{"label": None, **{k: item[k] for k in ("subject", "relation", "object")}}]
     else:
-        items = [public_item(it, paras, mode) for it in sample["items"]]
-    by_item = {it["item"]: it for it in sample["items"]}
+        out["sentences"] = sentences(p["text"])
+        out["graph_claims"] = [{k: v for k, v in c.items() if k not in HIDDEN} for c in item["graph_claims"]]
+    return out
 
-    def read_records():
-        return json.load(open(out_path)) if os.path.exists(out_path) else []
+
+ANSWER_KEYS = {
+    "single": ("support", "voice", "hedge", "fault", "notes", "seconds"),
+    "ab": ("support_A", "support_B", "voice", "prefer", "notes", "seconds"),
+    "recall": ("no_relation", "blind_list", "listed", "graph_judgements", "graph_claim_ids",
+               "revealed_at_seconds", "notes", "seconds"),
+}
+
+
+def kind_of(mode, item):
+    if mode == "recall":
+        return "recall"
+    return "ab" if item.get("ab_order") else "single"
+
+
+def answers_only(rec, kind):
+    return {k: rec[k] for k in ANSWER_KEYS[kind] if k in rec}
+
+
+def check_answers(rec, kind):
+    """None if the record answers every question its item asks, else the reason."""
+    notes = str(rec.get("notes") or "").strip()
+    if kind == "single":
+        s = rec.get("support")
+        if s not in SUPPORT:
+            return "question 1 is unanswered"
+        if rec.get("voice") not in VOICE:
+            return "question 2 is unanswered"
+        if s in HEDGE_ASKED and rec.get("hedge") not in HEDGE:
+            return "question 3 is unanswered"
+        if s not in HEDGE_ASKED and "hedge" in rec:
+            return "question 3 is not asked after Not supported"
+        if s in FAULT_ASKED and rec.get("fault") not in FAULT:
+            return "question 4 is unanswered"
+        if s not in FAULT_ASKED and "fault" in rec:
+            return "question 4 is not asked after Supported"
+        if rec.get("fault") == "other" and not notes:
+            return "Other needs a note"
+    elif kind == "ab":
+        if rec.get("support_A") not in SUPPORT or rec.get("support_B") not in SUPPORT:
+            return "question 1 is unanswered for A or B"
+        if rec.get("voice") not in VOICE:
+            return "question 2 is unanswered"
+        if rec.get("prefer") not in PREFER:
+            return "the preference is unanswered"
+    else:
+        rows = rec.get("listed")
+        if not isinstance(rows, list) or not isinstance(rec.get("graph_judgements"), dict):
+            return "the recall record is incomplete"
+        if any(not isinstance(r, dict) or not r.get("match") for r in rows):
+            return "a row is unmatched"
+    return None
+
+
+def device_of(headers) -> str:
+    """mobile or desktop from the user agent, and tunnel when a proxy's forwarding
+    headers are on the request, else local. Nothing else about the request is kept."""
+    kind = "mobile" if MOBILE_UA.search(headers.get("User-Agent") or "") else "desktop"
+    route = "tunnel" if any(headers.get(h) for h in CF_HEADERS) else "local"
+    return f"{kind}-{route}"
+
+
+# ---------- the app ----------
+
+class App:
+    def __init__(self, samples, bundle, records_dir, first=None):
+        self.samples, self.bundle, self.records_dir = samples, bundle, records_dir
+        self.items = {m: {it["item"]: it for it in s["items"]} for m, s in samples.items()}
+        n_a = samples["refs"]["n"]
+        self.first = first
+        self.scope = {}
+        for r, (mode, _, _, fixed) in READINGS.items():
+            n = samples[mode]["n"]
+            if r == "A" and first:
+                n = min(first, n)
+            if fixed:
+                n = min(fixed, n_a)
+            self.scope[r] = n
+
+    def record_path(self, reading, reader):
+        mode, _, suffix, _ = READINGS[reading]
+        return os.path.join(self.records_dir, f"v3_{mode}_{reader}{suffix}.json")
+
+    def read_records(self, reading, reader):
+        p = self.record_path(reading, reader)
+        return {r["item"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
+
+    def in_scope(self, reading, n):
+        return isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= self.scope[reading]
+
+    def state(self, reading, reader):
+        mode = READINGS[reading][0]
+        done = self.read_records(reading, reader)
+        ids = [i for i in sorted(self.items[mode]) if self.in_scope(reading, i)]
+        readings = {}
+        for r, (m, title, suffix, _) in READINGS.items():
+            d = self.read_records(r, reader)
+            readings[r] = {"title": title, "n": self.scope[r],
+                           "saved": sum(1 for i in d if self.in_scope(r, i)),
+                           "records": f"v3_{m}_{reader}{suffix}.json"}
+        s = self.samples[mode]
+        return {"reading": reading, "mode": mode, "reader": reader,
+                "release": s.get("graph_release") or s.get("stage_items_release"),
+                "readings": readings,
+                "items": [{"item": i, "saved": i in done} for i in ids]}
+
+    def item(self, reading, reader, n):
+        mode = READINGS[reading][0]
+        src = self.items[mode][n]
+        prev = self.read_records(reading, reader).get(n)
+        out = public_item(mode, src, self.bundle)
+        out["kind"] = kind_of(mode, src)
+        out["record"] = ({**answers_only(prev, out["kind"]), "saved": prev.get("saved")} if prev else None)
+        return out
+
+    def save(self, body, device):
+        reading, reader, n = body.get("reading"), body.get("reader"), body.get("item")
+        if reading not in READINGS or not valid_reader(reader):
+            return 400, {"ok": False, "error": "unknown reading or reader"}
+        if not self.in_scope(reading, n):
+            return 400, {"ok": False, "error": "unknown item"}
+        mode, _, suffix, _ = READINGS[reading]
+        src = self.items[mode][n]
+        kind = kind_of(mode, src)
+        rec = answers_only(body, kind)
+        if kind == "single" and rec.get("support") not in HEDGE_ASKED:
+            rec.pop("hedge", None)
+        if kind == "single" and rec.get("support") not in FAULT_ASKED:
+            rec.pop("fault", None)
+        if isinstance(rec.get("notes"), str):
+            rec["notes"] = rec["notes"].strip()
+        why = check_answers(rec, kind)
+        if why:
+            return 400, {"ok": False, "error": why}
+        s = self.samples[mode]
+        # Ids come from the sample file, never from the browser.
+        rec.update({"item": src["item"], "volume": src["volume"], "paragraph": src["paragraph"],
+                    "annotator": reader + suffix, "reading": reading, "device": device,
+                    "saved": datetime.datetime.now().isoformat(timespec="seconds")})
+        if self.scope[reading] < s["n"]:
+            rec["scope_first"] = self.scope[reading]
+        if mode == "stages":
+            # which side was the proposal is recorded here, never shown
+            rec.update({"id": src["id"], "stage_items_sha256": s["stage_items_sha256"]})
+            if src.get("batch"):
+                rec["batch"] = src["batch"]
+            if src.get("ab_order"):
+                rec["ab_order"] = src["ab_order"]
+        else:
+            rec.update({"graph_release": s["graph_release"], "seed_sha256": s["seed_sha256"]})
+        if mode == "refs":
+            rec.update({k: src[k] for k in ("claim_id", "edge_index", "ref_index", "subject", "relation", "object")})
+        elif mode == "recall":
+            rec["sentence_splitter"] = SPLITTER
+        path = self.record_path(reading, reader)
+        done = self.read_records(reading, reader)
+        done[rec["item"]] = rec
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump([done[k] for k in sorted(done)], f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        os.replace(tmp, path)
+        return 200, {"ok": True, "count": sum(1 for i in done if self.in_scope(reading, i))}
+
+
+def valid_reader(name):
+    # "sample" would collide with the sample files; -reread is added by reading D itself
+    return (isinstance(name, str) and bool(READER.fullmatch(name)) and not name.endswith("-reread")
+            and name != "sample")
+
+
+ITEM_PATH = re.compile(r"/api/item/([A-D])/([1-9][0-9]{0,3})")
+
+
+def make_handler(app: App, default_reader="author"):
+    page = PAGE.replace("__READER__", default_reader).encode()
 
     class H(BaseHTTPRequestHandler):
+        server_version = "sw-reading"
+        sys_version = ""
+
         def log_message(self, *a):
             pass
+
+        def end_headers(self):
+            # on every response, error responses included
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Robots-Tag", "noindex, nofollow")
+            super().end_headers()
 
         def _send(self, body: bytes, ctype: str, code=200):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
 
+        def _json(self, obj, code=200):
+            self._send(json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8", code)
+
+        def _404(self):
+            self._send(b"not found", "text/plain; charset=utf-8", 404)
+
+        def _query(self):
+            q = parse_qs(urlsplit(self.path).query)
+            return (q.get("reading") or [""])[0], (q.get("reader") or [""])[0]
+
         def do_GET(self):
-            if self.path == "/":
-                page = PAGE.replace("__MODE__", mode).replace("__ANNOTATOR__", annotator)
-                self._send(page.encode(), "text/html; charset=utf-8")
-            elif self.path == "/api/state":
-                state = {"mode": mode, "annotator": annotator,
-                         "release": sample.get("graph_release") or sample.get("stage_items_release"),
-                         "items": items, "done": read_records()}
-                self._send(json.dumps(state, ensure_ascii=False).encode(), "application/json")
-            else:
-                self._send(b"", "text/plain", 404)
+            path = urlsplit(self.path).path
+            if path == "/":
+                return self._send(page, "text/html; charset=utf-8")
+            if path == "/api/state":
+                reading, reader = self._query()
+                if reading not in READINGS or not valid_reader(reader):
+                    return self._json({"ok": False, "error": "unknown reading or reader"}, 400)
+                return self._json(app.state(reading, reader))
+            m = ITEM_PATH.fullmatch(path)
+            if m:
+                reading, n = m.group(1), int(m.group(2))
+                _, reader = self._query()
+                if not valid_reader(reader) or not app.in_scope(reading, n):
+                    return self._404()
+                return self._json(app.item(reading, reader, n))
+            return self._404()
 
         def do_POST(self):
-            if self.path != "/api/save":
-                return self._send(b"", "text/plain", 404)
-            rec = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            src = by_item.get(rec.get("item"))
-            if not src:
-                return self._send(b'{"ok":false,"error":"unknown item"}', "application/json", 400)
-            # Ids come from the sample file, never from the browser.
-            rec.update({"item": src["item"], "volume": src["volume"], "paragraph": src["paragraph"],
-                        "annotator": annotator,
-                        "saved": datetime.datetime.now().isoformat(timespec="seconds")})
-            if mode == "stages":
-                # which side was the proposal is recorded here, never shown
-                rec.update({"id": src["id"], "batch": src["batch"],
-                            "stage_items_sha256": sample["stage_items_sha256"]})
-                if src.get("ab_order"):
-                    rec["ab_order"] = src["ab_order"]
-            else:
-                rec.update({"graph_release": sample["graph_release"], "seed_sha256": sample["seed_sha256"]})
-            if mode == "refs":
-                rec.update({k: src[k] for k in ("claim_id", "edge_index", "ref_index",
-                                                "subject", "relation", "object")})
-            elif mode == "recall":
-                rec["sentence_splitter"] = SPLITTER
-            done = [r for r in read_records() if r["item"] != rec["item"]] + [rec]
-            done.sort(key=lambda r: r["item"])
-            tmp = out_path + ".tmp"
-            with open(tmp, "w") as f:
-                json.dump(done, f, indent=1, ensure_ascii=False)
-                f.write("\n")
-            os.replace(tmp, out_path)
-            self._send(json.dumps({"ok": True, "count": len(done)}).encode(), "application/json")
+            if urlsplit(self.path).path != "/api/save":
+                return self._404()
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if not 0 < length <= 200_000:
+                    raise ValueError
+                body = json.loads(self.rfile.read(length))
+                if not isinstance(body, dict):
+                    raise ValueError
+            except ValueError:
+                return self._json({"ok": False, "error": "bad request"}, 400)
+            code, out = app.save(body, device_of(self.headers))
+            self._json(out, code)
+
+        def do_HEAD(self):
+            self._404()
+
+        do_PUT = do_DELETE = do_PATCH = do_OPTIONS = do_HEAD
 
     return H
 
 
-PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>v3 reading: __MODE__</title>
+PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>v3 reading</title>
 <style>
-body{font-family:Georgia,serif;max-width:900px;margin:1.5rem auto;padding:0 1rem;background:#0e1116;color:#c9d0d6;line-height:1.55}
-h1{color:#e8e2d0;font-size:1.1rem;margin:.2rem 0} .prog{color:#7a828b;font-family:monospace;font-size:.8rem}
-.edge{font-size:1.25rem;color:#f0ead8;margin:.8rem 0 .2rem} .rel{color:#d9b25f;font-style:italic}
-.meta{font-family:monospace;font-size:.75rem;color:#a9863f;margin-bottom:.6rem}
-blockquote{border-left:3px solid #d9b25f;padding:.4rem .8rem;margin:.6rem 0;color:#e8e2d0;font-style:italic;background:rgba(217,178,95,.06)}
-.para{background:#161c24;border:1px solid #2a323c;border-radius:8px;padding:1rem;font-size:.95rem;max-height:46vh;overflow-y:auto}
-.para mark{background:#4a3d1e;color:#f0e6c8} .sn{font:.65rem monospace;color:#7a828b;vertical-align:super;margin-right:.15rem}
-.q{margin-top:1rem;color:#e8e2d0;font-weight:bold} .hint{font-weight:normal;color:#7a828b;font-size:.8rem}
-.btns{margin:.4rem 0 1rem}
-button,select,input{font:inherit;font-size:.85rem;border-radius:7px;border:1px solid #2a323c;background:#161c24;color:#c9d0d6}
-button{margin:.2rem .3rem .2rem 0;padding:.4rem .8rem;cursor:pointer} button:hover{border-color:#d9b25f}
-button.sel{border-color:#7fc9a0;color:#7fc9a0} button:disabled{opacity:.45;cursor:default}
-input,select{padding:.3rem .4rem} input.w{width:9.5rem} input.n{width:3.2rem}
-.key{color:#7a828b;font-size:.7rem;font-family:monospace}
-textarea{width:100%;background:#161c24;color:#c9d0d6;border:1px solid #2a323c;border-radius:7px;padding:.5rem;font:inherit;font-size:.85rem}
-#save{background:#20342a;border-color:#5f9c78;color:#c9e8d4;font-weight:bold;padding:.55rem 1.3rem}
-.row{display:flex;gap:.35rem;align-items:center;margin:.3rem 0;flex-wrap:wrap}
-.gc{background:#141a21;border:1px solid #2a323c;border-radius:7px;padding:.5rem .7rem;margin:.4rem 0}
+:root{--bg:#0e1116;--fg:#c9d0d6;--hi:#e8e2d0;--dim:#7a828b;--line:#2a323c;--box:#161c24;--gold:#d9b25f;--ok:#7fc9a0}
+*{box-sizing:border-box}
+body{font-family:Georgia,serif;max-width:900px;margin:0 auto;padding:.6rem 1rem 5.5rem;background:var(--bg);color:var(--fg);line-height:1.55}
+header{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0 .5rem}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap}
+.tabs button{min-width:3rem}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.prog{color:var(--dim);font-family:monospace;font-size:.78rem}
+.edge{font-size:1.2rem;color:#f0ead8;margin:.7rem 0 .2rem;overflow-wrap:anywhere} .rel{color:var(--gold);font-style:italic}
+.meta{font-family:monospace;font-size:.75rem;color:#a9863f;margin-bottom:.5rem;overflow-wrap:anywhere}
+blockquote{border-left:3px solid var(--gold);padding:.4rem .8rem;margin:.6rem 0;color:var(--hi);font-style:italic;background:rgba(217,178,95,.06)}
+.para{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.95rem;max-height:46vh;overflow-y:auto}
+.para mark{background:#4a3d1e;color:#f0e6c8} .sn{font:.65rem monospace;color:var(--dim);vertical-align:super;margin-right:.15rem}
+.q{margin-top:1rem;color:var(--hi);font-weight:bold} .hint{font-weight:normal;color:var(--dim);font-size:.8rem}
+details{color:var(--dim);font-size:.8rem;margin:.1rem 0 .2rem} details li{margin:.15rem 0}
+.btns{margin:.4rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.35rem}
+button,select,input,textarea{font:inherit;font-size:.9rem;border-radius:8px;border:1px solid var(--line);background:var(--box);color:var(--fg)}
+button{padding:.45rem .8rem;cursor:pointer} button:hover{border-color:var(--gold)}
+button.sel{border-color:var(--ok);color:var(--ok);background:#18261f}
+input,select{padding:.35rem .45rem}
+.key{color:var(--dim);font-size:.72rem;font-family:monospace}
+textarea{width:100%;padding:.5rem}
+#save{background:#20342a;border-color:#5f9c78;color:#c9e8d4;font-weight:bold}
+.rowcard{display:flex;gap:.35rem;align-items:center;margin:.3rem 0;flex-wrap:wrap}
+.rowcard input.w{width:9.5rem} .rowcard input.n{width:3.6rem}
+.gc{background:#141a21;border:1px solid var(--line);border-radius:7px;padding:.5rem .7rem;margin:.4rem 0}
 .gc .t{color:#f0ead8} .gc i{color:#b9b2a0}
-.done{color:#7fc9a0} .warn{color:#d98f5f;font-size:.8rem}
 nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,22,.97);border-top:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.5rem;justify-content:center}
+.bar button{min-height:48px;min-width:7rem;font-size:1rem}
+.err{color:#d98f5f;font-size:.85rem;min-height:1.2em}
+#reader{width:9rem}
+@media (max-width:640px){
+  body{padding:.5rem .7rem 6rem}
+  .para{max-height:none;font-size:1rem}
+  .btns.grid3{display:grid;grid-template-columns:repeat(3,1fr)} .btns.grid2{display:grid;grid-template-columns:repeat(2,1fr)}
+  .btns.grid4{display:grid;grid-template-columns:repeat(2,1fr)}
+  .btns.stack{display:grid;grid-template-columns:1fr}
+  .btns button{min-height:52px;font-size:1rem;padding:.4rem .3rem}
+  .btns.stack button{text-align:left;padding:.5rem .8rem}
+  .key{display:none}
+  .rowcard{display:grid;grid-template-columns:1fr;gap:.4rem;background:#141a21;border:1px solid var(--line);border-radius:8px;padding:.6rem}
+  .rowcard input.w,.rowcard input.n,.rowcard select{width:100%;min-height:46px;font-size:16px}
+  .rowcard button{min-height:44px}
+  #addrow{width:100%;min-height:56px;font-size:1.05rem}
+  input,select,textarea{font-size:16px}
+  .bar button{flex:1}
+}
 </style></head><body>
-<h1>__MODE__ sample, reader: __ANNOTATOR__ <span class="prog" id="prog"></span></h1>
+<header>
+  <label class="prog">reader <input id="reader" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+  <div class="tabs" id="tabs"></div>
+  <span class="prog" id="prog"></span>
+</header>
 <nav id="nav"></nav>
 <div id="app">loading…</div>
+<div class="bar"><button id="back" onclick="go(-1)">‹ Back</button><button id="save">Save and next</button></div>
 <script>
-const MODE='__MODE__';
-let S=null, items=[], done={}, idx=0, ans={}, t0=0;
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function init(){
-  S=await (await fetch('/api/state')).json(); items=S.items;
-  S.done.forEach(r=>done[r.item]=r);
-  idx=items.findIndex(it=>!done[it.item]); if(idx<0) idx=0; render();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let reader=localStorage.getItem('sw-reader')||'__READER__', reading=localStorage.getItem('sw-reading')||'A';
+let S=null, list=[], idx=0, IT=null, ans={}, t0=0, QS=[];
+const NOTE_PH='No text copied from the paragraph: this record is committed to the repository.';
+
+/* ---------- the questions, worded as in the registration note, part 2 ---------- */
+const Q1={key:'support',text:'1. Does the paragraph support this claim as stated?',cls:'grid3',options:[
+  ['supported','Supported','1','the paragraph says this, of these two things, with this relation.'],
+  ['partly','Partly','2','the paragraph says something close, and a node or the relation needs a correction for the claim to hold. A hedge is no reason for Partly. Question 3 takes it.'],
+  ['not-supported','Not supported','3','the paragraph does not say this, even if Jung says it elsewhere.']]};
+const Q2={key:'voice',text:'2. Whose claim is it?',cls:'grid3',options:[
+  ['jung-asserts','Jung asserts','q','he states it in his own voice somewhere in the paragraph.'],
+  ['jung-reports-parallel','Jung reports','w','he gives what a tradition, a text or other people hold, and does not state it himself.'],
+  ['jung-quotes-source','Jung quotes','e','he quotes or closely paraphrases a source the paragraph names.']],
+  foot:'When asserts and reports are both defensible, the answer is reports.'};
+const Q3={key:'hedge',text:'3. Does the paragraph hedge this claim?',cls:'grid2',options:[
+  ['yes','Yes','y','the words that state it carry doubt or a condition, such as perhaps, seems, appears, presumably, probably, might, or an if-clause.'],
+  ['no','No','n','the paragraph states it flatly.']],
+  foot:'A limit of scope, such as "in some texts", is not a hedge. Judge the statement of this claim and not the tone of the paragraph.'};
+const Q4={key:'fault',text:'4. What is the main fault?',cls:'stack',options:[
+  ['analogy-made-identity','Analogy made identity','','the paragraph compares or likens, and the claim equates'],
+  ['neighbouring-node','Neighbouring node','','the subject or object is a thing close to the one the paragraph names'],
+  ['subject-widened','Subject widened','','the paragraph speaks of something narrower than the claim\'s subject'],
+  ['unrelated-node','Unrelated node','','the subject or object has no footing in the paragraph'],
+  ['direction-reversed','Direction reversed','','the relation runs the other way in the paragraph'],
+  ['relation-otherwise-wrong','Relation otherwise wrong','','the relation is stronger than, or different from, the one stated, and is not a case of the first row'],
+  ['other','Other','','none of these, with a note']],foot:'One answer. Other needs a note.'};
+const SUP_AB=(key,label,keys)=>({key,text:`1${label==='A'?'a':'b'}. Does the paragraph support claim ${label} as stated?`,cls:'grid3',
+  options:Q1.options.map((o,i)=>[o[0],o[1],keys[i],o[3]])});
+const QPREF={key:'prefer',text:'Which does the paragraph support better?',cls:'grid4',options:[
+  ['A','A','a',''],['B','B','s',''],['both','Both equally','d',''],['neither','Neither','f','']]};
+
+function questions(){
+  if(IT.kind==='ab') return [SUP_AB('support_A','A','123'),SUP_AB('support_B','B','456'),Q2,QPREF];
+  const qs=[Q1,Q2];
+  if(ans.support==='supported'||ans.support==='partly') qs.push(Q3);
+  if(ans.support==='partly'||ans.support==='not-supported') qs.push(Q4);
+  return qs;
+}
+
+/* ---------- state ---------- */
+async function api(url,opt){const r=await fetch(url,opt); const d=await r.json(); if(!r.ok) throw new Error(d.error||r.status); return d;}
+function tabs(){
+  document.getElementById('tabs').innerHTML=Object.entries(S.readings).map(([k,v])=>
+    `<button class="${k===reading?'on':''}" title="${esc(v.title)}" onclick="setReading('${k}')">${k} <span class="key">${v.saved}/${v.n}</span></button>`).join('');
+}
+async function load(keepIdx){
+  try{ S=await api(`/api/state?reading=${reading}&reader=${encodeURIComponent(reader)}`); }
+  catch(e){ document.getElementById('app').innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  list=S.items; tabs();
+  if(!keepIdx){ idx=list.findIndex(x=>!x.saved); if(idx<0) idx=0; }
+  await open_();
+}
+function setReading(r){ reading=r; localStorage.setItem('sw-reading',r); load(false); }
+function setReader(v){
+  v=v.trim().toLowerCase();
+  if(!/^[a-z0-9][a-z0-9-]{0,39}$/.test(v)||v.endsWith('-reread')){alert('Reader: lowercase letters, digits and hyphens. Reading D adds -reread itself.');return;}
+  reader=v; localStorage.setItem('sw-reader',v); load(false);
 }
 function nav(){
-  const n=Object.keys(done).length;
-  document.getElementById('prog').textContent=` · ${n}/${items.length} saved · release ${S.release}`;
+  const n=list.filter(x=>x.saved).length, v=S.readings[reading];
+  document.getElementById('prog').textContent=`${v.title} · ${n}/${list.length} saved · ${S.release}`;
   document.getElementById('nav').innerHTML=
-    `<button onclick="go(-1)">‹ previous (b)</button><button onclick="go(1)">next unsaved ›</button>
-     <span class="key">item</span><select onchange="jump(this.value)">${items.map((it,i)=>
-       `<option value="${i}" ${i===idx?'selected':''}>${it.item}${done[it.item]?' ✓':''}</option>`).join('')}</select>`;
+    `<span class="key">item</span><select onchange="idx=+this.value;open_()">${list.map((x,i)=>
+       `<option value="${i}" ${i===idx?'selected':''}>${x.item}${x.saved?' ✓':''}</option>`).join('')}</select>
+     <button onclick="go(1)">next unsaved ›</button>`;
 }
-function go(d){ if(d<0){idx=(idx-1+items.length)%items.length;} else {
-  for(let k=1;k<=items.length;k++){const j=(idx+k)%items.length; if(!done[items[j].item]){idx=j;break;}} } render(); }
-function jump(i){idx=+i; render();}
-function pick(group,v){ans[group]=v; document.querySelectorAll(`[data-g="${group}"]`).forEach(b=>b.classList.toggle('sel',b.dataset.v===v));}
-function btn(group,v,label){return `<button data-g="${group}" data-v="${v}" onclick="pick('${group}','${v}')">${label}</button>`;}
+function go(d){
+  if(!list.length) return;
+  if(d<0){ idx=(idx-1+list.length)%list.length; }
+  else { for(let k=1;k<=list.length;k++){const j=(idx+k)%list.length; if(!list[j].saved){idx=j;break;}} }
+  open_();
+}
+let opening=0;
+async function open_(){
+  if(!list.length){document.getElementById('app').innerHTML='<p>No items.</p>';return;}
+  const mine=++opening, at=idx;
+  IT=null; document.getElementById('app').innerHTML='loading…';
+  const got=await api(`/api/item/${reading}/${list[at].item}?reader=${encodeURIComponent(reader)}`);
+  if(mine!==opening) return;  // a later click opened another item: drop this answer
+  IT=got; idx=at; t0=Date.now(); nav(); (IT.kind==='recall'?renderRecall:renderClaim)(); window.scrollTo(0,0);
+}
 async function post(rec){
   rec.seconds=Math.round((Date.now()-t0)/1000);
-  const r=await fetch('/api/save',{method:'POST',body:JSON.stringify(rec)}); const d=await r.json();
-  if(!d.ok){alert('not saved: '+(d.error||'?'));return;}
-  done[rec.item]=rec; go(1);
+  Object.assign(rec,{reading,reader,item:IT.item});
+  let d; try{ d=await api('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}); }
+  catch(e){ alert('Not saved: '+e.message); return; }
+  list[idx].saved=true; S.readings[reading].saved=d.count; tabs(); go(1);
 }
-const NOTE_PH='optional. No text copied from the paragraph: this record is committed to the repository.';
 
-/* ---------- questions: the one list for refs and stages ---------- */
-/* Each question: key (the record field), text, options [value, label, keyboard key].
-   A question added here is shown, required before saving, saved, and given its keys. */
-const SUPPORT=k=>[['supported','Supported',k[0]],['partly','Partly, needs correction',k[1]],['not-supported','Not supported',k[2]]];
-const VOICE=[['jung-asserts','Jung asserts it','q'],['jung-reports-parallel','Jung reports others','w'],['jung-quotes-source','Jung quotes a named source','e']];
-function questionsFor(it){
-  if(MODE==='stages' && it.claims.length===2) return [
-    {key:'support_A', text:'1a. Does the paragraph support claim A as stated?', options:SUPPORT('123')},
-    {key:'support_B', text:'1b. Does the paragraph support claim B as stated?', options:SUPPORT('456')},
-    {key:'voice', text:'2. Whose claim is it?', options:VOICE},
-    {key:'prefer', text:'3. Which does the paragraph support better?', options:[['A','A','a'],['B','B','s'],['both','Both equally','d'],['neither','Neither','f']]},
-  ];
-  return [
-    {key:'support', text:'1. Does the paragraph support this claim as stated?', options:SUPPORT('123')},
-    {key:'voice', text:'2. Whose claim is it?', options:VOICE},
-  ];
-}
-let QS=[];
-
-/* ---------- references and stages ---------- */
+/* ---------- single claims and A/B pairs ---------- */
 function hl(text,quote){
   let t=esc(text);
-  for(const frag of quote.split('...')){const f=frag.trim(); if(f.length<8) continue;
+  for(const frag of String(quote||'').split('...')){const f=frag.trim(); if(f.length<8) continue;
     const i=t.toLowerCase().indexOf(esc(f).toLowerCase().slice(0,60));
     if(i>=0) t=t.slice(0,i)+'<mark>'+t.slice(i,i+esc(f).length)+'</mark>'+t.slice(i+esc(f).length);}
   return t;
 }
-function claimLine(c){return `<div class="edge">${c.label?`<span class="key">${c.label}</span> `:''}${esc(c.subject)} <span class="rel">${esc(c.relation)}</span> ${esc(c.object)}</div>`;}
-function renderRefs(){
-  const it=items[idx], prev=done[it.item]||{};
-  QS=questionsFor(it); ans={}; QS.forEach(q=>ans[q.key]=prev[q.key]);
-  const claims=MODE==='stages'?it.claims:[{label:null,subject:it.subject,relation:it.relation,object:it.object}];
+function claimLine(c){return `<div class="edge">${c.label?`<span class="key" style="display:inline">${c.label}</span> `:''}${esc(c.subject)} <span class="rel">${esc(c.relation)}</span> ${esc(c.object)}</div>`;}
+function qBlock(q){
+  return `<div class="q">${esc(q.text)} <span class="key">${q.options.map(o=>o[2]).filter(Boolean).join(' ')}</span></div>
+   ${q.options.some(o=>o[3])||q.foot?`<details><summary>what the answers mean</summary><ul>${q.options.filter(o=>o[3]).map(o=>`<li><b>${esc(o[1])}</b>: ${esc(o[3])}</li>`).join('')}</ul>${q.foot?esc(q.foot):''}</details>`:''}
+   <div class="btns ${q.cls}">${q.options.map(([v,l,k])=>`<button data-g="${q.key}" data-v="${v}" class="${ans[q.key]===v?'sel':''}" onclick="pick('${q.key}','${v}')">${k?`<span class="key">${k}</span> `:''}${esc(l)}</button>`).join('')}</div>`;
+}
+function drawQs(){ QS=questions(); document.getElementById('qs').innerHTML=QS.map(qBlock).join(''); }
+function pick(key,v){
+  ans[key]=v;
+  if(key==='support'){ if(!(v==='supported'||v==='partly')) delete ans.hedge; if(!(v==='partly'||v==='not-supported')) delete ans.fault; }
+  drawQs();
+}
+function renderClaim(){
+  const it=IT, prev=it.record||{};
+  ans={}; ['support','voice','hedge','fault','support_A','support_B','prefer'].forEach(k=>{if(prev[k]) ans[k]=prev[k];});
   document.getElementById('app').innerHTML=`
-  ${claims.map(claimLine).join('')}
+  ${it.claims.map(claimLine).join('')}
   <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''}${it.source?` · source named: ${esc(it.source)}`:''}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
   <blockquote>${esc(it.quote)} <button id="cpq" style="font-size:.7rem;padding:.1rem .45rem">copy opening (c)</button></blockquote>
   <div class="para" id="para">${hl(it.paragraph_text,it.quote)}</div>
-  ${QS.map(q=>`<div class="q">${esc(q.text)} <span class="key">${q.options.map(o=>o[2]).join(' ')}</span></div>
-    <div class="btns">${q.options.map(([v,l,k])=>btn(q.key,v,`${k} · ${l}`)).join('')}</div>`).join('')}
-  <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="${NOTE_PH}">${esc(prev.notes||'')}</textarea>
-  <div class="btns"><button id="save">Save and next (Enter)</button></div>`;
-  QS.forEach(q=>{ if(ans[q.key]) pick(q.key,ans[q.key]); });
-  document.getElementById('cpq').onclick=()=>{navigator.clipboard.writeText(it.quote.split('...')[0].trim().split(/\s+/).slice(0,8).join(' '));
+  <div id="qs"></div>
+  <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="${NOTE_PH}">${esc(prev.notes||'')}</textarea>`;
+  drawQs();
+  document.getElementById('cpq').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(String(it.quote).split('...')[0].trim().split(/\s+/).slice(0,8).join(' '));
     document.getElementById('cpq').textContent='copied';};
-  document.getElementById('save').onclick=()=>{
-    if(QS.some(q=>!ans[q.key])){alert('Answer every question.');return;}
-    const rec={item:it.item,notes:document.getElementById('notes').value.trim()};
-    QS.forEach(q=>rec[q.key]=ans[q.key]);
-    post(rec);
-  };
+  document.getElementById('save').onclick=saveClaim;
+}
+function saveClaim(){
+  QS=questions();
+  const miss=QS.find(q=>!ans[q.key]); if(miss){alert('Answer every question: '+miss.text);return;}
+  const notes=document.getElementById('notes').value.trim();
+  if(ans.fault==='other'&&!notes){alert('Other needs a note.');return;}
+  const rec={notes}; QS.forEach(q=>rec[q.key]=ans[q.key]);
+  post(rec);
 }
 
 /* ---------- recall ---------- */
 let rows=[], revealed=false, gans={}, revealAt=null, blindSnapshot=null, noRelation=false, recNotes='';
 const VOICES=[['jung-asserts','asserts'],['jung-reports-parallel','reports'],['jung-quotes-source','quotes']];
 function renderRecall(){
-  const it=items[idx], prev=done[it.item];
+  const prev=IT.record;
   rows=prev?JSON.parse(JSON.stringify(prev.listed)):[]; revealed=!!prev; gans=prev?{...prev.graph_judgements}:{};
-  revealAt=prev?prev.revealed_at_seconds:null; blindSnapshot=prev?prev.blind_list:null; noRelation=prev?!!prev.no_relation:false; recNotes=prev?prev.notes:'';
+  revealAt=prev?prev.revealed_at_seconds:null; blindSnapshot=prev?prev.blind_list:null; noRelation=prev?!!prev.no_relation:false; recNotes=prev?(prev.notes||''):'';
   if(!rows.length && !prev) rows=[blankRow()];
+  document.getElementById('save').onclick=()=>{ if(revealed) saveRecall(); else alert('Finish step 1 first: "Done listing".'); };
   drawRecall();
 }
 function blankRow(){return {subject:'',relation:'',object:'',voice:'',sentence:''};}
 function drawRecall(){
-  const it=items[idx], prev=done[it.item];
-  const gc=it.graph_claims;
+  const it=IT, prev=it.record, gc=it.graph_claims;
   const opts=r=>[['', '- match -'],...gc.map((g,i)=>[`G${i+1}`,`in the graph as G${i+1}`]),['missing','missing from the graph'],['withdrawn','withdrawn: not a relation after all']]
      .map(([v,l])=>`<option value="${v}" ${r.match===v?'selected':''}>${l}</option>`).join('');
+  const dis=revealed?'disabled':'';
   document.getElementById('app').innerHTML=`
   <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''}${prev&&prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
-  <div class="para">${it.sentences.map((s,i)=>`<span class="sn">${i+1}</span>${esc(s)} `).join('')}</div>
+  <div class="para" id="para">${it.sentences.map((s,i)=>`<span class="sn">${i+1}</span>${esc(s)} `).join('')}</div>
   <div class="q">Step 1. List every relation between two things that this paragraph states. <span class="hint">Blind: the graph's claims stay hidden until you press the button. One row each; the sentence number is the small figure in the text.</span></div>
-  <div id="rows">${rows.map((r,i)=>`<div class="row">
-     <input class="w" placeholder="subject" value="${esc(r.subject)}" ${revealed?'disabled':''} oninput="rows[${i}].subject=this.value">
-     <input class="w" placeholder="relation" value="${esc(r.relation)}" ${revealed?'disabled':''} oninput="rows[${i}].relation=this.value">
-     <input class="w" placeholder="object" value="${esc(r.object)}" ${revealed?'disabled':''} oninput="rows[${i}].object=this.value">
-     <select ${revealed?'disabled':''} onchange="rows[${i}].voice=this.value"><option value="">voice</option>${VOICES.map(([v,l])=>`<option value="${v}" ${r.voice===v?'selected':''}>${l}</option>`).join('')}</select>
-     <input class="n" placeholder="sent." value="${esc(r.sentence)}" ${revealed?'disabled':''} oninput="rows[${i}].sentence=this.value">
+  <div id="rows">${rows.map((r,i)=>`<div class="rowcard">
+     <input class="w" placeholder="subject" value="${esc(r.subject)}" ${dis} oninput="rows[${i}].subject=this.value">
+     <input class="w" placeholder="relation" value="${esc(r.relation)}" ${dis} oninput="rows[${i}].relation=this.value">
+     <input class="w" placeholder="object" value="${esc(r.object)}" ${dis} oninput="rows[${i}].object=this.value">
+     <select ${dis} onchange="rows[${i}].voice=this.value"><option value="">voice</option>${VOICES.map(([v,l])=>`<option value="${v}" ${r.voice===v?'selected':''}>${l}</option>`).join('')}</select>
+     <input class="n" placeholder="sentence" inputmode="numeric" value="${esc(r.sentence)}" ${dis} oninput="rows[${i}].sentence=this.value">
      ${revealed?`<select onchange="rows[${i}].match=this.value">${opts(r)}</select>`:`<button onclick="rows.splice(${i},1);drawRecall()">remove</button>`}
    </div>`).join('')}</div>
-  ${revealed?'':`<div class="btns"><button onclick="rows.push(blankRow());drawRecall()">+ add a relation</button>
-    <label><input type="checkbox" ${noRelation?'checked':''} onchange="noRelation=this.checked"> this paragraph states no relation between two things</label></div>
-    <div class="btns"><button onclick="reveal()">Done listing: show the graph's claims</button></div>`}
+  ${revealed?'':`<div class="btns"><button id="addrow" onclick="rows.push(blankRow());drawRecall()">+ add a relation</button></div>
+    <label class="hint"><input type="checkbox" ${noRelation?'checked':''} onchange="noRelation=this.checked"> this paragraph states no relation between two things</label>
+    <div class="btns stack"><button onclick="reveal()">Done listing: show the graph's claims</button></div>`}
   ${revealed?`<div class="q">Step 2. The graph's claims on this paragraph at ${esc(S.release)} <span class="hint">Match each of your rows above, then judge each claim below.</span></div>
-   ${gc.length?gc.map((g,i)=>`<div class="gc"><span class="key">G${i+1}</span> <span class="t">${esc(g.subject)} <span class="rel">${esc(g.relation)}</span> ${esc(g.object)}</span><br><i>${esc(g.quote)}</i>
-     <div class="btns">${['supported','partly','not-supported'].map(v=>`<button data-g="G${i+1}" data-v="${v}" class="${gans['G'+(i+1)]===v?'sel':''}" onclick="gans['G${i+1}']='${v}';drawRecall()">${v.replace('-',' ')}</button>`).join('')}</div></div>`).join('')
+   ${gc.length?gc.map((g,i)=>`<div class="gc"><span class="key" style="display:inline">G${i+1}</span> <span class="t">${esc(g.subject)} <span class="rel">${esc(g.relation)}</span> ${esc(g.object)}</span><br><i>${esc(g.quote)}</i>
+     <div class="btns grid3">${['supported','partly','not-supported'].map(v=>`<button class="${gans['G'+(i+1)]===v?'sel':''}" onclick="gans['G${i+1}']='${v}';drawRecall()">${v.replace('-',' ')}</button>`).join('')}</div></div>`).join('')
      :'<p class="hint">The graph has no claim on this paragraph.</p>'}
-   <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="${NOTE_PH}" oninput="recNotes=this.value">${esc(recNotes)}</textarea>
-   <div class="btns"><button id="save" onclick="saveRecall()">Save and next</button></div>`:''}`;
+   <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="${NOTE_PH}" oninput="recNotes=this.value">${esc(recNotes)}</textarea>`:''}`;
 }
 function cleanRows(){return rows.filter(r=>r.subject.trim()||r.relation.trim()||r.object.trim());}
 function reveal(){
   const rs=cleanRows();
   if(!rs.length && !noRelation){alert('List at least one relation, or tick "states no relation".');return;}
-  const bad=rs.find(r=>!r.subject.trim()||!r.relation.trim()||!r.object.trim()||!r.voice||!r.sentence.trim());
+  const bad=rs.find(r=>!r.subject.trim()||!r.relation.trim()||!r.object.trim()||!r.voice||!String(r.sentence).trim());
   if(bad){alert('Each row needs subject, relation, object, voice and sentence number.');return;}
   rows=rs; blindSnapshot=JSON.parse(JSON.stringify(rs)); revealAt=Math.round((Date.now()-t0)/1000); revealed=true; drawRecall();
 }
 function saveRecall(){
-  const it=items[idx];
   if(rows.some(r=>!r.match)){alert('Match every row: a graph claim, missing, or withdrawn.');return;}
-  if(it.graph_claims.some((g,i)=>!gans['G'+(i+1)])){alert('Judge every graph claim.');return;}
-  post({item:it.item,no_relation:noRelation,blind_list:blindSnapshot,listed:rows,graph_judgements:gans,
-        graph_claim_ids:it.graph_claims.map(g=>g.claim_id),revealed_at_seconds:revealAt,
-        notes:recNotes.trim()});
+  if(IT.graph_claims.some((g,i)=>!gans['G'+(i+1)])){alert('Judge every graph claim.');return;}
+  post({no_relation:noRelation,blind_list:blindSnapshot,listed:rows,graph_judgements:gans,
+        graph_claim_ids:IT.graph_claims.map(g=>g.claim_id),revealed_at_seconds:revealAt,notes:recNotes.trim()});
 }
 
-function render(){ t0=Date.now(); nav(); (MODE==='recall'?renderRecall:renderRefs)(); window.scrollTo(0,0); }
+/* ---------- keys, desktop ---------- */
 document.addEventListener('keydown',e=>{
-  if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)) return;
+  if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||!IT) return;
   if(e.key==='b'){go(-1);return;}
-  if(MODE==='recall') return;
-  for(const q of QS) for(const [v,,k] of q.options) if(e.key===k) pick(q.key,v);
-  if(e.key==='Enter'){e.preventDefault(); document.getElementById('save').click();}
+  if(IT.kind==='recall') return;
+  for(const q of questions()) for(const [v,,k] of q.options) if(k&&e.key===k){pick(q.key,v);return;}
+  if(e.key==='Enter'){e.preventDefault(); saveClaim();}
   if(e.key==='c'){const b=document.getElementById('cpq'); if(b) b.click();}
 });
-init();
+const R=document.getElementById('reader'); R.value=reader;
+R.addEventListener('change',()=>setReader(R.value));
+load(false);
 </script></body></html>"""
 
 
-class ReusableServer(HTTPServer):
+class ReusableServer(ThreadingHTTPServer):
     allow_reuse_address = True
+    daemon_threads = True
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=sorted(SAMPLES), required=True)
-    ap.add_argument("--annotator", default="author",
-                    help="lowercase letters, digits and hyphens; each reader gets their own record file")
+def load_samples(d):
+    return {m: json.load(open(os.path.join(d, f))) for m, f in SAMPLES.items()}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data-dir", help="run from an installed copy: samples, reading_text.json and records "
+                                       "all live in this folder")
+    ap.add_argument("--reader", default="author", help="the reader name the page starts with")
+    ap.add_argument("--first", type=int, help="reading A shows only its first N items in reading order")
     ap.add_argument("--port", type=int, default=8792)
-    args = ap.parse_args()
-    if not re.fullmatch(r"[a-z0-9-]+", args.annotator):
-        raise SystemExit("annotator: lowercase letters, digits and hyphens only")
-    sample = json.load(open(os.path.join(REVIEW, SAMPLES[args.mode])))
-    out_path = os.path.join(REVIEW, f"v3_{args.mode}_{args.annotator}.json")
+    ap.add_argument("--export-bundle", metavar="PATH",
+                    help="write the paragraph text and claims the samples need to PATH and exit (repo only)")
+    args = ap.parse_args(argv)
+    if not valid_reader(args.reader):
+        raise SystemExit("reader: lowercase letters, digits and hyphens, not ending in -reread")
+    if args.data_dir:
+        d = os.path.abspath(os.path.expanduser(args.data_dir))
+        samples = load_samples(d)
+        bundle = json.load(open(os.path.join(d, BUNDLE), encoding="utf-8"))
+        records_dir = d
+    else:
+        records_dir = os.path.join(ROOT, "pipeline", "review")
+        samples = load_samples(records_dir)
+        bundle = build_bundle(samples)
+    if args.export_bundle:
+        if args.data_dir:
+            raise SystemExit("--export-bundle reads the repo's local records; run it without --data-dir")
+        tmp = args.export_bundle + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(bundle, f, ensure_ascii=False)
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, args.export_bundle)
+        print(f"wrote {args.export_bundle}: {len(bundle['paragraphs'])} paragraphs, "
+              f"{len(bundle['stage_claims'])} reading C claims")
+        return
+    app = App(samples, bundle, records_dir, first=args.first)
     try:
-        srv = ReusableServer(("127.0.0.1", args.port), make_handler(args.mode, args.annotator, sample, out_path))
+        srv = ReusableServer(("127.0.0.1", args.port), make_handler(app, args.reader))
     except OSError:
         raise SystemExit(f"Port {args.port} is busy. Pass --port, or free it: lsof -ti :{args.port} | xargs kill")
-    print(f"{args.mode} reading, {sample['n']} items from {sample.get('graph_release') or sample.get('stage_items_release')} -> http://127.0.0.1:{args.port}"
-          f"  (reader: {args.annotator}; records: {os.path.relpath(out_path, ROOT)}; local only)")
+    print(f"readings A {app.scope['A']}, B {app.scope['B']}, C {app.scope['C']}, D {app.scope['D']} items "
+          f"-> http://127.0.0.1:{args.port}  (records: {records_dir}; local only)", flush=True)
     srv.serve_forever()
 
 
