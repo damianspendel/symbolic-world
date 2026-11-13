@@ -2002,6 +2002,17 @@ if (EMIT_OPUS_PAGE) for (const [k, ids] of Object.entries(CLAIMS_SETS)) {
   if (!/^\d+$/.test(k)) continue
   for (const id of ids) OPUS_PICTURE_OF.set(id, [...(OPUS_PICTURE_OF.get(id) || []), Number(k)])
 }
+// v3.0.0 item 1: a concept page whose node has a checked Wikidata link names the
+// item beside its other outward links. tools/linking/wikidata_links.json is the
+// record; only figure links the checker accepted name a node, the same filter
+// tools/query/export_rdf.py applies for skos:closeMatch. Nothing goes into
+// atlas.json or the app.
+const WIKIDATA_OF = new Map()
+for (const l of JSON.parse(readFileSync(here('../tools/linking/wikidata_links.json'), 'utf8')).links) {
+  if (l.kind !== 'figure' || l.check !== 'accept') continue
+  if (!/^Q[1-9][0-9]*$/.test(l.qid)) throw new Error(`wikidata_links.json: ${l.key} has a malformed QID ${l.qid}`)
+  WIKIDATA_OF.set(l.key, l.qid)
+}
 if (EMIT_CONCEPT_PAGES) {
   const conceptFamIds = new Set(families.map(f => f.id))
   const conceptFamName = new Map(families.map(f => [f.id, f.name]))
@@ -2188,6 +2199,8 @@ ${neighbours.map(nb => `<li><a class="ev" href="/concept-${nb.id}">${esc(labelOf
 
     const pics = OPUS_PICTURE_OF.get(node.id) || []
     const opusLink = pics.length ? `<p>${ns(`<a href="/opus#picture-${pics[0]}">Shown in picture${pics.length > 1 ? 's' : ''} ${pics.map(n => derived(n)).join(' and ')} of the Rosarium →</a>`)}</p>\n` : ''
+    const qid = WIKIDATA_OF.get(node.id)
+    const wikidataLink = qid ? `<p class="meta">${ns(`Wikidata: <a href="https://www.wikidata.org/wiki/${qid}">${qid}</a>`)}</p>\n` : ''
 
     // spec-reader-v1, A1 and A7
     let readerBody = null
@@ -2261,7 +2274,7 @@ ${opening}
 ${topBlock}
 <p class="meta">${ns('Quotations are mechanically checked against the source paragraph. The method is documented <a href="/method">here</a>.')}</p>
 <p class="atlas-cta">${ns(`<a href="/atlas#/n/${node.id}">see its relations on the atlas →</a>`)}</p>
-${opusLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
+${opusLink}${wikidataLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
 ${neighbourBlock}
 ${shelves.length > 1 ? `<p class="chips">${ns(`\n${shelfChips}\n`)}</p>` : ''}
 ${shelfBlocks}
@@ -2274,7 +2287,7 @@ ${shelfBlocks}
 ${CONCEPT_SEARCH_HEAD ? lede + '\n' : ''}<p class="meta">${ns(registerNote)}</p>
 <p>${ns(provLine)}</p>
 <p class="atlas-cta">${ns(`<a href="/atlas#/n/${node.id}">see its relations on the atlas →</a>`)}</p>
-${opusLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
+${opusLink}${wikidataLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
 ${neighbourBlock}
 ${order.length > 1 ? `<p class="chips">${ns(`\n${chips}\n`)}</p>` : ''}
 ${groupBlocks}
