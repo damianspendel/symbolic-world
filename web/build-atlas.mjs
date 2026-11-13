@@ -145,6 +145,36 @@ const ROUTES_IN_UI = true
 // the list as text), so switching the page off means editing the menu too.
 const EMIT_OPUS_PAGE = true
 
+// The ten pictures of /opus (number, title, CW 16 paragraph range, colour
+// stage) and the figures each one shows. Defined here, ahead of the concept
+// pages, because a concept page in a picture's set links to that picture on
+// /opus. /opus-claims reads the same sets.
+const OPUS_PICTURES = [
+  [1, 'The Mercurial Fountain', 402, 409, 'none'],
+  [2, 'King and Queen', 410, 449, 'none'],
+  [3, 'The Naked Truth', 450, 452, 'none'],
+  [4, 'Immersion in the Bath', 453, 456, 'none'],
+  [5, 'The Conjunction', 457, 466, 'none'],
+  [6, 'Death', 467, 474, 'black'],
+  [7, 'The Ascent of the Soul', 475, 482, 'black'],
+  [8, 'Purification', 483, 493, 'fade'],
+  [9, 'The Return of the Soul', 494, 524, 'white'],
+  [10, 'The New Birth', 525, 539, 'white']
+]
+const CLAIMS_SETS = {
+  1: ['mercurial-fountain', 'fountain', 'aqua-permanens', 'quintessence', 'axiom-of-maria'],
+  2: ['rex', 'regina', 'sol', 'luna'],
+  3: ['veritas'],
+  4: ['bath', 'night-sea-journey', 'solutio', 'dissolutio', 'rex-marinus', 'the-sea'],
+  5: ['coniunctio', 'hierosgamos', 'union-of-opposites'],
+  6: ['nigredo', 'mortificatio', 'putrefactio', 'sol-niger', 'death'],
+  7: ['sublimatio', 'cauda-pavonis', 'benedicta-viriditas', 'soul'],
+  8: ['dew', 'ablutio', 'albedo'],
+  9: ['unio-mentalis', 'reunion-with-the-body', 'unus-mundus', 'anima-mundi'],
+  10: ['rebis', 'filius-philosophorum', 'rebirth', 'lapis', 'anthropos'],
+  close: ['rubedo', 'citrinitas']
+}
+
 // The support link (Ko-fi, decision of 2026-10-21): one footer link on every
 // generated page, the /support page and its menu entry, nothing else monetized.
 // Empty renders nothing anywhere. tools/build_ledger_page.py reads this
@@ -1958,6 +1988,15 @@ details.chk[open] .cmeta { display: block; }
 .crow:target { border-color: var(--gold-dim); }
 .crow { scroll-margin-top: 6rem; }
 ` : ''}`
+// A concept page whose node is a figure of one of the
+// Rosarium pictures links to that picture on /opus. The figures are the
+// picture's set in CLAIMS_SETS, the same sets /opus-claims reads; the closing
+// panel's set is not a picture and gets no link.
+const OPUS_PICTURE_OF = new Map()
+if (EMIT_OPUS_PAGE) for (const [k, ids] of Object.entries(CLAIMS_SETS)) {
+  if (!/^\d+$/.test(k)) continue
+  for (const id of ids) OPUS_PICTURE_OF.set(id, [...(OPUS_PICTURE_OF.get(id) || []), Number(k)])
+}
 if (EMIT_CONCEPT_PAGES) {
   const conceptFamIds = new Set(families.map(f => f.id))
   const conceptFamName = new Map(families.map(f => [f.id, f.name]))
@@ -2142,6 +2181,9 @@ ${neighbours.map(nb => `<li><a class="ev" href="/concept-${nb.id}">${esc(labelOf
       (edges.length ? ` The atlas holds ${count(edges.length, 'relation')} for it` +
         (passages ? `, drawn from ${count(passages, 'passage')} quoted with volume and paragraph${volList}` : '') + '.' : '') + '</p>'
 
+    const pics = OPUS_PICTURE_OF.get(node.id) || []
+    const opusLink = pics.length ? `<p>${ns(`<a href="/opus#picture-${pics[0]}">Shown in picture${pics.length > 1 ? 's' : ''} ${pics.map(n => derived(n)).join(' and ')} of the Rosarium →</a>`)}</p>\n` : ''
+
     // spec-reader-v1, A1 and A7
     let readerBody = null
     if (CONCEPT_READER_LAYOUT) {
@@ -2214,7 +2256,7 @@ ${opening}
 ${topBlock}
 <p class="meta">${ns('Quotations are mechanically checked against the source paragraph. The method is documented <a href="/method">here</a>.')}</p>
 <p class="atlas-cta">${ns(`<a href="/atlas#/n/${node.id}">see its relations on the atlas →</a>`)}</p>
-${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
+${opusLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
 ${neighbourBlock}
 ${shelves.length > 1 ? `<p class="chips">${ns(`\n${shelfChips}\n`)}</p>` : ''}
 ${shelfBlocks}
@@ -2227,7 +2269,7 @@ ${shelfBlocks}
 ${CONCEPT_SEARCH_HEAD ? lede + '\n' : ''}<p class="meta">${ns(registerNote)}</p>
 <p>${ns(provLine)}</p>
 <p class="atlas-cta">${ns(`<a href="/atlas#/n/${node.id}">see its relations on the atlas →</a>`)}</p>
-${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
+${opusLink}${refTotal ? `<div class="vmix"${NS}>\n${volStrip}\n</div>` : ''}
 ${neighbourBlock}
 ${order.length > 1 ? `<p class="chips">${ns(`\n${chips}\n`)}</p>` : ''}
 ${groupBlocks}
@@ -3497,18 +3539,6 @@ ${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.obs
   // concordance in the menu and on the landing card (Damian, 2026-11-12).
   if (EMIT_OPUS_PAGE) {
     const OPUS_VOICE = { 'jung-asserts': 'Jung asserts', 'jung-reports-parallel': 'Jung reports a parallel', 'jung-quotes-source': 'Jung quotes a source' }
-    const OPUS_PICTURES = [
-      [1, 'The Mercurial Fountain', 402, 409, 'none'],
-      [2, 'King and Queen', 410, 449, 'none'],
-      [3, 'The Naked Truth', 450, 452, 'none'],
-      [4, 'Immersion in the Bath', 453, 456, 'none'],
-      [5, 'The Conjunction', 457, 466, 'none'],
-      [6, 'Death', 467, 474, 'black'],
-      [7, 'The Ascent of the Soul', 475, 482, 'black'],
-      [8, 'Purification', 483, 493, 'fade'],
-      [9, 'The Return of the Soul', 494, 524, 'white'],
-      [10, 'The New Birth', 525, 539, 'white']
-    ]
     // the colour cites: the claim each stage change rests on (graph edges), and
     // where the change is stated
     const OPUS_STAGE = {
@@ -3563,19 +3593,6 @@ ${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.obs
       8: [[['water|symbolizes|sapientia', '16', 485]], [['nigredo|precedes|albedo', '16', 493]]],
       9: [[['artifex|focuses-on|the-unconscious', '16', 498]], [['nigredo|precedes|albedo', '16', 515]]],
       10: [[['anthropos|parallels|christ', '16', 525]], [['denarius|means|christ', '16', 525]]]
-    }
-    const CLAIMS_SETS = {
-      1: ['mercurial-fountain', 'fountain', 'aqua-permanens', 'quintessence', 'axiom-of-maria'],
-      2: ['rex', 'regina', 'sol', 'luna'],
-      3: ['veritas'],
-      4: ['bath', 'night-sea-journey', 'solutio', 'dissolutio', 'rex-marinus', 'the-sea'],
-      5: ['coniunctio', 'hierosgamos', 'union-of-opposites'],
-      6: ['nigredo', 'mortificatio', 'putrefactio', 'sol-niger', 'death'],
-      7: ['sublimatio', 'cauda-pavonis', 'benedicta-viriditas', 'soul'],
-      8: ['dew', 'ablutio', 'albedo'],
-      9: ['unio-mentalis', 'reunion-with-the-body', 'unus-mundus', 'anima-mundi'],
-      10: ['rebis', 'filius-philosophorum', 'rebirth', 'lapis', 'anthropos'],
-      close: ['rubedo', 'citrinitas']
     }
     // The amplification tile under each picture (Damian, 2026-11-13: "put it
     // into todays release"): what Jung says of the same figures in CW 12, 13 and
@@ -3816,6 +3833,7 @@ ${[...(yellow ? [yellow] : []), ...OPUS_PICKS.close.map(x => findPick(x))].map((
    below 768px, or on a touch screen too short for the stage, the page scrolls
    as a page. Each picture reads title, woodcut, claims; the woodcut fades in
    as it enters; the ground follows the picture in view */
+.opus-flow .opus-seg { scroll-margin-top: var(--opus-top, 0px); }
 .opus-flow .opus-pic { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 3rem 0; min-height: 0; }
 .opus-flow .opus-pic > .opus-text { display: contents; }
 .opus-flow .opus-pic .eyebrow { order: 0; }
@@ -3837,6 +3855,8 @@ ${[...(yellow ? [yellow] : []), ...OPUS_PICKS.close.map(x => findPick(x))].map((
     // it has gone, picture 7 raises the green and sweeps the peacock band, the
     // closing panel warms white to red (the yellow branch stays for a
     // data-yellow panel, which the page no longer emits).
+    // A link to #picture-N (the concept pages carry one) scrolls the pinned
+    // stage to that picture; in flow it lands the picture below the header.
     const OPUS_JS = `(function(){
 var g=document.querySelector('.opus-ground'),m=document.querySelector('.page-main'),track=document.querySelector('.opus-track');if(!g||!m||!track)return;
 var de=document.documentElement,segs=[].slice.call(track.querySelectorAll('.opus-seg')),head=document.querySelector('.site-header'),mode='';
@@ -3866,11 +3886,39 @@ colours(i>=0&&segs[i].id==='picture-7',t);
 g.style.backgroundColor=bg;m.classList.remove('opus-black','opus-white','opus-red');if(cls)m.classList.add(cls)}
 setMode();if(mode==='pinned'&&segs[0])segs[0].classList.add('is-active');
 [].slice.call(document.querySelectorAll('.opus-tile')).forEach(function(d){var sec=d.closest('.opus-pic');d.addEventListener('toggle',function(){if(sec)sec.classList.toggle('tile-open',d.open)});var c=d.querySelector('.opus-tile-close');if(c)c.addEventListener('click',function(){d.open=false;var s=d.querySelector('summary');if(s)s.focus()})});
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){setMode();tick()});tick()})();`
+function jump(){var id=location.hash.slice(1),k=-1;if(!id)return;segs.forEach(function(s,j){if(s.id===id)k=j});if(k<0)return;var h=top();if(mode!=='pinned'){segs[k].scrollIntoView();return}var r=track.getBoundingClientRect();scrollTo(0,Math.round(scrollY+r.top-h+k*innerHeight+2));tick()}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){setMode();tick()});addEventListener('hashchange',jump);addEventListener('load',function(){setTimeout(jump,60)});tick();jump()})();`
+    // SEO after v2.4.0, items 1 to 3 (Damian, 2026-11-13): a title a search can
+    // match, a description of the page as it stands (the tiles are off), and
+    // schema.org data for the page and its woodcuts, each image carrying the
+    // alt text the page gives it
+    const SITE = 'https://symbolicworld.observer'
+    const opusName = 'Jung and the Rosarium philosophorum: the ten woodcuts'
+    const opusDescription = 'The ten woodcuts of the Rosarium philosophorum from Jung’s own copy, each with verified, quoted claims from his reading in CW 16 and the colour stages he names.'
+    const woodcutLd = OPUS_PICTURES.filter(([n]) => woodcutSize(n)).map(([n, title]) => {
+      const [w, h] = woodcutSize(n)
+      return {
+        '@type': 'ImageObject', '@id': `${SITE}/opus#woodcut-${n}`, position: n,
+        contentUrl: `${SITE}/${woodcutFile(n)}`, encodingFormat: 'image/jpeg', width: w, height: h,
+        name: `Woodcut ${n} of the Rosarium philosophorum (1550): ${title}`,
+        caption: `Woodcut ${n} of the Rosarium philosophorum (1550): ${title}`,
+        license: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        creditText: 'Stiftung der Werke von C.G. Jung, Zürich; digitised by e-rara.ch',
+        isBasedOn: 'https://doi.org/10.3931/e-rara-10570'
+      }
+    })
+    const opusLd = `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage', '@id': `${SITE}/opus`, url: `${SITE}/opus`,
+      name: opusName, description: opusDescription, inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', name: 'The Symbolic World', url: `${SITE}/` },
+      about: { '@type': 'Book', name: 'Rosarium philosophorum', datePublished: '1550', locationCreated: { '@type': 'Place', name: 'Frankfurt' } },
+      ...(woodcutLd.length ? { primaryImageOfPage: { '@id': woodcutLd[0]['@id'] }, image: woodcutLd } : {})
+    }).replace(/</g, '\\u003c')}</script>`
     registerPage({
-      slug: 'opus', title: 'The opus', where: 'opus', nav: 'opus',
+      slug: 'opus', title: 'The opus', titleFull: `${opusName} · The Symbolic World`, where: 'opus', nav: 'opus',
       changefreq: 'monthly', priority: '0.6',
-      description: 'Jung’s reading of the ten woodcuts of the Rosarium philosophorum in CW 16, with related claims from CW 12 and 14, verified claims and quotes, and the colours of the alchemical work where he names them.',
+      description: opusDescription, head: opusLd,
       style: opusStyle, body: opusBody + `\n<script>${OPUS_JS}</script>`
     })
     V2_COPY.push(['public/opus.html (generated)', stripEvidence(opusBody)])
