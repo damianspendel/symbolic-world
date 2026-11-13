@@ -71,6 +71,10 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 .c-rel { width: 28%; } .c-rel em { font-style: normal; color: var(--ink-label); }
 .c-q { font-family: var(--display); }
 .c-cite, .c-type { font: .66rem var(--mono); color: var(--ink-faint); white-space: nowrap; }
+.c-jump { margin: .2rem 0 0; font-size: .86rem; }
+.c-how { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline); scroll-margin-top: 5rem; }
+.c-how h2 { margin: 0 0 .8rem; }
+.c-how p { max-width: none; }
 .c-hide-16 tr[data-v="16"], .c-hide-14 tr[data-v="14"], .c-hide-12 tr[data-v="12"], .c-hide-13 tr[data-v="13"] { display: none; }
 @media (max-width: 720px) {
   .c-table thead { display: none; }
@@ -90,6 +94,7 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <h1>The Rosarium pictures: every claim</h1>
 <p class="sub">Every verified claim on the figures of the ten pictures, across CW 12, 13, 14 and 16.</p></div>
 <p>Each section below gathers the claims cited in one picture's paragraphs of "The Psychology of the Transference" (CW 16) as well as claims on the same figures anywhere in CW 12, 13, 14 and 16. A claim can appear in more than one section. The pictures themselves, with up to three claims each, are on <a href="/opus">the opus page</a>.</p>
+<p class="c-jump"><a href="#how-grouped">How the claims are grouped &darr;</a></p>
 <div class="c-filter" role="group" aria-label="Show volumes"><button type="button" class="chip c-chip on" data-v="16" aria-pressed="true">CW 16</button><button type="button" class="chip c-chip on" data-v="14" aria-pressed="true">CW 14</button><button type="button" class="chip c-chip on" data-v="12" aria-pressed="true">CW 12</button><button type="button" class="chip c-chip on" data-v="13" aria-pressed="true">CW 13</button></div>
 <details class="c-sec" id="picture-1"><summary><img class="c-thumb" src="/opus-rosarium-01-thumb.jpg" alt="" width="40" height="52" loading="lazy"><span class="c-sum"><span class="c-title">Picture 1 · The Mercurial Fountain</span><span class="c-count" data-total="76">76 claims</span></span></summary>
 <p class="c-intro">Claims cited in CW 16 §402 to §409, and claims in CW 12, 13, 14 and 16 on <a href="/concept-mercurial-fountain">Mercurial Fountain</a>, <a href="/concept-fountain">Fountain</a>, <a href="/concept-aqua-permanens">Aqua permanens (permanent water)</a>, <a href="/concept-quintessence">Quintessence (quinta essentia)</a>, <a href="/concept-axiom-of-maria">Axiom of Maria Prophetissa</a>. Mercurius appears on picture 1 of <a href="/opus">the opus</a>; his own claims would swamp this table, so they are on <a href="/concept-mercurius">his page</a>.</p>
@@ -1266,6 +1271,13 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <tr data-v="12"><td class="c-rel"><a href="/concept-rubedo">Rubedo</a> <em>follows</em> <a href="/concept-albedo">Albedo</a></td><td class="c-q">&ldquo;The rubedo then follows direct from the albedo as the result of raising the heat of the fire to its highest intensity.&rdquo;</td><td class="c-cite">CW 12 §334</td><td class="c-type">Jung reports a parallel</td></tr>
 </tbody></table></details>
 <p class="meta">Every row is one verified reference in the graph, with the quote as stored. Sorted CW 16, 14, 12, 13, then by paragraph.</p>
+<section class="c-how" id="how-grouped">
+<h2>How the opus claims page groups its claims</h2>
+<p>The opus claims page gathers, for each of the ten Rosarium pictures, the relevant claims from the graph.</p>
+<p>By place. In "The Psychology of the Transference" (CW 16), Jung discusses the pictures one at a time. Each picture takes the paragraphs of its own section, from paragraphs 402 to 409 for the first to paragraphs 525 to 539 for the tenth. Every citation in that range sits under the picture. These rows are Jung's reading of the woodcut.</p>
+<p>By figure. Each picture also has a set of the figures and operations it shows. The second picture's set is the king, the queen, the sun and the moon. The sixth picture's is the nigredo, mortificatio, putrefactio, the black sun and death. Every verified claim in CW 12, 13, 14 or 16 whose subject or object is in the set sits under the picture, wherever Jung makes it. These rows show what Jung says of the same figure elsewhere. They are not his comment on the woodcut.</p>
+<p>A claim can sit under more than one picture. Mercurius stays out of the first picture's set, because his claims would fill the section. <a href="/concept-mercurius">His concept page</a> holds them.</p>
+</section>
 <script>(function(){var m=document.querySelector('.page-main'),bs=[].slice.call(document.querySelectorAll('.c-chip'));if(!m)return;
 function hash(){var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}hash();addEventListener('hashchange',hash);
 function counts(){[].slice.call(document.querySelectorAll('.c-sec')).forEach(function(s){var n=0;[].slice.call(s.querySelectorAll('tbody tr')).forEach(function(r){if(!m.classList.contains('c-hide-'+r.getAttribute('data-v')))n++});var c=s.querySelector('.c-count'),t=c.getAttribute('data-total');c.textContent=(String(n)===t?t:n+' of '+t)+' claims'})}

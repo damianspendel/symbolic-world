@@ -3965,6 +3965,11 @@ addEventListener('scroll',tick,{passive:true});addEventListener('resize',functio
     // is in its concept set. One row per reference; a claim may sit in more than
     // one section. Nothing here is new text: every quote is the seed's own.
     const nodeIds = new Set(atlasNodes.map(x => x.id))
+    // the grouping note at the foot of the page (Damian, 2026-11-13) names the
+    // sets of pictures 2 and 6 and keeps Mercurius out of picture 1 in words;
+    // the build refuses if the sets drift from what the note says
+    const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x))
+    if (!sameSet(CLAIMS_SETS[2], ['rex', 'regina', 'sol', 'luna']) || !sameSet(CLAIMS_SETS[6], ['nigredo', 'mortificatio', 'putrefactio', 'sol-niger', 'death']) || CLAIMS_SETS[1].includes('mercurius')) { console.error('OPUS CLAIMS: the grouping note names the sets of pictures 2 and 6 and leaves Mercurius out of picture 1; CLAIMS_SETS no longer says the same'); process.exit(1) }
     for (const [k, ids] of Object.entries(CLAIMS_SETS)) for (const id of ids) if (!nodeIds.has(id)) { console.error(`OPUS CLAIMS: concept ${id} (section ${k}) is not a node in the graph`); process.exit(1) }
     const CLAIM_VOLS = ['16', '14', '12', '13']
     const volRank = (v) => CLAIM_VOLS.indexOf(String(v))
@@ -3999,9 +4004,17 @@ ${rows.map(claimRow).join('\n')}
 <h1>The Rosarium pictures: every claim</h1>
 <p class="sub">Every verified claim on the figures of the ten pictures, across CW 12, 13, 14 and 16.</p></div>
 <p>Each section below gathers the claims cited in one picture's paragraphs of "The Psychology of the Transference" (CW 16) as well as claims on the same figures anywhere in CW 12, 13, 14 and 16. A claim can appear in more than one section. The pictures themselves, with up to three claims each, are on <a href="/opus">the opus page</a>.</p>
+<p class="c-jump"><a href="#how-grouped">How the claims are grouped &darr;</a></p>
 <div class="c-filter" role="group" aria-label="Show volumes">${CLAIM_VOLS.map(v => `<button type="button" class="chip c-chip on" data-v="${v}" aria-pressed="true">CW ${v}</button>`).join('')}</div>
 ${sectionsHtml}
-<p class="meta">Every row is one verified reference in the graph, with the quote as stored. Sorted CW 16, 14, 12, 13, then by paragraph.</p>`
+<p class="meta">Every row is one verified reference in the graph, with the quote as stored. Sorted CW 16, 14, 12, 13, then by paragraph.</p>
+<section class="c-how" id="how-grouped">
+<h2>How the opus claims page groups its claims</h2>
+<p>The opus claims page gathers, for each of the ten Rosarium pictures, the relevant claims from the graph.</p>
+<p>By place. In "The Psychology of the Transference" (CW 16), Jung discusses the pictures one at a time. Each picture takes the paragraphs of its own section, from paragraphs ${OPUS_PICTURES[0][2]} to ${OPUS_PICTURES[0][3]} for the first to paragraphs ${OPUS_PICTURES[9][2]} to ${OPUS_PICTURES[9][3]} for the tenth. Every citation in that range sits under the picture. These rows are Jung's reading of the woodcut.</p>
+<p>By figure. Each picture also has a set of the figures and operations it shows. The second picture's set is the king, the queen, the sun and the moon. The sixth picture's is the nigredo, mortificatio, putrefactio, the black sun and death. Every verified claim in CW 12, 13, 14 or 16 whose subject or object is in the set sits under the picture, wherever Jung makes it. These rows show what Jung says of the same figure elsewhere. They are not his comment on the woodcut.</p>
+<p>A claim can sit under more than one picture. Mercurius stays out of the first picture's set, because his claims would fill the section. <a href="/concept-mercurius">His concept page</a> holds them.</p>
+</section>`
     const claimsStyle = `
 .c-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.2rem; }
 .c-chip { cursor: pointer; background: transparent; font-size: .66rem; padding: .25rem .7rem; }
@@ -4020,6 +4033,10 @@ ${sectionsHtml}
 .c-rel { width: 28%; } .c-rel em { font-style: normal; color: var(--ink-label); }
 .c-q { font-family: var(--display); }
 .c-cite, .c-type { font: .66rem var(--mono); color: var(--ink-faint); white-space: nowrap; }
+.c-jump { margin: .2rem 0 0; font-size: .86rem; }
+.c-how { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline); scroll-margin-top: 5rem; }
+.c-how h2 { margin: 0 0 .8rem; }
+.c-how p { max-width: none; }
 .c-hide-16 tr[data-v="16"], .c-hide-14 tr[data-v="14"], .c-hide-12 tr[data-v="12"], .c-hide-13 tr[data-v="13"] { display: none; }
 @media (max-width: 720px) {
   .c-table thead { display: none; }
