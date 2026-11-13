@@ -1,53 +1,92 @@
 # Reading protocol for the v3.0.0 samples
 
-Two readings for release v3.0.0, both drawn from the graph as tagged at v2.4.0. The first checks 100 published references. The second estimates recall: how much of what 40 paragraphs state the graph holds. Backlog v3.0.0, items 5 and 6. A third, reading C, checks the pipeline's decisions on 110 proposals and has its own section below.
+Four readings for release v3.0.0, all drawn from the graph as tagged at v2.4.0. Reading A checks 100 published references. Reading B estimates recall: how much of what 40 paragraphs state the graph holds. Reading C checks the pipeline's decisions on 110 proposals and the four gates' flags on 75 controls of the planted-error study. Reading D is a second reading of the first 25 items of A. The registration note fixes the questions, the measures and the stopping rules; this protocol describes how the tools carry them out.
 
 ## The samples
 
-`tools/review/draw_samples.py` draws both from `seed.json` at the v2.4.0 tag, read through git, and refuses to run if the file's sha256 is anything other than `42ab7afd…ac6903`. The random seed is 20261113. Each sample file records the tag, the hash, the seed, the design and the strata, and `--check` redraws in memory and compares. Later changes to `seed.json`, such as family rulings, do not touch either sample.
+`tools/review/draw_samples.py` draws A and B from `seed.json` at the v2.4.0 tag, read through git, and refuses to run if the file's sha256 is anything other than `42ab7afd…ac6903`. The random seed is 20261113. Each sample file records the tag, the hash, the seed, the design and the strata, and `--check` redraws in memory and compares. Later changes to `seed.json`, such as family rulings, do not touch any sample.
 
 - References: 100 of 6,887, stratified by volume and voice. Every one of the 33 non-empty cells gets one reference and the rest go in proportion to cell size. Each item carries its cell weight.
 - Recall: 40 of the 6,936 extracted paragraphs, stratified by volume in proportion. The population is every extracted paragraph, including the 2,893 that produced no claim, since all of them went through mining. 15 of the 40 have no claim in the graph.
 
-The sample files hold ids, published quotes and locators. Paragraph text stays in `data/paragraphs.jsonl` on this machine. The reading app reads it at serve time and listens on 127.0.0.1 only.
+The sample files hold ids, published quotes and locators. The paragraph text of the sampled items stays on the reader's own machine: in the corpus file, `data/paragraphs.jsonl`, and in a local copy of the sampled paragraphs. Git tracks neither.
 
 ## Starting a reading
 
+One app serves all four readings. From the repository:
+
 ```
-python3 tools/review/server.py --mode refs
-python3 tools/review/server.py --mode recall
+python3 tools/review/server.py
 ```
 
-Then open http://127.0.0.1:8792. A second reader adds `--annotator <name>` and gets a separate record file. Answers save on each item, so a reading can stop and resume at any point. The app records the seconds spent on each item.
+Then open http://127.0.0.1:8792. The app listens on that local address only. The page has a tab for each reading, A, B, C and D, and a reader field at the top that starts as `author`. Answers save on each item, so a reading can stop and resume at any point. The app records the seconds spent on each item.
+
+A local copy of the same app, with only the paragraph text and claims the samples need, can serve it with no terminal open.
+
+Damian may also read on his own phone, over a private, access-controlled route. On that route the app sends the text of one item at a time, encrypted in transit. The app sends every response with a no-store header, so no copy is kept on the way or in the phone's browser. Nobody else gets that route.
+
+How the app keeps to this: the list of items it sends holds ids and progress and no text, and the text of an item goes out only when the reader opens that item. Every response carries `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`, and the page carries a robots noindex tag. The app answers four paths, the page, the list, one item and the save, and returns 404 for anything else. It serves no file from disk.
+
+The app writes the records locally, and the build copies them into `pipeline/review/`. Each record carries a `device` field that the app sets from the request: `mobile` or `desktop` from the browser's user agent, and `tunnel` when the request came over the private route, otherwise `local`. The device changes no rule. The app keeps nothing else about the request.
 
 The record files go into the repository with the release, notes included. Write no text from the paragraph into a note.
 
-## Reading the 100 references
+## The questions
 
-Each item shows the claim (subject, relation, object), its quote, and the full paragraph with the quote marked. The app never shows the pipeline's voice label or its confidence. Read the whole paragraph, then answer two questions.
+The reader judges every single claim in readings A, C and D against the cited paragraph alone, with up to four questions. The app asks question 3 after a support answer of Supported or Partly, and question 4 after Partly or Not supported. On a phone each answer is a large button. At the desktop the keys are 1, 2 and 3 for question 1, q, w and e for question 2, y and n for question 3, b to go back and Enter to save.
 
 1. Does the paragraph support this claim as stated?
-   - Supported: the paragraph says this, about these two things, with this relation.
-   - Partly: the paragraph says something close, and the claim needs a correction to hold. Typical cases are a hedge the claim drops, a relation stated more strongly than the text, or a node that is near the text's subject without being it. Say which in the notes.
-   - Not supported: the paragraph does not say this.
-2. Whose claim is it?
-   - Jung asserts it: Jung states it in his own voice.
-   - Jung reports others: Jung reports what an alchemist, a tradition or a text holds, without quoting a named source.
-   - Jung quotes a named source: Jung quotes or closely paraphrases a named author or text.
+   - Supported: the paragraph says this, of these two things, with this relation.
+   - Partly: the paragraph says something close, and a node or the relation needs a correction for the claim to hold.
+   - Not supported: the paragraph does not say this, even if Jung says it elsewhere.
 
-Judge the claim against this paragraph alone. If the claim is true elsewhere in Jung and this paragraph does not say it, the answer is Not supported.
+   A hedge is no reason for Partly. Question 3 takes it.
+2. Whose claim is it?
+   - Jung asserts: he states it in his own voice somewhere in the paragraph.
+   - Jung reports: he gives what a tradition, a text or other people hold, and does not state it himself.
+   - Jung quotes: he quotes or closely paraphrases a source the paragraph names.
+
+   When asserts and reports are both defensible, the answer is reports.
+3. Does the paragraph hedge this claim?
+   - Yes: the words that state it carry doubt or a condition, such as perhaps, seems, appears, presumably, probably, might, or an if-clause.
+   - No: the paragraph states it flatly.
+
+   A limit of scope, such as "in some texts", is not a hedge. Judge the statement of this claim and not the tone of the paragraph. The record stores the answer as `hedge`, `yes` or `no`.
+4. What is the main fault? One answer, stored as `fault`. Other needs a note.
+
+   | Answer | Meaning | Planted-error class it matches |
+   |---|---|---|
+   | Analogy made identity | the paragraph compares or likens, and the claim equates | analogy to identity (Study B), identity overreach (E1b) |
+   | Neighbouring node | the subject or object is a thing close to the one the paragraph names | referent drift (Study B) |
+   | Subject widened | the paragraph speaks of something narrower than the claim's subject | subject widening (Study B) |
+   | Unrelated node | the subject or object has no footing in the paragraph | object swap (E1b) |
+   | Direction reversed | the relation runs the other way in the paragraph | reversal (E1b) |
+   | Relation otherwise wrong | the relation is stronger than, or different from, the one stated, and is not a case of the first row | none |
+   | Other | none of these, with a note | none |
+
+   A deleted hedge shows as question 3 against the pipeline's confidence, and a flipped voice as question 2 against the pipeline's voice, so neither has a row.
+
+The app never shows the pipeline's voice label or its confidence, and in reading C never shows what any stage decided or what any gate flagged.
+
+## Reading A: the 100 references
+
+Each item shows the claim (subject, relation, object), its quote, and the full paragraph with the quote marked. Read the whole paragraph, then answer the questions above.
 
 ## The second reader
 
-A second reader runs the same app under their own name and never sees the author's records. The paragraph text cannot leave this machine, so the second reader reads here, or from their own copy of the Collected Works using the volume, paragraph and page the app shows. Neither reader discusses an item with the other until both have finished. The analysis then reports raw agreement and Cohen's kappa on both questions.
+A second reader, if one appears, reads the first 50 items of reading A in reading order, under their own name, from their own copy of the Collected Works or at the machine that runs the app. The phone route is Damian's alone. Start the app with `--first 50` and the reader's name in the reader field. The app then shows reading A's first 50 items only, and their records note the scope. The second reader never sees the author's records. Neither reader discusses an item with the other until both have finished. The analysis reports raw agreement and Cohen's kappa on support, voice and hedge, and the share Supported among the items on which both agree. Damian's figures stay the primary ones. Nobody relabels an item to reach a consensus.
 
-## Reading the 40 paragraphs for recall
+## Reading D: the re-read
+
+Damian reads the first 25 items of reading A a second time, at least 14 days after he saved item 25 of the first reading. Tab D shows those 25 items and saves under the reader name `author-reread`, in `pipeline/review/v3_refs_author-reread.json`. It shows none of the earlier answers. The first reading stays the record. The analysis reports agreement of the re-read with the first reading on support, voice and hedge, raw and as Cohen's kappa.
+
+## Reading B: the 40 paragraphs for recall
 
 Each paragraph appears with its sentences numbered. The reading has two steps, and the order matters.
 
-Step 1 is blind. The graph's claims stay hidden. List every relation between two things that the paragraph states, one row each: subject, relation, object, whose voice, and the number of the sentence that carries it. If the paragraph states no relation, tick the box for that. Pressing "Done listing" saves the list as it stands and locks it.
+Step 1 is blind. The graph's claims stay hidden. List every relation between two things that the paragraph states, one row each: subject, relation, object, whose voice, and the number of the sentence that carries it. The voice of a row follows question 2, tie rule included. If the paragraph states no relation, tick the box for that. Pressing "Done listing" saves the list as it stands and locks it. On a phone each row is a stack of fields, with a large button to add a row.
 
-Step 2 shows the claims the graph holds on the paragraph. Match each of your rows to one of them, or mark it missing, or withdraw it if on reflection it is no relation. Then judge each graph claim as supported, partly supported or not supported, as in the reference reading.
+Step 2 shows the claims the graph holds on the paragraph. Match each of your rows to one of them, or mark it missing, or withdraw it if on reflection it is no relation. Then judge each graph claim as supported, partly supported or not supported, as in reading A.
 
 ### What counts as a relation
 
@@ -73,17 +112,15 @@ For each paragraph:
 - captured: the graph claims a row matched, plus the graph claims judged supported or partly supported that no row matched
 - total: captured plus the rows marked missing
 
-Recall is the weighted sum of captured over the weighted sum of total, using the volume weights. Blind recall uses step 1 alone: rows matched to the graph over rows matched plus rows missing. It is lower when the graph holds claims the reader did not list. The analysis gives both with a 95% interval from a bootstrap that resamples paragraphs inside each volume. The second pass over CW 12, 13 and 14 added 1,469 references to the first pass's 812, so expect a low figure for the volumes mined once.
+Recall is the weighted sum of captured over the weighted sum of total, using the volume weights. Blind recall uses step 1 alone: rows matched to the graph over rows matched plus rows missing. It is lower when the graph holds claims the reader did not list. The analysis gives both with a 95% interval from a bootstrap that resamples paragraphs inside each volume, and prints beside them, as a check, the same bootstrap with no strata. Three volumes have two recall paragraphs each (CW 6, 7 and 9ii), so the bootstrap within volume understates the spread there. The second pass over CW 12, 13 and 14 added 1,469 references to the first pass's 812, so expect a low figure for the volumes mined once.
 
-`python3 tools/review/analyze.py refs` and `python3 tools/review/analyze.py recall` produce the numbers.
+## Reading C: what the pipeline removed and changed, and what the gates flagged
 
-## Reading C: what the pipeline removed and changed
-
-The third reading tests the pipeline's own decisions. It shows 110 proposals as the miner wrote them, before any stage acted on them, and asks whether the paragraph supports each one. The reader does not know what the pipeline did with any of them. Damian approved the design on 2026-11-13.
+Reading C tests the pipeline's own decisions and the four gates' flags. It shows 185 items in random order with the group hidden: 110 proposals as the miner wrote them, before any stage acted on them, and 75 clean controls of Study B as that study presented them. Damian approved the design on 2026-11-13.
 
 ### The sample
 
-`tools/review/draw_samples.py` draws it from `tools/findings/stage_items.json`, the per-item stage table, and not from `seed.json`, because most of these proposals never reached the graph. Only the windowed and second-pass generations take part, since earlier generations do not record every stage per item. The seed is 20261113. Each proposal belongs to the first group whose rule it meets, in this order:
+`tools/review/draw_samples.py` draws the 110 from `tools/findings/stage_items.json`, the per-item stage table, and not from `seed.json`, because most of these proposals never reached the graph. Only the windowed and second-pass generations take part, since earlier generations do not record every stage per item. The seed is 20261113. Each proposal belongs to the first group whose rule it meets, in this order, so the five groups are disjoint:
 
 | Group | Rule | Population | Drawn |
 |---|---|---|---|
@@ -96,37 +133,56 @@ The third reading tests the pipeline's own decisions. It shows 110 proposals as 
 
 The audit-dropped draw follows its three labels in proportion: 6 dropped under the early fixed rule (of 49), 1 dropped as substantive (of 14) and 13 dropped on no list (of 111). The populations differ slightly from the label totals in `ablation.py` because the groups are disjoint. A proposal the gate corrected in its nodes or relation and the audit then flagged belongs to the corrected-node-relation group. 349 proposals in these generations fall in no group, for example a gate correction to a source field alone, or an audit finding kept with its claim type corrected.
 
-The sample file holds item ids, batch names, locators and the record each proposal comes from. It holds no triple and no quote. The server reads both from the local `pipeline/work` files at serve time and checks each against the item id.
+The sixth group is 75 of the 100 clean controls of Study B, the realistic planted-error study. Four gates judged those controls: Fable 5 in the original study (`docs/experiments/study_b/verdicts.jsonl`), and Fable 5.2, Opus 5.5 and Gemini 3.1 Pro in the baseline runs (`fable_current.json`, `self_verification_opus.json` and `auditor_gemini_as_gate.json` in `docs/experiments/baselines/`). A control counts as flagged by a gate when that gate gave the verdict CORRECTED or FALSE. The flags come from those four first-round records alone; a later repeat run does not change the draw. Fable 5 flagged 12, Fable 5.2 23, Opus 40 and Gemini 30. 55 controls have at least one flag: 27 from one gate, 14 from two, 6 from three and 8 from all four. The reading takes all 55, and 20 drawn with the seed from the 45 that no gate flagged. Each item of the 20 carries the weight 45/20. One of the 75 is the same reference as an item of reading A (C item 111 is A item 73), and three share a paragraph with an item of A; none repeats an item of reading C's other groups.
+
+To redraw the group with other sizes before any reading starts, change `STUDYB_READ_ALL_IF_FLAGGED_BY` and `STUDYB_UNFLAGGED_DRAWN` in the script, delete `pipeline/review/v3_stages_sample.json` and run the script. The 110 keep their selection and their A and B order, because each part has its own generator.
+
+The sample file holds item ids, batch names, locators, the record each proposal comes from, the Study B item number, each control's gate flags, voice and confidence, and for the relabelled group the claim type and confidence before and after the gate's correction. It holds no triple and no quote. The server reads both from the local `pipeline/work` files at serve time, checks each against the item id, and reads a Study B control and its paragraph locator from `pipeline/work/study_b/items.json`.
 
 ### Reading
 
-```
-python3 tools/review/server.py --mode stages
-```
-
-Each item shows the proposed claim, its quote and the paragraph, with the same two questions as the reference reading: support, and whose claim it is. For the 15 node or relation corrections, the screen shows two claims, A and B. One is the proposal and one is the gate's correction, in an order fixed at random when the sample was drawn and balanced 8 to 7. The reader answers the support question for A and for B, the voice question once, and one more question: which does the paragraph support better, A, B, both equally, or neither. The record stores which side was the proposal. The screen never shows it.
+Tab C shows the 185 items. A single claim, proposal or control, gets the four questions above. For the 15 node or relation corrections, the screen shows two claims, A and B. One is the proposal and one is the gate's correction, in an order fixed at random when the sample was drawn and balanced 8 to 7. The reader answers question 1 for A (keys 1, 2, 3) and for B (keys 4, 5, 6), question 2 once, and then: "Which does the paragraph support better?" A, B, both equally, or neither (keys a, s, d, f). Questions 3 and 4 do not apply to these items. The record stores which side was the proposal. The screen never shows it.
 
 Records go to `pipeline/review/v3_stages_<reader>.json`, with the seconds spent on each item.
 
 ### The numbers
 
-`python3 tools/review/analyze.py stages` reports three shares, each with a Wilson 95% interval:
+`python3 tools/review/analyze.py stages` reports:
 
-- of the 40 claims the pipeline removed (gate-rejected and audit-dropped), the share the reader finds Not supported, beside the same share among the 20 controls;
-- of the 20 claims kept despite an audit finding, the share the reader finds Partly or Not supported;
-- of the 15 node or relation corrections, the share where the reader prefers the correction.
+- of the 40 claims the pipeline removed, the share the reader finds Not supported, beside the same share among the 20 controls, and the 20 rejected and the 20 dropped apart, each with a Wilson 95% interval; the dropped by drop label as counts;
+- of the 20 claims kept despite an audit finding, the share the reader finds Partly or Not supported, with a Wilson interval;
+- of the 15 reworded corrections, the number where the reader prefers the correction, with the support answers for proposal and correction side by side; of the 15 relabelled ones, the number where the reader's voice or hedge answer matches the label after correction. Both are counts with no rate, since each group is under 20. Two of the relabelled corrections lowered medium to low, and a hedge answer of yes fits both, so for those two the hedge answer cannot tell the label after correction from the one before. The analysis counts them apart;
+- for the Study B controls: a control is faulty when the reader finds support Partly or Not supported, or a voice that differs from the item's, or a hedge answer that does not match the item's confidence; otherwise it is clean. For each gate, the controls it flagged and the number faulty, with a Wilson interval. The share faulty among the 20 unflagged, with a Wilson interval, which estimates the 45. Corrected specificity of each gate, the share of the clean controls it passed, and its catch rate, the share of the faulty controls it flagged; the clean and faulty counts among the 45 come from the 20, scaled by 45/20, and the range from the Wilson interval on the 20. Faulty controls counted by the number of gates that flagged them, from none to four.
 
-It also gives every group's answers. The first share measures how often a removal agreed with the reader. The control share is the baseline it is read against.
+It also gives every group's answers and the fault kinds, each beside the planted-error class it matches.
 
-At the measured lengths, the 110 paragraphs come to 27,747 words, 252 on average. At three to four minutes an item, the reading takes 5.5 to 7.5 hours.
+## Reading A's numbers
+
+`python3 tools/review/analyze.py refs` gives, for each reader:
+
+- the share Supported, weighted to the population, as the headline figure, with a 95% interval from a bootstrap that resamples items inside each pipeline voice class, 10,000 draws, seed 20261113; the unweighted share with a Wilson 95% interval beside it;
+- voice agreement with the pipeline, overall and for each pipeline class, with Wilson intervals and the confusion table;
+- commitment agreement over items Supported or Partly: the hedge answer against the pipeline's confidence, yes with medium or low and no with high, with a Wilson interval. A confidence the pipeline lowered from high to medium counts as medium;
+- the fault kinds, each beside the planted-error class it matches and that class's catch rate;
+- between readers, and between a reading and its re-read, raw agreement and Cohen's kappa on support, voice and hedge.
+
+`python3 tools/review/analyze.py recall` gives reading B's numbers.
+
+## When the analysis runs
+
+A reading is complete when every item has an answer. The analysis refuses to run on a reading before that. The one exception is the time taken, checked after the first ten items: `python3 tools/review/analyze.py refs --time-only` and the same for `recall` and `stages`. A reader's scope is the whole sample, or the first N items when the app ran with `--first N`, or the first 25 for a re-read.
+
+Answers may change until Damian closes a reading. Closing means committing the record. Nothing changes after. The reader skips no item. If the app shows damaged paragraph text, the printed book at the given volume and paragraph decides. If a reading is not complete by 10 January 2027, the article reports the items read so far, in reading order, as a partial reading with its count.
 
 ## What gets committed
 
-The three sample files, the record file for each reader and the analysis output. A record holds answers, ids, sentence numbers, notes and seconds per item. None holds paragraph text.
+The three sample files, the record file for each reader and the analysis output. A record holds answers, ids, sentence numbers, notes, seconds per item and the device. None holds paragraph text. The paragraph text, reading C's proposals and the local copy of the app stay on the reader's own machine, and git tracks none of them.
 
 ## Expected reading time
 
 These are estimates. The app records actual times, and the first ten items will show whether they hold.
 
-- References: the 100 paragraphs come to 26,706 words, 267 on average. At three to four minutes an item, the reading takes 5 to 7 hours.
-- Recall: the 40 paragraphs come to 10,755 words. One of them runs to 1,604 words. At eight to twelve minutes a paragraph, the reading takes 5.5 to 8 hours.
+- Reading A: the 100 paragraphs come to 26,706 words, 267 on average. At three to four minutes an item, the reading takes 5 to 7 hours.
+- Reading B: the 40 paragraphs come to 10,755 words. One of them runs to 1,604 words. At eight to twelve minutes a paragraph, the reading takes 5.5 to 8 hours.
+- Reading C: the 110 stage paragraphs come to 27,747 words and the 75 Study B paragraphs to 17,558, 245 on average across the 185. At three to four minutes an item, the reading takes about eleven hours.
+- Reading D: the 25 items take about an hour and a half.
