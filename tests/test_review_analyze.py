@@ -16,6 +16,7 @@ import analyze  # noqa: E402
 
 REFS = json.load(open(os.path.join(ROOT, "pipeline", "review", "v3_reference_sample.json")))
 RECALL = json.load(open(os.path.join(ROOT, "pipeline", "review", "v3_recall_sample.json")))
+STAGES = json.load(open(os.path.join(ROOT, "pipeline", "review", "v3_stages_sample.json")))
 
 
 def ref_records(support_for, voice_for):
@@ -98,6 +99,79 @@ class Recall(unittest.TestCase):
                             "graph_judgements": {f"G{i + 1}": "supported" for i in range(len(it["graph_claims"]))}}}
         c, t, bc, bt = analyze.paragraph_counts(rec[it["item"]])
         self.assertEqual((c, t, bc, bt), (len(it["graph_claims"]), len(it["graph_claims"]) + 1, 0, 1))
+
+
+def stage_records(support_for, prefer_side="proposal"):
+    """Synthetic reading-C records. support_for(item, side) answers for the
+    proposal or the correction; prefer_side names the side the reader prefers."""
+    out = {}
+    for it in STAGES["items"]:
+        rec = {"item": it["item"], "voice": "jung-asserts", "seconds": 90}
+        if it.get("ab_order"):
+            a, b = ("proposal", "correction") if it["ab_order"] == "proposal-A" else ("correction", "proposal")
+            rec.update({"ab_order": it["ab_order"], "support_A": support_for(it, a), "support_B": support_for(it, b),
+                        "prefer": "A" if prefer_side == a else "B" if prefer_side == b else prefer_side})
+        else:
+            rec["support"] = support_for(it, "proposal")
+        out[it["item"]] = rec
+    return out
+
+
+class Stages(unittest.TestCase):
+    def groups(self):
+        c = {}
+        for it in STAGES["items"]:
+            c[it["group"]] = c.get(it["group"], 0) + 1
+        return c
+
+    def test_sample_design(self):
+        self.assertEqual(STAGES["n"], 110)
+        self.assertEqual(self.groups(), {"gate-rejected": 20, "audit-dropped": 20, "kept-despite-finding": 20,
+                                         "control": 20, "corrected-node-relation": 15,
+                                         "corrected-voice-confidence": 15})
+        self.assertEqual(sum(s["drawn"] for s in STAGES["strata"]), 110)
+        sides = [it["ab_order"] for it in STAGES["items"] if it["group"] == "corrected-node-relation"]
+        self.assertEqual(sorted(set(sides)), ["correction-A", "proposal-A"])
+        self.assertFalse(any("ab_order" in it for it in STAGES["items"] if it["group"] != "corrected-node-relation"))
+        for it in STAGES["items"]:
+            self.assertFalse({"subject", "relation", "object", "quote"} & set(it), it["item"])
+
+    def test_reader_who_agrees_with_the_pipeline(self):
+        removed = {"gate-rejected", "audit-dropped"}
+        recs = stage_records(lambda it, side: "not-supported" if it["group"] in removed else
+                             "partly" if it["group"] == "kept-despite-finding" or side == "proposal" and
+                             it["group"].startswith("corrected") else "supported", prefer_side="correction")
+        r = analyze.stages_report(STAGES, {"a": recs})["readers"]["a"]
+        self.assertEqual(r["removed_not_supported"]["k"], 40)
+        self.assertEqual(r["removed_not_supported"]["n"], 40)
+        self.assertEqual(r["controls_not_supported"]["k"], 0)
+        self.assertEqual(r["controls_not_supported"]["n"], 20)
+        self.assertEqual(r["kept_despite_finding_partly_or_not"]["pct"], 100.0)
+        self.assertEqual(r["corrections_preferred"], {"k": 15, "n": 15, "pct": 100.0, "ci95": analyze.wilson(15, 15)})
+        self.assertEqual(r["by_group"]["corrected-node-relation"]["correction_answers"], {"supported": 15})
+        self.assertEqual(r["reading_time"]["total_hours"], round(110 * 90 / 3600, 2))
+
+    def test_sides_are_unblinded_by_ab_order(self):
+        # the reader always presses A: the share preferring the correction equals
+        # the number of pairs that showed the correction as A
+        recs = stage_records(lambda it, side: "supported", prefer_side="proposal")
+        for rec in recs.values():
+            if "prefer" in rec:
+                rec["prefer"] = "A"
+        r = analyze.stages_report(STAGES, {"a": recs})["readers"]["a"]
+        n_corr_a = sum(it.get("ab_order") == "correction-A" for it in STAGES["items"])
+        self.assertEqual(r["corrections_preferred"]["k"], n_corr_a)
+        self.assertEqual(r["removed_not_supported"]["k"], 0)
+        lo, hi = r["removed_not_supported"]["ci95"]
+        self.assertEqual(lo, 0.0)
+        self.assertLess(hi, 10.0)
+
+    def test_half_the_removed_claims(self):
+        recs = stage_records(lambda it, side: "not-supported" if it["item"] % 2 else "supported")
+        r = analyze.stages_report(STAGES, {"a": recs})["readers"]["a"]
+        want = sum(it["item"] % 2 for it in STAGES["items"] if it["group"] in ("gate-rejected", "audit-dropped"))
+        self.assertEqual(r["removed_not_supported"]["k"], want)
+        self.assertEqual(r["removed_not_supported"]["ci95"], analyze.wilson(want, 40))
 
 
 if __name__ == "__main__":

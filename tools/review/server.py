@@ -4,6 +4,7 @@
   python3 tools/review/server.py --mode refs                       # 100 references
   python3 tools/review/server.py --mode refs --annotator <name>    # blind second reader
   python3 tools/review/server.py --mode recall                     # 40 paragraphs
+  python3 tools/review/server.py --mode stages                     # reading C, 110 proposals
 
 then open http://127.0.0.1:8792. Binds to 127.0.0.1 only. The paragraph text
 comes from data/paragraphs.jsonl at serve time and never leaves this machine.
@@ -11,7 +12,14 @@ Records go to pipeline/review/v3_<mode>_<annotator>.json and hold no paragraph
 text, only answers, ids and sentence numbers.
 
 Blinding. The browser never receives the pipeline's voice label, its confidence
-or the sample stratum (which names the voice). A reader sees only their own
+or the sample stratum (which names the voice). In stages mode it never receives
+the proposal's group (what the pipeline did with it), its batch or ids, and for
+a gate correction it gets the two versions as A and B without saying which is
+the proposal.
+
+Stages mode reads each proposal (triple and quote) from the local pipeline/work
+record named in the sample, checks it against the sample's item id, and reads a
+gate correction from the window's gate file. None of it is written to a record. A reader sees only their own
 records: the server opens no other annotator's file. The protocol for both
 samples is docs/READING_PROTOCOL_v3.md.
 
@@ -30,8 +38,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REVIEW = os.path.join(ROOT, "pipeline", "review")
 CORPUS = os.path.join(ROOT, "data", "paragraphs.jsonl")
-SAMPLES = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json"}
+SAMPLES = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json",
+           "stages": "v3_stages_sample.json"}
 HIDDEN = {"pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "in_july_sample"}
+# stages mode sends only these fields of a sample item to the browser
+STAGES_SHOWN = ("item", "volume", "paragraph")
 SPLITTER = "v1"  # sentence numbering; recorded with every recall record
 SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]?\s+(?=["“‘(]?[A-Z0-9])')
 
@@ -46,6 +57,67 @@ def load_corpus():
         p = json.loads(line)
         paras[(str(p["volume"]), int(p["paragraph"]))] = (p["text"], p.get("page"))
     return paras
+
+
+def resolve_proposals(sample):
+    """Item -> (subject, relation, object, quote, source) as proposed, and the gate's
+    corrected triple for a node or relation correction. Read from pipeline/work at
+    serve time; the item id in the sample must match the record."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools", "findings"))
+    from extract_stage_items import flat_refs, item_id  # the table's own id rule
+    cache, out, bad = {}, {}, []
+
+    def load(path):
+        if path not in cache:
+            cache[path] = json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
+        return cache[path]
+
+    for it in sample["items"]:
+        flat = flat_refs(load(it["proposal_record"]))
+        i = it["proposal_index"]
+        if i >= len(flat):
+            bad.append(it["item"])
+            continue
+        e, r = flat[i]
+        vol = str(r.get("volume") or it["volume"])
+        prop = (e["subject"], e["relation"], e["object"], vol, int(r["paragraph"]))
+        rep = sum(1 for e2, r2 in flat[:i + 1]
+                  if (e2["subject"], e2["relation"], e2["object"], str(r2.get("volume") or it["volume"]),
+                      int(r2["paragraph"])) == prop)
+        if item_id(it["batch"], *prop, rep) != it["id"]:
+            bad.append(it["item"])
+            continue
+        res = {"proposal": {"subject": prop[0], "relation": prop[1], "object": prop[2]},
+               "quote": r.get("quote", ""), "source": r.get("source_author") or r.get("source")}
+        if it.get("ab_order"):
+            base = it["batch"][:-len("-pass2")] if it["batch"].endswith("-pass2") else it["batch"]
+            gate = load(f"pipeline/work/{base}_gate.json")
+            g = next((v for v in gate["verdicts"] if (v["subject"], v["relation"], v["object"], int(v["paragraph"]))
+                      == (prop[0], prop[1], prop[2], prop[4]) and v["verdict"] == "CORRECTED"), None)
+            if g is None:
+                bad.append(it["item"])
+                continue
+            c = g.get("corrections") or {}
+            res["correction"] = {k: c.get(k, res["proposal"][k]) for k in ("subject", "relation", "object")}
+        out[it["item"]] = res
+    if bad:
+        raise SystemExit(f"stages: items {bad} do not match their local records; is pipeline/work the one "
+                         "the sample was drawn from?")
+    return out
+
+
+def public_stage_item(item, res, paras):
+    out = {k: item[k] for k in STAGES_SHOWN}
+    text, page = paras.get((item["volume"], int(item["paragraph"])), ("(paragraph not found)", None))
+    out.update({"page": page, "paragraph_text": text, "quote": res["quote"], "source": res["source"]})
+    if item.get("ab_order"):
+        a, b = ((res["proposal"], res["correction"]) if item["ab_order"] == "proposal-A"
+                else (res["correction"], res["proposal"]))
+        out["claims"] = [{"label": "A", **a}, {"label": "B", **b}]
+    else:
+        out["claims"] = [{"label": None, **res["proposal"]}]
+    return out
 
 
 def public_item(item, paras, mode):
@@ -63,7 +135,11 @@ def public_item(item, paras, mode):
 
 def make_handler(mode, annotator, sample, out_path):
     paras = load_corpus()
-    items = [public_item(it, paras, mode) for it in sample["items"]]
+    if mode == "stages":
+        res = resolve_proposals(sample)
+        items = [public_stage_item(it, res[it["item"]], paras) for it in sample["items"]]
+    else:
+        items = [public_item(it, paras, mode) for it in sample["items"]]
     by_item = {it["item"]: it for it in sample["items"]}
 
     def read_records():
@@ -85,7 +161,8 @@ def make_handler(mode, annotator, sample, out_path):
                 page = PAGE.replace("__MODE__", mode).replace("__ANNOTATOR__", annotator)
                 self._send(page.encode(), "text/html; charset=utf-8")
             elif self.path == "/api/state":
-                state = {"mode": mode, "annotator": annotator, "release": sample["graph_release"],
+                state = {"mode": mode, "annotator": annotator,
+                         "release": sample.get("graph_release") or sample.get("stage_items_release"),
                          "items": items, "done": read_records()}
                 self._send(json.dumps(state, ensure_ascii=False).encode(), "application/json")
             else:
@@ -100,13 +177,20 @@ def make_handler(mode, annotator, sample, out_path):
                 return self._send(b'{"ok":false,"error":"unknown item"}', "application/json", 400)
             # Ids come from the sample file, never from the browser.
             rec.update({"item": src["item"], "volume": src["volume"], "paragraph": src["paragraph"],
-                        "annotator": annotator, "graph_release": sample["graph_release"],
-                        "seed_sha256": sample["seed_sha256"],
+                        "annotator": annotator,
                         "saved": datetime.datetime.now().isoformat(timespec="seconds")})
+            if mode == "stages":
+                # which side was the proposal is recorded here, never shown
+                rec.update({"id": src["id"], "batch": src["batch"],
+                            "stage_items_sha256": sample["stage_items_sha256"]})
+                if src.get("ab_order"):
+                    rec["ab_order"] = src["ab_order"]
+            else:
+                rec.update({"graph_release": sample["graph_release"], "seed_sha256": sample["seed_sha256"]})
             if mode == "refs":
                 rec.update({k: src[k] for k in ("claim_id", "edge_index", "ref_index",
                                                 "subject", "relation", "object")})
-            else:
+            elif mode == "recall":
                 rec["sentence_splitter"] = SPLITTER
             done = [r for r in read_records() if r["item"] != rec["item"]] + [rec]
             done.sort(key=lambda r: r["item"])
@@ -177,7 +261,26 @@ async function post(rec){
 }
 const NOTE_PH='optional. No text copied from the paragraph: this record is committed to the repository.';
 
-/* ---------- references ---------- */
+/* ---------- questions: the one list for refs and stages ---------- */
+/* Each question: key (the record field), text, options [value, label, keyboard key].
+   A question added here is shown, required before saving, saved, and given its keys. */
+const SUPPORT=k=>[['supported','Supported',k[0]],['partly','Partly, needs correction',k[1]],['not-supported','Not supported',k[2]]];
+const VOICE=[['jung-asserts','Jung asserts it','q'],['jung-reports-parallel','Jung reports others','w'],['jung-quotes-source','Jung quotes a named source','e']];
+function questionsFor(it){
+  if(MODE==='stages' && it.claims.length===2) return [
+    {key:'support_A', text:'1a. Does the paragraph support claim A as stated?', options:SUPPORT('123')},
+    {key:'support_B', text:'1b. Does the paragraph support claim B as stated?', options:SUPPORT('456')},
+    {key:'voice', text:'2. Whose claim is it?', options:VOICE},
+    {key:'prefer', text:'3. Which does the paragraph support better?', options:[['A','A','a'],['B','B','s'],['both','Both equally','d'],['neither','Neither','f']]},
+  ];
+  return [
+    {key:'support', text:'1. Does the paragraph support this claim as stated?', options:SUPPORT('123')},
+    {key:'voice', text:'2. Whose claim is it?', options:VOICE},
+  ];
+}
+let QS=[];
+
+/* ---------- references and stages ---------- */
 function hl(text,quote){
   let t=esc(text);
   for(const frag of quote.split('...')){const f=frag.trim(); if(f.length<8) continue;
@@ -185,26 +288,28 @@ function hl(text,quote){
     if(i>=0) t=t.slice(0,i)+'<mark>'+t.slice(i,i+esc(f).length)+'</mark>'+t.slice(i+esc(f).length);}
   return t;
 }
+function claimLine(c){return `<div class="edge">${c.label?`<span class="key">${c.label}</span> `:''}${esc(c.subject)} <span class="rel">${esc(c.relation)}</span> ${esc(c.object)}</div>`;}
 function renderRefs(){
   const it=items[idx], prev=done[it.item]||{};
-  ans={support:prev.support, voice:prev.voice};
+  QS=questionsFor(it); ans={}; QS.forEach(q=>ans[q.key]=prev[q.key]);
+  const claims=MODE==='stages'?it.claims:[{label:null,subject:it.subject,relation:it.relation,object:it.object}];
   document.getElementById('app').innerHTML=`
-  <div class="edge">${esc(it.subject)} <span class="rel">${esc(it.relation)}</span> ${esc(it.object)}</div>
+  ${claims.map(claimLine).join('')}
   <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''}${it.source?` · source named: ${esc(it.source)}`:''}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
   <blockquote>${esc(it.quote)} <button id="cpq" style="font-size:.7rem;padding:.1rem .45rem">copy opening (c)</button></blockquote>
-  <div class="para">${hl(it.paragraph_text,it.quote)}</div>
-  <div class="q">1. Does the paragraph support this claim as stated? <span class="key">1 2 3</span></div>
-  <div class="btns">${btn('support','supported','1 · Supported')}${btn('support','partly','2 · Partly, needs correction')}${btn('support','not-supported','3 · Not supported')}</div>
-  <div class="q">2. Whose claim is it? <span class="key">q w e</span></div>
-  <div class="btns">${btn('voice','jung-asserts','q · Jung asserts it')}${btn('voice','jung-reports-parallel','w · Jung reports others')}${btn('voice','jung-quotes-source','e · Jung quotes a named source')}</div>
+  <div class="para" id="para">${hl(it.paragraph_text,it.quote)}</div>
+  ${QS.map(q=>`<div class="q">${esc(q.text)} <span class="key">${q.options.map(o=>o[2]).join(' ')}</span></div>
+    <div class="btns">${q.options.map(([v,l,k])=>btn(q.key,v,`${k} · ${l}`)).join('')}</div>`).join('')}
   <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="${NOTE_PH}">${esc(prev.notes||'')}</textarea>
   <div class="btns"><button id="save">Save and next (Enter)</button></div>`;
-  if(ans.support) pick('support',ans.support); if(ans.voice) pick('voice',ans.voice);
+  QS.forEach(q=>{ if(ans[q.key]) pick(q.key,ans[q.key]); });
   document.getElementById('cpq').onclick=()=>{navigator.clipboard.writeText(it.quote.split('...')[0].trim().split(/\s+/).slice(0,8).join(' '));
     document.getElementById('cpq').textContent='copied';};
   document.getElementById('save').onclick=()=>{
-    if(!ans.support||!ans.voice){alert('Answer both questions.');return;}
-    post({item:it.item,support:ans.support,voice:ans.voice,notes:document.getElementById('notes').value.trim()});
+    if(QS.some(q=>!ans[q.key])){alert('Answer every question.');return;}
+    const rec={item:it.item,notes:document.getElementById('notes').value.trim()};
+    QS.forEach(q=>rec[q.key]=ans[q.key]);
+    post(rec);
   };
 }
 
@@ -263,14 +368,12 @@ function saveRecall(){
         notes:recNotes.trim()});
 }
 
-function render(){ t0=Date.now(); nav(); (MODE==='refs'?renderRefs:renderRecall)(); window.scrollTo(0,0); }
+function render(){ t0=Date.now(); nav(); (MODE==='recall'?renderRecall:renderRefs)(); window.scrollTo(0,0); }
 document.addEventListener('keydown',e=>{
   if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)) return;
   if(e.key==='b'){go(-1);return;}
-  if(MODE!=='refs') return;
-  const m={'1':['support','supported'],'2':['support','partly'],'3':['support','not-supported'],
-           'q':['voice','jung-asserts'],'w':['voice','jung-reports-parallel'],'e':['voice','jung-quotes-source']};
-  if(m[e.key]) pick(...m[e.key]);
+  if(MODE==='recall') return;
+  for(const q of QS) for(const [v,,k] of q.options) if(e.key===k) pick(q.key,v);
   if(e.key==='Enter'){e.preventDefault(); document.getElementById('save').click();}
   if(e.key==='c'){const b=document.getElementById('cpq'); if(b) b.click();}
 });
@@ -297,7 +400,7 @@ def main():
         srv = ReusableServer(("127.0.0.1", args.port), make_handler(args.mode, args.annotator, sample, out_path))
     except OSError:
         raise SystemExit(f"Port {args.port} is busy. Pass --port, or free it: lsof -ti :{args.port} | xargs kill")
-    print(f"{args.mode} reading, {sample['n']} items from {sample['graph_release']} -> http://127.0.0.1:{args.port}"
+    print(f"{args.mode} reading, {sample['n']} items from {sample.get('graph_release') or sample.get('stage_items_release')} -> http://127.0.0.1:{args.port}"
           f"  (reader: {args.annotator}; records: {os.path.relpath(out_path, ROOT)}; local only)")
     srv.serve_forever()
 

@@ -1,6 +1,6 @@
 # Reading protocol for the v3.0.0 samples
 
-Two readings for release v3.0.0, both drawn from the graph as tagged at v2.4.0. The first checks 100 published references. The second estimates recall: how much of what 40 paragraphs state the graph holds. Backlog v3.0.0, items 5 and 6.
+Two readings for release v3.0.0, both drawn from the graph as tagged at v2.4.0. The first checks 100 published references. The second estimates recall: how much of what 40 paragraphs state the graph holds. Backlog v3.0.0, items 5 and 6. A third, reading C, checks the pipeline's decisions on 110 proposals and has its own section below.
 
 ## The samples
 
@@ -77,9 +77,52 @@ Recall is the weighted sum of captured over the weighted sum of total, using the
 
 `python3 tools/review/analyze.py refs` and `python3 tools/review/analyze.py recall` produce the numbers.
 
+## Reading C: what the pipeline removed and changed
+
+The third reading tests the pipeline's own decisions. It shows 110 proposals as the miner wrote them, before any stage acted on them, and asks whether the paragraph supports each one. The reader does not know what the pipeline did with any of them. Damian approved the design on 2026-11-13.
+
+### The sample
+
+`tools/review/draw_samples.py` draws it from `tools/findings/stage_items.json`, the per-item stage table, and not from `seed.json`, because most of these proposals never reached the graph. Only the windowed and second-pass generations take part, since earlier generations do not record every stage per item. The seed is 20261113. Each proposal belongs to the first group whose rule it meets, in this order:
+
+| Group | Rule | Population | Drawn |
+|---|---|---|---|
+| gate-rejected | the gate said `FALSE` | 60 | 20 |
+| corrected-node-relation | the gate's correction changed the subject, relation or object | 36 | 15 |
+| audit-dropped | the audit raised a finding and the merge dropped the proposal | 174 | 20 |
+| kept-despite-finding | the audit raised a finding and adjudication overruled it | 138 | 20 |
+| corrected-voice-confidence | the gate's correction changed only the claim type or confidence | 464 | 15 |
+| control | the gate said `TRUE`, the audit said `PASS`, and it merged | 4,747 | 20 |
+
+The audit-dropped draw follows its three labels in proportion: 6 dropped under the early fixed rule (of 49), 1 dropped as substantive (of 14) and 13 dropped on no list (of 111). The populations differ slightly from the label totals in `ablation.py` because the groups are disjoint. A proposal the gate corrected in its nodes or relation and the audit then flagged belongs to the corrected-node-relation group. 349 proposals in these generations fall in no group, for example a gate correction to a source field alone, or an audit finding kept with its claim type corrected.
+
+The sample file holds item ids, batch names, locators and the record each proposal comes from. It holds no triple and no quote. The server reads both from the local `pipeline/work` files at serve time and checks each against the item id.
+
+### Reading
+
+```
+python3 tools/review/server.py --mode stages
+```
+
+Each item shows the proposed claim, its quote and the paragraph, with the same two questions as the reference reading: support, and whose claim it is. For the 15 node or relation corrections, the screen shows two claims, A and B. One is the proposal and one is the gate's correction, in an order fixed at random when the sample was drawn and balanced 8 to 7. The reader answers the support question for A and for B, the voice question once, and one more question: which does the paragraph support better, A, B, both equally, or neither. The record stores which side was the proposal. The screen never shows it.
+
+Records go to `pipeline/review/v3_stages_<reader>.json`, with the seconds spent on each item.
+
+### The numbers
+
+`python3 tools/review/analyze.py stages` reports three shares, each with a Wilson 95% interval:
+
+- of the 40 claims the pipeline removed (gate-rejected and audit-dropped), the share the reader finds Not supported, beside the same share among the 20 controls;
+- of the 20 claims kept despite an audit finding, the share the reader finds Partly or Not supported;
+- of the 15 node or relation corrections, the share where the reader prefers the correction.
+
+It also gives every group's answers. The first share measures how often a removal agreed with the reader. The control share is the baseline it is read against.
+
+At the measured lengths, the 110 paragraphs come to 27,747 words, 252 on average. At three to four minutes an item, the reading takes 5.5 to 7.5 hours.
+
 ## What gets committed
 
-The two sample files, the record file for each reader and the analysis output. A record holds answers, ids, sentence numbers, notes and seconds per item. None holds paragraph text.
+The three sample files, the record file for each reader and the analysis output. A record holds answers, ids, sentence numbers, notes and seconds per item. None holds paragraph text.
 
 ## Expected reading time
 

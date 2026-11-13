@@ -3,6 +3,7 @@
 
   python3 tools/review/analyze.py refs     # JSON, from every pipeline/review/v3_refs_<reader>.json
   python3 tools/review/analyze.py recall   # JSON, from every pipeline/review/v3_recall_<reader>.json
+  python3 tools/review/analyze.py stages   # JSON, from every pipeline/review/v3_stages_<reader>.json
 
 Definitions are in docs/READING_PROTOCOL_v3.md.
 
@@ -16,6 +17,15 @@ weight (population of its cell over the number drawn from it).
 Recall (item C): captured over total, weighted by volume, with a 95% interval
 from a stratified bootstrap (paragraphs resampled inside each volume, 10,000
 draws, fixed seed), and the blind recall from the step-1 list alone.
+
+Stages (reading C): the reader's answers against what the pipeline did, by
+group. Three headline shares, each with a Wilson 95% interval: of the claims the
+pipeline removed (gate-rejected plus audit-dropped), the share the reader finds
+Not supported, beside the same share among the controls; of the claims kept
+despite an audit finding, the share found Partly or Not supported; of the gate's
+node or relation corrections, the share where the reader prefers the correction.
+For those pairs the reader answered about A and B, and the record's ab_order
+says which was the proposal.
 
 Reader files named smoke-* are skipped. The functions take records as
 arguments, so tests/test_review_analyze.py runs them on synthetic records.
@@ -163,6 +173,62 @@ def recall_report(sample, readers, boot=BOOT):
     return out
 
 
+REMOVED = ("gate-rejected", "audit-dropped")
+STAGE_GROUPS = ("gate-rejected", "audit-dropped", "kept-despite-finding", "corrected-node-relation",
+                "corrected-voice-confidence", "control")
+
+
+def share(values, ok):
+    k, n = sum(v in ok for v in values), len(values)
+    return {"k": k, "n": n, "pct": pct(k, n), "ci95": wilson(k, n)}
+
+
+def stage_answers(item, rec):
+    """The reader's support for the claim as proposed, and for a node or relation
+    correction the support for the correction and the preference, by side."""
+    if "support" in rec:
+        return {"proposal": rec["support"]}
+    order = rec.get("ab_order") or item.get("ab_order")
+    prop, corr = ("A", "B") if order == "proposal-A" else ("B", "A")
+    pref = {prop: "proposal", corr: "correction"}.get(rec["prefer"], rec["prefer"])
+    return {"proposal": rec[f"support_{prop}"], "correction": rec[f"support_{corr}"], "prefer": pref}
+
+
+def stages_report(sample, readers):
+    items = {it["item"]: it for it in sample["items"]}
+    out = {"sample": "stages", "sample_n": sample["n"], "strata": sample["strata"], "readers": {}}
+    for name, recs in readers.items():
+        by = collections.defaultdict(list)
+        for i, rec in recs.items():
+            by[items[i]["group"]].append(stage_answers(items[i], rec))
+        prop = {g: [a["proposal"] for a in by[g]] for g in STAGE_GROUPS}
+        removed = [v for g in REMOVED for v in prop[g]]
+        pairs = by["corrected-node-relation"]
+        r = {"items_read": len(recs),
+             "removed_not_supported": share(removed, {"not-supported"}),
+             "controls_not_supported": share(prop["control"], {"not-supported"}),
+             "kept_despite_finding_partly_or_not": share(prop["kept-despite-finding"], {"partly", "not-supported"}),
+             "corrections_preferred": share([a["prefer"] for a in pairs], {"correction"}),
+             "by_group": {}}
+        for g in STAGE_GROUPS:
+            if not prop[g]:
+                continue
+            r["by_group"][g] = {"answers": dict(collections.Counter(prop[g])),
+                                "supported": share(prop[g], SUPPORTED),
+                                "not_supported": share(prop[g], {"not-supported"}),
+                                "partly_or_not": share(prop[g], {"partly", "not-supported"})}
+        if pairs:
+            r["by_group"]["corrected-node-relation"]["correction_answers"] = dict(
+                collections.Counter(a["correction"] for a in pairs))
+            r["by_group"]["corrected-node-relation"]["preference"] = dict(
+                collections.Counter(a["prefer"] for a in pairs))
+        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
+        if secs:
+            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+        out["readers"][name] = r
+    return out
+
+
 def load_readers(mode):
     out = {}
     for path in sorted(glob.glob(os.path.join(REVIEW, f"v3_{mode}_*.json"))):
@@ -174,13 +240,13 @@ def load_readers(mode):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    mode = argv[0] if argv and argv[0] in ("refs", "recall") else "refs"
-    sample = json.load(open(os.path.join(REVIEW, "v3_reference_sample.json" if mode == "refs"
-                                         else "v3_recall_sample.json")))
+    mode = argv[0] if argv and argv[0] in ("refs", "recall", "stages") else "refs"
+    files = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json", "stages": "v3_stages_sample.json"}
+    sample = json.load(open(os.path.join(REVIEW, files[mode])))
     readers = load_readers(mode)
     if not readers:
         sys.exit("no reader records yet")
-    report = (refs_report if mode == "refs" else recall_report)(sample, readers)
+    report = {"refs": refs_report, "recall": recall_report, "stages": stages_report}[mode](sample, readers)
     print(json.dumps(report, indent=1, ensure_ascii=False))
 
 

@@ -423,7 +423,7 @@ def attach_merged(items, pool_refs):
     open_items = [it for it in items if it["kept"] and it["_final"]]
 
     def run(keyf_item, keyf_ref):
-        nonlocal open_refs, open_items
+        nonlocal open_items
         idx = collections.defaultdict(list)
         for r in open_refs:
             idx[keyf_ref(r)].append(r)
@@ -440,7 +440,6 @@ def attach_merged(items, pool_refs):
         open_items = rest
 
     def passes():
-        nonlocal open_items
         run(lambda it: it["_final"], lambda r: r["key"])
         run(lambda it: (it["_final"][0], it["_final"][2], it["_final"][3], it["_final"][4]),
             lambda r: (r["key"][0], r["key"][2], r["key"][3], r["key"][4]))
@@ -685,7 +684,6 @@ def build(release=RELEASE):
                 items, meta, ctx = res
                 if bid in tracked and len(tracked[bid]["files"]) > 1 and not any(it["gate"] for it in items):
                     # b-cw12-1..3, b-union-1: the gate verdicts are tracked, keyed by edge n
-                    v = A.git_json(release, tracked[bid]["files"][1])
                     jitems, _ = july(bid, tracked[bid], release)
                     for a, j in zip(items, jitems):
                         a["gate"], a["gate_corrections"] = j["gate"], j["gate_corrections"]

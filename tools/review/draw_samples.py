@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Draw the two v3.0.0 reading samples from seed.json as tagged at v2.4.0.
+"""Draw the v3.0.0 reading samples.
 
-  python3 tools/review/draw_samples.py            # writes both sample files
-  python3 tools/review/draw_samples.py --check    # redraws in memory, compares
+  python3 tools/review/draw_samples.py            # writes any sample file not yet drawn
+  python3 tools/review/draw_samples.py --check    # redraws in memory, compares all three
 
 The graph is read from the tag (`git show v2.4.0:seed.json`), never from the
 working tree, and the draw refuses to run if its sha256 differs from PINNED_SHA.
@@ -18,9 +18,21 @@ Two samples (backlog v3.0.0, items 5 and 6):
               claims on that paragraph as they stood at v2.4.0, shown to the
               reader only after the blind listing step. Read in --mode recall.
 
+A third sample, `stages` (reading C), comes from tools/findings/stage_items.json
+rather than from seed.json:
+
+  stages      110 proposals from the windowed and second-pass generations, in
+              five groups by what the pipeline did with them: rejected by the
+              gate, dropped after an audit finding, kept despite a finding,
+              corrected by the gate (node or relation; voice or confidence),
+              and controls the gate and the audit both passed. The group stays
+              hidden from the reader. Read in --mode stages.
+
 The sample files hold ids, published quotes and locators only. No paragraph
 text: the server reads that from data/paragraphs.jsonl at serve time, and it
-never leaves this machine.
+never leaves this machine. The stages sample holds no quote or triple at all:
+most of its proposals were never published, so the server reads them from the
+local pipeline/work records.
 """
 from __future__ import annotations
 
@@ -48,6 +60,25 @@ REF_OUT = os.path.join(OUT_DIR, "v3_reference_sample.json")
 RECALL_OUT = os.path.join(OUT_DIR, "v3_recall_sample.json")
 CORPUS = os.path.join(ROOT, "data", "paragraphs.jsonl")
 JULY_SAMPLE = os.path.join(ROOT, "pipeline", "gold_sample_50.json")
+STAGES_OUT = os.path.join(OUT_DIR, "v3_stages_sample.json")
+STAGE_ITEMS = os.path.join(ROOT, "tools", "findings", "stage_items.json")
+
+# Reading C (approved by Damian, 2026-11-13). Groups are disjoint: a proposal goes
+# to the first group whose rule it meets, in this order.
+STAGE_GENERATIONS = ("windowed", "trilogy-second-pass")
+NODE_OR_RELATION = {"subject", "relation", "object"}
+VOICE_OR_CONFIDENCE = {"claim_type", "confidence"}
+AUDIT_DROPS = ("dropped-by-fixed-rule", "dropped-substantive", "dropped-unlisted")
+STAGE_GROUPS = [
+    # (group, drawn, rule)
+    ("gate-rejected", 20, "gate FALSE"),
+    ("corrected-node-relation", 15, "gate CORRECTED, the correction changes subject, relation or object"),
+    ("audit-dropped", 20, "audit FINDING, then dropped (fixed rule, substantive, or on no list); "
+                          "drawn in proportion to the three labels"),
+    ("kept-despite-finding", 20, "audit FINDING, then kept with the finding overruled"),
+    ("corrected-voice-confidence", 15, "gate CORRECTED, the correction changes claim type or confidence only"),
+    ("control", 20, "gate TRUE, audit PASS, merged"),
+]
 
 VOLUME_ORDER = ["5", "6", "7", "8", "9i", "9ii", "11", "12", "13", "14", "16"]
 VOICES = ["jung-asserts", "jung-reports-parallel", "jung-quotes-source"]
@@ -149,6 +180,89 @@ def draw_paragraphs(graph, rng):
     return items, strata, sum(len(paras[v]) for v in keys)
 
 
+def stage_group(row):
+    """The reading-C group of one stage_items.json row, or None."""
+    if row["generation"] not in STAGE_GENERATIONS:
+        return None
+    if not row["proposal_record"].endswith(("_candidates.json", "_prechecked.json")):
+        return None  # a pre-check drop listed without its quote
+    kinds = set(row["gate_corrections"] or [])
+    if row["gate"] == "FALSE":
+        return "gate-rejected"
+    if row["gate"] == "CORRECTED" and kinds & NODE_OR_RELATION:
+        return "corrected-node-relation"
+    if row["adjudication"] in AUDIT_DROPS:
+        return "audit-dropped"
+    if row["adjudication"] == "kept-finding-overruled":
+        return "kept-despite-finding"
+    if row["gate"] == "CORRECTED" and kinds & VOICE_OR_CONFIDENCE:
+        return "corrected-voice-confidence"
+    if row["gate"] == "TRUE" and row["audit"] == "PASS" and row["merged"] is True:
+        return "control"
+    return None
+
+
+def draw_stages(rng):
+    raw = open(STAGE_ITEMS, "rb").read()
+    rows = json.loads(raw)["items"]
+    cells = collections.defaultdict(list)
+    for r in rows:
+        g = stage_group(r)
+        if g == "audit-dropped":
+            cells[(g, r["adjudication"])].append(r)
+        elif g:
+            cells[(g, None)].append(r)
+    plan = []
+    for g, n, _ in STAGE_GROUPS:
+        if g == "audit-dropped":
+            alloc = allocate({k: len(cells[(g, k)]) for k in AUDIT_DROPS}, n)
+            plan += [((g, k), alloc[k]) for k in AUDIT_DROPS]
+        else:
+            plan.append(((g, None), n))
+    items = []
+    for key, k in plan:
+        for r in rng.sample(cells[key], k):
+            it = {"id": r["id"], "batch": r["batch"], "volume": r["volume"], "paragraph": r["paragraph"],
+                  "proposal_record": r["proposal_record"], "proposal_index": r["proposal_index"],
+                  # hidden from the reader by the server
+                  "group": key[0], "drop_label": key[1],
+                  "weight": round(len(cells[key]) / k, 4)}
+            items.append(it)
+        if key[0] == "corrected-node-relation":
+            # balanced: half the pairs (rounded up) show the proposal as A
+            sides = ["proposal-A"] * ((k + 1) // 2) + ["correction-A"] * (k // 2)
+            rng.shuffle(sides)
+            for it, side in zip(items[-k:], sides):
+                it["ab_order"] = side
+    rng.shuffle(items)
+    for i, it in enumerate(items, 1):
+        it["item"] = i
+    strata = []
+    for (g, lab), k in plan:
+        strata.append({"group": g, "drop_label": lab, "population": len(cells[(g, lab)]), "drawn": k})
+    excluded = collections.Counter(r["generation"] for r in rows if r["generation"] in STAGE_GENERATIONS
+                                   and stage_group(r) is None)
+    return items, strata, hashlib.sha256(raw).hexdigest(), sum(excluded.values())
+
+
+def build_stages():
+    items, strata, digest, other = draw_stages(random.Random(f"{SEED}-stages"))
+    rules = {g: rule for g, _, rule in STAGE_GROUPS}
+    return {"sample": "stages", "unit": "proposed reference", "random_seed": SEED,
+            "drawn_by": "tools/review/draw_samples.py",
+            "stage_items_sha256": digest, "stage_items_release": "v2.4.0",
+            "design": "reading C: proposals from the windowed and second-pass generations of "
+                      "tools/findings/stage_items.json, in six disjoint groups assigned in the order listed "
+                      "(each proposal to the first group whose rule it meets); a fixed number drawn from each "
+                      "by simple random sampling without replacement; audit-dropped split across its three "
+                      "labels by largest remainder; reading order shuffled; for corrected-node-relation, "
+                      "which side is shown as A is a balanced random assignment, recorded as ab_order",
+            "groups": [{"group": g, "drawn": n, "rule": rules[g]} for g, n, _ in STAGE_GROUPS],
+            "population": sum(s["population"] for s in strata),
+            "population_outside_groups": other,
+            "n": len(items), "strata": strata, "items": items}
+
+
 def build():
     graph, digest = load_tagged_seed()
     common = {"graph_release": TAG, "seed_sha256": digest, "random_seed": SEED,
@@ -176,9 +290,10 @@ def main():
     ap.add_argument("--check", action="store_true", help="redraw and compare with the files on disk")
     args = ap.parse_args()
     refs, recall = build()
+    stages = build_stages()
     if args.check:
         ok = True
-        for path, new in ((REF_OUT, refs), (RECALL_OUT, recall)):
+        for path, new in ((REF_OUT, refs), (RECALL_OUT, recall), (STAGES_OUT, stages)):
             old = json.load(open(path))
             old.pop("drawn_on", None)
             same = old == new
@@ -187,9 +302,10 @@ def main():
         sys.exit(0 if ok else 1)
     os.makedirs(OUT_DIR, exist_ok=True)
     today = datetime.date.today().isoformat()
-    for path, data in ((REF_OUT, refs), (RECALL_OUT, recall)):
+    for path, data in ((REF_OUT, refs), (RECALL_OUT, recall), (STAGES_OUT, stages)):
         if os.path.exists(path):
-            sys.exit(f"{os.path.relpath(path, ROOT)} exists. A drawn sample is not redrawn; use --check.")
+            print(f"{os.path.relpath(path, ROOT)} exists and is not redrawn; use --check.")
+            continue
         with open(path, "w") as f:
             json.dump({"drawn_on": today, **data}, f, indent=1, ensure_ascii=False)
             f.write("\n")
