@@ -1,0 +1,7202 @@
+{
+ "release": "v2.4.0",
+ "inputs": {
+  "state_sha256": "3a53adcf4cdf46f47538184e173e8a5abdfee4e48ff6cd62a70fe8fdaba713ff",
+  "seed_sha256": "42ab7afdd4b88d29f355758dd61d4b547e4dc6365fd1dd95ef027b3f29ac6903",
+  "counts_sha256": "ef2f45f8dd8b877ae12b836be2f725fca3a221da55085ec3845d9f1ef6b43b41",
+  "counts_release": "v2.4.0"
+ },
+ "graph": {
+  "references": 6887,
+  "references_by_volume": {
+   "5": 740,
+   "6": 314,
+   "7": 362,
+   "8": 850,
+   "9i": 567,
+   "9ii": 386,
+   "11": 906,
+   "12": 632,
+   "13": 583,
+   "14": 1066,
+   "16": 481
+  },
+  "references_by_audit_stamp": {
+   "E6 stratified audit": 38,
+   "E7 full-volume audit": 405,
+   "model name only": 14,
+   "no stamp": 103,
+   "post-merge audit, names a window": 33,
+   "post-merge due diligence, xv-trilogy-july": 91,
+   "pre-merge audit, names a window": 6188,
+   "retro-stamp sweep": 15
+  }
+ },
+ "overall": {
+  "windows": 134,
+  "status": {
+   "complete": 90,
+   "inconsistent": 2,
+   "partial": 42
+  },
+  "funnel_complete_windows": {
+   "proposed": 5835,
+   "after_precheck": 5699,
+   "gate_records": 5699,
+   "after_gate": 5640,
+   "audit_records": 5640,
+   "after_audit": 5247,
+   "after_adjudication": 5474,
+   "merged": 5475,
+   "windows": 91
+  },
+  "columns": {
+   "proposed": {
+    "sum": 6772,
+    "windows": 122
+   },
+   "after_precheck": {
+    "sum": 6173,
+    "windows": 99
+   },
+   "gate_records": {
+    "sum": 6831,
+    "windows": 132
+   },
+   "after_gate": {
+    "sum": 5991,
+    "windows": 105
+   },
+   "audit_records": {
+    "sum": 6423,
+    "windows": 114
+   },
+   "after_audit": {
+    "sum": 5933,
+    "windows": 114
+   },
+   "after_adjudication": {
+    "sum": 5882,
+    "windows": 99
+   },
+   "merged": {
+    "sum": 6221,
+    "windows": 113
+   }
+  },
+  "gate_verdicts": {
+   "CORRECTED": 633,
+   "FALSE": 60,
+   "PARTIAL": 165,
+   "SUPPORTED": 674,
+   "TRUE": 5066,
+   "WRONG": 4,
+   "partial_corrected": 37,
+   "supported": 192,
+   "wrong": 0
+  },
+  "audit_verdicts": {
+   "FINDING": 409,
+   "PARTIAL": 75,
+   "PASS": 5352,
+   "SUPPORTED": 581,
+   "WRONG": 6
+  },
+  "adjudication_outcomes": {
+   "deferred": 1,
+   "dropped-by-fixed-rule": 51,
+   "dropped-substantive": 14,
+   "dropped-unlisted": 111,
+   "kept-claim-type-corrected": 61,
+   "kept-confidence-corrected": 25,
+   "kept-finding-overruled": 139,
+   "kept-relation-corrected": 2
+  },
+  "gate_correction_kinds": {
+   "claim_type": 104,
+   "confidence": 475,
+   "note": 60,
+   "object": 51,
+   "relation": 81,
+   "source": 34,
+   "source_author": 8,
+   "source_text": 42,
+   "stage2:claim_type": 18,
+   "stage2:hedge": 8,
+   "stage2:source": 7,
+   "subject": 30,
+   "unstructured": 46
+  }
+ },
+ "by_volume": {
+  "5": {
+   "windows": 10,
+   "status": {
+    "complete": 10
+   },
+   "funnel_complete_windows": {
+    "proposed": 751,
+    "after_precheck": 734,
+    "gate_records": 734,
+    "after_gate": 731,
+    "audit_records": 731,
+    "after_audit": 685,
+    "after_adjudication": 717,
+    "merged": 717,
+    "windows": 10
+   },
+   "columns": {
+    "proposed": {
+     "sum": 751,
+     "windows": 10
+    },
+    "after_precheck": {
+     "sum": 734,
+     "windows": 10
+    },
+    "gate_records": {
+     "sum": 734,
+     "windows": 10
+    },
+    "after_gate": {
+     "sum": 731,
+     "windows": 10
+    },
+    "audit_records": {
+     "sum": 731,
+     "windows": 10
+    },
+    "after_audit": {
+     "sum": 685,
+     "windows": 10
+    },
+    "after_adjudication": {
+     "sum": 717,
+     "windows": 10
+    },
+    "merged": {
+     "sum": 717,
+     "windows": 10
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 37,
+    "FALSE": 3,
+    "TRUE": 694
+   },
+   "audit_verdicts": {
+    "FINDING": 46,
+    "PASS": 685
+   },
+   "adjudication_outcomes": {
+    "dropped-unlisted": 14,
+    "kept-claim-type-corrected": 9,
+    "kept-confidence-corrected": 3,
+    "kept-finding-overruled": 20
+   },
+   "gate_correction_kinds": {
+    "claim_type": 8,
+    "confidence": 26,
+    "relation": 1,
+    "subject": 2
+   }
+  },
+  "6": {
+   "windows": 5,
+   "status": {
+    "complete": 5
+   },
+   "funnel_complete_windows": {
+    "proposed": 314,
+    "after_precheck": 314,
+    "gate_records": 314,
+    "after_gate": 314,
+    "audit_records": 314,
+    "after_audit": 300,
+    "after_adjudication": 314,
+    "merged": 314,
+    "windows": 5
+   },
+   "columns": {
+    "proposed": {
+     "sum": 314,
+     "windows": 5
+    },
+    "after_precheck": {
+     "sum": 314,
+     "windows": 5
+    },
+    "gate_records": {
+     "sum": 314,
+     "windows": 5
+    },
+    "after_gate": {
+     "sum": 314,
+     "windows": 5
+    },
+    "audit_records": {
+     "sum": 314,
+     "windows": 5
+    },
+    "after_audit": {
+     "sum": 300,
+     "windows": 5
+    },
+    "after_adjudication": {
+     "sum": 314,
+     "windows": 5
+    },
+    "merged": {
+     "sum": 314,
+     "windows": 5
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 59,
+    "TRUE": 255
+   },
+   "audit_verdicts": {
+    "FINDING": 14,
+    "PASS": 300
+   },
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 2,
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 10
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 57
+   }
+  },
+  "7": {
+   "windows": 6,
+   "status": {
+    "complete": 6
+   },
+   "funnel_complete_windows": {
+    "proposed": 367,
+    "after_precheck": 367,
+    "gate_records": 367,
+    "after_gate": 365,
+    "audit_records": 365,
+    "after_audit": 348,
+    "after_adjudication": 362,
+    "merged": 362,
+    "windows": 6
+   },
+   "columns": {
+    "proposed": {
+     "sum": 367,
+     "windows": 6
+    },
+    "after_precheck": {
+     "sum": 367,
+     "windows": 6
+    },
+    "gate_records": {
+     "sum": 367,
+     "windows": 6
+    },
+    "after_gate": {
+     "sum": 365,
+     "windows": 6
+    },
+    "audit_records": {
+     "sum": 365,
+     "windows": 6
+    },
+    "after_audit": {
+     "sum": 348,
+     "windows": 6
+    },
+    "after_adjudication": {
+     "sum": 362,
+     "windows": 6
+    },
+    "merged": {
+     "sum": 362,
+     "windows": 6
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 82,
+    "FALSE": 2,
+    "TRUE": 283
+   },
+   "audit_verdicts": {
+    "FINDING": 17,
+    "PASS": 348
+   },
+   "adjudication_outcomes": {
+    "dropped-substantive": 3,
+    "kept-claim-type-corrected": 3,
+    "kept-finding-overruled": 11
+   },
+   "gate_correction_kinds": {
+    "claim_type": 7,
+    "confidence": 76
+   }
+  },
+  "8": {
+   "windows": 15,
+   "status": {
+    "complete": 14,
+    "partial": 1
+   },
+   "funnel_complete_windows": {
+    "proposed": 943,
+    "after_precheck": 911,
+    "gate_records": 911,
+    "after_gate": 894,
+    "audit_records": 894,
+    "after_audit": 810,
+    "after_adjudication": 831,
+    "merged": 831,
+    "windows": 14
+   },
+   "columns": {
+    "proposed": {
+     "sum": 963,
+     "windows": 15
+    },
+    "after_precheck": {
+     "sum": 911,
+     "windows": 14
+    },
+    "gate_records": {
+     "sum": 911,
+     "windows": 14
+    },
+    "after_gate": {
+     "sum": 894,
+     "windows": 14
+    },
+    "audit_records": {
+     "sum": 894,
+     "windows": 14
+    },
+    "after_audit": {
+     "sum": 810,
+     "windows": 14
+    },
+    "after_adjudication": {
+     "sum": 831,
+     "windows": 14
+    },
+    "merged": {
+     "sum": 831,
+     "windows": 14
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 52,
+    "FALSE": 17,
+    "TRUE": 842
+   },
+   "audit_verdicts": {
+    "FINDING": 84,
+    "PASS": 810
+   },
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 6,
+    "dropped-unlisted": 57,
+    "kept-claim-type-corrected": 19,
+    "kept-finding-overruled": 2
+   },
+   "gate_correction_kinds": {
+    "claim_type": 8,
+    "confidence": 43,
+    "note": 3,
+    "relation": 1,
+    "source": 4
+   }
+  },
+  "9i": {
+   "windows": 10,
+   "status": {
+    "complete": 9,
+    "partial": 1
+   },
+   "funnel_complete_windows": {
+    "proposed": 601,
+    "after_precheck": 547,
+    "gate_records": 547,
+    "after_gate": 538,
+    "audit_records": 538,
+    "after_audit": 487,
+    "after_adjudication": 495,
+    "merged": 495,
+    "windows": 9
+   },
+   "columns": {
+    "proposed": {
+     "sum": 601,
+     "windows": 9
+    },
+    "after_precheck": {
+     "sum": 607,
+     "windows": 10
+    },
+    "gate_records": {
+     "sum": 607,
+     "windows": 10
+    },
+    "after_gate": {
+     "sum": 597,
+     "windows": 10
+    },
+    "audit_records": {
+     "sum": 597,
+     "windows": 10
+    },
+    "after_audit": {
+     "sum": 535,
+     "windows": 10
+    },
+    "after_adjudication": {
+     "sum": 543,
+     "windows": 10
+    },
+    "merged": {
+     "sum": 543,
+     "windows": 10
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 41,
+    "FALSE": 10,
+    "TRUE": 556
+   },
+   "audit_verdicts": {
+    "FINDING": 62,
+    "PASS": 535
+   },
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 45,
+    "dropped-unlisted": 9,
+    "kept-claim-type-corrected": 6,
+    "kept-finding-overruled": 2
+   },
+   "gate_correction_kinds": {
+    "claim_type": 8,
+    "confidence": 15,
+    "object": 5,
+    "relation": 18,
+    "source": 1,
+    "subject": 4
+   }
+  },
+  "9ii": {
+   "windows": 7,
+   "status": {
+    "inconsistent": 1,
+    "partial": 6
+   },
+   "funnel_complete_windows": {
+    "proposed": 0,
+    "after_precheck": 0,
+    "gate_records": 0,
+    "after_gate": 0,
+    "audit_records": 0,
+    "after_audit": 0,
+    "after_adjudication": 0,
+    "merged": 0,
+    "windows": 0
+   },
+   "columns": {
+    "proposed": {
+     "sum": 390,
+     "windows": 7
+    },
+    "after_precheck": {
+     "sum": 351,
+     "windows": 6
+    },
+    "gate_records": {
+     "sum": 380,
+     "windows": 7
+    },
+    "after_gate": {
+     "sum": 26,
+     "windows": 1
+    },
+    "audit_records": {
+     "sum": 375,
+     "windows": 7
+    },
+    "after_audit": {
+     "sum": 330,
+     "windows": 7
+    },
+    "after_adjudication": {
+     "sum": 339,
+     "windows": 6
+    },
+    "merged": {
+     "sum": 365,
+     "windows": 7
+    }
+   },
+   "gate_verdicts": {
+    "PARTIAL": 42,
+    "SUPPORTED": 107,
+    "WRONG": 2,
+    "partial_corrected": 37,
+    "supported": 192,
+    "wrong": 0
+   },
+   "audit_verdicts": {
+    "PARTIAL": 42,
+    "SUPPORTED": 330,
+    "WRONG": 3
+   },
+   "adjudication_outcomes": {},
+   "gate_correction_kinds": {
+    "claim_type": 6,
+    "object": 13,
+    "relation": 31,
+    "stage2:claim_type": 7,
+    "stage2:hedge": 5,
+    "stage2:source": 7,
+    "subject": 3
+   }
+  },
+  "11": {
+   "windows": 14,
+   "status": {
+    "complete": 12,
+    "inconsistent": 1,
+    "partial": 1
+   },
+   "funnel_complete_windows": {
+    "proposed": 885,
+    "after_precheck": 869,
+    "gate_records": 869,
+    "after_gate": 856,
+    "audit_records": 856,
+    "after_audit": 805,
+    "after_adjudication": 824,
+    "merged": 825,
+    "windows": 13
+   },
+   "columns": {
+    "proposed": {
+     "sum": 955,
+     "windows": 14
+    },
+    "after_precheck": {
+     "sum": 932,
+     "windows": 14
+    },
+    "gate_records": {
+     "sum": 869,
+     "windows": 13
+    },
+    "after_gate": {
+     "sum": 856,
+     "windows": 13
+    },
+    "audit_records": {
+     "sum": 918,
+     "windows": 14
+    },
+    "after_audit": {
+     "sum": 862,
+     "windows": 14
+    },
+    "after_adjudication": {
+     "sum": 824,
+     "windows": 13
+    },
+    "merged": {
+     "sum": 885,
+     "windows": 14
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 56,
+    "FALSE": 13,
+    "TRUE": 800
+   },
+   "audit_verdicts": {
+    "FINDING": 56,
+    "PASS": 862
+   },
+   "adjudication_outcomes": {
+    "deferred": 1,
+    "dropped-unlisted": 31,
+    "kept-claim-type-corrected": 15,
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 3
+   },
+   "gate_correction_kinds": {
+    "claim_type": 19,
+    "confidence": 31,
+    "object": 1,
+    "relation": 5,
+    "source": 1,
+    "subject": 1
+   }
+  },
+  "12": {
+   "windows": 17,
+   "status": {
+    "complete": 8,
+    "partial": 9
+   },
+   "funnel_complete_windows": {
+    "proposed": 413,
+    "after_precheck": 412,
+    "gate_records": 412,
+    "after_gate": 409,
+    "audit_records": 409,
+    "after_audit": 388,
+    "after_adjudication": 409,
+    "merged": 409,
+    "windows": 8
+   },
+   "columns": {
+    "proposed": {
+     "sum": 519,
+     "windows": 13
+    },
+    "after_precheck": {
+     "sum": 412,
+     "windows": 8
+    },
+    "gate_records": {
+     "sum": 612,
+     "windows": 17
+    },
+    "after_gate": {
+     "sum": 523,
+     "windows": 13
+    },
+    "audit_records": {
+     "sum": 537,
+     "windows": 14
+    },
+    "after_audit": {
+     "sum": 499,
+     "windows": 14
+    },
+    "after_adjudication": {
+     "sum": 409,
+     "windows": 8
+    },
+    "merged": {
+     "sum": 523,
+     "windows": 13
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 48,
+    "FALSE": 3,
+    "PARTIAL": 26,
+    "SUPPORTED": 173,
+    "TRUE": 361,
+    "WRONG": 1
+   },
+   "audit_verdicts": {
+    "FINDING": 21,
+    "PARTIAL": 15,
+    "PASS": 388,
+    "SUPPORTED": 111,
+    "WRONG": 2
+   },
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 7,
+    "kept-finding-overruled": 14
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 36,
+    "note": 22,
+    "object": 2,
+    "source": 2,
+    "source_author": 3,
+    "source_text": 3,
+    "stage2:claim_type": 6,
+    "subject": 3,
+    "unstructured": 22
+   }
+  },
+  "13": {
+   "windows": 14,
+   "status": {
+    "complete": 7,
+    "partial": 7
+   },
+   "funnel_complete_windows": {
+    "proposed": 411,
+    "after_precheck": 410,
+    "gate_records": 410,
+    "after_gate": 407,
+    "audit_records": 407,
+    "after_audit": 378,
+    "after_adjudication": 407,
+    "merged": 407,
+    "windows": 7
+   },
+   "columns": {
+    "proposed": {
+     "sum": 411,
+     "windows": 7
+    },
+    "after_precheck": {
+     "sum": 410,
+     "windows": 7
+    },
+    "gate_records": {
+     "sum": 564,
+     "windows": 14
+    },
+    "after_gate": {
+     "sum": 559,
+     "windows": 14
+    },
+    "audit_records": {
+     "sum": 559,
+     "windows": 14
+    },
+    "after_audit": {
+     "sum": 514,
+     "windows": 14
+    },
+    "after_adjudication": {
+     "sum": 428,
+     "windows": 8
+    },
+    "merged": {
+     "sum": 559,
+     "windows": 14
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 28,
+    "FALSE": 3,
+    "PARTIAL": 24,
+    "SUPPORTED": 129,
+    "TRUE": 379,
+    "WRONG": 1
+   },
+   "audit_verdicts": {
+    "FINDING": 29,
+    "PARTIAL": 15,
+    "PASS": 378,
+    "SUPPORTED": 136,
+    "WRONG": 1
+   },
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 2,
+    "kept-confidence-corrected": 5,
+    "kept-finding-overruled": 22
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 22,
+    "note": 10,
+    "source_text": 2,
+    "stage2:claim_type": 5,
+    "stage2:hedge": 1,
+    "unstructured": 24
+   }
+  },
+  "14": {
+   "windows": 27,
+   "status": {
+    "complete": 11,
+    "partial": 16
+   },
+   "funnel_complete_windows": {
+    "proposed": 653,
+    "after_precheck": 653,
+    "gate_records": 653,
+    "after_gate": 653,
+    "audit_records": 653,
+    "after_audit": 602,
+    "after_adjudication": 653,
+    "merged": 653,
+    "windows": 11
+   },
+   "columns": {
+    "proposed": {
+     "sum": 983,
+     "windows": 27
+    },
+    "after_precheck": {
+     "sum": 653,
+     "windows": 11
+    },
+    "gate_records": {
+     "sum": 970,
+     "windows": 27
+    },
+    "after_gate": {
+     "sum": 653,
+     "windows": 11
+    },
+    "audit_records": {
+     "sum": 660,
+     "windows": 12
+    },
+    "after_audit": {
+     "sum": 606,
+     "windows": 12
+    },
+    "after_adjudication": {
+     "sum": 653,
+     "windows": 11
+    },
+    "merged": {
+     "sum": 660,
+     "windows": 12
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 142,
+    "PARTIAL": 68,
+    "SUPPORTED": 249,
+    "TRUE": 511
+   },
+   "audit_verdicts": {
+    "FINDING": 51,
+    "PARTIAL": 3,
+    "PASS": 602,
+    "SUPPORTED": 4
+   },
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 7,
+    "kept-finding-overruled": 42,
+    "kept-relation-corrected": 2
+   },
+   "gate_correction_kinds": {
+    "claim_type": 37,
+    "confidence": 92,
+    "note": 25,
+    "object": 22,
+    "relation": 24,
+    "source": 24,
+    "source_author": 5,
+    "source_text": 37,
+    "subject": 14
+   }
+  },
+  "16": {
+   "windows": 8,
+   "status": {
+    "complete": 8
+   },
+   "funnel_complete_windows": {
+    "proposed": 497,
+    "after_precheck": 482,
+    "gate_records": 482,
+    "after_gate": 473,
+    "audit_records": 473,
+    "after_audit": 444,
+    "after_adjudication": 462,
+    "merged": 462,
+    "windows": 8
+   },
+   "columns": {
+    "proposed": {
+     "sum": 497,
+     "windows": 8
+    },
+    "after_precheck": {
+     "sum": 482,
+     "windows": 8
+    },
+    "gate_records": {
+     "sum": 482,
+     "windows": 8
+    },
+    "after_gate": {
+     "sum": 473,
+     "windows": 8
+    },
+    "audit_records": {
+     "sum": 473,
+     "windows": 8
+    },
+    "after_audit": {
+     "sum": 444,
+     "windows": 8
+    },
+    "after_adjudication": {
+     "sum": 462,
+     "windows": 8
+    },
+    "merged": {
+     "sum": 462,
+     "windows": 8
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 88,
+    "FALSE": 9,
+    "TRUE": 385
+   },
+   "audit_verdicts": {
+    "FINDING": 29,
+    "PASS": 444
+   },
+   "adjudication_outcomes": {
+    "dropped-substantive": 11,
+    "kept-claim-type-corrected": 5,
+    "kept-finding-overruled": 13
+   },
+   "gate_correction_kinds": {
+    "claim_type": 5,
+    "confidence": 77,
+    "object": 3,
+    "relation": 1,
+    "source": 2,
+    "subject": 3
+   }
+  },
+  "12+14": {
+   "windows": 1,
+   "status": {
+    "partial": 1
+   },
+   "funnel_complete_windows": {
+    "proposed": 0,
+    "after_precheck": 0,
+    "gate_records": 0,
+    "after_gate": 0,
+    "audit_records": 0,
+    "after_audit": 0,
+    "after_adjudication": 0,
+    "merged": 0,
+    "windows": 0
+   },
+   "columns": {
+    "proposed": {
+     "sum": 21,
+     "windows": 1
+    },
+    "after_precheck": {
+     "sum": 0,
+     "windows": 0
+    },
+    "gate_records": {
+     "sum": 21,
+     "windows": 1
+    },
+    "after_gate": {
+     "sum": 0,
+     "windows": 0
+    },
+    "audit_records": {
+     "sum": 0,
+     "windows": 0
+    },
+    "after_audit": {
+     "sum": 0,
+     "windows": 0
+    },
+    "after_adjudication": {
+     "sum": 0,
+     "windows": 0
+    },
+    "merged": {
+     "sum": 0,
+     "windows": 0
+    }
+   },
+   "gate_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 16
+   },
+   "audit_verdicts": {},
+   "adjudication_outcomes": {},
+   "gate_correction_kinds": {
+    "object": 5,
+    "stage2:hedge": 2
+   }
+  }
+ },
+ "by_generation": {
+  "july-tracked": {
+   "windows": 16,
+   "status": {
+    "partial": 16
+   },
+   "funnel_complete_windows": {
+    "proposed": 0,
+    "after_precheck": 0,
+    "gate_records": 0,
+    "after_gate": 0,
+    "audit_records": 0,
+    "after_audit": 0,
+    "after_adjudication": 0,
+    "merged": 0,
+    "windows": 0
+   },
+   "columns": {
+    "proposed": {
+     "sum": 330,
+     "windows": 16
+    },
+    "after_precheck": {
+     "sum": 0,
+     "windows": 0
+    },
+    "gate_records": {
+     "sum": 310,
+     "windows": 15
+    },
+    "after_gate": {
+     "sum": 0,
+     "windows": 0
+    },
+    "audit_records": {
+     "sum": 0,
+     "windows": 0
+    },
+    "after_audit": {
+     "sum": 0,
+     "windows": 0
+    },
+    "after_adjudication": {
+     "sum": 0,
+     "windows": 0
+    },
+    "merged": {
+     "sum": 0,
+     "windows": 0
+    }
+   },
+   "gate_verdicts": {
+    "PARTIAL": 67,
+    "SUPPORTED": 243
+   },
+   "audit_verdicts": {},
+   "adjudication_outcomes": {},
+   "gate_correction_kinds": {
+    "claim_type": 24,
+    "note": 4,
+    "object": 21,
+    "relation": 23,
+    "source": 22,
+    "subject": 14
+   }
+  },
+  "staged-first-pass": {
+   "windows": 16,
+   "status": {
+    "partial": 16
+   },
+   "funnel_complete_windows": {
+    "proposed": 0,
+    "after_precheck": 0,
+    "gate_records": 0,
+    "after_gate": 0,
+    "audit_records": 0,
+    "after_audit": 0,
+    "after_adjudication": 0,
+    "merged": 0,
+    "windows": 0
+   },
+   "columns": {
+    "proposed": {
+     "sum": 106,
+     "windows": 5
+    },
+    "after_precheck": {
+     "sum": 0,
+     "windows": 0
+    },
+    "gate_records": {
+     "sum": 354,
+     "windows": 16
+    },
+    "after_gate": {
+     "sum": 266,
+     "windows": 12
+    },
+    "audit_records": {
+     "sum": 280,
+     "windows": 13
+    },
+    "after_audit": {
+     "sum": 247,
+     "windows": 13
+    },
+    "after_adjudication": {
+     "sum": 21,
+     "windows": 1
+    },
+    "merged": {
+     "sum": 266,
+     "windows": 12
+    }
+   },
+   "gate_verdicts": {
+    "PARTIAL": 50,
+    "SUPPORTED": 302,
+    "WRONG": 2
+   },
+   "audit_verdicts": {
+    "PARTIAL": 30,
+    "SUPPORTED": 247,
+    "WRONG": 3
+   },
+   "adjudication_outcomes": {},
+   "gate_correction_kinds": {
+    "note": 4,
+    "object": 2,
+    "stage2:claim_type": 11,
+    "stage2:hedge": 1,
+    "subject": 3,
+    "unstructured": 46
+   }
+  },
+  "staged": {
+   "windows": 9,
+   "status": {
+    "inconsistent": 1,
+    "partial": 8
+   },
+   "funnel_complete_windows": {
+    "proposed": 0,
+    "after_precheck": 0,
+    "gate_records": 0,
+    "after_gate": 0,
+    "audit_records": 0,
+    "after_audit": 0,
+    "after_adjudication": 0,
+    "merged": 0,
+    "windows": 0
+   },
+   "columns": {
+    "proposed": {
+     "sum": 431,
+     "windows": 9
+    },
+    "after_precheck": {
+     "sum": 351,
+     "windows": 6
+    },
+    "gate_records": {
+     "sum": 408,
+     "windows": 9
+    },
+    "after_gate": {
+     "sum": 26,
+     "windows": 1
+    },
+    "audit_records": {
+     "sum": 382,
+     "windows": 8
+    },
+    "after_audit": {
+     "sum": 334,
+     "windows": 8
+    },
+    "after_adjudication": {
+     "sum": 339,
+     "windows": 6
+    },
+    "merged": {
+     "sum": 372,
+     "windows": 8
+    }
+   },
+   "gate_verdicts": {
+    "PARTIAL": 48,
+    "SUPPORTED": 129,
+    "WRONG": 2,
+    "partial_corrected": 37,
+    "supported": 192,
+    "wrong": 0
+   },
+   "audit_verdicts": {
+    "PARTIAL": 45,
+    "SUPPORTED": 334,
+    "WRONG": 3
+   },
+   "adjudication_outcomes": {},
+   "gate_correction_kinds": {
+    "claim_type": 6,
+    "object": 19,
+    "relation": 31,
+    "stage2:claim_type": 7,
+    "stage2:hedge": 7,
+    "stage2:source": 7,
+    "subject": 3
+   }
+  },
+  "windowed": {
+   "windows": 67,
+   "status": {
+    "complete": 64,
+    "inconsistent": 1,
+    "partial": 2
+   },
+   "funnel_complete_windows": {
+    "proposed": 4358,
+    "after_precheck": 4224,
+    "gate_records": 4224,
+    "after_gate": 4171,
+    "audit_records": 4171,
+    "after_audit": 3879,
+    "after_adjudication": 4005,
+    "merged": 4006,
+    "windows": 65
+   },
+   "columns": {
+    "proposed": {
+     "sum": 4428,
+     "windows": 66
+    },
+    "after_precheck": {
+     "sum": 4347,
+     "windows": 67
+    },
+    "gate_records": {
+     "sum": 4284,
+     "windows": 66
+    },
+    "after_gate": {
+     "sum": 4230,
+     "windows": 66
+    },
+    "audit_records": {
+     "sum": 4292,
+     "windows": 67
+    },
+    "after_audit": {
+     "sum": 3984,
+     "windows": 67
+    },
+    "after_adjudication": {
+     "sum": 4053,
+     "windows": 66
+    },
+    "merged": {
+     "sum": 4114,
+     "windows": 67
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 415,
+    "FALSE": 54,
+    "TRUE": 3815
+   },
+   "audit_verdicts": {
+    "FINDING": 308,
+    "PASS": 3984
+   },
+   "adjudication_outcomes": {
+    "deferred": 1,
+    "dropped-by-fixed-rule": 51,
+    "dropped-substantive": 14,
+    "dropped-unlisted": 111,
+    "kept-claim-type-corrected": 59,
+    "kept-confidence-corrected": 6,
+    "kept-finding-overruled": 61
+   },
+   "gate_correction_kinds": {
+    "claim_type": 57,
+    "confidence": 325,
+    "note": 3,
+    "object": 9,
+    "relation": 26,
+    "source": 8,
+    "subject": 10
+   }
+  },
+  "trilogy-second-pass": {
+   "windows": 26,
+   "status": {
+    "complete": 26
+   },
+   "funnel_complete_windows": {
+    "proposed": 1477,
+    "after_precheck": 1475,
+    "gate_records": 1475,
+    "after_gate": 1469,
+    "audit_records": 1469,
+    "after_audit": 1368,
+    "after_adjudication": 1469,
+    "merged": 1469,
+    "windows": 26
+   },
+   "columns": {
+    "proposed": {
+     "sum": 1477,
+     "windows": 26
+    },
+    "after_precheck": {
+     "sum": 1475,
+     "windows": 26
+    },
+    "gate_records": {
+     "sum": 1475,
+     "windows": 26
+    },
+    "after_gate": {
+     "sum": 1469,
+     "windows": 26
+    },
+    "audit_records": {
+     "sum": 1469,
+     "windows": 26
+    },
+    "after_audit": {
+     "sum": 1368,
+     "windows": 26
+    },
+    "after_adjudication": {
+     "sum": 1469,
+     "windows": 26
+    },
+    "merged": {
+     "sum": 1469,
+     "windows": 26
+    }
+   },
+   "gate_verdicts": {
+    "CORRECTED": 218,
+    "FALSE": 6,
+    "TRUE": 1251
+   },
+   "audit_verdicts": {
+    "FINDING": 101,
+    "PASS": 1368
+   },
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 2,
+    "kept-confidence-corrected": 19,
+    "kept-finding-overruled": 78,
+    "kept-relation-corrected": 2
+   },
+   "gate_correction_kinds": {
+    "claim_type": 17,
+    "confidence": 150,
+    "note": 49,
+    "relation": 1,
+    "source": 4,
+    "source_author": 8,
+    "source_text": 42
+   }
+  }
+ },
+ "windows_by_status": {
+  "complete": [
+   "b-cw9i-1",
+   "b-cw9i-2",
+   "b-cw9i-4",
+   "b-cw9i-5",
+   "b-cw9i-6",
+   "b-cw9i-7",
+   "b-cw9i-8",
+   "b-cw9i-9",
+   "b-cw9i-10",
+   "b-cw8-1",
+   "b-cw8-2",
+   "b-cw8-3",
+   "b-cw8-4",
+   "b-cw8-5",
+   "b-cw8-6",
+   "b-cw8-7",
+   "b-cw8-8",
+   "b-cw8-9",
+   "b-cw8-10",
+   "b-cw8-11",
+   "b-cw8-12",
+   "b-cw8-13",
+   "b-cw8-14",
+   "b-cw11-1",
+   "b-cw11-2",
+   "b-cw11-3",
+   "b-cw11-4",
+   "b-cw11-5",
+   "b-cw11-6",
+   "b-cw11-7",
+   "b-cw11-9",
+   "b-cw11-10",
+   "b-cw11-11",
+   "b-cw11-12",
+   "b-cw11-13",
+   "b-cw5-1",
+   "b-cw5-2",
+   "b-cw5-3",
+   "b-cw5-4",
+   "b-cw5-5",
+   "b-cw5-6",
+   "b-cw5-7",
+   "b-cw5-8",
+   "b-cw5-9",
+   "b-cw5-10",
+   "b-cw16-1",
+   "b-cw16-2",
+   "b-cw16-3",
+   "b-cw16-4",
+   "b-cw16-5",
+   "b-cw16-6",
+   "b-cw16-7",
+   "b-cw16-8",
+   "b-cw7-1",
+   "b-cw7-2",
+   "b-cw7-3",
+   "b-cw7-4",
+   "b-cw7-5",
+   "b-cw7-6",
+   "b-cw6-1",
+   "b-cw6-2",
+   "b-cw6-3",
+   "b-cw6-4",
+   "b-cw6-5",
+   "b-cw14-1",
+   "b-cw14-2",
+   "b-cw14-3",
+   "b-cw14-4",
+   "b-cw14-5",
+   "b-cw14-6",
+   "b-cw14-7",
+   "b-cw14-8",
+   "b-cw14-9",
+   "b-cw14-10",
+   "b-cw14-11",
+   "b-cw12-1-pass2",
+   "b-cw12-2-pass2",
+   "b-cw12-3-pass2",
+   "b-cw12-4-pass2",
+   "b-cw12-5-pass2",
+   "b-cw12-6-pass2",
+   "b-cw12-7-pass2",
+   "b-cw12-8-pass2",
+   "b-cw13-1-pass2",
+   "b-cw13-2-pass2",
+   "b-cw13-3-pass2",
+   "b-cw13-4-pass2",
+   "b-cw13-5-pass2",
+   "b-cw13-6-pass2",
+   "b-cw13-7-pass2"
+  ],
+  "partial": [
+   "cw14_candidates10",
+   "cw14_candidates11",
+   "cw14_candidates12",
+   "cw14_candidates13",
+   "cw14_candidates14",
+   "cw14_candidates15",
+   "cw14_candidates16",
+   "cw14_candidates17",
+   "cw14_candidates18",
+   "cw14_candidates19",
+   "cw14_candidates20",
+   "cw14_candidates21",
+   "cw14_candidates6",
+   "cw14_candidates7",
+   "cw14_candidates9",
+   "cw8_candidates1",
+   "b-cw12-1",
+   "b-cw12-2",
+   "b-cw12-3",
+   "b-union-1",
+   "b-union-2",
+   "b-cw12-4",
+   "b-cw12-5",
+   "b-cw12-6",
+   "b-cw12-7",
+   "b-cw12-8",
+   "b-cw12-9",
+   "b-cw13-1",
+   "b-cw13-2",
+   "b-cw13-3",
+   "b-cw13-4",
+   "b-cw13-5",
+   "b-cw13-6",
+   "b-cw13-7",
+   "b-cw9ii-2",
+   "b-cw9ii-3",
+   "b-cw9ii-4",
+   "b-cw9ii-5",
+   "b-cw9ii-6",
+   "b-cw9ii-7",
+   "b-cw9i-3",
+   "b-cw11-8"
+  ],
+  "inconsistent": [
+   "b-cw9ii-1",
+   "b-cw11-14"
+  ],
+  "missing": []
+ },
+ "site_figure": {
+  "method": "web/build-atlas.mjs: merged batches whose result prose matches both 'Mined N candidates/M refs' and '+K refs'; sum of M and of K",
+  "windows": 93,
+  "proposed_from_prose": 5968,
+  "merged_from_prose": 5582,
+  "same_windows_from_records": {
+   "proposed": 5905,
+   "windows_with_proposals_file": 92,
+   "merged_stamps": 5583,
+   "windows_with_stamps": 93
+  },
+  "windows_where_prose_and_records_differ": [
+   {
+    "id": "b-cw9i-3",
+    "prose_mined": 63,
+    "proposals_file": null,
+    "prose_plus": 48,
+    "stamped": 48
+   },
+   {
+    "id": "b-cw11-14",
+    "prose_mined": 69,
+    "proposals_file": 69,
+    "prose_plus": 64,
+    "stamped": 65
+   }
+  ]
+ },
+ "orphan_records": [
+  "pipeline/batches/gate5_verdicts.json",
+  "pipeline/batches/gate8_verdicts.json"
+ ],
+ "windows": [
+  {
+   "id": "cw14_candidates10",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 6,
+    "SUPPORTED": 16
+   },
+   "gate_correction_kinds": {
+    "claim_type": 5,
+    "object": 5,
+    "source": 4
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates11",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {
+    "relation": 1,
+    "subject": 1
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates12",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 17,
+   "after_precheck": null,
+   "gate_records": 17,
+   "gate_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 14
+   },
+   "gate_correction_kinds": {
+    "object": 1,
+    "subject": 2
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates13",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 18
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "source": 1,
+    "subject": 1
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates14",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 19,
+   "after_precheck": null,
+   "gate_records": 19,
+   "gate_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 16
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates15",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 7,
+    "SUPPORTED": 15
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "object": 3,
+    "relation": 4,
+    "source": 4
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates16",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 17
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "object": 2,
+    "relation": 1,
+    "source": 3,
+    "subject": 1
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates17",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 18
+   },
+   "gate_correction_kinds": {
+    "object": 2,
+    "relation": 2,
+    "source": 2,
+    "subject": 1
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates18",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 6,
+    "SUPPORTED": 16
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "object": 1,
+    "relation": 1,
+    "source": 2,
+    "subject": 2
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates19",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 17
+   },
+   "gate_correction_kinds": {
+    "note": 3,
+    "object": 1,
+    "relation": 3
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates20",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 18,
+   "after_precheck": null,
+   "gate_records": 18,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 14
+   },
+   "gate_correction_kinds": {
+    "note": 1,
+    "object": 1,
+    "relation": 3
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates21",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 18,
+   "after_precheck": null,
+   "gate_records": 18,
+   "gate_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 13
+   },
+   "gate_correction_kinds": {
+    "claim_type": 5,
+    "source": 5
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates6",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 7,
+    "SUPPORTED": 15
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "object": 1,
+    "relation": 4,
+    "subject": 3
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates7",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 6,
+    "SUPPORTED": 16
+   },
+   "gate_correction_kinds": {
+    "object": 3,
+    "relation": 1,
+    "subject": 3
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw14_candidates9",
+   "window": null,
+   "volume": "14",
+   "generation": "july-tracked",
+   "proposed": 22,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 18
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "object": 1,
+    "relation": 3,
+    "source": 1
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "after gate: SUPPORTED/PARTIAL/WRONG labels do not decide what survived and no post-gate file exists",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cw8_candidates1",
+   "window": null,
+   "volume": "8",
+   "generation": "july-tracked",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": null,
+   "gate_verdicts": null,
+   "gate_correction_kinds": null,
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: none recorded per batch",
+    "audit: no per-batch cross-vendor record (later whole-volume audits stamp references, not batches)",
+    "gate: no gate verdict file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: the July pipeline records none per batch"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-1",
+   "window": "CW12 §1-66",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "audit: no cross-vendor verdicts",
+    "gate output: no corrected file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 1-70, batch field b-cw12-1; not this window's record",
+    "prechecked_window_note: window field names 1-70, batch field b-cw12-1; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-2",
+   "window": "CW12 §332-420",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "audit: no cross-vendor verdicts",
+    "gate output: no corrected file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 71-140, batch field b-cw12-2; not this window's record",
+    "prechecked_window_note: window field names 71-140, batch field b-cw12-2; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-3",
+   "window": "CW12 §447-515",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "audit: no cross-vendor verdicts",
+    "gate output: no corrected file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 141-210, batch field b-cw12-3; not this window's record",
+    "prechecked_window_note: window field names 141-210, batch field b-cw12-3; not this window's record"
+   ]
+  },
+  {
+   "id": "b-union-1",
+   "window": null,
+   "volume": "12+14",
+   "generation": "staged",
+   "proposed": 21,
+   "after_precheck": null,
+   "gate_records": 21,
+   "gate_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 16
+   },
+   "gate_correction_kinds": {
+    "object": 5,
+    "stage2:hedge": 2
+   },
+   "after_gate": null,
+   "audit_records": null,
+   "audit_verdicts": null,
+   "after_audit": null,
+   "audit_flagged": null,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "audit: no cross-vendor verdicts",
+    "gate output: no corrected file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-union-2",
+   "window": null,
+   "volume": "14",
+   "generation": "staged",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 7,
+   "gate_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 6
+   },
+   "gate_correction_kinds": {
+    "object": 1
+   },
+   "after_gate": null,
+   "audit_records": 7,
+   "audit_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 4
+   },
+   "after_audit": 4,
+   "audit_flagged": 3,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 7,
+   "merged_stamps": {
+    "post-merge:CHECKED": 7
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "gate output: no corrected file",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-4",
+   "window": "CW12 §44-110",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": 20,
+   "after_precheck": null,
+   "gate_records": 15,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 11
+   },
+   "gate_correction_kinds": {
+    "note": 4,
+    "object": 2,
+    "subject": 3
+   },
+   "after_gate": null,
+   "audit_records": 14,
+   "audit_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 13
+   },
+   "after_audit": 13,
+   "audit_flagged": 1,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": null,
+   "merged_stamps": null,
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists",
+    "gate output: no corrected file",
+    "merged: references from this batch carry no stamp naming it, so they cannot be counted per batch",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 211-280, batch field b-cw12-4; not this window's record",
+    "prechecked_window_note: window field names 211-280, batch field b-cw12-4; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-5",
+   "window": "CW12 §181-250",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 30,
+   "gate_verdicts": {
+    "PARTIAL": 7,
+    "SUPPORTED": 23
+   },
+   "gate_correction_kinds": {
+    "unstructured": 7
+   },
+   "after_gate": 26,
+   "audit_records": 26,
+   "audit_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 21,
+    "WRONG": 1
+   },
+   "after_audit": 21,
+   "audit_flagged": 5,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 26,
+   "merged_stamps": {
+    "PARTIAL": 4,
+    "SPLIT-ADJUDICATED": 1,
+    "SUPPORTED": 21
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 281-350, batch field b-cw12-5; not this window's record",
+    "prechecked_window_note: window field names 281-350, batch field b-cw12-5; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-6",
+   "window": "CW12 §251-320",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 26,
+   "gate_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 24
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 2
+   },
+   "after_gate": 25,
+   "audit_records": 25,
+   "audit_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 24
+   },
+   "after_audit": 24,
+   "audit_flagged": 1,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 25,
+   "merged_stamps": {
+    "PARTIAL": 1,
+    "SUPPORTED": 24
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 351-420, batch field b-cw12-6; not this window's record",
+    "prechecked_window_note: window field names 351-420, batch field b-cw12-6; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-7",
+   "window": "CW12 §321-331 + §421-446",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 19,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 15
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 4
+   },
+   "after_gate": 18,
+   "audit_records": 18,
+   "audit_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 14
+   },
+   "after_audit": 14,
+   "audit_flagged": 4,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 18,
+   "merged_stamps": {
+    "PARTIAL": 4,
+    "SUPPORTED": 14
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 421-490, batch field b-cw12-7; not this window's record",
+    "prechecked_window_note: window field names 421-490, batch field b-cw12-7; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-8",
+   "window": "CW12 §516-565",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 24,
+   "gate_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 18,
+    "WRONG": 1
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 3,
+    "unstructured": 5
+   },
+   "after_gate": 20,
+   "audit_records": 20,
+   "audit_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 17,
+    "WRONG": 1
+   },
+   "after_audit": 17,
+   "audit_flagged": 3,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 20,
+   "merged_stamps": {
+    "PARTIAL": 2,
+    "SUPPORTED": 17,
+    "WRONG": 1
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 491-565, batch field b-cw12-8; not this window's record",
+    "prechecked_window_note: window field names 491-565, batch field b-cw12-8; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw12-9",
+   "window": "CW12 §111-180",
+   "volume": "12",
+   "generation": "staged-first-pass",
+   "proposed": 26,
+   "after_precheck": null,
+   "gate_records": 26,
+   "gate_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 22
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 4
+   },
+   "after_gate": 25,
+   "audit_records": 25,
+   "audit_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 22
+   },
+   "after_audit": 22,
+   "audit_flagged": 3,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 25,
+   "merged_stamps": {
+    "PARTIAL": 3,
+    "SUPPORTED": 22
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-1",
+   "window": "CW13 §1-69",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 21,
+   "gate_verdicts": {
+    "PARTIAL": 6,
+    "SUPPORTED": 15
+   },
+   "gate_correction_kinds": {
+    "unstructured": 6
+   },
+   "after_gate": 21,
+   "audit_records": 21,
+   "audit_verdicts": {
+    "PARTIAL": 4,
+    "SUPPORTED": 17
+   },
+   "after_audit": 17,
+   "audit_flagged": 4,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 21,
+   "merged_stamps": {
+    "PARTIAL": 4,
+    "SUPPORTED": 17
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 1-70, batch field b-cw13-1; not this window's record",
+    "prechecked_window_note: window field names 1-70, batch field b-cw13-1; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-2",
+   "window": "CW13 §70-138",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 25,
+   "gate_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 22
+   },
+   "gate_correction_kinds": {
+    "stage2:hedge": 1,
+    "unstructured": 3
+   },
+   "after_gate": 25,
+   "audit_records": 25,
+   "audit_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 23
+   },
+   "after_audit": 23,
+   "audit_flagged": 2,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 25,
+   "merged_stamps": {
+    "PARTIAL": 2,
+    "SUPPORTED": 23
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 71-140, batch field b-cw13-2; not this window's record",
+    "prechecked_window_note: window field names 71-140, batch field b-cw13-2; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-3",
+   "window": "CW13 §139-207",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 20,
+   "gate_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 19
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 1
+   },
+   "after_gate": 20,
+   "audit_records": 20,
+   "audit_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 18
+   },
+   "after_audit": 18,
+   "audit_flagged": 2,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 20,
+   "merged_stamps": {
+    "PARTIAL": 2,
+    "SUPPORTED": 18
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 141-210, batch field b-cw13-3; not this window's record",
+    "prechecked_window_note: window field names 141-210, batch field b-cw13-3; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-4",
+   "window": "CW13 §208-276",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 2,
+    "unstructured": 2
+   },
+   "after_gate": 22,
+   "audit_records": 22,
+   "audit_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 19
+   },
+   "after_audit": 19,
+   "audit_flagged": 3,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 22,
+   "merged_stamps": {
+    "PARTIAL": 3,
+    "SUPPORTED": 19
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 211-280, batch field b-cw13-4; not this window's record",
+    "prechecked_window_note: window field names 211-280, batch field b-cw13-4; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-5",
+   "window": "CW13 §277-345",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "PARTIAL": 2,
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 2
+   },
+   "after_gate": 22,
+   "audit_records": 22,
+   "audit_verdicts": {
+    "SUPPORTED": 22
+   },
+   "after_audit": 22,
+   "audit_flagged": 0,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 22,
+   "merged_stamps": {
+    "SUPPORTED": 22
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 281-350, batch field b-cw13-5; not this window's record",
+    "prechecked_window_note: window field names 281-350, batch field b-cw13-5; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-6",
+   "window": "CW13 §346-413",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 21,
+   "gate_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 20
+   },
+   "gate_correction_kinds": {
+    "stage2:claim_type": 1,
+    "unstructured": 1
+   },
+   "after_gate": 21,
+   "audit_records": 21,
+   "audit_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 20
+   },
+   "after_audit": 20,
+   "audit_flagged": 1,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 21,
+   "merged_stamps": {
+    "PARTIAL": 1,
+    "SUPPORTED": 20
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 351-420, batch field b-cw13-6; not this window's record",
+    "prechecked_window_note: window field names 351-420, batch field b-cw13-6; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw13-7",
+   "window": "CW13 §414-482",
+   "volume": "13",
+   "generation": "staged-first-pass",
+   "proposed": null,
+   "after_precheck": null,
+   "gate_records": 23,
+   "gate_verdicts": {
+    "PARTIAL": 9,
+    "SUPPORTED": 13,
+    "WRONG": 1
+   },
+   "gate_correction_kinds": {
+    "unstructured": 9
+   },
+   "after_gate": 21,
+   "audit_records": 21,
+   "audit_verdicts": {
+    "PARTIAL": 3,
+    "SUPPORTED": 17,
+    "WRONG": 1
+   },
+   "after_audit": 17,
+   "audit_flagged": 4,
+   "adjudication_outcomes": null,
+   "after_adjudication": 21,
+   "adjudication_record": null,
+   "merged": 21,
+   "merged_stamps": {
+    "PARTIAL": 3,
+    "SUPPORTED": 17,
+    "WRONG": 1
+   },
+   "prose_mined_refs": 23,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "pre-check: no prechecked file for this window",
+    "proposals: no candidates file for this window"
+   ],
+   "notes": [
+    "candidates_window_note: window field names 421-482, batch field b-cw13-7; not this window's record",
+    "prechecked_window_note: window field names 421-482, batch field b-cw13-7; not this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9ii-1",
+   "window": "CW9ii §1-69",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 29,
+   "after_precheck": null,
+   "gate_records": 29,
+   "gate_verdicts": {
+    "PARTIAL": 11,
+    "SUPPORTED": 18
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "object": 9,
+    "relation": 2
+   },
+   "after_gate": 26,
+   "audit_records": 26,
+   "audit_verdicts": {
+    "PARTIAL": 1,
+    "SUPPORTED": 25
+   },
+   "after_audit": 25,
+   "audit_flagged": 1,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 26,
+   "merged_stamps": {
+    "post-merge:PARTIAL": 1,
+    "post-merge:SUPPORTED": 25
+   },
+   "prose_mined_refs": 31,
+   "prose_plus_refs": null,
+   "status": "inconsistent",
+   "issues": [
+    "result prose says 31 references mined, the proposals file holds 29"
+   ],
+   "missing": [
+    "adjudication: no structured record of what the audit's flags became",
+    "pre-check: no prechecked file for this window"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw9ii-2",
+   "window": "CW9ii §70-138",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 124,
+   "after_precheck": 122,
+   "gate_records": 122,
+   "gate_verdicts": {
+    "PARTIAL": 31,
+    "SUPPORTED": 89,
+    "WRONG": 2
+   },
+   "gate_correction_kinds": {
+    "claim_type": 5,
+    "object": 4,
+    "relation": 29,
+    "stage2:claim_type": 7,
+    "stage2:hedge": 5,
+    "stage2:source": 7,
+    "subject": 3
+   },
+   "after_gate": null,
+   "audit_records": 120,
+   "audit_verdicts": {
+    "PARTIAL": 12,
+    "SUPPORTED": 107,
+    "WRONG": 1
+   },
+   "after_audit": 107,
+   "audit_flagged": 13,
+   "adjudication_outcomes": null,
+   "after_adjudication": 118,
+   "adjudication_record": null,
+   "merged": 118,
+   "merged_stamps": {
+    "PARTIAL": 11,
+    "SUPPORTED": 107
+   },
+   "prose_mined_refs": null,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw9ii-3",
+   "window": "CW9ii §139-207",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 54,
+   "after_precheck": 51,
+   "gate_records": 51,
+   "gate_verdicts": {
+    "partial_corrected": 8,
+    "supported": 43,
+    "wrong": 0
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": 51,
+   "audit_verdicts": {
+    "PARTIAL": 9,
+    "SUPPORTED": 42
+   },
+   "after_audit": 42,
+   "audit_flagged": 9,
+   "adjudication_outcomes": null,
+   "after_adjudication": 49,
+   "adjudication_record": null,
+   "merged": 49,
+   "merged_stamps": {
+    "PARTIAL": 7,
+    "SUPPORTED": 42
+   },
+   "prose_mined_refs": 54,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": [
+    "prechecked_window_note: window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9ii-4",
+   "window": "CW9ii §208-276",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 51,
+   "after_precheck": 50,
+   "gate_records": 50,
+   "gate_verdicts": {
+    "partial_corrected": 6,
+    "supported": 44,
+    "wrong": 0
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": 50,
+   "audit_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 43,
+    "WRONG": 2
+   },
+   "after_audit": 43,
+   "audit_flagged": 7,
+   "adjudication_outcomes": null,
+   "after_adjudication": 48,
+   "adjudication_record": null,
+   "merged": 48,
+   "merged_stamps": {
+    "PARTIAL": 5,
+    "SUPPORTED": 43
+   },
+   "prose_mined_refs": 51,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": [
+    "prechecked_window_note: window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9ii-5",
+   "window": "CW9ii §277-345",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 52,
+   "after_precheck": 49,
+   "gate_records": 49,
+   "gate_verdicts": {
+    "partial_corrected": 8,
+    "supported": 41,
+    "wrong": 0
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": 49,
+   "audit_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 44
+   },
+   "after_audit": 44,
+   "audit_flagged": 5,
+   "adjudication_outcomes": null,
+   "after_adjudication": 47,
+   "adjudication_record": null,
+   "merged": 47,
+   "merged_stamps": {
+    "PARTIAL": 3,
+    "SUPPORTED": 44
+   },
+   "prose_mined_refs": 52,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": [
+    "prechecked_window_note: window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9ii-6",
+   "window": "CW9ii §346-413",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 58,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "partial_corrected": 8,
+    "supported": 49,
+    "wrong": 0
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 5,
+   "adjudication_outcomes": null,
+   "after_adjudication": 57,
+   "adjudication_record": null,
+   "merged": 57,
+   "merged_stamps": {
+    "PARTIAL": 5,
+    "SUPPORTED": 52
+   },
+   "prose_mined_refs": 58,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": [
+    "prechecked_window_note: window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9ii-7",
+   "window": "CW9ii §414-429",
+   "volume": "9ii",
+   "generation": "staged",
+   "proposed": 22,
+   "after_precheck": 22,
+   "gate_records": 22,
+   "gate_verdicts": {
+    "partial_corrected": 7,
+    "supported": 15,
+    "wrong": 0
+   },
+   "gate_correction_kinds": {},
+   "after_gate": null,
+   "audit_records": 22,
+   "audit_verdicts": {
+    "PARTIAL": 5,
+    "SUPPORTED": 17
+   },
+   "after_audit": 17,
+   "audit_flagged": 5,
+   "adjudication_outcomes": null,
+   "after_adjudication": 20,
+   "adjudication_record": null,
+   "merged": 20,
+   "merged_stamps": {
+    "PARTIAL": 3,
+    "SUPPORTED": 17
+   },
+   "prose_mined_refs": 22,
+   "prose_plus_refs": null,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "after gate: the gate's labels do not decide what survived and no post-gate file exists"
+   ],
+   "notes": [
+    "prechecked_window_note: window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record"
+   ]
+  },
+  {
+   "id": "b-cw9i-1",
+   "window": "CW9i §1-72",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 62,
+   "after_precheck": 50,
+   "gate_records": 50,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 1,
+    "TRUE": 43
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 3,
+    "relation": 2
+   },
+   "after_gate": 49,
+   "audit_records": 49,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 43
+   },
+   "after_audit": 43,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 6
+   },
+   "after_adjudication": 43,
+   "adjudication_record": "merge_b-cw9i-1.py",
+   "merged": 43,
+   "merged_stamps": {
+    "PASS": 43
+   },
+   "prose_mined_refs": 62,
+   "prose_plus_refs": 43,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-2",
+   "window": "CW9i §73-144",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 63,
+   "gate_records": 63,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 1
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 6
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "merge_b-cw9i-2.py",
+   "merged": 57,
+   "merged_stamps": {
+    "PASS": 57
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-3",
+   "window": "CW9i §145-216",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": null,
+   "after_precheck": 60,
+   "gate_records": 60,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "FALSE": 1,
+    "TRUE": 54
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 2,
+    "relation": 3
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 11,
+    "PASS": 48
+   },
+   "after_audit": 48,
+   "audit_flagged": 11,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 11
+   },
+   "after_adjudication": 48,
+   "adjudication_record": "merge_b-cw9i-3.py",
+   "merged": 48,
+   "merged_stamps": {
+    "PASS": 48
+   },
+   "prose_mined_refs": 63,
+   "prose_plus_refs": 48,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "proposals: no candidates file"
+   ],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-4",
+   "window": "CW9i §217-288",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 62,
+   "gate_records": 62,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "FALSE": 1,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 1
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 60
+   },
+   "after_audit": 60,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 1
+   },
+   "after_adjudication": 60,
+   "adjudication_record": "merge_b-cw9i-4.py",
+   "merged": 60,
+   "merged_stamps": {
+    "PASS": 60
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 60,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-5",
+   "window": "CW9i §289-360",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 73,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "confidence": 4,
+    "relation": 2
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 11,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 11,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 11
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw9i-5.py",
+   "merged": 56,
+   "merged_stamps": {
+    "PASS": 56
+   },
+   "prose_mined_refs": 73,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-6",
+   "window": "CW9i §361-432",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 65,
+   "gate_records": 65,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "FALSE": 3,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "confidence": 1
+   },
+   "after_gate": 62,
+   "audit_records": 62,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 3
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw9i-6.py",
+   "merged": 59,
+   "merged_stamps": {
+    "PASS": 59
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-7",
+   "window": "CW9i §433-504",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 62,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "TRUE": 56
+   },
+   "gate_correction_kinds": {
+    "relation": 1
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 2
+   },
+   "after_adjudication": 55,
+   "adjudication_record": "merge_b-cw9i-7.py",
+   "merged": 55,
+   "merged_stamps": {
+    "PASS": 55
+   },
+   "prose_mined_refs": 62,
+   "prose_plus_refs": 55,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-8",
+   "window": "CW9i §505-576",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 62,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "object": 1,
+    "relation": 2,
+    "source": 1
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 49
+   },
+   "after_audit": 49,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 5,
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 52,
+   "adjudication_record": "merge_b-cw9i-8.py",
+   "merged": 52,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 49
+   },
+   "prose_mined_refs": 62,
+   "prose_plus_refs": 52,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-9",
+   "window": "CW9i §577-648",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 64,
+   "gate_records": 64,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 3,
+    "TRUE": 55
+   },
+   "gate_correction_kinds": {
+    "confidence": 1,
+    "object": 2,
+    "relation": 5,
+    "subject": 2
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 5,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 5,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 5
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw9i-9.py",
+   "merged": 56,
+   "merged_stamps": {
+    "PASS": 56
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw9i-10",
+   "window": "CW9i §649-718",
+   "volume": "9i",
+   "generation": "windowed",
+   "proposed": 67,
+   "after_precheck": 62,
+   "gate_records": 62,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 1,
+    "TRUE": 55
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "object": 2,
+    "relation": 3,
+    "subject": 2
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 9,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 9,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4,
+    "kept-claim-type-corrected": 5
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "merge_b-cw9i-10.py",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 5,
+    "PASS": 52
+   },
+   "prose_mined_refs": 67,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-1",
+   "window": "CW8 §1-71",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 65,
+   "gate_records": 65,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 63
+   },
+   "gate_correction_kinds": {
+    "confidence": 2
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-by-fixed-rule": 6
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw8-1.py",
+   "merged": 59,
+   "merged_stamps": {
+    "PASS": 59
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-2",
+   "window": "CW8 §72-142",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 61,
+   "gate_records": 61,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 1,
+    "TRUE": 57
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 60,
+   "audit_records": 60,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-claim-type-corrected": 2
+   },
+   "after_adjudication": 58,
+   "adjudication_record": "merge_b-cw8-2.py",
+   "merged": 58,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 56
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 58,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-3",
+   "window": "CW8 §143-214",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 1,
+    "TRUE": 65
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "note": 3
+   },
+   "after_gate": 68,
+   "audit_records": 68,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw8-3.py",
+   "merged": 64,
+   "merged_stamps": {
+    "PASS": 64
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-4",
+   "window": "CW8 §215-285",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 67,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "confidence": 5,
+    "relation": 1
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 5,
+    "PASS": 62
+   },
+   "after_audit": 62,
+   "audit_flagged": 5,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 3,
+    "kept-claim-type-corrected": 2
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw8-4.py",
+   "merged": 64,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 62
+   },
+   "prose_mined_refs": 67,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-5",
+   "window": "CW8 §286-356",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 65,
+   "after_precheck": 62,
+   "gate_records": 62,
+   "gate_verdicts": {
+    "CORRECTED": 8,
+    "TRUE": 54
+   },
+   "gate_correction_kinds": {
+    "confidence": 8
+   },
+   "after_gate": 62,
+   "audit_records": 62,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 5,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "merge_b-cw8-5.py",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 56
+   },
+   "prose_mined_refs": 65,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-6",
+   "window": "CW8 §357-427",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 66,
+   "after_precheck": 60,
+   "gate_records": 60,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 58
+   },
+   "gate_correction_kinds": {
+    "confidence": 2
+   },
+   "after_gate": 60,
+   "audit_records": 60,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 7,
+    "kept-claim-type-corrected": 1
+   },
+   "after_adjudication": 53,
+   "adjudication_record": "merge_b-cw8-6.py",
+   "merged": 53,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 52
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 53,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-7",
+   "window": "CW8 §428-498",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 53,
+   "after_precheck": 51,
+   "gate_records": 51,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "TRUE": 46
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 4
+   },
+   "after_gate": 51,
+   "audit_records": 51,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 47
+   },
+   "after_audit": 47,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4
+   },
+   "after_adjudication": 47,
+   "adjudication_record": "merge_b-cw8-7.py",
+   "merged": 47,
+   "merged_stamps": {
+    "PASS": 47
+   },
+   "prose_mined_refs": 53,
+   "prose_plus_refs": 47,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-8",
+   "window": "CW8 §499-570",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 5,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 62,
+   "audit_records": 62,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 3
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw8-8.py",
+   "merged": 59,
+   "merged_stamps": {
+    "PASS": 59
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-9",
+   "window": "CW8 §571-641",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 66,
+   "gate_records": 66,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "FALSE": 3,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 3
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 7,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 7,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 7
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw8-9.py",
+   "merged": 56,
+   "merged_stamps": {
+    "PASS": 56
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-10",
+   "window": "CW8 §642-712",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 71,
+   "gate_records": 71,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "FALSE": 1,
+    "TRUE": 69
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "source": 1
+   },
+   "after_gate": 70,
+   "audit_records": 70,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 66
+   },
+   "after_audit": 66,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4
+   },
+   "after_adjudication": 66,
+   "adjudication_record": "merge_b-cw8-10.py",
+   "merged": 66,
+   "merged_stamps": {
+    "PASS": 66
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 66,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-11",
+   "window": "CW8 §713-783",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 2,
+    "TRUE": 64
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4,
+    "kept-claim-type-corrected": 4
+   },
+   "after_adjudication": 63,
+   "adjudication_record": "merge_b-cw8-11.py",
+   "merged": 63,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 59
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 63,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-12",
+   "window": "CW8 §784-855",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 68,
+   "gate_records": 68,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "FALSE": 1,
+    "TRUE": 63
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 2
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 7,
+    "PASS": 60
+   },
+   "after_audit": 60,
+   "audit_flagged": 7,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 3,
+    "kept-claim-type-corrected": 4
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw8-12.py",
+   "merged": 64,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 60
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-13",
+   "window": "CW8 §856-926",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 67
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 1,
+    "source": 1
+   },
+   "after_gate": 69,
+   "audit_records": 69,
+   "audit_verdicts": {
+    "FINDING": 7,
+    "PASS": 62
+   },
+   "after_audit": 62,
+   "audit_flagged": 7,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4,
+    "kept-claim-type-corrected": 3
+   },
+   "after_adjudication": 65,
+   "adjudication_record": "merge_b-cw8-13.py",
+   "merged": 65,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 62
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 65,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw8-14",
+   "window": "CW8 §927-997",
+   "volume": "8",
+   "generation": "windowed",
+   "proposed": 66,
+   "after_precheck": 66,
+   "gate_records": 66,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 3,
+    "TRUE": 57
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 4,
+    "source": 2
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 11,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 11,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 7,
+    "kept-claim-type-corrected": 3,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw8-14.py",
+   "merged": 56,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 52
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-1",
+   "window": "CW11 §1-73",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 75,
+   "after_precheck": 75,
+   "gate_records": 75,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 1,
+    "TRUE": 71
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 74,
+   "audit_records": 74,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 71
+   },
+   "after_audit": 71,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 72,
+   "adjudication_record": "merge_b-cw11-1.py",
+   "merged": 72,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 71
+   },
+   "prose_mined_refs": 75,
+   "prose_plus_refs": 72,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-2",
+   "window": "CW11 §74-146",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 71,
+   "after_precheck": 68,
+   "gate_records": 68,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 1,
+    "TRUE": 64
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "object": 1,
+    "relation": 1,
+    "subject": 1
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 65
+   },
+   "after_audit": 65,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 1,
+    "kept-claim-type-corrected": 1
+   },
+   "after_adjudication": 66,
+   "adjudication_record": "merge_b-cw11-2.py",
+   "merged": 66,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 65
+   },
+   "prose_mined_refs": 71,
+   "prose_plus_refs": 66,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-3",
+   "window": "CW11 §147-219",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 68,
+   "gate_records": 68,
+   "gate_verdicts": {
+    "CORRECTED": 8,
+    "FALSE": 1,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 4,
+    "source": 1
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 3
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw11-3.py",
+   "merged": 64,
+   "merged_stamps": {
+    "PASS": 64
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-4",
+   "window": "CW11 §220-292",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 65,
+   "gate_records": 65,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 4,
+    "relation": 1
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4,
+    "kept-claim-type-corrected": 2,
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 61,
+   "adjudication_record": "merge_b-cw11-4.py",
+   "merged": 61,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 57
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 61,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-5",
+   "window": "CW11 §293-365",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "FALSE": 2,
+    "TRUE": 60
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 4
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "FINDING": 14,
+    "PASS": 51
+   },
+   "after_audit": 51,
+   "audit_flagged": 14,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 7,
+    "kept-claim-type-corrected": 7
+   },
+   "after_adjudication": 58,
+   "adjudication_record": "merge_b-cw11-5.py",
+   "merged": 58,
+   "merged_stamps": {
+    "FINDING-adjudicated": 7,
+    "PASS": 51
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 58,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-6",
+   "window": "CW11 §366-438",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 66,
+   "after_precheck": 64,
+   "gate_records": 64,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 1,
+    "TRUE": 57
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 3
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 61
+   },
+   "after_audit": 61,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2
+   },
+   "after_adjudication": 61,
+   "adjudication_record": "merge_b-cw11-6.py",
+   "merged": 61,
+   "merged_stamps": {
+    "PASS": 61
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 61,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-7",
+   "window": "CW11 §439-511",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 61,
+   "after_precheck": 61,
+   "gate_records": 61,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "TRUE": 57
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "relation": 1
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 1,
+    "kept-claim-type-corrected": 1
+   },
+   "after_adjudication": 60,
+   "adjudication_record": "merge_b-cw11-7.py",
+   "merged": 60,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 59
+   },
+   "prose_mined_refs": 61,
+   "prose_plus_refs": 60,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-8",
+   "window": "CW11 §512-584",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 63,
+   "gate_records": null,
+   "gate_verdicts": null,
+   "gate_correction_kinds": null,
+   "after_gate": null,
+   "audit_records": 62,
+   "audit_verdicts": {
+    "FINDING": 5,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 5,
+   "adjudication_outcomes": null,
+   "after_adjudication": null,
+   "adjudication_record": null,
+   "merged": 60,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 57
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 60,
+   "status": "partial",
+   "issues": [],
+   "missing": [
+    "adjudication: no adjudication file or merge script",
+    "gate: no gate verdict file"
+   ],
+   "notes": [
+    "a second, unmerged gate and audit run is on file (SECONDPASS_UNMERGED); the merged run's gate file is not"
+   ]
+  },
+  {
+   "id": "b-cw11-9",
+   "window": "CW11 §585-657",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 68,
+   "gate_records": 68,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "TRUE": 63
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 3,
+    "relation": 1
+   },
+   "after_gate": 68,
+   "audit_records": 68,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 66
+   },
+   "after_audit": 66,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 2
+   },
+   "after_adjudication": 68,
+   "adjudication_record": "merge_b-cw11-9.py",
+   "merged": 68,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 66
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 68,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-10",
+   "window": "CW11 §658-730",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 66,
+   "after_precheck": 66,
+   "gate_records": 66,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "FALSE": 2,
+    "TRUE": 62
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 1
+   },
+   "after_gate": 64,
+   "audit_records": 64,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 60
+   },
+   "after_audit": 60,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-claim-type-corrected": 2
+   },
+   "after_adjudication": 62,
+   "adjudication_record": "merge_b-cw11-10.py",
+   "merged": 62,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 60
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 62,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-11",
+   "window": "CW11 §731-802",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 71,
+   "after_precheck": 71,
+   "gate_records": 71,
+   "gate_verdicts": {
+    "CORRECTED": 8,
+    "FALSE": 1,
+    "TRUE": 62
+   },
+   "gate_correction_kinds": {
+    "claim_type": 6,
+    "confidence": 1,
+    "relation": 1
+   },
+   "after_gate": 70,
+   "audit_records": 70,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 68
+   },
+   "after_audit": 68,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2
+   },
+   "after_adjudication": 68,
+   "adjudication_record": "merge_b-cw11-11.py",
+   "merged": 68,
+   "merged_stamps": {
+    "PASS": 68
+   },
+   "prose_mined_refs": 71,
+   "prose_plus_refs": 68,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-12",
+   "window": "CW11 §803-874",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 59,
+   "after_precheck": 58,
+   "gate_records": 58,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 56
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 1
+   },
+   "after_gate": 58,
+   "audit_records": 58,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 6
+   },
+   "after_adjudication": 52,
+   "adjudication_record": "merge_b-cw11-12.py",
+   "merged": 52,
+   "merged_stamps": {
+    "PASS": 52
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 52,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-13",
+   "window": "CW11 §875-946",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "FALSE": 1,
+    "TRUE": 66
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2
+   },
+   "after_gate": 68,
+   "audit_records": 68,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 67
+   },
+   "after_audit": 67,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 68,
+   "adjudication_record": "merge_b-cw11-13.py",
+   "merged": 68,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 67
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 68,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw11-14",
+   "window": "CW11 §947-1018",
+   "volume": "11",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "FALSE": 3,
+    "TRUE": 64
+   },
+   "gate_correction_kinds": {
+    "confidence": 2
+   },
+   "after_gate": 66,
+   "audit_records": 66,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "deferred": 1,
+    "dropped-unlisted": 1
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw11-14.py",
+   "merged": 65,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 64
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 64,
+   "status": "inconsistent",
+   "issues": [
+    "after adjudication 64, but 65 references at v2.4.0 carry this window's stamp",
+    "result prose says +64 refs, 65 references at v2.4.0 carry the stamp"
+   ],
+   "missing": [],
+   "notes": [
+    "1 reference deferred to a later Fable-family ruling (deferred_for_fable.json)"
+   ]
+  },
+  {
+   "id": "b-cw5-1",
+   "window": "CW5 §1-69",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "FALSE": 1,
+    "TRUE": 67
+   },
+   "gate_correction_kinds": {
+    "confidence": 1
+   },
+   "after_gate": 68,
+   "audit_records": 68,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 66
+   },
+   "after_audit": 66,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 68,
+   "adjudication_record": "merge_b-cw5-1.py",
+   "merged": 68,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 66
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 68,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-2",
+   "window": "CW5 §70-138",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 78,
+   "after_precheck": 76,
+   "gate_records": 76,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 74
+   },
+   "gate_correction_kinds": {
+    "confidence": 2
+   },
+   "after_gate": 76,
+   "audit_records": 76,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 74
+   },
+   "after_audit": 74,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 75,
+   "adjudication_record": "merge_b-cw5-2.py",
+   "merged": 75,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 74
+   },
+   "prose_mined_refs": 78,
+   "prose_plus_refs": 75,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-3",
+   "window": "CW5 §139-207",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 73,
+   "gate_records": 73,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "TRUE": 72
+   },
+   "gate_correction_kinds": {
+    "confidence": 1
+   },
+   "after_gate": 73,
+   "audit_records": 73,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 67
+   },
+   "after_audit": 67,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 71,
+   "adjudication_record": "merge_b-cw5-3.py",
+   "merged": 71,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 67
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 71,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-4",
+   "window": "CW5 §208-276",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 73,
+   "gate_records": 73,
+   "gate_verdicts": {
+    "CORRECTED": 1,
+    "TRUE": 72
+   },
+   "gate_correction_kinds": {
+    "confidence": 1
+   },
+   "after_gate": 73,
+   "audit_records": 73,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 72
+   },
+   "after_audit": 72,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 73,
+   "adjudication_record": "merge_b-cw5-4.py",
+   "merged": 73,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 72
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 73,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-5",
+   "window": "CW5 §277-345",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 73,
+   "gate_records": 73,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 67
+   },
+   "gate_correction_kinds": {
+    "confidence": 6
+   },
+   "after_gate": 73,
+   "audit_records": 73,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 65
+   },
+   "after_audit": 65,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 5,
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 73,
+   "adjudication_record": "merge_b-cw5-5.py",
+   "merged": 73,
+   "merged_stamps": {
+    "FINDING-adjudicated": 8,
+    "PASS": 65
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 73,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-6",
+   "window": "CW5 §346-413",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 10,
+    "TRUE": 59
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 7
+   },
+   "after_gate": 69,
+   "audit_records": 69,
+   "audit_verdicts": {
+    "FINDING": 5,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 5,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-claim-type-corrected": 2,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 67,
+   "adjudication_record": "merge_b-cw5-6.py",
+   "merged": 67,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 64
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 67,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-7",
+   "window": "CW5 §414-481",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 68,
+   "gate_records": 68,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "FALSE": 2,
+    "TRUE": 64
+   },
+   "gate_correction_kinds": {
+    "confidence": 2
+   },
+   "after_gate": 66,
+   "audit_records": 66,
+   "audit_verdicts": {
+    "FINDING": 7,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 7,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 2,
+    "kept-finding-overruled": 5
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "merge_b-cw5-7.py",
+   "merged": 64,
+   "merged_stamps": {
+    "FINDING-adjudicated": 5,
+    "PASS": 59
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-8",
+   "window": "CW5 §482-549",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 74,
+   "after_precheck": 73,
+   "gate_records": 73,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "TRUE": 68
+   },
+   "gate_correction_kinds": {
+    "claim_type": 5
+   },
+   "after_gate": 73,
+   "audit_records": 73,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 72
+   },
+   "after_audit": 72,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 73,
+   "adjudication_record": "merge_b-cw5-8.py",
+   "merged": 73,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 72
+   },
+   "prose_mined_refs": 74,
+   "prose_plus_refs": 73,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-9",
+   "window": "CW5 §550-617",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 79,
+   "after_precheck": 78,
+   "gate_records": 78,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "TRUE": 75
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 78,
+   "audit_records": 78,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 74
+   },
+   "after_audit": 74,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 3,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 75,
+   "adjudication_record": "merge_b-cw5-9.py",
+   "merged": 75,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 74
+   },
+   "prose_mined_refs": 79,
+   "prose_plus_refs": 75,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw5-10",
+   "window": "CW5 §618-685",
+   "volume": "5",
+   "generation": "windowed",
+   "proposed": 82,
+   "after_precheck": 82,
+   "gate_records": 82,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 76
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "relation": 1,
+    "subject": 2
+   },
+   "after_gate": 82,
+   "audit_records": 82,
+   "audit_verdicts": {
+    "FINDING": 10,
+    "PASS": 72
+   },
+   "after_audit": 72,
+   "audit_flagged": 10,
+   "adjudication_outcomes": {
+    "dropped-unlisted": 4,
+    "kept-claim-type-corrected": 1,
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 78,
+   "adjudication_record": "merge_b-cw5-10.py",
+   "merged": 78,
+   "merged_stamps": {
+    "FINDING-adjudicated": 6,
+    "PASS": 72
+   },
+   "prose_mined_refs": 82,
+   "prose_plus_refs": 78,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-1",
+   "window": "CW16 §1-71",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 68,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 3,
+    "TRUE": 53
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "relation": 1
+   },
+   "after_gate": 56,
+   "audit_records": 56,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 4
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw16-1.py",
+   "merged": 56,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 52
+   },
+   "prose_mined_refs": 68,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-2",
+   "window": "CW16 §72-142",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 55,
+   "after_precheck": 54,
+   "gate_records": 54,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "FALSE": 2,
+    "TRUE": 47
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 5
+   },
+   "after_gate": 52,
+   "audit_records": 52,
+   "audit_verdicts": {
+    "FINDING": 7,
+    "PASS": 45
+   },
+   "after_audit": 45,
+   "audit_flagged": 7,
+   "adjudication_outcomes": {
+    "dropped-substantive": 2,
+    "kept-claim-type-corrected": 3,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 50,
+   "adjudication_record": "merge_b-cw16-2.py",
+   "merged": 50,
+   "merged_stamps": {
+    "FINDING-adjudicated": 5,
+    "PASS": 45
+   },
+   "prose_mined_refs": 55,
+   "prose_plus_refs": 50,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-3",
+   "window": "CW16 §143-213",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 59,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 13,
+    "TRUE": 46
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 12,
+    "source": 1
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-substantive": 3
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "merge_b-cw16-3.py",
+   "merged": 56,
+   "merged_stamps": {
+    "PASS": 56
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-4",
+   "window": "CW16 §214-284",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 60,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 9,
+    "FALSE": 1,
+    "TRUE": 47
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 7,
+    "source": 1
+   },
+   "after_gate": 56,
+   "audit_records": 56,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 50
+   },
+   "after_audit": 50,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-substantive": 4,
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 52,
+   "adjudication_record": "merge_b-cw16-4.py",
+   "merged": 52,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 50
+   },
+   "prose_mined_refs": 60,
+   "prose_plus_refs": 52,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-5",
+   "window": "CW16 §285-354",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 67,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 20,
+    "FALSE": 2,
+    "TRUE": 45
+   },
+   "gate_correction_kinds": {
+    "confidence": 17,
+    "object": 2,
+    "subject": 2
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "PASS": 65
+   },
+   "after_audit": 65,
+   "audit_flagged": 0,
+   "adjudication_outcomes": {},
+   "after_adjudication": 65,
+   "adjudication_record": "merge_b-cw16-5.py",
+   "merged": 65,
+   "merged_stamps": {
+    "PASS": 65
+   },
+   "prose_mined_refs": 67,
+   "prose_plus_refs": 65,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-6",
+   "window": "CW16 §355-424",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 63,
+   "after_precheck": 63,
+   "gate_records": 63,
+   "gate_verdicts": {
+    "CORRECTED": 14,
+    "TRUE": 49
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 11,
+    "object": 1,
+    "subject": 1
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 4
+   },
+   "after_adjudication": 63,
+   "adjudication_record": "merge_b-cw16-6.py",
+   "merged": 63,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 59
+   },
+   "prose_mined_refs": 63,
+   "prose_plus_refs": 63,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-7",
+   "window": "CW16 §425-494",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 64,
+   "after_precheck": 63,
+   "gate_records": 63,
+   "gate_verdicts": {
+    "CORRECTED": 14,
+    "TRUE": 49
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 13
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 61
+   },
+   "after_audit": 61,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 63,
+   "adjudication_record": "merge_b-cw16-7.py",
+   "merged": 63,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 61
+   },
+   "prose_mined_refs": 64,
+   "prose_plus_refs": 63,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw16-8",
+   "window": "CW16 §495-564",
+   "volume": "16",
+   "generation": "windowed",
+   "proposed": 61,
+   "after_precheck": 60,
+   "gate_records": 60,
+   "gate_verdicts": {
+    "CORRECTED": 10,
+    "FALSE": 1,
+    "TRUE": 49
+   },
+   "gate_correction_kinds": {
+    "confidence": 10
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "dropped-substantive": 2,
+    "kept-claim-type-corrected": 1
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "merge_b-cw16-8.py",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 56
+   },
+   "prose_mined_refs": 61,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-1",
+   "window": "CW7 §1-67",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 65,
+   "after_precheck": 65,
+   "gate_records": 65,
+   "gate_verdicts": {
+    "CORRECTED": 7,
+    "TRUE": 58
+   },
+   "gate_correction_kinds": {
+    "confidence": 7
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 63
+   },
+   "after_audit": 63,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 2
+   },
+   "after_adjudication": 65,
+   "adjudication_record": "merge_b-cw7-1.py",
+   "merged": 65,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 63
+   },
+   "prose_mined_refs": 65,
+   "prose_plus_refs": 65,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-2",
+   "window": "CW7 §68-134",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 69,
+   "after_precheck": 69,
+   "gate_records": 69,
+   "gate_verdicts": {
+    "CORRECTED": 13,
+    "TRUE": 56
+   },
+   "gate_correction_kinds": {
+    "confidence": 13
+   },
+   "after_gate": 69,
+   "audit_records": 69,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 63
+   },
+   "after_audit": 63,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-substantive": 1,
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 4
+   },
+   "after_adjudication": 68,
+   "adjudication_record": "merge_b-cw7-2.py",
+   "merged": 68,
+   "merged_stamps": {
+    "FINDING-adjudicated": 5,
+    "PASS": 63
+   },
+   "prose_mined_refs": 69,
+   "prose_plus_refs": 68,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-3",
+   "window": "CW7 §135-201",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 53,
+   "after_precheck": 53,
+   "gate_records": 53,
+   "gate_verdicts": {
+    "CORRECTED": 12,
+    "TRUE": 41
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 11
+   },
+   "after_gate": 53,
+   "audit_records": 53,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 53,
+   "adjudication_record": "merge_b-cw7-3.py",
+   "merged": 53,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 52
+   },
+   "prose_mined_refs": 53,
+   "prose_plus_refs": 53,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-4",
+   "window": "CW7 §202-269",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 62,
+   "after_precheck": 62,
+   "gate_records": 62,
+   "gate_verdicts": {
+    "CORRECTED": 23,
+    "FALSE": 1,
+    "TRUE": 38
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 22
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "dropped-substantive": 1,
+    "kept-finding-overruled": 5
+   },
+   "after_adjudication": 60,
+   "adjudication_record": "merge_b-cw7-4.py",
+   "merged": 60,
+   "merged_stamps": {
+    "FINDING-adjudicated": 5,
+    "PASS": 55
+   },
+   "prose_mined_refs": 62,
+   "prose_plus_refs": 60,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-5",
+   "window": "CW7 §270-337",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 60,
+   "after_precheck": 60,
+   "gate_records": 60,
+   "gate_verdicts": {
+    "CORRECTED": 15,
+    "TRUE": 45
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 13
+   },
+   "after_gate": 60,
+   "audit_records": 60,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 58
+   },
+   "after_audit": 58,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "dropped-substantive": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw7-5.py",
+   "merged": 59,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 58
+   },
+   "prose_mined_refs": 60,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw7-6",
+   "window": "CW7 §338-406",
+   "volume": "7",
+   "generation": "windowed",
+   "proposed": 58,
+   "after_precheck": 58,
+   "gate_records": 58,
+   "gate_verdicts": {
+    "CORRECTED": 12,
+    "FALSE": 1,
+    "TRUE": 45
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 10
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 0,
+   "adjudication_outcomes": {},
+   "after_adjudication": 57,
+   "adjudication_record": "merge_b-cw7-6.py",
+   "merged": 57,
+   "merged_stamps": {
+    "PASS": 57
+   },
+   "prose_mined_refs": 58,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw6-1",
+   "window": "CW6 §556-613",
+   "volume": "6",
+   "generation": "windowed",
+   "proposed": 70,
+   "after_precheck": 70,
+   "gate_records": 70,
+   "gate_verdicts": {
+    "CORRECTED": 19,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 17
+   },
+   "after_gate": 70,
+   "audit_records": 70,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 68
+   },
+   "after_audit": 68,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 70,
+   "adjudication_record": "merge_b-cw6-1.py",
+   "merged": 70,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 68
+   },
+   "prose_mined_refs": 70,
+   "prose_plus_refs": 70,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw6-2",
+   "window": "CW6 §614-671",
+   "volume": "6",
+   "generation": "windowed",
+   "proposed": 59,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 18,
+    "TRUE": 41
+   },
+   "gate_correction_kinds": {
+    "confidence": 18
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw6-2.py",
+   "merged": 59,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 57
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw6-3",
+   "window": "CW6 §672-729",
+   "volume": "6",
+   "generation": "windowed",
+   "proposed": 59,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 7,
+    "TRUE": 52
+   },
+   "gate_correction_kinds": {
+    "confidence": 7
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 1,
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw6-3.py",
+   "merged": 59,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 55
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw6-4",
+   "window": "CW6 §730-787",
+   "volume": "6",
+   "generation": "windowed",
+   "proposed": 67,
+   "after_precheck": 67,
+   "gate_records": 67,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "confidence": 6
+   },
+   "after_gate": 67,
+   "audit_records": 67,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 67,
+   "adjudication_record": "merge_b-cw6-4.py",
+   "merged": 67,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 64
+   },
+   "prose_mined_refs": 67,
+   "prose_plus_refs": 67,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw6-5",
+   "window": "CW6 §788-844",
+   "volume": "6",
+   "generation": "windowed",
+   "proposed": 59,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 9,
+    "TRUE": 50
+   },
+   "gate_correction_kinds": {
+    "confidence": 9
+   },
+   "after_gate": 59,
+   "audit_records": 59,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 59,
+   "adjudication_record": "merge_b-cw6-5.py",
+   "merged": 59,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 56
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 59,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-1",
+   "window": "CW14 §1-70",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 64,
+   "after_precheck": 64,
+   "gate_records": 64,
+   "gate_verdicts": {
+    "CORRECTED": 13,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 9,
+    "relation": 1,
+    "source_author": 1,
+    "source_text": 1
+   },
+   "after_gate": 64,
+   "audit_records": 64,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 56
+   },
+   "after_audit": 56,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 6,
+    "kept-relation-corrected": 2
+   },
+   "after_adjudication": 64,
+   "adjudication_record": "b-cw14-1_adjudication.json",
+   "merged": 64,
+   "merged_stamps": {
+    "FINDING-adjudicated": 8,
+    "PASS": 56
+   },
+   "prose_mined_refs": 64,
+   "prose_plus_refs": 64,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-2",
+   "window": "CW14 §71-140",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 56,
+   "after_precheck": 56,
+   "gate_records": 56,
+   "gate_verdicts": {
+    "CORRECTED": 10,
+    "TRUE": 46
+   },
+   "gate_correction_kinds": {
+    "confidence": 10
+   },
+   "after_gate": 56,
+   "audit_records": 56,
+   "audit_verdicts": {
+    "FINDING": 10,
+    "PASS": 46
+   },
+   "after_audit": 46,
+   "audit_flagged": 10,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 9
+   },
+   "after_adjudication": 56,
+   "adjudication_record": "b-cw14-2_adjudication.json",
+   "merged": 56,
+   "merged_stamps": {
+    "FINDING-adjudicated": 10,
+    "PASS": 46
+   },
+   "prose_mined_refs": 56,
+   "prose_plus_refs": 56,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-3",
+   "window": "CW14 §141-210",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 62,
+   "after_precheck": 62,
+   "gate_records": 62,
+   "gate_verdicts": {
+    "CORRECTED": 8,
+    "TRUE": 54
+   },
+   "gate_correction_kinds": {
+    "confidence": 7,
+    "source_text": 1
+   },
+   "after_gate": 62,
+   "audit_records": 62,
+   "audit_verdicts": {
+    "PASS": 62
+   },
+   "after_audit": 62,
+   "audit_flagged": 0,
+   "adjudication_outcomes": {},
+   "after_adjudication": 62,
+   "adjudication_record": "b-cw14-3_adjudication.json",
+   "merged": 62,
+   "merged_stamps": {
+    "PASS": 62
+   },
+   "prose_mined_refs": 62,
+   "prose_plus_refs": 62,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-4",
+   "window": "CW14 §211-280",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 66,
+   "after_precheck": 66,
+   "gate_records": 66,
+   "gate_verdicts": {
+    "CORRECTED": 14,
+    "TRUE": 52
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 9,
+    "note": 2,
+    "source_text": 3
+   },
+   "after_gate": 66,
+   "audit_records": 66,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 64
+   },
+   "after_audit": 64,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 66,
+   "adjudication_record": "b-cw14-4_adjudication.json",
+   "merged": 66,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 64
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 66,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-5",
+   "window": "CW14 §281-350",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 55,
+   "after_precheck": 55,
+   "gate_records": 55,
+   "gate_verdicts": {
+    "CORRECTED": 11,
+    "TRUE": 44
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 7,
+    "source_author": 1,
+    "source_text": 5
+   },
+   "after_gate": 55,
+   "audit_records": 55,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 49
+   },
+   "after_audit": 49,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 5
+   },
+   "after_adjudication": 55,
+   "adjudication_record": "b-cw14-5_adjudication.json",
+   "merged": 55,
+   "merged_stamps": {
+    "FINDING-adjudicated": 6,
+    "PASS": 49
+   },
+   "prose_mined_refs": 55,
+   "prose_plus_refs": 55,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-6",
+   "window": "CW14 §351-420",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 57,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 20,
+    "TRUE": 37
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 15,
+    "note": 5,
+    "source_text": 4
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "FINDING": 9,
+    "PASS": 48
+   },
+   "after_audit": 48,
+   "audit_flagged": 9,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 7
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "b-cw14-6_adjudication.json",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 9,
+    "PASS": 48
+   },
+   "prose_mined_refs": 57,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-7",
+   "window": "CW14 §421-490",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 55,
+   "after_precheck": 55,
+   "gate_records": 55,
+   "gate_verdicts": {
+    "CORRECTED": 14,
+    "TRUE": 41
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 6,
+    "note": 1,
+    "source": 1,
+    "source_author": 1,
+    "source_text": 7
+   },
+   "after_gate": 55,
+   "audit_records": 55,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 55,
+   "adjudication_record": "b-cw14-7_adjudication.json",
+   "merged": 55,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 52
+   },
+   "prose_mined_refs": 55,
+   "prose_plus_refs": 55,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-8",
+   "window": "CW14 §491-560",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 66,
+   "after_precheck": 66,
+   "gate_records": 66,
+   "gate_verdicts": {
+    "CORRECTED": 11,
+    "TRUE": 55
+   },
+   "gate_correction_kinds": {
+    "claim_type": 3,
+    "confidence": 7,
+    "note": 2,
+    "source_text": 2
+   },
+   "after_gate": 66,
+   "audit_records": 66,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 65
+   },
+   "after_audit": 65,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 66,
+   "adjudication_record": "b-cw14-8_adjudication.json",
+   "merged": 66,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 65
+   },
+   "prose_mined_refs": 66,
+   "prose_plus_refs": 66,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-9",
+   "window": "CW14 §561-630",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 57,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 16,
+    "TRUE": 41
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 7,
+    "note": 4,
+    "source": 1,
+    "source_author": 2,
+    "source_text": 7
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "b-cw14-9_adjudication.json",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 55
+   },
+   "prose_mined_refs": 57,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-10",
+   "window": "CW14 §631-700",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 61,
+   "after_precheck": 61,
+   "gate_records": 61,
+   "gate_verdicts": {
+    "CORRECTED": 12,
+    "TRUE": 49
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 5,
+    "note": 2,
+    "source_text": 6
+   },
+   "after_gate": 61,
+   "audit_records": 61,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 61,
+   "adjudication_record": "b-cw14-10_adjudication.json",
+   "merged": 61,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 57
+   },
+   "prose_mined_refs": 61,
+   "prose_plus_refs": 61,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw14-11",
+   "window": "CW14 §701-792",
+   "volume": "14",
+   "generation": "trilogy-second-pass",
+   "proposed": 54,
+   "after_precheck": 54,
+   "gate_records": 54,
+   "gate_verdicts": {
+    "CORRECTED": 13,
+    "TRUE": 41
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 10,
+    "note": 5,
+    "source_text": 1
+   },
+   "after_gate": 54,
+   "audit_records": 54,
+   "audit_verdicts": {
+    "FINDING": 6,
+    "PASS": 48
+   },
+   "after_audit": 48,
+   "audit_flagged": 6,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 5
+   },
+   "after_adjudication": 54,
+   "adjudication_record": "b-cw14-11_adjudication.json",
+   "merged": 54,
+   "merged_stamps": {
+    "FINDING-adjudicated": 6,
+    "PASS": 48
+   },
+   "prose_mined_refs": 54,
+   "prose_plus_refs": 54,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-1-pass2",
+   "window": "CW12 §1-70",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 53,
+   "after_precheck": 53,
+   "gate_records": 53,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "TRUE": 48
+   },
+   "gate_correction_kinds": {
+    "confidence": 5,
+    "note": 2
+   },
+   "after_gate": 53,
+   "audit_records": 53,
+   "audit_verdicts": {
+    "PASS": 53
+   },
+   "after_audit": 53,
+   "audit_flagged": 0,
+   "adjudication_outcomes": {},
+   "after_adjudication": 53,
+   "adjudication_record": "b-cw12-1_adjudication.json",
+   "merged": 53,
+   "merged_stamps": {
+    "PASS": 53
+   },
+   "prose_mined_refs": 53,
+   "prose_plus_refs": 53,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-2-pass2",
+   "window": "CW12 §71-140",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 55,
+   "after_precheck": 55,
+   "gate_records": 55,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "FALSE": 1,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "note": 1
+   },
+   "after_gate": 54,
+   "audit_records": 54,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 50
+   },
+   "after_audit": 50,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 54,
+   "adjudication_record": "b-cw12-2_adjudication.json",
+   "merged": 54,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 50
+   },
+   "prose_mined_refs": 55,
+   "prose_plus_refs": 54,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-3-pass2",
+   "window": "CW12 §141-210",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 51,
+   "after_precheck": 51,
+   "gate_records": 51,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 1,
+    "TRUE": 44
+   },
+   "gate_correction_kinds": {
+    "confidence": 4,
+    "note": 2
+   },
+   "after_gate": 50,
+   "audit_records": 50,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 47
+   },
+   "after_audit": 47,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 50,
+   "adjudication_record": "b-cw12-3_adjudication.json",
+   "merged": 50,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 47
+   },
+   "prose_mined_refs": 51,
+   "prose_plus_refs": 50,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-4-pass2",
+   "window": "CW12 §211-280",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 53,
+   "after_precheck": 53,
+   "gate_records": 53,
+   "gate_verdicts": {
+    "CORRECTED": 2,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "note": 1
+   },
+   "after_gate": 53,
+   "audit_records": 53,
+   "audit_verdicts": {
+    "FINDING": 1,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 1,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1
+   },
+   "after_adjudication": 53,
+   "adjudication_record": "b-cw12-4_adjudication.json",
+   "merged": 53,
+   "merged_stamps": {
+    "FINDING-adjudicated": 1,
+    "PASS": 52
+   },
+   "prose_mined_refs": 53,
+   "prose_plus_refs": 53,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-5-pass2",
+   "window": "CW12 §281-350",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 56,
+   "after_precheck": 56,
+   "gate_records": 56,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "FALSE": 1,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "note": 1,
+    "source_author": 1
+   },
+   "after_gate": 55,
+   "audit_records": 55,
+   "audit_verdicts": {
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 0,
+   "adjudication_outcomes": {},
+   "after_adjudication": 55,
+   "adjudication_record": "b-cw12-5_adjudication.json",
+   "merged": 55,
+   "merged_stamps": {
+    "PASS": 55
+   },
+   "prose_mined_refs": 56,
+   "prose_plus_refs": 55,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-6-pass2",
+   "window": "CW12 §351-420",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 60,
+   "after_precheck": 60,
+   "gate_records": 60,
+   "gate_verdicts": {
+    "CORRECTED": 13,
+    "TRUE": 47
+   },
+   "gate_correction_kinds": {
+    "claim_type": 2,
+    "confidence": 10,
+    "note": 4,
+    "source": 1,
+    "source_author": 1,
+    "source_text": 1
+   },
+   "after_gate": 60,
+   "audit_records": 60,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 52
+   },
+   "after_audit": 52,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 7
+   },
+   "after_adjudication": 60,
+   "adjudication_record": "b-cw12-6_adjudication.json",
+   "merged": 60,
+   "merged_stamps": {
+    "FINDING-adjudicated": 8,
+    "PASS": 52
+   },
+   "prose_mined_refs": 60,
+   "prose_plus_refs": 60,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-7-pass2",
+   "window": "CW12 §421-490",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 44,
+   "after_precheck": 43,
+   "gate_records": 43,
+   "gate_verdicts": {
+    "CORRECTED": 10,
+    "TRUE": 33
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 8,
+    "note": 5,
+    "source": 1,
+    "source_author": 1,
+    "source_text": 1
+   },
+   "after_gate": 43,
+   "audit_records": 43,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 40
+   },
+   "after_audit": 40,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 43,
+   "adjudication_record": "b-cw12-7_adjudication.json",
+   "merged": 43,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 40
+   },
+   "prose_mined_refs": 44,
+   "prose_plus_refs": 43,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw12-8-pass2",
+   "window": "CW12 §491-565",
+   "volume": "12",
+   "generation": "trilogy-second-pass",
+   "proposed": 41,
+   "after_precheck": 41,
+   "gate_records": 41,
+   "gate_verdicts": {
+    "CORRECTED": 5,
+    "TRUE": 36
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "note": 2,
+    "source_text": 1
+   },
+   "after_gate": 41,
+   "audit_records": 41,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 39
+   },
+   "after_audit": 39,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 2
+   },
+   "after_adjudication": 41,
+   "adjudication_record": "b-cw12-8_adjudication.json",
+   "merged": 41,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 39
+   },
+   "prose_mined_refs": 41,
+   "prose_plus_refs": 41,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-1-pass2",
+   "window": "CW13 §1-70",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 54,
+   "after_precheck": 54,
+   "gate_records": 54,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "TRUE": 51
+   },
+   "gate_correction_kinds": {
+    "confidence": 3
+   },
+   "after_gate": 54,
+   "audit_records": 54,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 50
+   },
+   "after_audit": 50,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 54,
+   "adjudication_record": "b-cw13-1_adjudication.json",
+   "merged": 54,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 50
+   },
+   "prose_mined_refs": 54,
+   "prose_plus_refs": 54,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-2-pass2",
+   "window": "CW13 §71-140",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 51,
+   "after_precheck": 51,
+   "gate_records": 51,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "FALSE": 1,
+    "TRUE": 46
+   },
+   "gate_correction_kinds": {
+    "confidence": 4,
+    "note": 1
+   },
+   "after_gate": 50,
+   "audit_records": 50,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 46
+   },
+   "after_audit": 46,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 4
+   },
+   "after_adjudication": 50,
+   "adjudication_record": "b-cw13-2_adjudication.json",
+   "merged": 50,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 46
+   },
+   "prose_mined_refs": 51,
+   "prose_plus_refs": 50,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-3-pass2",
+   "window": "CW13 §141-210",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 61,
+   "after_precheck": 61,
+   "gate_records": 61,
+   "gate_verdicts": {
+    "CORRECTED": 6,
+    "FALSE": 1,
+    "TRUE": 54
+   },
+   "gate_correction_kinds": {
+    "claim_type": 1,
+    "confidence": 4,
+    "note": 1,
+    "source_text": 1
+   },
+   "after_gate": 60,
+   "audit_records": 60,
+   "audit_verdicts": {
+    "FINDING": 2,
+    "PASS": 58
+   },
+   "after_audit": 58,
+   "audit_flagged": 2,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 1
+   },
+   "after_adjudication": 60,
+   "adjudication_record": "b-cw13-3_adjudication.json",
+   "merged": 60,
+   "merged_stamps": {
+    "FINDING-adjudicated": 2,
+    "PASS": 58
+   },
+   "prose_mined_refs": 61,
+   "prose_plus_refs": 60,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-4-pass2",
+   "window": "CW13 §211-280",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 64,
+   "after_precheck": 63,
+   "gate_records": 63,
+   "gate_verdicts": {
+    "CORRECTED": 3,
+    "TRUE": 60
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "note": 2
+   },
+   "after_gate": 63,
+   "audit_records": 63,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 59
+   },
+   "after_audit": 59,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-confidence-corrected": 2,
+    "kept-finding-overruled": 2
+   },
+   "after_adjudication": 63,
+   "adjudication_record": "b-cw13-4_adjudication.json",
+   "merged": 63,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 59
+   },
+   "prose_mined_refs": 64,
+   "prose_plus_refs": 63,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-5-pass2",
+   "window": "CW13 §281-350",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 57,
+   "after_precheck": 57,
+   "gate_records": 57,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "TRUE": 53
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "note": 1,
+    "source_text": 1
+   },
+   "after_gate": 57,
+   "audit_records": 57,
+   "audit_verdicts": {
+    "FINDING": 4,
+    "PASS": 53
+   },
+   "after_audit": 53,
+   "audit_flagged": 4,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 1,
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 57,
+   "adjudication_record": "b-cw13-5_adjudication.json",
+   "merged": 57,
+   "merged_stamps": {
+    "FINDING-adjudicated": 4,
+    "PASS": 53
+   },
+   "prose_mined_refs": 57,
+   "prose_plus_refs": 57,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-6-pass2",
+   "window": "CW13 §351-420",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 65,
+   "after_precheck": 65,
+   "gate_records": 65,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "TRUE": 61
+   },
+   "gate_correction_kinds": {
+    "confidence": 2,
+    "note": 4
+   },
+   "after_gate": 65,
+   "audit_records": 65,
+   "audit_verdicts": {
+    "FINDING": 8,
+    "PASS": 57
+   },
+   "after_audit": 57,
+   "audit_flagged": 8,
+   "adjudication_outcomes": {
+    "kept-claim-type-corrected": 1,
+    "kept-confidence-corrected": 1,
+    "kept-finding-overruled": 6
+   },
+   "after_adjudication": 65,
+   "adjudication_record": "b-cw13-6_adjudication.json",
+   "merged": 65,
+   "merged_stamps": {
+    "FINDING-adjudicated": 8,
+    "PASS": 57
+   },
+   "prose_mined_refs": 65,
+   "prose_plus_refs": 65,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  },
+  {
+   "id": "b-cw13-7-pass2",
+   "window": "CW13 §421-482",
+   "volume": "13",
+   "generation": "trilogy-second-pass",
+   "proposed": 59,
+   "after_precheck": 59,
+   "gate_records": 59,
+   "gate_verdicts": {
+    "CORRECTED": 4,
+    "FALSE": 1,
+    "TRUE": 54
+   },
+   "gate_correction_kinds": {
+    "confidence": 3,
+    "note": 1
+   },
+   "after_gate": 58,
+   "audit_records": 58,
+   "audit_verdicts": {
+    "FINDING": 3,
+    "PASS": 55
+   },
+   "after_audit": 55,
+   "audit_flagged": 3,
+   "adjudication_outcomes": {
+    "kept-finding-overruled": 3
+   },
+   "after_adjudication": 58,
+   "adjudication_record": "b-cw13-7_adjudication.json",
+   "merged": 58,
+   "merged_stamps": {
+    "FINDING-adjudicated": 3,
+    "PASS": 55
+   },
+   "prose_mined_refs": 59,
+   "prose_plus_refs": 58,
+   "status": "complete",
+   "issues": [],
+   "missing": [],
+   "notes": []
+  }
+ ]
+}

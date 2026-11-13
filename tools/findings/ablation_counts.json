@@ -1,0 +1,5087 @@
+{
+ "_about": "Counts only, reduced from the gitignored pipeline/work by tools/findings/extract_ablation_counts.py. No quote, paragraph text, reason or note. sha256 lists every local file read, so a rerun on the same files reproduces this file.",
+ "release": "v2.4.0",
+ "batches": {
+  "b-cw12-1": {
+   "candidates_window_note": "window field names 1-70, batch field b-cw12-1; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 1-70, batch field b-cw12-1; not this window's record",
+   "prechecked": null,
+   "gate": null,
+   "audit": null,
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate: no stage-1 verdicts or gate tally",
+    "gate output: no corrected file",
+    "audit: no cross-vendor verdicts",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-2": {
+   "candidates_window_note": "window field names 71-140, batch field b-cw12-2; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 71-140, batch field b-cw12-2; not this window's record",
+   "prechecked": null,
+   "gate": null,
+   "audit": null,
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate: no stage-1 verdicts or gate tally",
+    "gate output: no corrected file",
+    "audit: no cross-vendor verdicts",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-3": {
+   "candidates_window_note": "window field names 141-210, batch field b-cw12-3; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 141-210, batch field b-cw12-3; not this window's record",
+   "prechecked": null,
+   "gate": null,
+   "audit": null,
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate: no stage-1 verdicts or gate tally",
+    "gate output: no corrected file",
+    "audit: no cross-vendor verdicts",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-union-1": {
+   "proposed": null,
+   "prechecked": null,
+   "gate": null,
+   "stage2": {
+    "flags": 2,
+    "issues": {
+     "hedge": 2
+    }
+   },
+   "audit": null,
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate: no stage-1 verdicts or gate tally",
+    "gate output: no corrected file",
+    "audit: no cross-vendor verdicts",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged"
+  },
+  "b-union-2": {
+   "proposed": null,
+   "prechecked": null,
+   "gate": {
+    "records": 7,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 6
+    },
+    "corrections": {
+     "object": 1
+    },
+    "stage1_input_records": 7
+   },
+   "stage2": {
+    "flags": 0,
+    "issues": {}
+   },
+   "audit": {
+    "records": 7,
+    "verdicts": {
+     "PARTIAL": 3,
+     "SUPPORTED": 4
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate output: no corrected file",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged"
+  },
+  "b-cw12-4": {
+   "candidates_window_note": "window field names 211-280, batch field b-cw12-4; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 211-280, batch field b-cw12-4; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 15,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 11
+    },
+    "corrections": {
+     "note": 4,
+     "object": 2,
+     "subject": 3
+    },
+    "stage1_input_records": 15
+   },
+   "stage2": {
+    "flags": 0,
+    "issues": {}
+   },
+   "audit_file": "b-cw12-4_crossvendor_verdicts.json",
+   "audit": {
+    "records": 14,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 13
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "gate output: no corrected file",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-5": {
+   "candidates_window_note": "window field names 281-350, batch field b-cw12-5; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 281-350, batch field b-cw12-5; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 30,
+    "verdicts": {
+     "PARTIAL": 7,
+     "SUPPORTED": 23
+    },
+    "corrections": {
+     "unstructured": 7
+    },
+    "stage1_input_records": 30
+   },
+   "stage2": {
+    "flags": 0,
+    "issues": {}
+   },
+   "after_gate_record": 26,
+   "audit": {
+    "records": 26,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 21,
+     "WRONG": 1
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-6": {
+   "candidates_window_note": "window field names 351-420, batch field b-cw12-6; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 351-420, batch field b-cw12-6; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 26,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 24
+    },
+    "corrections": {
+     "unstructured": 2
+    },
+    "stage1_input_records": 26
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 25,
+   "audit": {
+    "records": 25,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 24
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-7": {
+   "candidates_window_note": "window field names 421-490, batch field b-cw12-7; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 421-490, batch field b-cw12-7; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 19,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 15
+    },
+    "corrections": {
+     "unstructured": 4
+    },
+    "stage1_input_records": 19
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 18,
+   "audit": {
+    "records": 18,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 14
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-8": {
+   "candidates_window_note": "window field names 491-565, batch field b-cw12-8; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 491-565, batch field b-cw12-8; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 24,
+    "verdicts": {
+     "PARTIAL": 5,
+     "SUPPORTED": 18,
+     "WRONG": 1
+    },
+    "corrections": {
+     "unstructured": 5
+    },
+    "stage1_input_records": 24
+   },
+   "stage2": {
+    "flags": 3,
+    "issues": {
+     "claim_type": 3
+    }
+   },
+   "after_gate_record": 20,
+   "audit": {
+    "records": 20,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 17,
+     "WRONG": 1
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw12-9": {
+   "proposed": 26,
+   "prechecked": null,
+   "gate": {
+    "records": 26,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 22
+    },
+    "corrections": {
+     "unstructured": 4
+    },
+    "stage1_input_records": 26
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 25,
+   "audit": {
+    "records": 25,
+    "verdicts": {
+     "PARTIAL": 3,
+     "SUPPORTED": 22
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-1": {
+   "candidates_window_note": "window field names 1-70, batch field b-cw13-1; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 1-70, batch field b-cw13-1; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 21,
+    "verdicts": {
+     "PARTIAL": 6,
+     "SUPPORTED": 15
+    },
+    "corrections": {
+     "unstructured": 6
+    },
+    "stage1_input_records": 21
+   },
+   "stage2": {
+    "flags": 0,
+    "issues": {}
+   },
+   "after_gate_record": 21,
+   "audit": {
+    "records": 21,
+    "verdicts": {
+     "PARTIAL": 4,
+     "SUPPORTED": 17
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-2": {
+   "candidates_window_note": "window field names 71-140, batch field b-cw13-2; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 71-140, batch field b-cw13-2; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 25,
+    "verdicts": {
+     "PARTIAL": 3,
+     "SUPPORTED": 22
+    },
+    "corrections": {
+     "unstructured": 3
+    },
+    "stage1_input_records": 25
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "hedge": 1
+    }
+   },
+   "after_gate_record": 25,
+   "audit": {
+    "records": 25,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 23
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-3": {
+   "candidates_window_note": "window field names 141-210, batch field b-cw13-3; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 141-210, batch field b-cw13-3; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 20,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 19
+    },
+    "corrections": {
+     "unstructured": 1
+    },
+    "stage1_input_records": 20
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 20,
+   "audit": {
+    "records": 20,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 18
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-4": {
+   "candidates_window_note": "window field names 211-280, batch field b-cw13-4; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 211-280, batch field b-cw13-4; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 22,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 20
+    },
+    "corrections": {
+     "unstructured": 2
+    },
+    "stage1_input_records": 22
+   },
+   "stage2": {
+    "flags": 2,
+    "issues": {
+     "claim_type": 2
+    }
+   },
+   "after_gate_record": 22,
+   "audit": {
+    "records": 22,
+    "verdicts": {
+     "PARTIAL": 3,
+     "SUPPORTED": 19
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-5": {
+   "candidates_window_note": "window field names 281-350, batch field b-cw13-5; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 281-350, batch field b-cw13-5; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 22,
+    "verdicts": {
+     "PARTIAL": 2,
+     "SUPPORTED": 20
+    },
+    "corrections": {
+     "unstructured": 2
+    },
+    "stage1_input_records": 22
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 22,
+   "audit": {
+    "records": 22,
+    "verdicts": {
+     "SUPPORTED": 22
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-6": {
+   "candidates_window_note": "window field names 351-420, batch field b-cw13-6; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 351-420, batch field b-cw13-6; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 21,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 20
+    },
+    "corrections": {
+     "unstructured": 1
+    },
+    "stage1_input_records": 21
+   },
+   "stage2": {
+    "flags": 1,
+    "issues": {
+     "claim_type": 1
+    }
+   },
+   "after_gate_record": 21,
+   "audit": {
+    "records": 21,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 20
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw13-7": {
+   "candidates_window_note": "window field names 421-482, batch field b-cw13-7; not this window's record",
+   "proposed": null,
+   "prechecked_window_note": "window field names 421-482, batch field b-cw13-7; not this window's record",
+   "prechecked": null,
+   "gate": {
+    "records": 23,
+    "verdicts": {
+     "PARTIAL": 9,
+     "SUPPORTED": 13,
+     "WRONG": 1
+    },
+    "corrections": {
+     "unstructured": 9
+    },
+    "stage1_input_records": 23
+   },
+   "after_gate_record": 21,
+   "audit": {
+    "records": 21,
+    "verdicts": {
+     "PARTIAL": 3,
+     "SUPPORTED": 17,
+     "WRONG": 1
+    }
+   },
+   "audit_chunks_from": "stale_first_pass",
+   "after_adjudication_record": 21,
+   "missing": [
+    "proposals: no candidates file for this window",
+    "pre-check: no prechecked file for this window"
+   ],
+   "generation": "staged-first-pass"
+  },
+  "b-cw9ii-1": {
+   "proposed": 29,
+   "prechecked": null,
+   "gate": {
+    "records": 29,
+    "verdicts": {
+     "PARTIAL": 11,
+     "SUPPORTED": 18
+    },
+    "corrections": {
+     "claim_type": 1,
+     "object": 9,
+     "relation": 2
+    },
+    "stage1_input_records": null
+   },
+   "after_gate_record": 26,
+   "audit": {
+    "records": 26,
+    "verdicts": {
+     "PARTIAL": 1,
+     "SUPPORTED": 25
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [
+    "pre-check: no prechecked file for this window",
+    "adjudication: no structured record of what the audit's flags became"
+   ],
+   "generation": "staged"
+  },
+  "b-cw9ii-2": {
+   "proposed": 124,
+   "prechecked": 122,
+   "precheck_dropped_entries": 2,
+   "gate": {
+    "records": 122,
+    "verdicts": {
+     "PARTIAL": 31,
+     "SUPPORTED": 89,
+     "WRONG": 2
+    },
+    "corrections": {
+     "claim_type": 5,
+     "object": 4,
+     "relation": 29,
+     "subject": 3
+    },
+    "stage1_input_records": 122
+   },
+   "stage2": {
+    "flags": 19,
+    "issues": {
+     "claim_type": 7,
+     "hedge": 5,
+     "source": 7
+    }
+   },
+   "after_adjudication_record": 118,
+   "audit": {
+    "records": 120,
+    "verdicts": {
+     "PARTIAL": 12,
+     "SUPPORTED": 107,
+     "WRONG": 1
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9ii-3": {
+   "proposed": 54,
+   "prechecked_window_note": "window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record",
+   "prechecked": 51,
+   "precheck_dropped_entries": 3,
+   "gate": {
+    "records": 51,
+    "verdicts": {
+     "partial_corrected": 8,
+     "supported": 43,
+     "wrong": 0
+    },
+    "corrections": {},
+    "from": "gate_tally in corrected.json"
+   },
+   "after_adjudication_record": 49,
+   "audit": {
+    "records": 51,
+    "verdicts": {
+     "PARTIAL": 9,
+     "SUPPORTED": 42
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9ii-4": {
+   "proposed": 51,
+   "prechecked_window_note": "window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record",
+   "prechecked": 50,
+   "precheck_dropped_entries": 1,
+   "gate": {
+    "records": 50,
+    "verdicts": {
+     "partial_corrected": 6,
+     "supported": 44,
+     "wrong": 0
+    },
+    "corrections": {},
+    "from": "gate_tally in corrected.json"
+   },
+   "after_adjudication_record": 48,
+   "audit": {
+    "records": 50,
+    "verdicts": {
+     "PARTIAL": 5,
+     "SUPPORTED": 43,
+     "WRONG": 2
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9ii-5": {
+   "proposed": 52,
+   "prechecked_window_note": "window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record",
+   "prechecked": 49,
+   "precheck_dropped_entries": 3,
+   "gate": {
+    "records": 49,
+    "verdicts": {
+     "partial_corrected": 8,
+     "supported": 41,
+     "wrong": 0
+    },
+    "corrections": {},
+    "from": "gate_tally in corrected.json"
+   },
+   "after_adjudication_record": 47,
+   "audit": {
+    "records": 49,
+    "verdicts": {
+     "PARTIAL": 5,
+     "SUPPORTED": 44
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9ii-6": {
+   "proposed": 58,
+   "prechecked_window_note": "window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record",
+   "prechecked": 57,
+   "precheck_dropped_entries": 1,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "partial_corrected": 8,
+     "supported": 49,
+     "wrong": 0
+    },
+    "corrections": {},
+    "from": "gate_tally in corrected.json"
+   },
+   "after_adjudication_record": 57,
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "PARTIAL": 5,
+     "SUPPORTED": 52
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9ii-7": {
+   "proposed": 22,
+   "prechecked_window_note": "window field names 70-138, batch field b-cw9ii-2; every reference lies in this window, so read as this window's record",
+   "prechecked": 22,
+   "precheck_dropped_entries": 0,
+   "gate": {
+    "records": 22,
+    "verdicts": {
+     "partial_corrected": 7,
+     "supported": 15,
+     "wrong": 0
+    },
+    "corrections": {},
+    "from": "gate_tally in corrected.json"
+   },
+   "after_adjudication_record": 20,
+   "audit": {
+    "records": 22,
+    "verdicts": {
+     "PARTIAL": 5,
+     "SUPPORTED": 17
+    }
+   },
+   "audit_chunks_from": "work",
+   "missing": [],
+   "generation": "staged"
+  },
+  "b-cw9i-1": {
+   "adjudication_record": "merge_b-cw9i-1.py",
+   "proposed": 62,
+   "proposed_out_of_window": 0,
+   "prechecked": 50,
+   "precheck_dropped_entries": 12,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 50,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 1,
+     "TRUE": 43
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 3,
+     "relation": 2
+    }
+   },
+   "audit": {
+    "records": 49,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 43
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 43,
+     "dropped-by-fixed-rule": 6,
+     "gate-dropped": 1
+    },
+    "kept": 43,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-2": {
+   "adjudication_record": "merge_b-cw9i-2.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 63,
+   "precheck_dropped_entries": 6,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 63,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 61
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "dropped-by-fixed-rule": 6
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-3": {
+   "adjudication_record": "merge_b-cw9i-3.py",
+   "proposed": null,
+   "prechecked": 60,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 60,
+    "verdicts": {
+     "CORRECTED": 5,
+     "FALSE": 1,
+     "TRUE": 54
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 2,
+     "relation": 3
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 11,
+     "PASS": 48
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 48,
+     "dropped-by-fixed-rule": 11,
+     "gate-dropped": 1
+    },
+    "kept": 48,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [
+    "proposals: no candidates file"
+   ],
+   "generation": "windowed"
+  },
+  "b-cw9i-4": {
+   "adjudication_record": "merge_b-cw9i-4.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 62,
+   "precheck_dropped_entries": 6,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 62,
+    "verdicts": {
+     "CORRECTED": 2,
+     "FALSE": 1,
+     "TRUE": 59
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 60
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 60,
+     "dropped-by-fixed-rule": 1,
+     "gate-dropped": 1
+    },
+    "kept": 60,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-5": {
+   "adjudication_record": "merge_b-cw9i-5.py",
+   "proposed": 73,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 6,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 61
+    },
+    "corrections": {
+     "confidence": 4,
+     "relation": 2
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 11,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-by-fixed-rule": 11
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-6": {
+   "adjudication_record": "merge_b-cw9i-6.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 65,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 65,
+    "verdicts": {
+     "CORRECTED": 1,
+     "FALSE": 3,
+     "TRUE": 61
+    },
+    "corrections": {
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 62,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-by-fixed-rule": 3,
+     "gate-dropped": 3
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-7": {
+   "adjudication_record": "merge_b-cw9i-7.py",
+   "proposed": 62,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 1,
+     "TRUE": 56
+    },
+    "corrections": {
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "dropped-by-fixed-rule": 2
+    },
+    "kept": 55,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-8": {
+   "adjudication_record": "merge_b-cw9i-8.py",
+   "proposed": 62,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 51
+    },
+    "corrections": {
+     "confidence": 2,
+     "object": 1,
+     "relation": 2,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 49
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 49,
+     "dropped-unlisted": 5,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 2
+    },
+    "kept": 52,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-9": {
+   "adjudication_record": "merge_b-cw9i-9.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 64,
+   "precheck_dropped_entries": 4,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 64,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 3,
+     "TRUE": 55
+    },
+    "corrections": {
+     "confidence": 1,
+     "object": 2,
+     "relation": 5,
+     "subject": 2
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 5,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-by-fixed-rule": 5,
+     "gate-dropped": 3
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw9i-10": {
+   "adjudication_record": "merge_b-cw9i-10.py",
+   "proposed": 67,
+   "proposed_out_of_window": 0,
+   "prechecked": 62,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 62,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 1,
+     "TRUE": 55
+    },
+    "corrections": {
+     "claim_type": 3,
+     "object": 2,
+     "relation": 3,
+     "subject": 2
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 9,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "dropped-unlisted": 4,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 5
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-1": {
+   "adjudication_record": "merge_b-cw8-1.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 65,
+   "precheck_dropped_entries": 4,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 65,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 63
+    },
+    "corrections": {
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "drop-all-findings",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-by-fixed-rule": 6
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-2": {
+   "adjudication_record": "merge_b-cw8-2.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 61,
+   "precheck_dropped_entries": 9,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 61,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 1,
+     "TRUE": 57
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 60,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-unlisted": 2,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 2
+    },
+    "kept": 58,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-3": {
+   "adjudication_record": "merge_b-cw8-3.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 1,
+     "TRUE": 65
+    },
+    "corrections": {
+     "confidence": 3,
+     "note": 3
+    }
+   },
+   "audit": {
+    "records": 68,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "dropped-unlisted": 4,
+     "gate-dropped": 1
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-4": {
+   "adjudication_record": "merge_b-cw8-4.py",
+   "proposed": 67,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 61
+    },
+    "corrections": {
+     "confidence": 5,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 5,
+     "PASS": 62
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 62,
+     "dropped-unlisted": 3,
+     "kept-claim-type-corrected": 2
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-5": {
+   "adjudication_record": "merge_b-cw8-5.py",
+   "proposed": 65,
+   "proposed_out_of_window": 0,
+   "prechecked": 62,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 62,
+    "verdicts": {
+     "CORRECTED": 8,
+     "TRUE": 54
+    },
+    "corrections": {
+     "confidence": 8
+    }
+   },
+   "audit": {
+    "records": 62,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-unlisted": 5,
+     "kept-finding-overruled": 1
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-6": {
+   "adjudication_record": "merge_b-cw8-6.py",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 60,
+   "precheck_dropped_entries": 6,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 60,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 58
+    },
+    "corrections": {
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 60,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "dropped-unlisted": 7,
+     "kept-claim-type-corrected": 1
+    },
+    "kept": 53,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-7": {
+   "adjudication_record": "merge_b-cw8-7.py",
+   "proposed": 53,
+   "proposed_out_of_window": 0,
+   "prechecked": 51,
+   "precheck_dropped_entries": 2,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 51,
+    "verdicts": {
+     "CORRECTED": 5,
+     "TRUE": 46
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 4
+    }
+   },
+   "audit": {
+    "records": 51,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 47
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 47,
+     "dropped-unlisted": 4
+    },
+    "kept": 47,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-8": {
+   "adjudication_record": "merge_b-cw8-8.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 5,
+     "TRUE": 59
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 62,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-unlisted": 3,
+     "gate-dropped": 5
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-9": {
+   "adjudication_record": "merge_b-cw8-9.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 66,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 66,
+    "verdicts": {
+     "CORRECTED": 4,
+     "FALSE": 3,
+     "TRUE": 59
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 7,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-unlisted": 7,
+     "gate-dropped": 3
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-10": {
+   "adjudication_record": "merge_b-cw8-10.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 71,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 71,
+    "verdicts": {
+     "CORRECTED": 1,
+     "FALSE": 1,
+     "TRUE": 69
+    },
+    "corrections": {
+     "claim_type": 1,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 70,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 66
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 66,
+     "dropped-unlisted": 4,
+     "gate-dropped": 1
+    },
+    "kept": 66,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-11": {
+   "adjudication_record": "merge_b-cw8-11.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 2,
+     "TRUE": 64
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-unlisted": 4,
+     "gate-dropped": 2,
+     "kept-claim-type-corrected": 4
+    },
+    "kept": 63,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-12": {
+   "adjudication_record": "merge_b-cw8-12.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 68,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 68,
+    "verdicts": {
+     "CORRECTED": 4,
+     "FALSE": 1,
+     "TRUE": 63
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 7,
+     "PASS": 60
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 60,
+     "dropped-unlisted": 3,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 4
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-13": {
+   "adjudication_record": "merge_b-cw8-13.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 67
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 1,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 69,
+    "verdicts": {
+     "FINDING": 7,
+     "PASS": 62
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 62,
+     "dropped-unlisted": 4,
+     "kept-claim-type-corrected": 3
+    },
+    "kept": 65,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw8-14": {
+   "adjudication_record": "merge_b-cw8-14.py",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 66,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 66,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 3,
+     "TRUE": 57
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 4,
+     "source": 2
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 11,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "dropped-unlisted": 7,
+     "gate-dropped": 3,
+     "kept-claim-type-corrected": 3,
+     "kept-finding-overruled": 1
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-1": {
+   "adjudication_record": "merge_b-cw11-1.py",
+   "proposed": 75,
+   "proposed_out_of_window": 0,
+   "prechecked": 75,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 75,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 1,
+     "TRUE": 71
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 74,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 71
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 71,
+     "dropped-unlisted": 2,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 72,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-2": {
+   "adjudication_record": "merge_b-cw11-2.py",
+   "proposed": 71,
+   "proposed_out_of_window": 0,
+   "prechecked": 68,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 68,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 1,
+     "TRUE": 64
+    },
+    "corrections": {
+     "confidence": 2,
+     "object": 1,
+     "relation": 1,
+     "subject": 1
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 65
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 65,
+     "dropped-unlisted": 1,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 1
+    },
+    "kept": 66,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-3": {
+   "adjudication_record": "merge_b-cw11-3.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 68,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 68,
+    "verdicts": {
+     "CORRECTED": 8,
+     "FALSE": 1,
+     "TRUE": 59
+    },
+    "corrections": {
+     "claim_type": 3,
+     "confidence": 4,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "dropped-unlisted": 3,
+     "gate-dropped": 1
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-4": {
+   "adjudication_record": "merge_b-cw11-4.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 65,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 65,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 59
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 4,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "dropped-unlisted": 4,
+     "kept-claim-type-corrected": 2,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 61,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-5": {
+   "adjudication_record": "merge_b-cw11-5.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 2,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 5,
+     "FALSE": 2,
+     "TRUE": 60
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 4
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "FINDING": 14,
+     "PASS": 51
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 51,
+     "dropped-unlisted": 7,
+     "gate-dropped": 2,
+     "kept-claim-type-corrected": 7
+    },
+    "kept": 58,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-6": {
+   "adjudication_record": "merge_b-cw11-6.py",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 64,
+   "precheck_dropped_entries": 2,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 64,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 1,
+     "TRUE": 57
+    },
+    "corrections": {
+     "claim_type": 3,
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 61
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 61,
+     "dropped-unlisted": 2,
+     "gate-dropped": 1
+    },
+    "kept": 61,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-7": {
+   "adjudication_record": "merge_b-cw11-7.py",
+   "proposed": 61,
+   "proposed_out_of_window": 0,
+   "prechecked": 61,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 61,
+    "verdicts": {
+     "CORRECTED": 4,
+     "TRUE": 57
+    },
+    "corrections": {
+     "confidence": 3,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-unlisted": 1,
+     "kept-claim-type-corrected": 1
+    },
+    "kept": 60,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-8": {
+   "adjudication_record": null,
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 63,
+   "precheck_dropped_entries": 7,
+   "prechecked_out_of_window": 0,
+   "gate": null,
+   "audit": {
+    "records": 62,
+    "verdicts": {
+     "FINDING": 5,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": null,
+   "replay": null,
+   "second_run_unmerged": {
+    "gate_records": 63,
+    "audit_records": 63
+   },
+   "missing": [
+    "gate: no gate verdict file",
+    "adjudication: no adjudication file or merge script"
+   ],
+   "generation": "windowed"
+  },
+  "b-cw11-9": {
+   "adjudication_record": "merge_b-cw11-9.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 68,
+   "precheck_dropped_entries": 2,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 68,
+    "verdicts": {
+     "CORRECTED": 5,
+     "TRUE": 63
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 3,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 68,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 66
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 66,
+     "kept-claim-type-corrected": 2
+    },
+    "kept": 68,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-10": {
+   "adjudication_record": "merge_b-cw11-10.py",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 66,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 66,
+    "verdicts": {
+     "CORRECTED": 2,
+     "FALSE": 2,
+     "TRUE": 62
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 64,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 60
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 60,
+     "dropped-unlisted": 2,
+     "gate-dropped": 2,
+     "kept-claim-type-corrected": 2
+    },
+    "kept": 62,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-11": {
+   "adjudication_record": "merge_b-cw11-11.py",
+   "proposed": 71,
+   "proposed_out_of_window": 0,
+   "prechecked": 71,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 71,
+    "verdicts": {
+     "CORRECTED": 8,
+     "FALSE": 1,
+     "TRUE": 62
+    },
+    "corrections": {
+     "claim_type": 6,
+     "confidence": 1,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 70,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 68
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 68,
+     "dropped-unlisted": 2,
+     "gate-dropped": 1
+    },
+    "kept": 68,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-12": {
+   "adjudication_record": "merge_b-cw11-12.py",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 58,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 58,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 56
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 58,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "dropped-unlisted": 6
+    },
+    "kept": 52,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-13": {
+   "adjudication_record": "merge_b-cw11-13.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 2,
+     "FALSE": 1,
+     "TRUE": 66
+    },
+    "corrections": {
+     "claim_type": 2
+    }
+   },
+   "audit": {
+    "records": 68,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 67
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 67,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 68,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw11-14": {
+   "adjudication_record": "merge_b-cw11-14.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 2,
+     "FALSE": 3,
+     "TRUE": 64
+    },
+    "corrections": {
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 66,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "deferred": 1,
+     "dropped-unlisted": 1,
+     "gate-dropped": 3
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "deferred_records": 1,
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-1": {
+   "adjudication_record": "merge_b-cw5-1.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 1,
+     "FALSE": 1,
+     "TRUE": 67
+    },
+    "corrections": {
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 68,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 66
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 66,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 2
+    },
+    "kept": 68,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-2": {
+   "adjudication_record": "merge_b-cw5-2.py",
+   "proposed": 78,
+   "proposed_out_of_window": 0,
+   "prechecked": 76,
+   "precheck_dropped_entries": 2,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 76,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 74
+    },
+    "corrections": {
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 76,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 74
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 74,
+     "dropped-unlisted": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 75,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-3": {
+   "adjudication_record": "merge_b-cw5-3.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 73,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 73,
+    "verdicts": {
+     "CORRECTED": 1,
+     "TRUE": 72
+    },
+    "corrections": {
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 73,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 67
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 67,
+     "dropped-unlisted": 2,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 71,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-4": {
+   "adjudication_record": "merge_b-cw5-4.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 73,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 73,
+    "verdicts": {
+     "CORRECTED": 1,
+     "TRUE": 72
+    },
+    "corrections": {
+     "confidence": 1
+    }
+   },
+   "audit": {
+    "records": 73,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 72
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 72,
+     "kept-finding-overruled": 1
+    },
+    "kept": 73,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-5": {
+   "adjudication_record": "merge_b-cw5-5.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 73,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 73,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 67
+    },
+    "corrections": {
+     "confidence": 6
+    }
+   },
+   "audit": {
+    "records": 73,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 65
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 65,
+     "kept-claim-type-corrected": 5,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 2
+    },
+    "kept": 73,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-6": {
+   "adjudication_record": "merge_b-cw5-6.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 5,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 10,
+     "TRUE": 59
+    },
+    "corrections": {
+     "claim_type": 3,
+     "confidence": 7
+    }
+   },
+   "audit": {
+    "records": 69,
+    "verdicts": {
+     "FINDING": 5,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "dropped-unlisted": 2,
+     "kept-claim-type-corrected": 2,
+     "kept-finding-overruled": 1
+    },
+    "kept": 67,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-7": {
+   "adjudication_record": "merge_b-cw5-7.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 68,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 68,
+    "verdicts": {
+     "CORRECTED": 2,
+     "FALSE": 2,
+     "TRUE": 64
+    },
+    "corrections": {
+     "confidence": 2
+    }
+   },
+   "audit": {
+    "records": 66,
+    "verdicts": {
+     "FINDING": 7,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "dropped-unlisted": 2,
+     "gate-dropped": 2,
+     "kept-finding-overruled": 5
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-8": {
+   "adjudication_record": "merge_b-cw5-8.py",
+   "proposed": 74,
+   "proposed_out_of_window": 0,
+   "prechecked": 73,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 73,
+    "verdicts": {
+     "CORRECTED": 5,
+     "TRUE": 68
+    },
+    "corrections": {
+     "claim_type": 5
+    }
+   },
+   "audit": {
+    "records": 73,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 72
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 72,
+     "kept-finding-overruled": 1
+    },
+    "kept": 73,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-9": {
+   "adjudication_record": "merge_b-cw5-9.py",
+   "proposed": 79,
+   "proposed_out_of_window": 0,
+   "prechecked": 78,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 78,
+    "verdicts": {
+     "CORRECTED": 3,
+     "TRUE": 75
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 78,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 74
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 74,
+     "dropped-unlisted": 3,
+     "kept-finding-overruled": 1
+    },
+    "kept": 75,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw5-10": {
+   "adjudication_record": "merge_b-cw5-10.py",
+   "proposed": 82,
+   "proposed_out_of_window": 0,
+   "prechecked": 82,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 82,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 76
+    },
+    "corrections": {
+     "confidence": 3,
+     "relation": 1,
+     "subject": 2
+    }
+   },
+   "audit": {
+    "records": 82,
+    "verdicts": {
+     "FINDING": 10,
+     "PASS": 72
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 72,
+     "dropped-unlisted": 4,
+     "kept-claim-type-corrected": 1,
+     "kept-confidence-corrected": 2,
+     "kept-finding-overruled": 3
+    },
+    "kept": 78,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-1": {
+   "adjudication_record": "merge_b-cw16-1.py",
+   "proposed": 68,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 9,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 3,
+     "TRUE": 53
+    },
+    "corrections": {
+     "confidence": 2,
+     "relation": 1
+    }
+   },
+   "audit": {
+    "records": 56,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-dropped",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "gate-dropped": 3,
+     "kept-finding-overruled": 4
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-2": {
+   "adjudication_record": "merge_b-cw16-2.py",
+   "proposed": 55,
+   "proposed_out_of_window": 0,
+   "prechecked": 54,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 54,
+    "verdicts": {
+     "CORRECTED": 5,
+     "FALSE": 2,
+     "TRUE": 47
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 5
+    }
+   },
+   "audit": {
+    "records": 52,
+    "verdicts": {
+     "FINDING": 7,
+     "PASS": 45
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 45,
+     "dropped-substantive": 2,
+     "gate-dropped": 2,
+     "kept-claim-type-corrected": 3,
+     "kept-finding-overruled": 2
+    },
+    "kept": 50,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-3": {
+   "adjudication_record": "merge_b-cw16-3.py",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 13,
+     "TRUE": 46
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 12,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-substantive": 3
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-4": {
+   "adjudication_record": "merge_b-cw16-4.py",
+   "proposed": 60,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 3,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 9,
+     "FALSE": 1,
+     "TRUE": 47
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 7,
+     "source": 1
+    }
+   },
+   "audit": {
+    "records": 56,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 50
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 50,
+     "dropped-substantive": 4,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 52,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-5": {
+   "adjudication_record": "merge_b-cw16-5.py",
+   "proposed": 67,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 20,
+     "FALSE": 2,
+     "TRUE": 45
+    },
+    "corrections": {
+     "confidence": 17,
+     "object": 2,
+     "subject": 2
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "PASS": 65
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 65,
+     "gate-dropped": 2
+    },
+    "kept": 65,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-6": {
+   "adjudication_record": "merge_b-cw16-6.py",
+   "proposed": 63,
+   "proposed_out_of_window": 0,
+   "prechecked": 63,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 63,
+    "verdicts": {
+     "CORRECTED": 14,
+     "TRUE": 49
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 11,
+     "object": 1,
+     "subject": 1
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "kept-finding-overruled": 4
+    },
+    "kept": 63,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-7": {
+   "adjudication_record": "merge_b-cw16-7.py",
+   "proposed": 64,
+   "proposed_out_of_window": 0,
+   "prechecked": 63,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 63,
+    "verdicts": {
+     "CORRECTED": 14,
+     "TRUE": 49
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 13
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 61
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 61,
+     "kept-finding-overruled": 2
+    },
+    "kept": 63,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw16-8": {
+   "adjudication_record": "merge_b-cw16-8.py",
+   "proposed": 61,
+   "proposed_out_of_window": 0,
+   "prechecked": 60,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 60,
+    "verdicts": {
+     "CORRECTED": 10,
+     "FALSE": 1,
+     "TRUE": 49
+    },
+    "corrections": {
+     "confidence": 10
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "dropped-substantive": 2,
+     "gate-dropped": 1,
+     "kept-claim-type-corrected": 1
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-1": {
+   "adjudication_record": "merge_b-cw7-1.py",
+   "proposed": 65,
+   "proposed_out_of_window": 0,
+   "prechecked": 65,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 65,
+    "verdicts": {
+     "CORRECTED": 7,
+     "TRUE": 58
+    },
+    "corrections": {
+     "confidence": 7
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 63
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 63,
+     "kept-claim-type-corrected": 2
+    },
+    "kept": 65,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-2": {
+   "adjudication_record": "merge_b-cw7-2.py",
+   "proposed": 69,
+   "proposed_out_of_window": 0,
+   "prechecked": 69,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 69,
+    "verdicts": {
+     "CORRECTED": 13,
+     "TRUE": 56
+    },
+    "corrections": {
+     "confidence": 13
+    }
+   },
+   "audit": {
+    "records": 69,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 63
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 63,
+     "dropped-substantive": 1,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 4
+    },
+    "kept": 68,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-3": {
+   "adjudication_record": "merge_b-cw7-3.py",
+   "proposed": 53,
+   "proposed_out_of_window": 0,
+   "prechecked": 53,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 53,
+    "verdicts": {
+     "CORRECTED": 12,
+     "TRUE": 41
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 11
+    }
+   },
+   "audit": {
+    "records": 53,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "kept-finding-overruled": 1
+    },
+    "kept": 53,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-4": {
+   "adjudication_record": "merge_b-cw7-4.py",
+   "proposed": 62,
+   "proposed_out_of_window": 0,
+   "prechecked": 62,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 62,
+    "verdicts": {
+     "CORRECTED": 23,
+     "FALSE": 1,
+     "TRUE": 38
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 22
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "dropped-substantive": 1,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 5
+    },
+    "kept": 60,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-5": {
+   "adjudication_record": "merge_b-cw7-5.py",
+   "proposed": 60,
+   "proposed_out_of_window": 0,
+   "prechecked": 60,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 60,
+    "verdicts": {
+     "CORRECTED": 15,
+     "TRUE": 45
+    },
+    "corrections": {
+     "claim_type": 3,
+     "confidence": 13
+    }
+   },
+   "audit": {
+    "records": 60,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 58
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 58,
+     "dropped-substantive": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw7-6": {
+   "adjudication_record": "merge_b-cw7-6.py",
+   "proposed": 58,
+   "proposed_out_of_window": 0,
+   "prechecked": 58,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 58,
+    "verdicts": {
+     "CORRECTED": 12,
+     "FALSE": 1,
+     "TRUE": 45
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 10
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "gate-dropped": 1
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw6-1": {
+   "adjudication_record": "merge_b-cw6-1.py",
+   "proposed": 70,
+   "proposed_out_of_window": 0,
+   "prechecked": 70,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 70,
+    "verdicts": {
+     "CORRECTED": 19,
+     "TRUE": 51
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 17
+    }
+   },
+   "audit": {
+    "records": 70,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 68
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 68,
+     "kept-finding-overruled": 2
+    },
+    "kept": 70,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw6-2": {
+   "adjudication_record": "merge_b-cw6-2.py",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 18,
+     "TRUE": 41
+    },
+    "corrections": {
+     "confidence": 18
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw6-3": {
+   "adjudication_record": "merge_b-cw6-3.py",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 7,
+     "TRUE": 52
+    },
+    "corrections": {
+     "confidence": 7
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "kept-claim-type-corrected": 1,
+     "kept-confidence-corrected": 2,
+     "kept-finding-overruled": 1
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw6-4": {
+   "adjudication_record": "merge_b-cw6-4.py",
+   "proposed": 67,
+   "proposed_out_of_window": 0,
+   "prechecked": 67,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 67,
+    "verdicts": {
+     "CORRECTED": 6,
+     "TRUE": 61
+    },
+    "corrections": {
+     "confidence": 6
+    }
+   },
+   "audit": {
+    "records": 67,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "kept-finding-overruled": 3
+    },
+    "kept": 67,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw6-5": {
+   "adjudication_record": "merge_b-cw6-5.py",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 9,
+     "TRUE": 50
+    },
+    "corrections": {
+     "confidence": 9
+    }
+   },
+   "audit": {
+    "records": 59,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "kept-finding-overruled": 3
+    },
+    "kept": 59,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "windowed"
+  },
+  "b-cw14-1": {
+   "adjudication_record": "b-cw14-1_adjudication.json",
+   "proposed": 64,
+   "proposed_out_of_window": 0,
+   "prechecked": 64,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 64,
+    "verdicts": {
+     "CORRECTED": 13,
+     "TRUE": 51
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 9,
+     "relation": 1,
+     "source_author": 1,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 64,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 56
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 56,
+     "kept-finding-overruled": 6,
+     "kept-relation-corrected": 2
+    },
+    "kept": 64,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-2": {
+   "adjudication_record": "b-cw14-2_adjudication.json",
+   "proposed": 56,
+   "proposed_out_of_window": 0,
+   "prechecked": 56,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 56,
+    "verdicts": {
+     "CORRECTED": 10,
+     "TRUE": 46
+    },
+    "corrections": {
+     "confidence": 10
+    }
+   },
+   "audit": {
+    "records": 56,
+    "verdicts": {
+     "FINDING": 10,
+     "PASS": 46
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 46,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 9
+    },
+    "kept": 56,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-3": {
+   "adjudication_record": "b-cw14-3_adjudication.json",
+   "proposed": 62,
+   "proposed_out_of_window": 0,
+   "prechecked": 62,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 62,
+    "verdicts": {
+     "CORRECTED": 8,
+     "TRUE": 54
+    },
+    "corrections": {
+     "confidence": 7,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 62,
+    "verdicts": {
+     "PASS": 62
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 62
+    },
+    "kept": 62,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-4": {
+   "adjudication_record": "b-cw14-4_adjudication.json",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 66,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 66,
+    "verdicts": {
+     "CORRECTED": 14,
+     "TRUE": 52
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 9,
+     "note": 2,
+     "source_text": 3
+    }
+   },
+   "audit": {
+    "records": 66,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 64
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 64,
+     "kept-finding-overruled": 2
+    },
+    "kept": 66,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-5": {
+   "adjudication_record": "b-cw14-5_adjudication.json",
+   "proposed": 55,
+   "proposed_out_of_window": 0,
+   "prechecked": 55,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 55,
+    "verdicts": {
+     "CORRECTED": 11,
+     "TRUE": 44
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 7,
+     "source_author": 1,
+     "source_text": 5
+    }
+   },
+   "audit": {
+    "records": 55,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 49
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 49,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 5
+    },
+    "kept": 55,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-6": {
+   "adjudication_record": "b-cw14-6_adjudication.json",
+   "proposed": 57,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 20,
+     "TRUE": 37
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 15,
+     "note": 5,
+     "source_text": 4
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "FINDING": 9,
+     "PASS": 48
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 48,
+     "kept-confidence-corrected": 2,
+     "kept-finding-overruled": 7
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-7": {
+   "adjudication_record": "b-cw14-7_adjudication.json",
+   "proposed": 55,
+   "proposed_out_of_window": 0,
+   "prechecked": 55,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 55,
+    "verdicts": {
+     "CORRECTED": 14,
+     "TRUE": 41
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 6,
+     "note": 1,
+     "source": 1,
+     "source_author": 1,
+     "source_text": 7
+    }
+   },
+   "audit": {
+    "records": 55,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 2
+    },
+    "kept": 55,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-8": {
+   "adjudication_record": "b-cw14-8_adjudication.json",
+   "proposed": 66,
+   "proposed_out_of_window": 0,
+   "prechecked": 66,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 66,
+    "verdicts": {
+     "CORRECTED": 11,
+     "TRUE": 55
+    },
+    "corrections": {
+     "claim_type": 3,
+     "confidence": 7,
+     "note": 2,
+     "source_text": 2
+    }
+   },
+   "audit": {
+    "records": 66,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 65
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 65,
+     "kept-finding-overruled": 1
+    },
+    "kept": 66,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-9": {
+   "adjudication_record": "b-cw14-9_adjudication.json",
+   "proposed": 57,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 16,
+     "TRUE": 41
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 7,
+     "note": 4,
+     "source": 1,
+     "source_author": 2,
+     "source_text": 7
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "kept-finding-overruled": 2
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-10": {
+   "adjudication_record": "b-cw14-10_adjudication.json",
+   "proposed": 61,
+   "proposed_out_of_window": 0,
+   "prechecked": 61,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 61,
+    "verdicts": {
+     "CORRECTED": 12,
+     "TRUE": 49
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 5,
+     "note": 2,
+     "source_text": 6
+    }
+   },
+   "audit": {
+    "records": 61,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 61,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw14-11": {
+   "adjudication_record": "b-cw14-11_adjudication.json",
+   "proposed": 54,
+   "proposed_out_of_window": 0,
+   "prechecked": 54,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 54,
+    "verdicts": {
+     "CORRECTED": 13,
+     "TRUE": 41
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 10,
+     "note": 5,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 54,
+    "verdicts": {
+     "FINDING": 6,
+     "PASS": 48
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 48,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 5
+    },
+    "kept": 54,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-1-pass2": {
+   "adjudication_record": "b-cw12-1_adjudication.json",
+   "proposed": 53,
+   "proposed_out_of_window": 0,
+   "prechecked": 53,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 53,
+    "verdicts": {
+     "CORRECTED": 5,
+     "TRUE": 48
+    },
+    "corrections": {
+     "confidence": 5,
+     "note": 2
+    }
+   },
+   "audit": {
+    "records": 53,
+    "verdicts": {
+     "PASS": 53
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 53
+    },
+    "kept": 53,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-2-pass2": {
+   "adjudication_record": "b-cw12-2_adjudication.json",
+   "proposed": 55,
+   "proposed_out_of_window": 0,
+   "prechecked": 55,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 55,
+    "verdicts": {
+     "CORRECTED": 3,
+     "FALSE": 1,
+     "TRUE": 51
+    },
+    "corrections": {
+     "confidence": 2,
+     "note": 1
+    }
+   },
+   "audit": {
+    "records": 54,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 50
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 50,
+     "gate-dropped": 1,
+     "kept-confidence-corrected": 2,
+     "kept-finding-overruled": 2
+    },
+    "kept": 54,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-3-pass2": {
+   "adjudication_record": "b-cw12-3_adjudication.json",
+   "proposed": 51,
+   "proposed_out_of_window": 0,
+   "prechecked": 51,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 51,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 1,
+     "TRUE": 44
+    },
+    "corrections": {
+     "confidence": 4,
+     "note": 2
+    }
+   },
+   "audit": {
+    "records": 50,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 47
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 47,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 50,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-4-pass2": {
+   "adjudication_record": "b-cw12-4_adjudication.json",
+   "proposed": 53,
+   "proposed_out_of_window": 0,
+   "prechecked": 53,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 53,
+    "verdicts": {
+     "CORRECTED": 2,
+     "TRUE": 51
+    },
+    "corrections": {
+     "confidence": 2,
+     "note": 1
+    }
+   },
+   "audit": {
+    "records": 53,
+    "verdicts": {
+     "FINDING": 1,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "kept-confidence-corrected": 1
+    },
+    "kept": 53,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-5-pass2": {
+   "adjudication_record": "b-cw12-5_adjudication.json",
+   "proposed": 56,
+   "proposed_out_of_window": 0,
+   "prechecked": 56,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 56,
+    "verdicts": {
+     "CORRECTED": 4,
+     "FALSE": 1,
+     "TRUE": 51
+    },
+    "corrections": {
+     "confidence": 3,
+     "note": 1,
+     "source_author": 1
+    }
+   },
+   "audit": {
+    "records": 55,
+    "verdicts": {
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "gate-dropped": 1
+    },
+    "kept": 55,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-6-pass2": {
+   "adjudication_record": "b-cw12-6_adjudication.json",
+   "proposed": 60,
+   "proposed_out_of_window": 0,
+   "prechecked": 60,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 60,
+    "verdicts": {
+     "CORRECTED": 13,
+     "TRUE": 47
+    },
+    "corrections": {
+     "claim_type": 2,
+     "confidence": 10,
+     "note": 4,
+     "source": 1,
+     "source_author": 1,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 60,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 52
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 52,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 7
+    },
+    "kept": 60,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-7-pass2": {
+   "adjudication_record": "b-cw12-7_adjudication.json",
+   "proposed": 44,
+   "proposed_out_of_window": 0,
+   "prechecked": 43,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 43,
+    "verdicts": {
+     "CORRECTED": 10,
+     "TRUE": 33
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 8,
+     "note": 5,
+     "source": 1,
+     "source_author": 1,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 43,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 40
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 40,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 2
+    },
+    "kept": 43,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw12-8-pass2": {
+   "adjudication_record": "b-cw12-8_adjudication.json",
+   "proposed": 41,
+   "proposed_out_of_window": 0,
+   "prechecked": 41,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 41,
+    "verdicts": {
+     "CORRECTED": 5,
+     "TRUE": 36
+    },
+    "corrections": {
+     "confidence": 2,
+     "note": 2,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 41,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 39
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 39,
+     "kept-confidence-corrected": 2
+    },
+    "kept": 41,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-1-pass2": {
+   "adjudication_record": "b-cw13-1_adjudication.json",
+   "proposed": 54,
+   "proposed_out_of_window": 0,
+   "prechecked": 54,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 54,
+    "verdicts": {
+     "CORRECTED": 3,
+     "TRUE": 51
+    },
+    "corrections": {
+     "confidence": 3
+    }
+   },
+   "audit": {
+    "records": 54,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 50
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 50,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 54,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-2-pass2": {
+   "adjudication_record": "b-cw13-2_adjudication.json",
+   "proposed": 51,
+   "proposed_out_of_window": 0,
+   "prechecked": 51,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 51,
+    "verdicts": {
+     "CORRECTED": 4,
+     "FALSE": 1,
+     "TRUE": 46
+    },
+    "corrections": {
+     "confidence": 4,
+     "note": 1
+    }
+   },
+   "audit": {
+    "records": 50,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 46
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 46,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 4
+    },
+    "kept": 50,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-3-pass2": {
+   "adjudication_record": "b-cw13-3_adjudication.json",
+   "proposed": 61,
+   "proposed_out_of_window": 0,
+   "prechecked": 61,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 61,
+    "verdicts": {
+     "CORRECTED": 6,
+     "FALSE": 1,
+     "TRUE": 54
+    },
+    "corrections": {
+     "claim_type": 1,
+     "confidence": 4,
+     "note": 1,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 60,
+    "verdicts": {
+     "FINDING": 2,
+     "PASS": 58
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 58,
+     "gate-dropped": 1,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 1
+    },
+    "kept": 60,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-4-pass2": {
+   "adjudication_record": "b-cw13-4_adjudication.json",
+   "proposed": 64,
+   "proposed_out_of_window": 0,
+   "prechecked": 63,
+   "precheck_dropped_entries": 1,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 63,
+    "verdicts": {
+     "CORRECTED": 3,
+     "TRUE": 60
+    },
+    "corrections": {
+     "confidence": 3,
+     "note": 2
+    }
+   },
+   "audit": {
+    "records": 63,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 59
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 59,
+     "kept-confidence-corrected": 2,
+     "kept-finding-overruled": 2
+    },
+    "kept": 63,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-5-pass2": {
+   "adjudication_record": "b-cw13-5_adjudication.json",
+   "proposed": 57,
+   "proposed_out_of_window": 0,
+   "prechecked": 57,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 57,
+    "verdicts": {
+     "CORRECTED": 4,
+     "TRUE": 53
+    },
+    "corrections": {
+     "confidence": 3,
+     "note": 1,
+     "source_text": 1
+    }
+   },
+   "audit": {
+    "records": 57,
+    "verdicts": {
+     "FINDING": 4,
+     "PASS": 53
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 53,
+     "kept-claim-type-corrected": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 57,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-6-pass2": {
+   "adjudication_record": "b-cw13-6_adjudication.json",
+   "proposed": 65,
+   "proposed_out_of_window": 0,
+   "prechecked": 65,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 65,
+    "verdicts": {
+     "CORRECTED": 4,
+     "TRUE": 61
+    },
+    "corrections": {
+     "confidence": 2,
+     "note": 4
+    }
+   },
+   "audit": {
+    "records": 65,
+    "verdicts": {
+     "FINDING": 8,
+     "PASS": 57
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 57,
+     "kept-claim-type-corrected": 1,
+     "kept-confidence-corrected": 1,
+     "kept-finding-overruled": 6
+    },
+    "kept": 65,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  },
+  "b-cw13-7-pass2": {
+   "adjudication_record": "b-cw13-7_adjudication.json",
+   "proposed": 59,
+   "proposed_out_of_window": 0,
+   "prechecked": 59,
+   "precheck_dropped_entries": 0,
+   "prechecked_out_of_window": 0,
+   "gate": {
+    "records": 59,
+    "verdicts": {
+     "CORRECTED": 4,
+     "FALSE": 1,
+     "TRUE": 54
+    },
+    "corrections": {
+     "confidence": 3,
+     "note": 1
+    }
+   },
+   "audit": {
+    "records": 58,
+    "verdicts": {
+     "FINDING": 3,
+     "PASS": 55
+    }
+   },
+   "adjudication_rule": "unlisted-finding-stops-merge",
+   "replay": {
+    "outcomes": {
+     "audit-pass": 55,
+     "gate-dropped": 1,
+     "kept-finding-overruled": 3
+    },
+    "kept": 58,
+    "gate_records_unused": 0,
+    "audit_records_unused": 0
+   },
+   "missing": [],
+   "generation": "trilogy-second-pass"
+  }
+ },
+ "sha256": {
+  "b-cw11-10_candidates.json": "9078cb78cbe3d2c5f7f11f28f6a87556242904989fb432a2aee133aa746cfc18",
+  "b-cw11-10_crossvendor.json": "a82f7669b5801558c965cc198cce25f128d258c3d52e21110ddba505b1b16b51",
+  "b-cw11-10_gate.json": "452fa9804fb1a346d67043042acd9739843e0f79893b861be64dd2ea4a548b4f",
+  "b-cw11-10_prechecked.json": "e7c018aaf16164dd06ce35a08b7dd39c18f4b37d514ce6c050a5cddf9a53a037",
+  "b-cw11-11_candidates.json": "ae7af628c0acbe70adce554ae508f20f2d0c6f671d4e90c9c95ae3bdfd6e7400",
+  "b-cw11-11_crossvendor.json": "bd7e42e514fe373c7f5d462666b08126829823bc2b66995214ac0b46b23ceb78",
+  "b-cw11-11_gate.json": "84ce4d633b11725d23ede3527a674d84f1c61e8a4667ba63e54b1839317d151f",
+  "b-cw11-11_prechecked.json": "7be6fec54c2d0325c181059a0fde504250557c8009f55f63d9be6277410a6937",
+  "b-cw11-12_candidates.json": "00e8c315f89deab89648bd77c8cb1ec1044da4c13995ec5082c0606ecb0ba812",
+  "b-cw11-12_crossvendor.json": "c9e6c2bf9ee761e4524e8c1ce9c80b3bc020b7ad88ba5f8e42d3a9530e30db55",
+  "b-cw11-12_gate.json": "192b05b800daecbbb7047f12ebe600d27f0e8a3cf933d0e4f59d5ad1b36d4087",
+  "b-cw11-12_prechecked.json": "34f96952b33dcd78329e7b535d82293a407d1637fa9e23559de74e417b4afa66",
+  "b-cw11-13_candidates.json": "f0f401da4992192d9485a2e4319b3735047ca8633c5ac0b1ee9a3060060f98d9",
+  "b-cw11-13_crossvendor.json": "0eb92f03fad07997b7ca09be4dac081912ff863fc505f9a7e10fae2188623654",
+  "b-cw11-13_gate.json": "d700ade7a0ec533f9a994d01ec83fe7c508fb0ca40bc87f709b9abf4875149ab",
+  "b-cw11-13_prechecked.json": "4f8bd17a4be21e7decf8707d4c02aa72c537b222d199f9c3fd32e7a447eb4497",
+  "b-cw11-14_candidates.json": "21ee7ceb01ffb430577984de9fb88a360bf9a31e10e10d8906568bf49c6982e2",
+  "b-cw11-14_crossvendor.json": "b5e4449a59413fe75b90f5dea3012d7f9dc4ab0239721f301359bf3bf1d8fce4",
+  "b-cw11-14_deferred_for_fable.json": "30e5b1bab8686da8230d78f0b2821b0f533738acd706dc63782dfb8816ad449c",
+  "b-cw11-14_gate.json": "c7d76c59c498d42d8a0736546fa7f57966cb3c26dcfbf9259f29645d80cee78a",
+  "b-cw11-14_prechecked.json": "aee00fcc37ee27535e2d730f3a7cfa033d1ac507b6d03ce4b8ca6f05c005c568",
+  "b-cw11-1_candidates.json": "3a53b51d19940d6722098670a8295bc8acc5ffc81b193c94c7fd33ad167e3605",
+  "b-cw11-1_crossvendor.json": "2216f0e90b4a2a1ebcde32972365953fcc0f3ffe6c6e61b8ba1df218595a758f",
+  "b-cw11-1_gate.json": "755db030c57ba86864fd3569132fb357ffad2f8e619d87792d21ceb1c2983b3d",
+  "b-cw11-1_prechecked.json": "1269def16de73b86da9a8f6be61b13b1a1e47bfebb572ac615fe50726eaebc95",
+  "b-cw11-2_candidates.json": "5643ec46337fb36d246b790977a0e5556845b7ded3ab28e7a49949f66ee1cb80",
+  "b-cw11-2_crossvendor.json": "49981fff551ab5da2d03c5aaa183537021e7be92e1df9515da937fe7c646e500",
+  "b-cw11-2_gate.json": "5617aa71c8227ca65680cc33f0ce4bac4eda8f1d08a5b1247163d6cd396a26c2",
+  "b-cw11-2_prechecked.json": "ebbcdb36527de6478581405e7ebed02188289892dd624a430a99aae2e7d0e67d",
+  "b-cw11-3_candidates.json": "85fa0e5dc08b13928a5c13b65a190c47c31ca2a5cacdbad36f835a03b311eb08",
+  "b-cw11-3_crossvendor.json": "bc9b6fd5dbcf80a0d97a5ee8dc06009427876b0e1ff5ecab6a37ba02bc332201",
+  "b-cw11-3_gate.json": "012400f159e32167295ddc38b1ef3a59c8fd0d4a9cc93ce65051c2a5e18be123",
+  "b-cw11-3_prechecked.json": "e655b934bd09fb5ecb9293cf5fa01d6d82b1e49f56a717102d1e0c3e6530e259",
+  "b-cw11-4_candidates.json": "caf9212b84cd1edad153ea397fffe0ce34855f06de4f57289aa62a1f7703481e",
+  "b-cw11-4_crossvendor.json": "79d200b7d5f5373098681120a698a76c2628c9b5f1d661be301b705818255348",
+  "b-cw11-4_gate.json": "6218ecd7a70a9fef9559e5b6d72fef413e04ec9e2283018f1c21c8e25dc0825c",
+  "b-cw11-4_prechecked.json": "57af8bae0e31654b81b653c8240d36701e25bcc6ae8f7c70dd76d4eed50037e8",
+  "b-cw11-5_candidates.json": "67033eba89789061ccabaa524b66b00fa96267a8165b8a73066e2e75bfa881c0",
+  "b-cw11-5_crossvendor.json": "31b60bd0e0117c73718f06711212bc2a0e1b0660d8393bd264175eb67667b324",
+  "b-cw11-5_gate.json": "ea8edf203d1198459df60ab9e5774af477421a4cdaf54fa793fd2fc04d30ef82",
+  "b-cw11-5_prechecked.json": "8e04fd22d804e2cbbd56ba55fbee6fbc669f2caffe4e35b188d6e2aeb501af2b",
+  "b-cw11-6_candidates.json": "c216795d0455602860d0cc6997e04360675d1fbd8a712a565a2427f66940d56e",
+  "b-cw11-6_crossvendor.json": "79ce7f7d294db6cfdf51191c67d96f924037e0296dd6c3b82052dfe2b848e6ca",
+  "b-cw11-6_gate.json": "fc95d7d9b3649a66d607c263d9ba4381ef789d7b7df402d03f7ecdb071e3fdd9",
+  "b-cw11-6_prechecked.json": "24aea43a49f90bd1b97ab90d288f1059e3f5c37ffe3b3bb95477425bd36b5251",
+  "b-cw11-7_candidates.json": "1d31faa01d5df1a85cc9b41c1d61b630fdbe4b2ca8ade5761b26841a045acb9b",
+  "b-cw11-7_crossvendor.json": "7002d91f95733c7ff9dd18d240fa451b86496ef592f17f76c17c8f3602e2d7af",
+  "b-cw11-7_gate.json": "ee4fc72b86588ac45a809badd5cecb9c20eafeafab879fddd964e46b3382f11a",
+  "b-cw11-7_prechecked.json": "78b864b5f6873e27fbb6f77e06500fef4d7be7eb7ad0e8c817281c954c455dc0",
+  "b-cw11-8_candidates.json": "9a8142bbf87d59626f481044892067bcc702dbdd7597a8adaa84015fefbf7b52",
+  "b-cw11-8_crossvendor.json": "e02ba7a8b1142635db75b9d2ce9ade3b393030d083b36b6749562685bd2f72a5",
+  "b-cw11-8_crossvendor_SECONDPASS_UNMERGED.json": "a231a9c5c9510d0bc0e3e95494858631b4f86fcbaceb744bd9e0000d8f2641df",
+  "b-cw11-8_gate_SECONDPASS_UNMERGED.json": "366cd6d72f56c2034bec1329aabe61ada25ed2fbbb6448c338d15002015fda20",
+  "b-cw11-8_prechecked.json": "942a1c7d8711e6bf35c1760ad62c58107057c5598d432b76ff4dcc72167a8f49",
+  "b-cw11-9_candidates.json": "ec2297798bda8b56897e5a9ab6260de46a025c58b51c097765a0f03e1f800eda",
+  "b-cw11-9_crossvendor.json": "b42960e1761aa7dbaa69aecaa8b623893d84677805c91e3dd6e69c9644a75620",
+  "b-cw11-9_gate.json": "1445c9fb322fab407c30aad80bb413306e9f0096ef9b3db01feef9d15cb8e085",
+  "b-cw11-9_prechecked.json": "6db065588171fd547b47135029a07b61e5604d87a62ed127158e24795b3045a8",
+  "b-cw12-1_adjudication.json": "3c74ab4aaa1460e6e54b43f43ce2630f9f3315f1c517639724f199402776fad6",
+  "b-cw12-1_candidates.json": "5477aea5226fe7c3d9625de1299c0c728ff713dffccc4606e1f9e26935263be1",
+  "b-cw12-1_crossvendor.json": "8d05e0b4806dda98a48ea71db5699f40603b6675b0210b60506122b1f69cdc7c",
+  "b-cw12-1_gate.json": "e9844bc37e39e1e5abf07a2d7e7b986d07c798d0d2338ed967bca0a42c689e25",
+  "b-cw12-1_prechecked.json": "d59b7db905103b6421acc3bcf593198440ee649c2897edb7172915046fe90986",
+  "b-cw12-2_adjudication.json": "bdf47edb101d7ca396da251cb5830cd68234d3be488057470301548022d450d6",
+  "b-cw12-2_candidates.json": "822b34d530aa3d86a1f4d964218cdb59d691e7ec27fb17ebaa09f5b866cb8750",
+  "b-cw12-2_crossvendor.json": "25b881296ebd133b9b12e85fe66b883e80c2f6622d0b3868318957f32797e1aa",
+  "b-cw12-2_gate.json": "41dc5f860c19f832737e08cd37fcea0509074416f4f41c80411737c96c57483e",
+  "b-cw12-2_prechecked.json": "92867889dddea73658751605539dc07b903d394b00dd8a9e2d0ebbcb2e86ca9d",
+  "b-cw12-3_adjudication.json": "32d304d9ca5c8ea28dfb3e18865bbc8952407fafab410a6c3abab0b052c41ad5",
+  "b-cw12-3_candidates.json": "cc135fe7b70d32ca6b785aa62195b8e9e57efd25480b16f8fd27798ea217156d",
+  "b-cw12-3_crossvendor.json": "653de250093917940a68f7a76fb20ed135dece26679bcf35119ef62a6996df41",
+  "b-cw12-3_gate.json": "10f23762cb6541ab7bcff5cfeaae3407f83e44d23148ba7ff68319b6f623e9cd",
+  "b-cw12-3_prechecked.json": "1900ddc427f7929871c31fa1d1059884edc0fc78fd22cf1f01f3138da0f78978",
+  "b-cw12-4_adjudication.json": "089d92299fdd85b23067b445ea4b0955e7de05126603f5941af2fbfd2c08cad5",
+  "b-cw12-4_candidates.json": "90377a73385925b6764ef8dd15e3981ec7bcc555d0a63361a348b8c8133fda2f",
+  "b-cw12-4_crossvendor.json": "89b31d743ddb67b48e1ecd55768913c6e5c378ed11fdc363f48c26228ff34760",
+  "b-cw12-4_crossvendor_verdicts.json": "d642d589ef836363b413e7346ebb60b0cd5833fbfa2616aadf14c8662f8bf810",
+  "b-cw12-4_gate.json": "a3fb6d43213880b4596e45f7fe2213424f583cba2a8b320c747f9de3e54e81a1",
+  "b-cw12-4_prechecked.json": "1b83896de8f1081f607a265eab44fd1c6b7242bf3a63f255879d73224f69c9e0",
+  "b-cw12-4_stage1_input.json": "f0fe82b211bb9a7863402cbb16c77fe3b8b181426560379c222a5fd804f6c869",
+  "b-cw12-4_stage1_verdicts.json": "89fb2eb9f4cbd605431acaa34f8d96b61a953d03705eb7208af0ee08fd7552b1",
+  "b-cw12-4_stage2_verdicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "b-cw12-5_adjudication.json": "e0c93d4e768a68b7b29f1d1ed4687e2c0c8c66b6da65cc264a388f08a8729729",
+  "b-cw12-5_candidates.json": "e3b0823cef2773db2f09f7eab6cfa977d88b196fb5cb42beb5fac62aff09e955",
+  "b-cw12-5_corrected.json": "aece4b9a7e4e00b08c7f9e3a2b985d21c000aac6e071fb2ceba226af6bcbd0e3",
+  "b-cw12-5_crossvendor.json": "b12dbbef2c70f51eff09848f2471053ddd5517d3bda3576d68cd4334b8fe4885",
+  "b-cw12-5_gate.json": "4082407feb08904b0a949c50bf82bbc411ccaacc0c87f4eab04a0de6e342cb06",
+  "b-cw12-5_prechecked.json": "06106d2cc3524abf36a5f09a2e71747e3efc5407839bf24a76302fbe99c52fb9",
+  "b-cw12-5_stage1_input.json": "05d12024d39d7a3aa5d8e1f09301bc20839739ac6f49d395237d073c264d0a2b",
+  "b-cw12-5_stage1_verdicts.json": "bf1f2c80df0fa93d125234cfd487c68adfef0d860f00d0ca88da73c743906d23",
+  "b-cw12-5_stage2_verdicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "b-cw12-6_adjudication.json": "b146fe2807f333e7662817ceeeb8769b8b1a2067708f1802c98f0febd9e26976",
+  "b-cw12-6_candidates.json": "47f5f5c2207ba4246b60e85c71be5a9a069ce79347c03ef9860418a878bfe95c",
+  "b-cw12-6_corrected.json": "5261701ff55c59ba17f4c3ca6252b4509e22baadae56897c5bdd52188f7710a1",
+  "b-cw12-6_crossvendor.json": "cc51f31f2fce9e64d3452d2392464d6fc2d7325e9f3f1d0b255a0b7c53ec5425",
+  "b-cw12-6_gate.json": "47bfed7e6ffba61364e7308cdbf98ddff2452cffd35090334dda0e079dca2ca0",
+  "b-cw12-6_prechecked.json": "a260f936dfb1058d205e0b8ae2e06b41b0273685dfde83fbe21deeefbf686ca0",
+  "b-cw12-6_stage1_input.json": "3bee032658244fd19f36c6b2649174d0dd732115754660a09923679f9981af7b",
+  "b-cw12-6_stage1_verdicts.json": "29a3b2bbc133d46e71a7563446f7d6776278ce53ecac9d0d518e3ee251afafbb",
+  "b-cw12-6_stage2_verdicts.json": "da73031feecc6163430461914b59096843aae8a3613a0669f50e9205fdb2da4c",
+  "b-cw12-7_adjudication.json": "c7b002dbbfdf7ea1538a7c3c5e3368fe364bcc7653f5fa7393fc1062412f59cb",
+  "b-cw12-7_candidates.json": "9cb8de9283b4ab32f7790731089136512c7bf39a8f5d4aa5c9177471a542f100",
+  "b-cw12-7_corrected.json": "0457fae0c4030beb0421194a6a7a78d00a9074b36825fde9c6c91b319c4500a4",
+  "b-cw12-7_crossvendor.json": "e2fc9331505bb545982da2336eb04673ab08833c7bb5d2d00271dd4e03a67dd1",
+  "b-cw12-7_gate.json": "8beece3f5875d75d7ba0a3f92f961be5496e1c76e5c8e822958963f63721cdb7",
+  "b-cw12-7_prechecked.json": "f7598ca866f6a5af1ce192522c69e59232855bda1ec91b51cd7f804e632325e8",
+  "b-cw12-7_stage1_input.json": "d827279c85c644360f94937c24f881862c2da2774f933f36a8f2ae4005e8c401",
+  "b-cw12-7_stage1_verdicts.json": "c40e5ed14f63a8aed46511033c85b6b2f63e9e92051dcc91e6480b0ad4300d41",
+  "b-cw12-7_stage2_verdicts.json": "10677c1a97afc23a2d213461fa5fb3fde8c179dca854b9f6977a914664724792",
+  "b-cw12-8_adjudication.json": "adb4f9f21df411b5a1fda2c71410e4cd4e83c7c0ee09bfffa67b152c56476563",
+  "b-cw12-8_candidates.json": "069a33345588607f3a7a95d8abd1fa5f405149435a796964de7df0cafac47818",
+  "b-cw12-8_corrected.json": "c52ed02db49d6560195606b0a1883a6528b45c0dfaf2d7f32f940b15ec3d0c8a",
+  "b-cw12-8_crossvendor.json": "2a07b0eb4f834bbf3264dee4cded941e785ca8ad3a8da94827963085b1aff64d",
+  "b-cw12-8_gate.json": "2d2ff3a86c0a211fbea94c7dd03ec7b5192195ee57bb7213e1700af1c68e8cac",
+  "b-cw12-8_prechecked.json": "e9e92c201c1926c384101ecba73b1fcf00f314ef9af0473c322fad1067f90a4d",
+  "b-cw12-8_stage1_input.json": "568f0354215245eb4de2bce879b157c22a34ce3120763e50659c84191f16f035",
+  "b-cw12-8_stage1_verdicts.json": "797cbc892b2df83ff14d0a3e799e3421345c3eeb43169a8a9ead069e3d46215e",
+  "b-cw12-8_stage2_verdicts.json": "0ae8fdc6d5c758225cf49c1899efcda00e06c8889b524a58796c788ab4fb2ed3",
+  "b-cw12-9_candidates.json": "cc0a9290d7037ed1becaa3132da6a2ccaa32d371559efbc57d0751b0a8098195",
+  "b-cw12-9_corrected.json": "20ed40145a327f01e4f36bfe63ce98903a45c4a88d4b1cfff0779b9058c53920",
+  "b-cw12-9_crossvendor_c01.json": "79797631bb2d3a7838437099875dacf654273b2ede730098ed41759724cac1f3",
+  "b-cw12-9_crossvendor_c02.json": "5e78d050d94992ebe8b5662f8019df7dd0a97552da704104f15eab5196af5aa4",
+  "b-cw12-9_stage1_input.json": "b54fff13d88855eb5dc637bb749c65a9aeef1db3a74be3f41b51d1e7eed21ab1",
+  "b-cw12-9_stage1_verdicts.json": "6a3bf814763048dfebef960401fedfd2be40cab909506a74c3843e28ad9ced94",
+  "b-cw12-9_stage2_verdicts.json": "a2467808fa6b7841a83af28ccb3ed451ddff49bbf768e6b10029b8b66b0bd775",
+  "b-cw13-1_adjudication.json": "54c5a18d5413441303d4755e92ea160e9a2d2c51e8c40cdd3ac85f7bc4578b21",
+  "b-cw13-1_candidates.json": "dfaef02927c9b3876b96388ca5a9ded5b70c48501180657d3cd38c18557a098c",
+  "b-cw13-1_corrected.json": "3b7c7bd58b0778f34b5462a44bb0f184c834abd9b7e57d7ce90121d69ae6439b",
+  "b-cw13-1_crossvendor.json": "86c2045cd7a1ddfda0e1fbd3f3c1404721b29ce786c1288383533fb99cde04c9",
+  "b-cw13-1_gate.json": "d350ce399adde566e531520a041899fd24f6aee1cb65230db5738de2d5888414",
+  "b-cw13-1_prechecked.json": "491556a254e9130f8618a7ab0a2eb364cbf21042fb7b3002db8cbba80ae77d8d",
+  "b-cw13-1_stage1_input.json": "7fd0cde94cfe22f7636e6cc87fa39ec50c1b5fc0e5a1bbfc74e4d2b8c5934ea8",
+  "b-cw13-1_stage1_verdicts.json": "c87afbce5b16fd3c1991aefbb2350692b95b18482540335f60bd7aa92d1a4697",
+  "b-cw13-1_stage2_verdicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "b-cw13-2_adjudication.json": "cf3ef2e63ecedd931ca287391cd746d21103d097f6679ae40d33d969aea02a5d",
+  "b-cw13-2_candidates.json": "f1a97f5310fc039ced9464ba869c613045c87112bdae2c57c126390be412f738",
+  "b-cw13-2_corrected.json": "4c998f1baf26d0f9c8657b1ce9d2aa49fe7496f0145cb2cf473ea927959ac82f",
+  "b-cw13-2_crossvendor.json": "0697f3ecbefca96be0b35d3be90adacce17fc6cd7429f1d371f4de8ffcea268d",
+  "b-cw13-2_gate.json": "e10761ff9a315851d4a567cd62cd77f19552d7bb947d8c2bfcc568874b38887b",
+  "b-cw13-2_prechecked.json": "ed3576ad46a0dce6a17f1db20e59a44ed4f6082b16cbe2ccc31d5e336316f619",
+  "b-cw13-2_stage1_input.json": "152f45b2b2048fb9737f0d77f8fc952795f37f96f4b63d969e9a93fadfa6756f",
+  "b-cw13-2_stage1_verdicts.json": "613158a510d1542b6ca9933042c6570556538596e35b3fa8ff7ce56307224c5b",
+  "b-cw13-2_stage2_verdicts.json": "28416de0573ca99f59c5b810ba94dab9586d05b0e7adb8320deda831052787c3",
+  "b-cw13-3_adjudication.json": "94c5ade346a74aeaeb66dc450c27517dbd3035eadb2853caa90c118fc76448f4",
+  "b-cw13-3_candidates.json": "d594913b94d00359d82ba345c2d3cb51cc4996882ed0da00d14ef2119beb3e07",
+  "b-cw13-3_corrected.json": "7e47a142a5d07c3933fb51da62be79d4b2be6c87385447f13e8fd51809651a2a",
+  "b-cw13-3_crossvendor.json": "c9a44c5d243198fd42cea1ec01d8cd9f6f8651be58476371455b006d65e4ebc7",
+  "b-cw13-3_gate.json": "b87a69fba39c3e3e4afa5beb63180ab4a8ee093dca7ae05ab4966683c0fa4d61",
+  "b-cw13-3_prechecked.json": "764bc93053c9ee510a68e4deec1d54e0bb689a4606599e3f422907722db20390",
+  "b-cw13-3_stage1_input.json": "dbb14441202314c3e218556e2d45516e6e371f7e2cfb697c771194ceac260b68",
+  "b-cw13-3_stage1_verdicts.json": "6ca7ecb2f070f19ae6e0cd0db21a6d07c92c5d0c8a21a058a494f79ad119d258",
+  "b-cw13-3_stage2_verdicts.json": "f7da5187c64e8cb4689252ccbfb2d84d26df188174ff7435c66ba1b4abc2ad74",
+  "b-cw13-4_adjudication.json": "65fbf559ad9a7034cc613231fa0c2476333b8cc8b24a9b77f34fa009784b8f24",
+  "b-cw13-4_candidates.json": "a678d24cf694714dbeffce08ea608997740f550d55cd3dd04eba8a8b5079e139",
+  "b-cw13-4_corrected.json": "ddfab3b9ff773668f3e28d793347849f237dc9818e8333c026ce03fb14e174de",
+  "b-cw13-4_crossvendor.json": "646b42123f9fdfebafcbb838bd98797e0f25694ea365efbfa222b89689b70984",
+  "b-cw13-4_gate.json": "67dcceab4c1bf3624364eb771c01f543414a030bd30d5faa56b49940421bb8db",
+  "b-cw13-4_prechecked.json": "013beb737b344f22d3ce58c63b2abacbb09c52689ddcc09ac502e555df246836",
+  "b-cw13-4_stage1_input.json": "475a0c9e9ee316ebe6fb2f7636debf346a20274e7a14c38854655accde4545e4",
+  "b-cw13-4_stage1_verdicts.json": "371ad8e4a0762ecfbe34c5b7219183400a24f16a79bd613e6d291ed6f84b5921",
+  "b-cw13-4_stage2_verdicts.json": "c7c29cda6558876878df03ba47b54c566c38e644af541b1fa4b93d3771368563",
+  "b-cw13-5_adjudication.json": "b346b52ceb9a43b1e8dc28acde26927c506fd3f8ad8bd7b1bc809cc1764a9670",
+  "b-cw13-5_candidates.json": "4650208bad8240b8259e055197fa21c292cf2addc8d53e6956c5baf352a24c2f",
+  "b-cw13-5_corrected.json": "a6a107e118632adafb99ff96ee1b46401dbf6385921404f8603dc0c4ecb7daa9",
+  "b-cw13-5_crossvendor.json": "8dfac6c6765f3eefe37c700465aee66aacfe284414ba7308f0085e170b967c9e",
+  "b-cw13-5_gate.json": "fce3126cdc642f45981b1654688ae4d65a60c4c03255c03023e07c594849d83b",
+  "b-cw13-5_prechecked.json": "66ae932a96f0d5c978d6fde6fe18bb0f626cf8c9204096a495cbb08fb58df099",
+  "b-cw13-5_stage1_input.json": "e40628f521813bd3875e14abe68c4a927bc671531739eb260bc4cffc4f55e471",
+  "b-cw13-5_stage1_verdicts.json": "a6a82539e2884b7e93bfe852d2e40242260b74f4ee8b94f64e86c939d64223dd",
+  "b-cw13-5_stage2_verdicts.json": "f4bed24375925906fc86fbd0179ad3b9558bb45e2ad8fca08cada55c5e82a635",
+  "b-cw13-6_adjudication.json": "0a96447047d2247e48089f36d910cbf08ab6a32ef72545e350b3437c209463fc",
+  "b-cw13-6_candidates.json": "a458aec539050aa2aab74335a1ace4d206f04e1ddeb235c9e373cd271d7d4785",
+  "b-cw13-6_corrected.json": "8e92bf0a1304f4370d36674b60223fb0ad7195f85daa03e08713af408bd6041e",
+  "b-cw13-6_crossvendor.json": "b7795016a720a361f1541caa7da0cabb2f40c9b5d60fd42823bc2885cfc57c15",
+  "b-cw13-6_gate.json": "186f53d4a6e0a895bca8195bdb9eaaf5e5e95c4e44c767e3e97508fc7736dd56",
+  "b-cw13-6_prechecked.json": "a7b081bd497fa61aa9920180589e72456209286905adb87e31669cc02b1d1535",
+  "b-cw13-6_stage1_input.json": "2b052cf77d3ab75dd5b69937740e560c555b718e9d31be02a5dc1820e7504e51",
+  "b-cw13-6_stage1_verdicts.json": "253740458b0952b12e7cb17050ce9b9df9449f8f6357abaf3f535028cbb3b2a5",
+  "b-cw13-6_stage2_verdicts.json": "f5a3f52c7f81f399d330f3ae98f5abefdca691ed2409812817c955a42e05f01a",
+  "b-cw13-7_adjudicated.json": "7080cfab959e66a5fcf5912ab68c3fd13d920f9684b152d0b23996694ea1a997",
+  "b-cw13-7_adjudication.json": "e0e49e9dcaf1f5bbb8e4d061075685cc445e4d26b1c3dcdbd8374f9a3845ce55",
+  "b-cw13-7_candidates.json": "523ec4f79300ae999ae31d11817999cef163308ed7496ed95df91af824d9de00",
+  "b-cw13-7_corrected.json": "a9b1d7cf8fd97e0ebafdfe628cf4f474788afe1f8f2dfa83a30a34007cbd087b",
+  "b-cw13-7_crossvendor.json": "9833dea9d3053b7a136dd621858f79fa1e9c7bf36395811b5b0b8032d3af6482",
+  "b-cw13-7_gate.json": "65274128532ec48f5d5cfb3d41a3430388eb5a3e65aa0ccd7ff5d4050638a570",
+  "b-cw13-7_prechecked.json": "c8fbb16863401cd01c443afd2949e8409f30d13321e95f052ced88eecb97c917",
+  "b-cw13-7_stage1_input.json": "9d269d28e07414019d3025964ed71b36cc7a44401d2d9f48d67367d1f8a3b253",
+  "b-cw13-7_stage1_verdicts.json": "80d1aa288237b93b4bb4207b6d8690420002429181fdb074c0f8c658eef3723b",
+  "b-cw14-10_adjudication.json": "1897a85aca7ddcc4c59661f5a84ac0197266021669bf498a2a55ddc0b05c199a",
+  "b-cw14-10_candidates.json": "fdaf0e35c0b050af286960f197e0cba076921f0f5338164b21d7244c36205ce1",
+  "b-cw14-10_crossvendor.json": "fb1675d02a70ddffc2cd54cf904c125ed344deff16d11b92055fd1c1b915b8ac",
+  "b-cw14-10_gate.json": "5702d26bf94258c72bfd7f2930748e74d0e906b77da78ba3b3dad750cbb06a89",
+  "b-cw14-10_prechecked.json": "7495ec05959ca9d0d55ff4b603ba60c603d4a47eed4e5804a231a375d6d1ba1e",
+  "b-cw14-11_adjudication.json": "fe5ed4aa82921abdf250adddc9f1a83232de6389fe3c7a3891ebe8e81d6d81da",
+  "b-cw14-11_candidates.json": "3aab6f4fec131775257c377d511e63422a4eba5ed90cf05dfbd3bebce43bc118",
+  "b-cw14-11_crossvendor.json": "a81055e196bc3a48a44e6bb385b845f36c42620088f4050f45ef721ffa62edc5",
+  "b-cw14-11_gate.json": "3e055f0c56e0a089d013e7697125b8a58f63fe4896509e5b37d95a3295fcdbd3",
+  "b-cw14-11_prechecked.json": "c1e6d78da6c2341902c2b4ba0f43a2e63459d66f940aab28743e744360c62c45",
+  "b-cw14-1_adjudication.json": "9a132f68bf191fafd21f37c276949bbaab0b9060c2bb09f85e2e3fbff1170a3d",
+  "b-cw14-1_candidates.json": "c379c54efbb559f87345a4f71b8c682a6973ddcbc796b11627570fdf9d8c369b",
+  "b-cw14-1_crossvendor.json": "c35c85a96d178be4d90d1e72b9dc80c2ecf5adc5466e8e1b9986539685cea427",
+  "b-cw14-1_gate.json": "5c01932fb3926a2480c8e6205c1a098c80c0ba9cdc3cbf61b53466e87a512889",
+  "b-cw14-1_prechecked.json": "f7389e7ffb61cd3373061b6dacc25ec50fb5ac5bc58f887445fc3cdc48e00c43",
+  "b-cw14-2_adjudication.json": "73bd6ea650e016849a5dceba982b0ccb0b8687d6e0d2465d7f7aa45ba1f80b66",
+  "b-cw14-2_candidates.json": "00553a3b9199e145acae1ea840f826c6ac3e7bc883e678e6ae0389ddfb95f610",
+  "b-cw14-2_crossvendor.json": "5d3ec696ef95fc17edca509e33968334ba50d16dadb9b24dc75c2fa0c7781f36",
+  "b-cw14-2_gate.json": "96646eca8dac62b86c71f06c9ec66b2a9f2f66429faaf0fd12087eb7dba7b07f",
+  "b-cw14-2_prechecked.json": "3f33851b8efe0de591e0e206a3cade7c940eefb991e0aab4bb3dfbccd089faa8",
+  "b-cw14-3_adjudication.json": "9f8cbd563bfcffc9cdbe53b0280793a1d6f0159170bf9df60de42a9e5d9c12d4",
+  "b-cw14-3_candidates.json": "a42bf42ffcbca554e4003d78c2f2b7b196ce4dbaf5ed9c2815de335427d65714",
+  "b-cw14-3_crossvendor.json": "2f4c8a001317d96188909762f5175d92541639b1af79fb23bca11665351847d0",
+  "b-cw14-3_gate.json": "9c4150d15166298478eb7d4c579f5e5ca6b33d18f28ba828fc74913205d2a5eb",
+  "b-cw14-3_prechecked.json": "e0831c1581fb4ef07782342ff25717a9097873b2468a1b1c048069a3812451a5",
+  "b-cw14-4_adjudication.json": "2d510474458ab01faba8fd1f0608d65a82cf57f030f67e28ab2f793c29e0ded1",
+  "b-cw14-4_candidates.json": "9bdc11b19b1512be8e4e67c3d5b12dd91f05c3899ad78bf5956aa1b5c530796e",
+  "b-cw14-4_crossvendor.json": "c046f82bab8949fd2a167d1d1b09e8ec51985dd45c5c2cf5860255b1c82d9cf4",
+  "b-cw14-4_gate.json": "e3b751319836c44d546812fcc975a66c0836e0fc7574b4f7b56da75b37b31166",
+  "b-cw14-4_prechecked.json": "f49445c1fedf9de2236e1c201e6e21e090d58fec18f1b3c60ef2376163f7b1b0",
+  "b-cw14-5_adjudication.json": "a44c89bd77ca2543d31c3d2fbd8b8616aef115d5f5c730f58bc6b4478e1e8494",
+  "b-cw14-5_candidates.json": "be67d1b9b3cdcd8737f97d88a07985e626325ba4150b5d399e248a9bf4341f34",
+  "b-cw14-5_crossvendor.json": "0919e5e0f875be41bdf29d3cd7c02a6fcff27e00fda3f244322925ab638ba705",
+  "b-cw14-5_gate.json": "8cf11fc5f00e9a509ae795ff143c8b2cb46badaf1b82d7d1e4c932f6324ba3e6",
+  "b-cw14-5_prechecked.json": "9871546dae9b13872c83612fcc93ca5b94d178a0b9b36905d32043f9351d9dc5",
+  "b-cw14-6_adjudication.json": "4b8f9c45c186867945369cb4ed3568afa8153dc406acb927582e0cce34df84b3",
+  "b-cw14-6_candidates.json": "04807835b0acba980f5338b3361f18708ee0a0ac32675b9a6d027dd628c1362d",
+  "b-cw14-6_crossvendor.json": "3f4b6c615b5f2457c6b5835867da278585e851b82acfc9caee6d6417a4a94bdc",
+  "b-cw14-6_gate.json": "9f057a4d4e8a417b2576965187893f8f08426717800411f05aa0e244a09854b9",
+  "b-cw14-6_prechecked.json": "6fafc07f6e64899491dc017467051f86c22354aff0032ba634a640ef1cb5394f",
+  "b-cw14-7_adjudication.json": "7c589780ef64aa8a39720ac5f302f57a2bc115dee13b816eb7be03d6117678d1",
+  "b-cw14-7_candidates.json": "5ba9a15701d09ff8924633bd9dcad134460db32351dca73097b01c5074bcf2db",
+  "b-cw14-7_crossvendor.json": "bce6be3cbec66cc3be0d0e7da3c55e5e87bacb4767d574c6a8c8de24c7f76de9",
+  "b-cw14-7_gate.json": "08ec0cac0745c9ca5aa91afc82a5b01be45d2426509e02ff7be7736a77e530b2",
+  "b-cw14-7_prechecked.json": "ec5f007a17b4d76820a97965f0f7a8c377cce87d42e563ff2acf312b448f17b4",
+  "b-cw14-8_adjudication.json": "c8b6773f5ca859dc8de75c0c01300eea0e27d91c37319106e2a1db98c22e314d",
+  "b-cw14-8_candidates.json": "586d32f96a6cedb889c22287ce75114e5dfda0bf08e862d5ef9a186e4a8a4310",
+  "b-cw14-8_crossvendor.json": "e9ecb4bc48dc74b9b55c8ff4995029c1343e4bcdd886231dc0f15486dcb5335a",
+  "b-cw14-8_gate.json": "3c99ef70d148f28bd5c3d469c9e8cb3b05883fa50dd85cad8f85d0074ad34370",
+  "b-cw14-8_prechecked.json": "be4883afb8e2b194861c23f98807cdbf00e6a9108b2a103958a3f5bb0f0451a9",
+  "b-cw14-9_adjudication.json": "0bbf8826a85e7512532ec149e32312185166a4b58a29ef68b6cd4fff93d662d5",
+  "b-cw14-9_candidates.json": "030aa00f8c31dce95462d44ef1bf6f950c13a1676b9bf8dae432edda1e6c2b10",
+  "b-cw14-9_crossvendor.json": "17a7a9df04aac839b285e1bd007fcb4b2ff890520f543c3c7a5578a38112d381",
+  "b-cw14-9_gate.json": "a0c7fa902f7768891a42977a5125dc7797eb704c3f5cb6df7fc25fba3827f26f",
+  "b-cw14-9_prechecked.json": "5b553bb832c1907a47c838990709d8d79e3c9703d016324d4056ba574ba1d815",
+  "b-cw16-1_candidates.json": "e537c45aecb1e727e81898c8761da3ee9cbbea997c833b348ada4264dc7d45fc",
+  "b-cw16-1_crossvendor.json": "1e1b325dddbf508a37b9d7fad3455b6bbf6328f138816d6bb2055b32c9d407b3",
+  "b-cw16-1_gate.json": "6ba30b2914b6ea5ac4a8d244d751a2797f891a5b133ff720ba00251ac6e66c1d",
+  "b-cw16-1_prechecked.json": "9d84db330f8be3f29ef0ad57dbca1205a71bf7c523037cfbe6a6982a4e30a28f",
+  "b-cw16-2_candidates.json": "edf871c87198c310da9c48b02b7dcdd6ec31c1eab7181b110a95e2728c197d7b",
+  "b-cw16-2_crossvendor.json": "4cc6799b0582a5b47b3070c572e4afc73f9fbc7ecbb6241435ed5d228d4cb4f0",
+  "b-cw16-2_gate.json": "248f2d66ea98412197624b2b010ee78e9cf297624bb01ed00883f68616ec6739",
+  "b-cw16-2_prechecked.json": "1742341222905bdc496f756300e81e41e3ce7d3ba1ca3ecbb41aa7472a963ed0",
+  "b-cw16-3_candidates.json": "d130b3942efc20de5b73243bfe6fc904404ce5b40aebfc650db41afe10bbb1a1",
+  "b-cw16-3_crossvendor.json": "f70798ee137129db99c64658af4c5e1f0e52a1d4c35d8faba7e99edbccafb330",
+  "b-cw16-3_gate.json": "4616f6ea6717bdfffbb6f717f55f0885b0fdde3b8a3aa5eeb97c4b7a95999a66",
+  "b-cw16-3_prechecked.json": "23c2447de78b473f9ab02af8c166b0abb6fda3ff772173b597a820daa91d9d1a",
+  "b-cw16-4_candidates.json": "72d86505c81234fcffa6f8257d8cad84ab58fa0f746a1b97a5024648029be343",
+  "b-cw16-4_crossvendor.json": "999c40aac3fe4d4eb8144da42366ee6cb242156342c52b6b96b834f57a20adbc",
+  "b-cw16-4_gate.json": "f294b1a00fdc4e76c1b8690df4dfdbc8417830e7fa5fad278bffdea99ac87023",
+  "b-cw16-4_prechecked.json": "5080714e7b1f8f258704edea61e1b5154104c5c0384d486516c72ad9ba4c1246",
+  "b-cw16-5_candidates.json": "95e585c477e405559d55252e2d7e58dd35fa58457d34713724f69f78af2ae347",
+  "b-cw16-5_crossvendor.json": "f88b5b1ee9abdff8058b93f7f7f3f6260102d89aad0ffb8ccc7b4fabbd13ed98",
+  "b-cw16-5_gate.json": "9dd87939a93c5f9d9328da33824345366b9c237aae345a44a3e857b3c50074b4",
+  "b-cw16-5_prechecked.json": "c984fcb5fef6a368cea8ec36b121cfb4b4fb06b220e5235ed39658ab68e7b64a",
+  "b-cw16-6_candidates.json": "bfc1fe722f6d64e40bb4c61f022d62936f2d51cf55ae822cbb81eaae3e626733",
+  "b-cw16-6_crossvendor.json": "f5cf157ccac5594e25f569f894de3a4add78ed949115151019b78843b73c447e",
+  "b-cw16-6_gate.json": "1a06780d783ecb4b0105ba569f27679e4f2bb4db2039433161af32ac60e5bdbe",
+  "b-cw16-6_prechecked.json": "01867f8fb7f154bea880f0f3694ed7bccfbaa7b91bf321c21ec3d52e7dba5081",
+  "b-cw16-7_candidates.json": "53b61d8752e5c210c0df73f63a07c2daf26b61709e916c7182960a6280e7583f",
+  "b-cw16-7_crossvendor.json": "ee23b32da77633809258a33cc6ef44c5e4ff20fdbe58b36d42e18ab7458e7ac1",
+  "b-cw16-7_gate.json": "b161fb9c581705f275dc48c0caef0333414a04f8e58c36d6d332dd40f29bdd99",
+  "b-cw16-7_prechecked.json": "3c6c40bb8657288816980ab78236ae49612584bb463c34aeb9c4d3b1a73a2de7",
+  "b-cw16-8_candidates.json": "99402cfade310c9362788e082c721c02590c483bee84c84fca2ae7203c1af316",
+  "b-cw16-8_crossvendor.json": "680a0a60fa68ccd4ac433f0d06713900b1f4bb5925c1fe6a90efd38bf3c4976a",
+  "b-cw16-8_gate.json": "2548fedd2128f7b415f75becb6559fc98a568564892561adb4879e300969f2a6",
+  "b-cw16-8_prechecked.json": "cf3973f97fffe7c0d8d9fd6f9cd7b57594173805573cc0ac31c87295829ddc5c",
+  "b-cw5-10_candidates.json": "4fabca98dd2617a5efcec3f1abfcc7a2bbcf018ef587017b3a46871f8171e060",
+  "b-cw5-10_crossvendor.json": "2e515189815ee666066cacfec75943a6a5ebd369f1e35083dc2396a1a333ce89",
+  "b-cw5-10_gate.json": "fb8b625cc2a8ca5db77dbbd64c72711de0863ca2106fc2fd7fdcc069023817bc",
+  "b-cw5-10_prechecked.json": "8548fbc331c6b6d73b3c2f237710891b7e5d0cdba9f3f1115e47e419e2c05179",
+  "b-cw5-1_candidates.json": "021f9e875d3c43be34d4191eadc42b7ca9b9bd3825ad660d560b55134a8635bb",
+  "b-cw5-1_crossvendor.json": "188e5cc3a28d846c6936986d6eff2477cee26e93af78203eb6b2327f3dceb57f",
+  "b-cw5-1_gate.json": "3c6d41382d18fb2759d6c107ab826d841879bcd602f2917bc601ef92c4d234f7",
+  "b-cw5-1_prechecked.json": "8d11b5ae924d67c6d3df9c208ab50c2f3bf3f81884d942c0fc5b9b7901f2dcf1",
+  "b-cw5-2_candidates.json": "947b9d0f383c925829852a87bb36eaa7b4d87dd35e399055da33dcaa5690701d",
+  "b-cw5-2_crossvendor.json": "c2d2de5ff627a6c3d5cdb2747d42b1033372ffdc8b8508867237292979425b01",
+  "b-cw5-2_gate.json": "b9e6efb998ae1d0aa8d770b6f257a9034fb96f30ae663b0381e9d6c920a88373",
+  "b-cw5-2_prechecked.json": "f9d642bc088577c307e847ddb4dc518f4e16e1a4563405adb4a3139425e5dce1",
+  "b-cw5-3_candidates.json": "0c2da0f2e21738f507f0193ed9bd242202a6684989b2e9bfa5dd20784d82cfce",
+  "b-cw5-3_crossvendor.json": "79776f111397f4bb51fb8e880ee6fd5091307db8ff5ba507decff9a37594f8be",
+  "b-cw5-3_gate.json": "e1a267b2c21a3f1eb3cb74e1a191e04dbb361adb3314dfc758a99f15c2581037",
+  "b-cw5-3_prechecked.json": "d9d699d2be685ab3b83c4f6235c7942c5c49ae703a034ef1f433ef0dbd37288f",
+  "b-cw5-4_candidates.json": "6aa6152934e03b3eb8892fe536d27119d571e6c539f8deda5a91e61aea35d399",
+  "b-cw5-4_crossvendor.json": "25b84e2e46f16a0b2978bae56101b5ccfa2e1df282515a5e17d9b0ec62c00c63",
+  "b-cw5-4_gate.json": "196bdd5875249aab0ca1521ccbe69a61ed27f924ff40642df65539fdb65043e4",
+  "b-cw5-4_prechecked.json": "d82920e519798b2f8d9cecc83d2c1a1cd9e1a964a200ce15380d468c165a3b16",
+  "b-cw5-5_candidates.json": "27617029fae06be405e554f079d3ef95c86ccb2a52c4dc7e0bd4d5651295061a",
+  "b-cw5-5_crossvendor.json": "111820dfce94356e58cefa85037aea77fe9462a63310cb12fb30b166823a30c4",
+  "b-cw5-5_gate.json": "65a918df2b9029ac3e00aecdf8a7906c2f78039a0c5c255c0bc62fe640379f33",
+  "b-cw5-5_prechecked.json": "ea680e5e4be483950b1a8e3c4f865fff8d80dfcaf23b9f227878eb8d50ea3769",
+  "b-cw5-6_candidates.json": "74a0630adebcf6b14c10aacc784ceb31ced1d6b3ff3cd40bd267563f64e28b33",
+  "b-cw5-6_crossvendor.json": "abdd3920de530018f5ab4d0a25132de90b5eab1cb73b7b78382da8cafa235abd",
+  "b-cw5-6_gate.json": "2c9d76d27b6d3f609afa2ecd951f7b3343e1a85eab4b7df2b9fcb7e6a2a7a27c",
+  "b-cw5-6_prechecked.json": "7886ac00ec9e9af540443e9335d8a81f5afc68eebeffea54d8471bd8e3dd9eb0",
+  "b-cw5-7_candidates.json": "cfae9ec15bc0d0da7f3b12cabd0346f3f56517498b33bef603bdd7d7bbfd16dd",
+  "b-cw5-7_crossvendor.json": "bab32193c8e5046f1b09a79158f982a5abcff4476d97d756778b59fad957ac3c",
+  "b-cw5-7_gate.json": "c0afa99204f8ab08d5d2b2dbedb05c229007de64acc4095aed361808475c5ff7",
+  "b-cw5-7_prechecked.json": "f558cfe375fc4e546212fbd8dcf39130d126e982aab3efb886de65f547b96855",
+  "b-cw5-8_candidates.json": "4cc9096db176073e7cd5810b5128698d27c0da5722839cba5685516712698899",
+  "b-cw5-8_crossvendor.json": "e9111aae308af6c83fb0215c70a62f7962a41e4668008ab336ef7dc35c0f5953",
+  "b-cw5-8_gate.json": "b45315e2ec60f501d1b2f70c6cc132d92e25ff3382f18128531fa83b5184daa3",
+  "b-cw5-8_prechecked.json": "231470818acb8baf3cfb9638937c893ebc0cc8ff8886dd84abd48ed62bd9c60c",
+  "b-cw5-9_candidates.json": "15fc3c9be22a5f938e2b39c763d5971b90a1966d998c505855c552058b73b519",
+  "b-cw5-9_crossvendor.json": "f2f33ca110637fadc86dc886235ead419c96b6cc70788759d49a6297aa6a7959",
+  "b-cw5-9_gate.json": "60486e41d9210987df537efe859b43ac607741ce20208b70e13898fc8bb7851b",
+  "b-cw5-9_prechecked.json": "08619ffad4770c733d15e8be9d781a15c6715f08d87ca33fafe2c7d5e08b454b",
+  "b-cw6-1_candidates.json": "13688e6527f0725e6a5979e731ff4fe24372c0e7bc9a13434518346306311042",
+  "b-cw6-1_crossvendor.json": "75e75af0fe4a9dd2611820686d1eae8c5375aebb453d43fdd681d72bd7da23ee",
+  "b-cw6-1_gate.json": "9ea91aaf203f415fc652ef1ee131aa4221a146f9daac9969a4cea1041ae6707c",
+  "b-cw6-1_prechecked.json": "fa7c5d5f0f322dc183694b7f2ad4629323e7b6615d3e80ceab745bf0b103f621",
+  "b-cw6-2_candidates.json": "c13fe751c8619595aa9e25932577f69d462705fea183a1699d47c96a49009ccf",
+  "b-cw6-2_crossvendor.json": "a306d84e22a85c53a4a37a8704ca375145cd08c9d524cbe323d02673d8cbfaea",
+  "b-cw6-2_gate.json": "194f45a5976afe12952362788475079a85d5e4c816fe10f851af99ca3b70acdd",
+  "b-cw6-2_prechecked.json": "aef039d8f78b2f061eac7b00d3e32cbd2d259aed1671a612e4bba195b0bf48db",
+  "b-cw6-3_candidates.json": "a558b9232e09c0a56285d1c6743bf9d0d0344a29550b9f18ef8aefef670e04cf",
+  "b-cw6-3_crossvendor.json": "ebcaa88cd6df6fcbdb8168538df113e57eba6901cbb3dcddceb04aa380be876d",
+  "b-cw6-3_gate.json": "8cf006b00771e5c5306118e30a8fe31f8d38bb8a3fe4d341aefa16ffbe2e35a4",
+  "b-cw6-3_prechecked.json": "2e4e7af779fb8c8867c5b3625ebb4b617924fb38e9053a40c6f4ed5ae4abdf8d",
+  "b-cw6-4_candidates.json": "97e84dda568dd7c35c93d55e70a698d092e4ebe3b18aabb43076931c7c34c3fe",
+  "b-cw6-4_crossvendor.json": "3c71c59fce77e4007979612911e2256ccf238f9638a59dc6116f7df822d01c0c",
+  "b-cw6-4_gate.json": "218cb74ccae8e25594e64d10fb570657a7067c588fbeed2eb93d0bff6572b549",
+  "b-cw6-4_prechecked.json": "d1f9a657399ec56e96c7b06e88e070d08df1c59b77563aeb1a472f5e8eb448b7",
+  "b-cw6-5_candidates.json": "6ca275bdb806233b2ba4ab89d9cc292c43f146eee3c10499a14738a9055fc2ad",
+  "b-cw6-5_crossvendor.json": "d9a166fc7f761bd3a880175ede9ca6ac32ccc0db6209b77c93ea39d26dfa6668",
+  "b-cw6-5_gate.json": "f4f3d0f8814d8ed565122729b891f746683660222f32175ad3561e353b5be9d3",
+  "b-cw6-5_prechecked.json": "3d7e43d8adc2976ec68078b2c1ade8be2b3ef9e2bf968d76feef20274121cbbc",
+  "b-cw7-1_candidates.json": "2b1e8ec414567fc454fb14d3dcbec73cd916f8f9e001ea2d6da162158aea42d0",
+  "b-cw7-1_crossvendor.json": "49c998e7a61779a9ed7363271e152373c41253b7b51e1e4bb733e76bc8a5d047",
+  "b-cw7-1_gate.json": "f032bd1ed46ad3290692383d56976e80591a9c6d77c9fe8f9301da0578607438",
+  "b-cw7-1_prechecked.json": "3b1ddbb65605e11267af29570b52b88c3b6a3b95f9a99e36deaf71572a858143",
+  "b-cw7-2_candidates.json": "7d614cb5e954c9c1c9a24e4c57d905d2895c72b97c0fa46a57fb3468295e46ac",
+  "b-cw7-2_crossvendor.json": "6292741fda478c3f4cf3171cda7eeefaad76a8b57a8557210183c11501b04e91",
+  "b-cw7-2_gate.json": "b50e72164e4ed1ca22c9a5144c0c285aa85bfc27cf4e7aa2130838f37c4b392f",
+  "b-cw7-2_prechecked.json": "58b69ba0bbf718d951289d505e534236e85111abebe943c6e71cd9ee40b829fe",
+  "b-cw7-3_candidates.json": "1fb6ebc96c2487b558048cf892612af5c7aeb6329af3a4f9f0a2887d6d3f912d",
+  "b-cw7-3_crossvendor.json": "9c3d5e95963d06912f7064bfb790448037e67e9ba11c0a4e0f751d65c876cdaa",
+  "b-cw7-3_gate.json": "4ccafc4b7e9392375437addc7a87175ab0c740b83bdab0c13053f32561231e8e",
+  "b-cw7-3_prechecked.json": "13ef1ed1f0ba10eadec0fa90b7d6630e7c1bd17479e2fbf36492f58b3e51fdc8",
+  "b-cw7-4_candidates.json": "95d32c824db8b7c0b86553fb62e9f6ce8de2cbfc2c196c45f75fbbe0090a96d4",
+  "b-cw7-4_crossvendor.json": "21687951b6fe413304f238081c60aa718ca3d7d94177785159fe0abf4944de50",
+  "b-cw7-4_gate.json": "72d24006cc4a71b68a5d2d516af72f8c3b5405fccaf71522d4f6be1ac9d43bd6",
+  "b-cw7-4_prechecked.json": "89314a0f3e8e5763a36c790f86d21136c8977949b6d5fa10b8bebce7061070bb",
+  "b-cw7-5_candidates.json": "cb654101fe89c9cea86087164190939c4e2f4cd82b7e7fd73a0daa65390ea31f",
+  "b-cw7-5_crossvendor.json": "2ff3cbf176816932ba8a64c6105ca055ac5c216a3d5cb3e8f73f98e4b85f05f1",
+  "b-cw7-5_gate.json": "c5c20f445bffa6ff8cd852ced80a986832581e19d42d19232cfd135419010632",
+  "b-cw7-5_prechecked.json": "62e4ff13c9c02a81da3077260092f0dd2bf75f0b46e79ad44a49fd65762bb9b5",
+  "b-cw7-6_candidates.json": "557197c91b74d48eff248c33138cca504e521da5bdcc90e6e3e7a651651b6d51",
+  "b-cw7-6_crossvendor.json": "165201aee83cdbfaa5fe2c80c3c029dcf359b2af0eba119b02a88d1ef4329969",
+  "b-cw7-6_gate.json": "66e4d86af703482d5183af46cab55915d40516ba7359e501454cdb1768419efd",
+  "b-cw7-6_prechecked.json": "8cf55e9dff24662fa580bc3e1fa2efea4357ebb20b0229da1b206a9182ba23de",
+  "b-cw8-10_candidates.json": "78d27524ae2aeda54dd2878b93899d3afd0c3979c37d1888aebc0028a23b7bb1",
+  "b-cw8-10_crossvendor.json": "0d2162f74aefea1e8a3af91900fa85f06f6dee0a34e489a99664ebe574fb0b38",
+  "b-cw8-10_gate.json": "a2628ce679b1e4a38cd39c606644596077d92ffe48ff5b04d740342ece3e762b",
+  "b-cw8-10_prechecked.json": "189c251958ecbf8c80aeed77b3eadd037479715510a017ab007bff9e102df7c3",
+  "b-cw8-11_candidates.json": "0b77a20855836ea4e10ce53da62ad98577bafc3aa3e4bc63d9d2322d569199bb",
+  "b-cw8-11_crossvendor.json": "7f772697e65990cef83091c944c8a191a642b1d72e14aaf2dbffd874692cb7ca",
+  "b-cw8-11_gate.json": "97f613bc8ad3515c11c3c2e03d85cd4ff558f4af61680a33e7d5ae919e00cfa1",
+  "b-cw8-11_prechecked.json": "db0966a5554fb17eed000c78b2d82328346b91ffb583233080eee6724782d37a",
+  "b-cw8-12_candidates.json": "740fabeab9dc732a67ca17365ec75e0ffab8dee92895faa0c61b54d5c0575d81",
+  "b-cw8-12_crossvendor.json": "dac1a337b6f11a32205db90aaf14c7574b0ce714db26627eca459b0364b66050",
+  "b-cw8-12_gate.json": "caadd21b3b6f69b191885a8fadb3a31b71aa5e68dd3a632d971df7723abc2b5d",
+  "b-cw8-12_prechecked.json": "b39e45a4bcbdc9319260811bdf6ea00f1a80e498d17c064d484939e5ab4112d9",
+  "b-cw8-13_candidates.json": "60ccd476e1fa546f8c136c36b5ab3b19cb5bb121dbdb3bfff9191ac76e66da23",
+  "b-cw8-13_crossvendor.json": "42363542d954c2e386e27e6827ef80bd7ad082e70d88b768c5e9c544d08a1538",
+  "b-cw8-13_gate.json": "558645f6bf84e18a468a379888650fb9eb5d52dceca29b7e82af60ba3c9bf4f3",
+  "b-cw8-13_prechecked.json": "7a6999cda4d86753057788397c3fa7029d4f141758b54e535a0d3afe34ca7d03",
+  "b-cw8-14_candidates.json": "0eeb2430446096953e04bdc8b3b5b2c8a47017a8e05f6c8e1e0be965bbb2bbc5",
+  "b-cw8-14_crossvendor.json": "0380a209519a67a1cb548bd5d01412a49335586f831d988b9f69a3d5fc796a36",
+  "b-cw8-14_gate.json": "ef2f78246a5846399ae522ae11552626c0498d080b1d3153b9fe58bf2a37592c",
+  "b-cw8-14_prechecked.json": "87d805b796eced9bb0618b4325e8da30d2c19b5a833bd460fd342a20a0e1e256",
+  "b-cw8-1_candidates.json": "a8139500e0e1a87b207b7dfd703394d5889254a109e6729c1251ac2918328ae1",
+  "b-cw8-1_crossvendor.json": "c42886902d328a97cd84c9c2eb36cb128e4a6b69370158decdddb35892b84ccf",
+  "b-cw8-1_gate.json": "199f12dddb761f25f3d53c5bdf5c1dd966db9fff0be37e1b0a858251ee5ef47e",
+  "b-cw8-1_prechecked.json": "ce519f8b66d6d5c49e857670161195189399a87c0276cd588743112c695196f1",
+  "b-cw8-2_candidates.json": "d2a9f55efc1b1450fb0f7622c04aab43d4f58aebdf887ae7621168caa72a6d48",
+  "b-cw8-2_crossvendor.json": "e369105d1b7de6c043159f4e1413d558353f747272d0f5ed49f561ae43bc3724",
+  "b-cw8-2_gate.json": "fbc98639162efd67a6861e33377a618bb9a37098f8e953a28134e65bac894992",
+  "b-cw8-2_prechecked.json": "796019626aa291761b6adbc752bcdbc6dd436a64f3bad10cd060f77681070b7d",
+  "b-cw8-3_candidates.json": "469eebff6707b08901da98e164f972f68e43fa32ca16debd573b1316823e21ce",
+  "b-cw8-3_crossvendor.json": "2dd59421bf686386886339c847bbb111a4469af0f0a3348dcb4ecf257f5a13dc",
+  "b-cw8-3_gate.json": "2f589941320f2eec32c6d8520a6ee751d14fbf63d4f2af846db889927c2858e5",
+  "b-cw8-3_prechecked.json": "bdda975479fbc03a09df18b7a4b02637128649b0d624fecd0d64352bbe4d6866",
+  "b-cw8-4_candidates.json": "62f05e5361d56a06e86c2b02313eb78d7ebbe2e69c5015079cd8903a4a424dd0",
+  "b-cw8-4_crossvendor.json": "46bae752290eb7722711de024405dfb0bf03827f100266fd87e5dc6940eb9ff7",
+  "b-cw8-4_gate.json": "600b65eda70692ae809c56ae15521783bfa383a0a225d285688966ab02d54776",
+  "b-cw8-4_prechecked.json": "b241938e06dddbfa3216e2a381cd2238612b6ec42ea72f922c7f75404eaabaf2",
+  "b-cw8-5_candidates.json": "0cc5265b67a316a56e59bfbdda0642ae36bf599649edea43503ef7471fd3834b",
+  "b-cw8-5_crossvendor.json": "83f1c65ae0c78d1917ca3bc67372e20d5ad5803e42409b668df851934ca3f4b8",
+  "b-cw8-5_gate.json": "b8296b2d826e96d2ee5597ae545e8828bb2852ddfb1f6e38b11d575cce643b46",
+  "b-cw8-5_prechecked.json": "cc6ee3069593f01b18637e304b91777e23973bdc717da3e6019e555e4c1d656e",
+  "b-cw8-6_candidates.json": "bd78f5ea3bdd979893f507e5ccb07abf1666bea2d30ea536ef8f0d4b5c8f4527",
+  "b-cw8-6_crossvendor.json": "fe8d4917cd419469fc5d3d502403f3e5677500ac932f621e2f493e45ea9ea153",
+  "b-cw8-6_gate.json": "666de8987ea361afc4536c28be8538c9f78d706906b156146899bff7c486e265",
+  "b-cw8-6_prechecked.json": "3b5b8047143036d21b1a3a968d4572bdace6d06938caae47c38454d3c3f5d23c",
+  "b-cw8-7_candidates.json": "9732464582ed2e3f6b5ee10e9075be751548a11ce2f5f6a6cfaac5eb64ecd176",
+  "b-cw8-7_crossvendor.json": "cb9a507025a0e434a53a22470f62cc4ad1bd9ba2747c2b051bdb21c3d9e5eaa6",
+  "b-cw8-7_gate.json": "784b05a54ff830341056cd7e4a96e931063f4fcbbf2ea70b10abb7591f399d80",
+  "b-cw8-7_prechecked.json": "aa449a64e5b2e28cc28b06241cc7c86eb33517674b729e7a81149b17ada827fb",
+  "b-cw8-8_candidates.json": "454a0b59412cadce7c4c3be9685351486e5aeab0a01c55097323bc998642f7de",
+  "b-cw8-8_crossvendor.json": "c2f8fc9d83683f8e514457923fdf9d569b2453c8410ca61f28d59e19cbfbe34b",
+  "b-cw8-8_gate.json": "bfc494c6009ffbad3d5885e0a3e315ad9c1d4c12ea4f7c1d7d285d86cdb09a10",
+  "b-cw8-8_prechecked.json": "ba45d123b2fa9123413c5deba93a7a78921dc1a5ae08a66cb9f2aeffa3910cf5",
+  "b-cw8-9_candidates.json": "516727d31403d1ed0fe81fac35f0a662fa92125b2b67cc9aca29596a107e0c4b",
+  "b-cw8-9_crossvendor.json": "62b02c6c0add107c3206bc6b57f65dbbf5fd43429567a3416ecb278c77aecdc5",
+  "b-cw8-9_gate.json": "16b2d4398985bbd8d2ccd45c4551337cd14ac330a826ff6da1545648cb31fa20",
+  "b-cw8-9_prechecked.json": "e65d4ede192f543f40a07de583fa207074b7a891d7056b0770e14835c01ca79e",
+  "b-cw9i-10_candidates.json": "f37d7c0d33684f9b81b158f78e49c0108a81a6c6bf84d27b5eb0e039773d9c8c",
+  "b-cw9i-10_crossvendor.json": "3feb3066e0468226025b79dc4c6e121bd25303e21281419e17ed73b00bfabcd3",
+  "b-cw9i-10_gate.json": "2cae429741fa32181355f213fb340fa187d8190e9e340e26b8a46708aba64c59",
+  "b-cw9i-10_prechecked.json": "9cb931ab8dd2fc45a5ded15c02bec6e85bd4575b342ae069a0f21b651821e8ce",
+  "b-cw9i-1_candidates.json": "c62429dc68e25cc8ad6f2fea55566ca5b04773e2538276c5adf34fb8aa05312f",
+  "b-cw9i-1_crossvendor.json": "be4f1668cd8b320cb6dce15e9b13dfa5ae269d15f94f1c30a601dd6ebf576b4d",
+  "b-cw9i-1_gate.json": "5d7922239eae8fadd8654aa9f41a5022ce34d8e30bd8f4a873ead9e121684aee",
+  "b-cw9i-1_prechecked.json": "260915f4105275431e6ce5370f84ec9ac147c5f708a886949b51f6a332997579",
+  "b-cw9i-2_candidates.json": "2d469c5341975d7c889262401d1495a310fafde00828dfde9a2a368351d6aad7",
+  "b-cw9i-2_crossvendor.json": "742b162eaa21ee5db4e1dabeb7feefb24c1fe8e2d4011b462d890fba94d1bb3d",
+  "b-cw9i-2_gate.json": "7b9c35518a9f63940d47fc718ba26e2ebdfcc416d7afc5e030087bf394dd3edb",
+  "b-cw9i-2_prechecked.json": "d30731c3db0a6973e73839535e0350b60adeb17c5133f67dbf304d872113c537",
+  "b-cw9i-3_crossvendor.json": "7456caf26524afccf7d2c4c83800b9baae7ae95664b0fd41eff4b50384f4bb1c",
+  "b-cw9i-3_gate.json": "0497b91fef9555656df8ba6ee32cfd22e70a56403d59cb6d5dee9b3d3414585a",
+  "b-cw9i-3_prechecked.json": "96fb9a175a4e2832baa8f88cf76c55f2b1bb829e72bde3ae7096e51cafeec19f",
+  "b-cw9i-4_candidates.json": "6706814859e89e680d682d1582ba6653f8b1a4e9761dde0d877839dcbbf4b0ae",
+  "b-cw9i-4_crossvendor.json": "1e73742a0fdf240f848c72043a248dce66ab33fe942e1bdafd58889e5941ba15",
+  "b-cw9i-4_gate.json": "1725675fe0aec464044c38e0cbd36353029415a8165569775d4ce27d687810e8",
+  "b-cw9i-4_prechecked.json": "ffc06d8d2df46e6d69d0769032971e2abeb7770d430b860aaab9ab70ec0285b0",
+  "b-cw9i-5_candidates.json": "a1d6c410df5b2913ad872e5aa0043c5d2abed5b5da6cc29e6b95ff4d615fe644",
+  "b-cw9i-5_crossvendor.json": "a1f4293eded912383f5ce9f1c397cad298586d3ff15dafa116b00ca9cc983a5c",
+  "b-cw9i-5_gate.json": "1edd32954ed098b3051636b3a494cb04c47bbaf5507c25fbcec0d27c6b67db22",
+  "b-cw9i-5_prechecked.json": "73b2951f3c6ad69db150d20f653b167148edf884b90f4dc5d833d994bc15c220",
+  "b-cw9i-6_candidates.json": "2c43a56c4274f9936f0a4788e3fcc5c370a47dba5134766386dce09e99fdb395",
+  "b-cw9i-6_crossvendor.json": "37fc8b27314ed437c556a27ce700b188a12a3c8bd89fef4782e493a4b03864de",
+  "b-cw9i-6_gate.json": "e8af154d3fa1ba386dec3c5f05939387d35c9111af0f33dfc0bcb9efda24afa8",
+  "b-cw9i-6_prechecked.json": "7484bf009b7b9e3611c00390276de78d32d98dc41b4456d09bcfd5416b43641a",
+  "b-cw9i-7_candidates.json": "2123c95db5ca6c72d7d1be228f6cd18acf4d7357dd9ee178091c91aaeee75761",
+  "b-cw9i-7_crossvendor.json": "3ad6b65705ed7f1a0551eccea392e12d310df6c1875521c62905f236167531ae",
+  "b-cw9i-7_gate.json": "cfda176ebac4f219169805dd52d773a6498cbbb0150506828645f468bd1735ca",
+  "b-cw9i-7_prechecked.json": "dd2d3097e7f8ec017b7678b891cef232fc39414672f73cb0630d5de8f7ab9070",
+  "b-cw9i-8_candidates.json": "a00d25de092c189d270ab4309a8d9cb22c15ab8d8fba0c5fc43dfe01dd029a99",
+  "b-cw9i-8_crossvendor.json": "5447a3194a81ff858e171ed07af48de02bd881de5164d625a2acb72e1ab499f5",
+  "b-cw9i-8_gate.json": "488059ab4a62d9aa0294733c02bab97b58ccf3fca31bc4dc0601d08f276e203f",
+  "b-cw9i-8_prechecked.json": "d99345cecfb8865902b572ca92166a12dd2435a09f332a6b1a41eab3e33d7f4e",
+  "b-cw9i-9_candidates.json": "dd4af8af4d232450780704a8c9199e34d2948d24d6306c016291719f4a6eb532",
+  "b-cw9i-9_crossvendor.json": "2f8f7d5d4ff7c38535d4857d7f48266237806817dfad47a054bd324b89c300a1",
+  "b-cw9i-9_gate.json": "3f925841aa20c8a9f815f1c79a6246efc43d2c638e50ddf3694502c05f728f9a",
+  "b-cw9i-9_prechecked.json": "41c5aae8a91a9b5bbdec824993b63bb55a04c9128f87efabb5b49bcf5d57317d",
+  "b-cw9ii-1_candidates.json": "eaedb1134a007c4d0ed64ae130048fb7767252c2054fbc603439457e9423a702",
+  "b-cw9ii-1_corrected.json": "c2a564fdd6a6fc610effbf482b9acdbccb6cc9348cd98198d37a7412c74755c2",
+  "b-cw9ii-1_crossvendor_c01.json": "a66e7378030282abd275aece3f1007f0023b17b78f80a484f60c834b389a99d5",
+  "b-cw9ii-1_crossvendor_c02.json": "025372f659721d35005c37ec94c0b86be574374ab052f4d210a46b30cc567b77",
+  "b-cw9ii-1_stage1_input.json": "5659c8e56e7156a117f73e0620b7493ac6f788779eafd862a9e485c2a4978d3e",
+  "b-cw9ii-1_stage1_verdicts.json": "e6a69f0dc665316f9a75a5d4b32a463f604b26f455945c6b4c8bc4bbb3bd10f9",
+  "b-cw9ii-2_candidates.json": "2cc00cd85301c0b1d180819273672348bb3775333fd673bcffb61fe0db1538c4",
+  "b-cw9ii-2_corrected.json": "06c141a7c8c2db82977e947d53d0fa2478706c95a7c2c25d59d1d96f17977b9c",
+  "b-cw9ii-2_crossvendor_c01.json": "34dc35374ec9184d97a39004f6929daea6a38139ef6441881877b546b3afea04",
+  "b-cw9ii-2_crossvendor_c02.json": "23c13321c38687a78b54be447b563e8b208c06afe113c69c3a770e065c29ad35",
+  "b-cw9ii-2_crossvendor_c03.json": "4554a0d80ba49f25a21c16e4f3b7526350091e171715f3b5fd8df58a1b623bb0",
+  "b-cw9ii-2_crossvendor_c04.json": "6eb9332586c6019d6c4e59ec4732fa2e2922fef4ef31b51203d2fdcbc4572998",
+  "b-cw9ii-2_crossvendor_c05.json": "850b2ce5296c93e341389f11966f5d8d3d3526b134c235886e37160bb3cb2cef",
+  "b-cw9ii-2_crossvendor_c06.json": "c5665fc0e0b3d991f3cfb652b4c506148c543f66219a2e182e7912cd3b2d45a6",
+  "b-cw9ii-2_prechecked.json": "104dd155f4639e5aa5b86232faa4f2dd3ce368e1b052fa61fcedbf6cad2167d6",
+  "b-cw9ii-2_stage1_input.json": "5e6b235f46267764ce1276822aae0a52685362bdf9b26750a685d7565649ac51",
+  "b-cw9ii-2_stage1_verdicts_chunk1.json": "46d27b7a8f0c084bed3947eda6ae456be47f1b77d4169842e078972248da93cd",
+  "b-cw9ii-2_stage1_verdicts_chunk2.json": "074a8cf4aa557501faf925c01ae869c017cb3f92cb4467abd656946d772bcf32",
+  "b-cw9ii-2_stage1_verdicts_chunk3.json": "539c821266f707d30835d749b53257e0fc117591fdcc489db8b0714e9620303d",
+  "b-cw9ii-2_stage2_flags_chunk1.json": "4016c13c5ba354e44b79d31d320d1e84b149f407ddc661b855866ca66bc2b75f",
+  "b-cw9ii-2_stage2_flags_chunk2.json": "80955d52b52c6b1e1e48823dc0d074ee3ab165c7854ea4a355173ce18c149e94",
+  "b-cw9ii-2_stage2_flags_chunk3.json": "08b791a06480688dd44b74fa429ba03d88a1ba216d340a98e70632c922f87fa9",
+  "b-cw9ii-3_candidates.json": "03c4f73227f22165b9a62ae85cae1857b0cf1a2a1878aaa450b5fda58dee1164",
+  "b-cw9ii-3_corrected.json": "591b87d1cbd117287e6aee4d94644d947ca8ef81097e99257d04347bed31957d",
+  "b-cw9ii-3_crossvendor_c01.json": "742e3aba8f5e499999bf4cfcb93d14ea8987777b5c2ad00e2daf89097169b339",
+  "b-cw9ii-3_crossvendor_c02.json": "5b143a0c22e7b9e6e6c1c71931d8fe293f252edda51410275892d9820e3f2293",
+  "b-cw9ii-3_crossvendor_c03.json": "baa8dd7b9d88113f9b116901188e78edb6e4b7100a7a145750ae0f0283410f60",
+  "b-cw9ii-3_prechecked.json": "f69194b4c7fe2953c8442339141fcb340bea34a8dce0fdae3dc38117c229995d",
+  "b-cw9ii-4_candidates.json": "594eae2fd3f838bf0e4cf2413ff3dedad91ee79824a791be78b7afb21ef0edf0",
+  "b-cw9ii-4_corrected.json": "8d0afccf371afc470107f868fd58a80398277718eb257f2e597746ab46901035",
+  "b-cw9ii-4_crossvendor_c01.json": "b7af95b21dc666ab024f53e55877fb910822657138442a115691b2c910b4091f",
+  "b-cw9ii-4_crossvendor_c02.json": "7ca406a03f6475b5c3f7d377d29339dd46a5ad87261847dcbc2ee2199350a9cb",
+  "b-cw9ii-4_crossvendor_c03.json": "84a4a40e75f9d86757639d9140cb9227d21f7bdf8dbf72b8711d49fc2cacda50",
+  "b-cw9ii-4_prechecked.json": "1bf9dd09dc5bc85e9d1d9fd54fb1d755fa561294ef0f34eb21cd9373727b064b",
+  "b-cw9ii-5_candidates.json": "6690cc462947f78e3769460c3b8f16ced3e42a514d9b63583ce6d5104f6b4922",
+  "b-cw9ii-5_corrected.json": "f2f5747bcbbd342b303562fb8debc64f66bdee463a37877c1e52c69e07add868",
+  "b-cw9ii-5_crossvendor_c01.json": "e8b3952d5389d383831836121a64a8b139dcf6ec1d4d222311235f8b17435d89",
+  "b-cw9ii-5_crossvendor_c02.json": "5fbd34b82d618a55381e7f7acada1877b126660cf42b54f16a02299cfdb17c57",
+  "b-cw9ii-5_crossvendor_c03.json": "197049ce2c1146d3655ab90389e334126087484635dcae074b9017b331c9ecc5",
+  "b-cw9ii-5_prechecked.json": "99a4922719fab21c68f69ca636a2a2ad7abece07cb087f07ed87741c91790ce9",
+  "b-cw9ii-6_candidates.json": "1445b1447b1efcf94b6e660e517e036ca29c2246d3a3e3f4aecedab44e35cef8",
+  "b-cw9ii-6_corrected.json": "f1987fa6387fd1d69063d7f0f63a69ab690aa85bb8b2c12a361970237accd829",
+  "b-cw9ii-6_crossvendor_c01.json": "716c3599ef4f6a412b1b208c7d8e59cafca37aa7deaf0225fdc4595ed8828fbb",
+  "b-cw9ii-6_crossvendor_c02.json": "9721f8e826c21dfcebad09352794e5940861485cb1963d14878ad31b2cf9cdfe",
+  "b-cw9ii-6_crossvendor_c03.json": "340ee5672068a9f871b3d4f47463c0c532e2c9c517afda7b93816ab42b248459",
+  "b-cw9ii-6_prechecked.json": "4d164a2e8d26556438ffc60e77ebc326116b404364cb87256d24f2d37e303305",
+  "b-cw9ii-7_candidates.json": "badf266ac3cbde1dde5a906a6e40daad84a6d9e70f513d56b8b3e1cdc6a8e140",
+  "b-cw9ii-7_corrected.json": "a4e648960418e2abe2b3ca69a69fc03a520ad2f02ad3d41d9b410406bce1a5b6",
+  "b-cw9ii-7_crossvendor_c01.json": "0149a0f35283bd12d0a55c15194239ad2feb7a9cdaa1990a807061ecafd53910",
+  "b-cw9ii-7_crossvendor_c02.json": "ba73892ed900accfda1113b51eef822f8c1e13f21954eae70d7959db49a2b68f",
+  "b-cw9ii-7_prechecked.json": "eeb2b8687113787222fcf0e30cb9030d6a8762ce8f1664950939d8abec2ff4f8",
+  "b-union-1_stage2_verdicts.json": "8af9e962d060f8bbbfe3041d7cbcd47349c9815a3d598cf1c3409715a0ba2593",
+  "b-union-2_crossvendor_verdicts.json": "6d3579241fee422ce3a405e9ba701b3680020222fb873bb34bb036754b377b22",
+  "b-union-2_stage1_input.json": "26889c653d581aa3026798786fc9f66097f1ba300d8f583414359a041665a3f1",
+  "b-union-2_stage1_verdicts.json": "3bd444ec210e3734cfbfc6c5c970f8354c37a0b988dc8e01155049e888e85f5f",
+  "b-union-2_stage2_verdicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "merge_b-cw11-1.py": "a84df98f089e3fe3b8b36847cb5d7a0ae200106929bbd063caa8d10e883f1443",
+  "merge_b-cw11-10.py": "86f7df6e00088f730389a0b3879fec5e28989366963212a16a6bc2066e729079",
+  "merge_b-cw11-11.py": "bef56411ed05569b03606190a501fb18e42e00854f9f6e69992c658c18c949c7",
+  "merge_b-cw11-12.py": "e06f0ce649a88f02d3fc743724f3d98849575465b18d0f3fe3c3a6fd6ddbd7aa",
+  "merge_b-cw11-13.py": "c424696d74cfb11daafccb074b4c533ac24abf0b1b0226c7b1597dd143bc8e24",
+  "merge_b-cw11-14.py": "ca2ee080d27b41de79cffb3ebed5d08a0d01b50d591139bdcc388696c1764590",
+  "merge_b-cw11-2.py": "2d8bf42f4928c8c609d48269a7ed1abeb7d8da9feafd0d6f259dc982f7d4dee5",
+  "merge_b-cw11-3.py": "e6b39cd3b7870eb109f5f170cdf602f58c1a0ce47b40679ac38c025d097adc4e",
+  "merge_b-cw11-4.py": "9eea0ef28a5841a6bba564ba3bfaadab3844054984322eb539f2c75eda83e869",
+  "merge_b-cw11-5.py": "7fb6b491231d0b0c520b831675bcabe7f382550969b6b8bcba1c081716acb1c7",
+  "merge_b-cw11-6.py": "443053f612cc7ed0450f1b6d646e64f08cc3f4a83d4dcf9989968c5d0ae3d0da",
+  "merge_b-cw11-7.py": "f74dbee758eea365d185a44affa869a79afec673c54ff53d4fa6dee64b3e3124",
+  "merge_b-cw11-9.py": "b8e37a33f71dd461f660c86d674aea64758e1bba1df236475250f1a7aa6ff84a",
+  "merge_b-cw16-1.py": "f984d0acf86b80b7a8a3b6bcd07ceeffb771778c778dbd2adfcb145295ae1f06",
+  "merge_b-cw16-2.py": "f3f5e8b4dd4f55430e077685dbae438bce071de8946f75415228effef2003fc4",
+  "merge_b-cw16-3.py": "74e98a055adbfda97cea1d0bd01f74ef551422641f67d50ddbfb36152e01b6d3",
+  "merge_b-cw16-4.py": "59ece24a6446156f99c576d69497ac861711377164f7daaa1889d4c1b2b1cce8",
+  "merge_b-cw16-5.py": "16297be5425a986db1456755788cf1657b73bff9912ee98ac1216b3ad6e0bd73",
+  "merge_b-cw16-6.py": "e3805a21fd592ae638d46fc007cae91f8cd4b31b131980d054dba9a9ce2242d7",
+  "merge_b-cw16-7.py": "ee72e401bd3de7d18e4bddfce6e6279cb0744d256fc7c33d5bc0de62693e7f40",
+  "merge_b-cw16-8.py": "cb6d484b30b8f4eb268871e5e3cffc57b7a9182183c52843fe5d371a29123db7",
+  "merge_b-cw5-1.py": "0420da65d35b87e09fdf15469682cde2e4e3bf84be1e410dd16d5a958e9050e1",
+  "merge_b-cw5-10.py": "6a34b93514fbbaadc11ee7509cf8dda8fe5ebb5280592142ed8bfc311ce1ac03",
+  "merge_b-cw5-2.py": "a978c2cc50b56a6603b8e169d9d44164ea183d07d8f46d791cf52b32e9d4ff72",
+  "merge_b-cw5-3.py": "37c16c0241a0567399ae05034c8ec1c0459e881ff8a3d6d28b124517243b61c8",
+  "merge_b-cw5-4.py": "c5223af1a660fa4d71f1cc27c53b710cff84a578c4894b33ebc17a1dc46d5fe9",
+  "merge_b-cw5-5.py": "d1af89b72c3fdf221409e07c12476cea561c267fa24210f561784730b3a12cc1",
+  "merge_b-cw5-6.py": "680e3b81d398b8c8f007eb0496ced5c3dbaef8212d8833fdf2681941254807cb",
+  "merge_b-cw5-7.py": "56ca86aad049bea5280866a6b8a2557b835318a0560e983bd4233bbbb90b8215",
+  "merge_b-cw5-8.py": "b4bd477a5d6bf8096e9de4bc4735ab33173cfb610c3d5e28f452cf72a85ed964",
+  "merge_b-cw5-9.py": "ed347fa673ff95226873d39939341db1594c2a1809094ebd9c5554fe9a7e7409",
+  "merge_b-cw6-1.py": "92cc32dff95a27142d029a05d896d7c6ac0d1b2e2ab0ff6642df90bbdf49cb70",
+  "merge_b-cw6-2.py": "85f663007a37f2ef513e849da7523910777f2b375a8311e77338ca954a84fdef",
+  "merge_b-cw6-3.py": "c5e5790129a0041c66f261589aba55d99506c2855805fd78c084a90e90fac946",
+  "merge_b-cw6-4.py": "bae89bc4de8ea77439dc64a772ee1b2ad0ea04fc59e11b80843c0765ff5595c3",
+  "merge_b-cw6-5.py": "72db3a4f812b705f694b3c9e8d0271a9bc3a067ec3ec633d1abbc41bee90e562",
+  "merge_b-cw7-1.py": "81003b214bcd79332a63920cd760481dfa1a38bc9ffda8cc46f9782f71a3ed69",
+  "merge_b-cw7-2.py": "67c4927daf3f69a2635b2e693f9e2f9e688d281abb1e1f605a4814f98118cd5a",
+  "merge_b-cw7-3.py": "1e87be95cbf734b8a8fe2df026858822bfdde045ff41fbcfb5371cb239bc182b",
+  "merge_b-cw7-4.py": "8cd3ee7fe20b4391ca8f6b806dc339abd45c03a61e06b9eeeb449555f68bdb7d",
+  "merge_b-cw7-5.py": "8e86bf1817d5e2c4b0d6dfaa22f354d1c81384570865f7ff714cdb12136c542e",
+  "merge_b-cw7-6.py": "0f0c4db9b502c287ef7cf2f34fc63a9d9808ba437b2552a70c519fa6381f0001",
+  "merge_b-cw8-1.py": "fa34c225a7d2a6f3b260857563840b67e53d17533c9a60eb622840bd93578bf3",
+  "merge_b-cw8-10.py": "392d2a463013dfad3398ddddc6cfdc711a834db6502009e5e192d6bae10e1155",
+  "merge_b-cw8-11.py": "449cce1cf7e3b827cbef8ed634323c8905f7b447c8572f85c51cc9df19794f5a",
+  "merge_b-cw8-12.py": "1308b13df19d10736e61217cf814fed0ab76617e4558213be3fceded9218b387",
+  "merge_b-cw8-13.py": "e6b7861f8da2a9c69933a9761ee0e4e160e41d38904c441a23c56327d9d5e476",
+  "merge_b-cw8-14.py": "c44c89f274f693148e32647b4aefc8d11bc1b6af80923596b1f35cc6383e81b1",
+  "merge_b-cw8-2.py": "4cb422d1b0786cdf69e0ab047e27c8965fbbbf67143d338bdf821cc3c5815a37",
+  "merge_b-cw8-3.py": "1a2a5469dfff4a47a01bf71d65d6b68176624fad42ed502e58e1f6e9108976f7",
+  "merge_b-cw8-4.py": "b9f359ff95ae81fe7eba2bd6af5dc5fa480af150c56a3109db1038660d3967ee",
+  "merge_b-cw8-5.py": "ea2261ff8f7fbb3b1d48403fc695c81a373ae2177f8b9c6697f3505e49734d84",
+  "merge_b-cw8-6.py": "d8a506ac66b77719722b90be36957551c7adc0e952edeaa24e5779c165d4e9b9",
+  "merge_b-cw8-7.py": "6a7ed2d91295c75029394d8594b911d51fff28d8cdf4ad0707d903ceb8709349",
+  "merge_b-cw8-8.py": "a9a56b5ebc8c765900da4c6788c5f7ca9707b0fed405d7df9fe96ef9731dd38b",
+  "merge_b-cw8-9.py": "ad9a1c28e9894a9d86d9fda44d19d38e4e96984ee3cc24db0fecaead57d28a95",
+  "merge_b-cw9i-1.py": "c6a663b8723512bd26f1b14953fc670f974741edfe043318a2bd82eef5453231",
+  "merge_b-cw9i-10.py": "6cc53a23c2d37bbc9c929621caba432649b7dd415855e3b3e61f04c2864741f7",
+  "merge_b-cw9i-2.py": "1b9770cefc32c4622a7fa99ce81400ba49c9072600f51be576dd1062465b2fbf",
+  "merge_b-cw9i-3.py": "6c3cbfe5dc3985f35c109beb850c60c01c43aaf1a2741d354d83ee549e0f5bc7",
+  "merge_b-cw9i-4.py": "4a649e28671dbfcaf49d238fe68722bb072e28f29e73d712aab1a703eff5c5a1",
+  "merge_b-cw9i-5.py": "d877be32e75faf184fd3479ba93fd3c543d79594b95c93903fcbb36a1f366ee7",
+  "merge_b-cw9i-6.py": "b304732ecdc94fe6ee2413d220e79aec8643db654c35dfca6108dbc13cd2f0cd",
+  "merge_b-cw9i-7.py": "d2ae80d9e1fb979b09a18890ba5dfc5e4a0996e31b0812f857990f9a3e805818",
+  "merge_b-cw9i-8.py": "f854824b357e419147222957e6e3cd701093ef434925ed7bef4ce54ee5572fe9",
+  "merge_b-cw9i-9.py": "114f476abf4a3e777b30daa5557145242d2ace960271c8a7f9fdbdbec2da6097",
+  "stale_first_pass/b-cw12-5_crossvendor_c01.json": "f101bd073f7a21e3c3fcc901b1e3634b6e355ac9b99b129112f43c5cea95b440",
+  "stale_first_pass/b-cw12-5_crossvendor_c02.json": "4b4fa52eaad4cb7df03c4b0cf2bf24d95205a527ceebda7c953802177164ede5",
+  "stale_first_pass/b-cw12-6_crossvendor_c01.json": "dfd90e68f3f8782e52dae3c0af2233bd5ab38b7f54f8c3b6606bc110c6d4359b",
+  "stale_first_pass/b-cw12-6_crossvendor_c02.json": "92c8e948d1a567e0182930b6deb39e65438ed264172ae53dc6b6bc31a99a4060",
+  "stale_first_pass/b-cw12-7_crossvendor_c01.json": "a5e8823b64156f5ed8b1066685710a423c652afa4bdbbef0e6d08af43531c31b",
+  "stale_first_pass/b-cw12-7_crossvendor_c02.json": "8f8c0956f5058034a5b4c4b2fc6cee49accd067fb11955f557e77bec9084d8d0",
+  "stale_first_pass/b-cw12-8_crossvendor_c01.json": "54084074724402c876ef845205858a66b8ab5d352da1eca89739d3690f5ff8e0",
+  "stale_first_pass/b-cw12-8_crossvendor_c02.json": "a908e0eb5d35591cc141a0be640b04cd2795af29d8746f862247a8108add45f1",
+  "stale_first_pass/b-cw13-1_crossvendor_c01.json": "af0ffe163926aef0d6a4b2d3795f13e94bace48844ee2d0c645b56bf4b3776b2",
+  "stale_first_pass/b-cw13-1_crossvendor_c02.json": "0b1e0080459011607636cfcd6581c86f884bd9c887c1032ed8164efeef83c7b7",
+  "stale_first_pass/b-cw13-2_crossvendor_c01.json": "0fd611d7e74dda404cc460bc0c4be38b920f1984e4614cddd83d6171d262a04e",
+  "stale_first_pass/b-cw13-2_crossvendor_c02.json": "35cd609f229913b904bc5949e8e9e68ef4c512aa381a84cd464c969c145ac65c",
+  "stale_first_pass/b-cw13-3_crossvendor_c01.json": "ce02173790879ca0fa103c9d47ed8614d710181083d7634bbe9179fa62c8ba9a",
+  "stale_first_pass/b-cw13-3_crossvendor_c02.json": "d702ac1c812c59ea91fcaea2d8fa39c4f275c7e54a00861eda381a9bc7a578e4",
+  "stale_first_pass/b-cw13-4_crossvendor_c01.json": "c17bf5b5fd9550a31497a810067cf60c32f5327ea5cb658b0e21dd14e477de0a",
+  "stale_first_pass/b-cw13-4_crossvendor_c02.json": "a59f2c09054e2ec88cbcf6d9be2e2e42013c1e36fbf7db1fed664ff5aede4493",
+  "stale_first_pass/b-cw13-5_crossvendor_c01.json": "e728e8601feb0d4189b293763e775ea2bd7278750c6e63d145932706f423e800",
+  "stale_first_pass/b-cw13-5_crossvendor_c02.json": "072f5639b885d61e57ab74c0d567341f59abc3dd2ef16a74ba24ee7c7a44f31d",
+  "stale_first_pass/b-cw13-6_crossvendor_c01.json": "89a728504b472f667c6e92961ee0044530548cee5141cc640f415510b21ff492",
+  "stale_first_pass/b-cw13-6_crossvendor_c02.json": "0764060b34515627e4fd7627be2077ef5cd9a2cdc98de96eeb2cfc9aa4b283ca",
+  "stale_first_pass/b-cw13-7_crossvendor_c01.json": "a59217f5ad54b02567d50ae674fe4d6aed9857e711d19ed3a44e8dcff839dd90",
+  "stale_first_pass/b-cw13-7_crossvendor_c02.json": "20a9261b0c3a80820275d376a5adb052e9cb2493acb9777b682be31246b6bf4c"
+ }
+}
