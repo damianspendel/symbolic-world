@@ -30,6 +30,8 @@ jobs:
           assert bad == 0, f"{bad} James references violate quote rules"
           print("james: all references pass")
           PY
+      - name: Article findings reproduce from the release tags (tools/findings)
+        run: python3 -m unittest -v tests/test_findings.py
       - name: Paper facts vs artifact (the paper's own thesis, applied to itself)
         run: python3 tools/check_paper_facts.py
       - name: Jung graph structural checks (corpus is local-only; quote checks run locally via manage.sh)

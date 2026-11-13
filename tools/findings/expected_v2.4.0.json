@@ -1,0 +1,207 @@
+{
+ "release": "v2.4.0",
+ "seed_sha256": "42ab7afdd4b88d29f355758dd61d4b547e4dc6365fd1dd95ef027b3f29ac6903",
+ "findings": {
+  "identity_voice": {
+   "claim": "references under archetypal-identity are less often in Jung's own voice than references under symbolization, within each volume",
+   "jung_asserts_share_by_family": {
+    "archetypal-identity": {
+     "jung_asserts_pct": 55.2,
+     "references": 359,
+     "ci95": [
+      50.0,
+      60.2
+     ]
+    },
+    "symbolization": {
+     "jung_asserts_pct": 87.3,
+     "references": 747,
+     "ci95": [
+      84.7,
+      89.5
+     ]
+    },
+    "classification": {
+     "jung_asserts_pct": 92.2,
+     "references": 282,
+     "ci95": [
+      88.5,
+      94.8
+     ]
+    }
+   },
+   "per_volume_with_15_or_more_of_each": {
+    "CW 5": {
+     "identity_pct": 76.5,
+     "identity_n": 17,
+     "symbolization_pct": 94.8,
+     "symbolization_n": 154
+    },
+    "CW 9i": {
+     "identity_pct": 63.2,
+     "identity_n": 19,
+     "symbolization_pct": 90.7,
+     "symbolization_n": 54
+    },
+    "CW 9ii": {
+     "identity_pct": 57.1,
+     "identity_n": 35,
+     "symbolization_pct": 87.0,
+     "symbolization_n": 54
+    },
+    "CW 11": {
+     "identity_pct": 70.0,
+     "identity_n": 30,
+     "symbolization_pct": 82.8,
+     "symbolization_n": 93
+    },
+    "CW 12": {
+     "identity_pct": 57.1,
+     "identity_n": 49,
+     "symbolization_pct": 82.6,
+     "symbolization_n": 92
+    },
+    "CW 13": {
+     "identity_pct": 41.7,
+     "identity_n": 60,
+     "symbolization_pct": 89.4,
+     "symbolization_n": 85
+    },
+    "CW 14": {
+     "identity_pct": 44.1,
+     "identity_n": 118,
+     "symbolization_pct": 78.7,
+     "symbolization_n": 136
+    }
+   },
+   "gap_holds_in_every_listed_volume": true,
+   "odds_other_voice_identity_vs_other_assigned_families_by_volume": {
+    "odds_ratio": 2.15,
+    "ci95": [
+     1.71,
+     2.71
+    ],
+    "cmh_chi2": 43.9,
+    "p_value": 3.4e-11
+   },
+   "bounds_if_pending_relations_were_ruled": {
+    "all_pending_ruled_other_family": 2.03,
+    "all_pending_ruled_identity": 1.51
+   },
+   "the_self_references": {
+    "archetypal-identity, jung-asserts": 18,
+    "archetypal-identity, other voice": 8,
+    "symbolization, jung-asserts": 109
+   }
+  },
+  "voice_by_volume": {
+   "claim": "the share of references in another voice than Jung's own varies by volume",
+   "other_voice_pct_by_volume": {
+    "CW 5": {
+     "pct": 18.8,
+     "references": 740
+    },
+    "CW 6": {
+     "pct": 5.7,
+     "references": 314
+    },
+    "CW 7": {
+     "pct": 9.7,
+     "references": 362
+    },
+    "CW 8": {
+     "pct": 8.5,
+     "references": 850
+    },
+    "CW 9i": {
+     "pct": 11.1,
+     "references": 567
+    },
+    "CW 9ii": {
+     "pct": 31.9,
+     "references": 386
+    },
+    "CW 11": {
+     "pct": 21.9,
+     "references": 906
+    },
+    "CW 12": {
+     "pct": 31.3,
+     "references": 632
+    },
+    "CW 13": {
+     "pct": 29.5,
+     "references": 583
+    },
+    "CW 14": {
+     "pct": 43.3,
+     "references": 1066
+    },
+    "CW 16": {
+     "pct": 15.0,
+     "references": 481
+    }
+   }
+  },
+  "one_pass_share": {
+   "claim": "one mining pass over CW 12, 13 and 14 held about a third of what two passes found",
+   "first_pass_release": "v2.3.0",
+   "trilogy_references_after_first_pass": 812,
+   "trilogy_references_after_second_pass": 2281,
+   "added_by_second_pass": 1469,
+   "first_pass_share_pct": 35.6,
+   "paragraphs_cited_after_first_pass": 578,
+   "paragraphs_cited_after_second_pass": 1164,
+   "paragraphs_first_cited_by_second_pass": 586,
+   "caveat": "the second pass ran under different instructions; this bounds what one pass misses from below and is no replication"
+  },
+  "concept_spread": {
+   "claim": "a small core of concepts runs through every mined volume",
+   "nodes": 1244,
+   "volumes_mined": 11,
+   "nodes_by_number_of_volumes": {
+    "1": 703,
+    "2": 209,
+    "3": 110,
+    "4": 64,
+    "5": 44,
+    "6": 39,
+    "7": 27,
+    "8": 16,
+    "9": 16,
+    "10": 5,
+    "11": 11
+   },
+   "nodes_in_every_volume": [
+    "archetype",
+    "collective-unconscious",
+    "consciousness",
+    "individuation",
+    "projection",
+    "psyche",
+    "the-ego",
+    "the-opposites",
+    "the-self",
+    "the-unconscious",
+    "union-of-opposites"
+   ]
+  },
+  "named_sources": {
+   "claim": "Dorn is the source Jung's references name most often",
+   "references_naming_an_author": 575,
+   "references_naming_a_text": 149,
+   "top_authors": {
+    "the alchemists": 219,
+    "other": 91,
+    "Dorn": 61,
+    "Ripley": 20,
+    "Paracelsus": 16,
+    "Zosimos": 15,
+    "Khunrath": 12,
+    "Abraham Eleazar": 12,
+    "Maier": 10,
+    "the Church Fathers": 10
+   }
+  }
+ }
+}
