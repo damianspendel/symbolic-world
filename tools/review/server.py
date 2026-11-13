@@ -185,6 +185,35 @@ def build_bundle(samples, root=ROOT):
             "stage_claims": {i: {k: v for k, v in c.items() if k in keep} for i, c in claims.items()}}
 
 
+# ---------- reading time ----------
+
+LEGACY_TIMING = ("saved before the 2026-11-13 timing fix: the time of visits before the last one "
+                 "may be missing, and the first visit is unknown")
+
+
+def add_visit_time(rec, prev):
+    """The server adds up reading time from the record already on disk, so a second
+    visit to an item adds to its time instead of replacing it (addendum 2026-11-13).
+    seconds is the total over all visits, seconds_last_visit the visit just saved,
+    seconds_first the first saved visit, visits their count, first_saved the time of
+    the first save. A record saved before this fix keeps its seconds as part of the
+    total but is marked, because its earlier visits may already be lost."""
+    visit = rec.get("seconds")
+    visit = int(visit) if isinstance(visit, (int, float)) and visit >= 0 else 0
+    rec["seconds_last_visit"] = visit
+    if prev is None:
+        rec.update({"seconds": visit, "seconds_first": visit, "visits": 1, "first_saved": rec["saved"]})
+        return
+    earlier = prev.get("seconds") if isinstance(prev.get("seconds"), (int, float)) else 0
+    if "visits" in prev and "timing_incomplete" not in prev:
+        rec.update({"seconds": earlier + visit, "seconds_first": prev.get("seconds_first"),
+                    "visits": prev["visits"] + 1, "first_saved": prev.get("first_saved")})
+    else:
+        rec.update({"seconds": earlier + visit, "seconds_first": None, "visits": None,
+                    "first_saved": prev.get("first_saved") or prev.get("saved"),
+                    "timing_incomplete": LEGACY_TIMING})
+
+
 # ---------- what the browser may see ----------
 
 def public_item(mode, item, bundle):
@@ -325,7 +354,7 @@ class App:
         out["record"] = ({**answers_only(prev, out["kind"]), "saved": prev.get("saved")} if prev else None)
         return out
 
-    def save(self, body, device):
+    def save(self, body, device):  # noqa: C901 (one place that decides what a record holds)
         reading, reader, n = body.get("reading"), body.get("reader"), body.get("item")
         if reading not in READINGS or not valid_reader(reader):
             return 400, {"ok": False, "error": "unknown reading or reader"}
@@ -366,6 +395,7 @@ class App:
             rec["sentence_splitter"] = SPLITTER
         path = self.record_path(reading, reader)
         done = self.read_records(reading, reader)
+        add_visit_time(rec, done.get(rec["item"]))
         done[rec["item"]] = rec
         tmp = path + ".tmp"
         with open(tmp, "w") as f:

@@ -221,6 +221,38 @@ class ReadingServer(unittest.TestCase):
         self.assertEqual(self.save({"reading": "A", "item": True, "support": "supported", "voice": "jung-asserts",
                                     "hedge": "no"})[0], 400)
 
+    def test_time_adds_up_across_visits(self):
+        base = {"reading": "A", "support": "supported", "voice": "jung-asserts", "hedge": "no"}
+        self.assertEqual(self.save({**base, "item": 5, "seconds": 65})[0], 200)
+        first = self.records(f"v3_refs_{READER}.json")[5]
+        self.assertEqual((first["seconds"], first["seconds_first"], first["visits"]), (65, 65, 1))
+        self.save({**base, "item": 5, "seconds": 4, "notes": "back again"})
+        r = self.records(f"v3_refs_{READER}.json")[5]
+        self.assertEqual((r["seconds"], r["seconds_first"], r["seconds_last_visit"], r["visits"]), (69, 65, 4, 2))
+        self.assertEqual(r["first_saved"], first["first_saved"])
+        # the browser cannot set the totals
+        self.save({**base, "item": 5, "seconds": 1, "visits": 99, "seconds_first": 0})
+        r = self.records(f"v3_refs_{READER}.json")[5]
+        self.assertEqual((r["seconds"], r["seconds_first"], r["visits"]), (70, 65, 3))
+
+    def test_record_saved_before_the_timing_fix_is_marked(self):
+        path = os.path.join(self.tmp, f"v3_refs_{READER}.json")
+        recs = json.load(open(path)) if os.path.exists(path) else []
+        recs = [x for x in recs if x["item"] != 6] + [{"item": 6, "support": "supported", "voice": "jung-asserts",
+                                                       "hedge": "no", "seconds": 4, "saved": "2026-11-13T18:01:00"}]
+        json.dump(recs, open(path, "w"))
+        self.save({"reading": "A", "item": 6, "support": "supported", "voice": "jung-asserts", "hedge": "no",
+                   "seconds": 10})
+        r = self.records(f"v3_refs_{READER}.json")[6]
+        self.assertEqual((r["seconds"], r["seconds_first"], r["visits"], r["first_saved"]),
+                         (14, None, None, "2026-11-13T18:01:00"))
+        self.assertIn("timing fix", r["timing_incomplete"])
+        self.save({"reading": "A", "item": 6, "support": "supported", "voice": "jung-asserts", "hedge": "no",
+                   "seconds": 3})
+        r = self.records(f"v3_refs_{READER}.json")[6]
+        self.assertEqual((r["seconds"], r["visits"]), (17, None))
+        self.assertIn("timing_incomplete", r)
+
     def test_save_and_resume(self):
         code, out = self.save({"reading": "A", "item": 1, "support": "partly", "voice": "jung-asserts",
                                "hedge": "yes", "fault": "neighbouring-node", "notes": "first", "seconds": 30,
