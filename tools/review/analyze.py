@@ -1,31 +1,46 @@
 #!/usr/bin/env python3
-"""Numbers from the v3.0.0 reading records (backlog v3.0.0, items 5, 6, C and D).
+"""Numbers from the v3.0.0 reading records, as the registration note's part 5 sets them.
 
-  python3 tools/review/analyze.py refs     # JSON, from every pipeline/review/v3_refs_<reader>.json
-  python3 tools/review/analyze.py recall   # JSON, from every pipeline/review/v3_recall_<reader>.json
-  python3 tools/review/analyze.py stages   # JSON, from every pipeline/review/v3_stages_<reader>.json
+  python3 tools/review/analyze.py refs                # readings A and D, from pipeline/review/v3_refs_<reader>.json
+  python3 tools/review/analyze.py recall              # reading B
+  python3 tools/review/analyze.py stages              # reading C
+  python3 tools/review/analyze.py refs --time-only    # reading time alone, on a reading not yet complete
 
-Definitions are in docs/READING_PROTOCOL_v3.md.
+The analysis refuses to run unless every item in a reader's scope has a full
+answer (note, part 10). The scope is the whole sample, or the first N items in
+reading order when the server ran with --first N or for the re-read (reading D,
+reader <name>-reread, the first 25 of A). `--time-only` is the one exception.
 
-References (item D): support accuracy overall, by volume and by the pipeline's
-voice label; agreement of the reader's voice with the pipeline's, with the full
-confusion matrix; and, where two readers read the same items, raw agreement and
-Cohen's kappa on both questions. Rates carry a Wilson 95% interval on the
-unweighted count, and a weighted point estimate that uses each item's stratum
-weight (population of its cell over the number drawn from it).
+Reading A. Support: the share Supported, weighted by stratum, is the headline
+figure, with a 95% interval from a bootstrap that resamples items inside each
+pipeline voice class (10,000 draws, seed 20261113). The unweighted share, with a
+Wilson 95% interval, is printed beside it.
+Voice agreement with the pipeline, overall and for each pipeline class, with
+Wilson intervals and the confusion table. Commitment agreement: over items
+Supported or Partly, the hedge answer against the pipeline's confidence (yes with
+medium or low, no with high; "high -> medium" counts as medium). Fault kinds,
+each beside the planted-error class it matches. Between readers: raw agreement
+and Cohen's kappa on support, voice and hedge, and the share Supported among the
+items on which both agree on support. Reading D is the pair <name> /
+<name>-reread.
 
-Recall (item C): captured over total, weighted by volume, with a 95% interval
-from a stratified bootstrap (paragraphs resampled inside each volume, 10,000
-draws, fixed seed), and the blind recall from the step-1 list alone.
+Reading B. Recall: captured over total, weighted by volume, with a 95% interval
+from a bootstrap inside each volume, and blind recall from step 1 alone; an
+unstratified bootstrap beside it as a check.
 
-Stages (reading C): the reader's answers against what the pipeline did, by
-group. Three headline shares, each with a Wilson 95% interval: of the claims the
-pipeline removed (gate-rejected plus audit-dropped), the share the reader finds
-Not supported, beside the same share among the controls; of the claims kept
-despite an audit finding, the share found Partly or Not supported; of the gate's
-node or relation corrections, the share where the reader prefers the correction.
-For those pairs the reader answered about A and B, and the record's ab_order
-says which was the proposal.
+Reading C. Of the 40 removed claims, the share Not supported, pooled and for the
+20 rejected and the 20 dropped apart, beside the 20 controls, each with a Wilson
+interval, and the dropped by drop label as counts. Of the 20 kept despite a
+finding, the share Partly or Not supported. Counts with no rate for the 15
+reworded corrections (the preference, and support for proposal and correction
+side by side) and the 15 relabelled ones (the reader's voice or hedge against
+the label after correction). For the Study B controls: faulty when support is
+Partly or Not supported, or the voice differs from the item's, or the hedge
+answer does not match the item's confidence. For each gate, its flags and the
+number faulty with a Wilson interval; the share faulty among the unflagged
+sample; corrected specificity and catch rate for each gate, with the unflagged
+sample scaled up to its population and a range from the Wilson interval on that
+sample; faulty controls by the number of gates that flagged them.
 
 Reader files named smoke-* are skipped. The functions take records as
 arguments, so tests/test_review_analyze.py runs them on synthetic records.
@@ -47,6 +62,28 @@ BOOT_SEED = 20261113
 VOICES = ["jung-asserts", "jung-reports-parallel", "jung-quotes-source"]
 SUPPORTED = {"supported"}
 SUPPORTED_OR_PARTLY = {"supported", "partly"}
+PARTLY_OR_NOT = {"partly", "not-supported"}
+REREAD = "-reread"
+REREAD_SCOPE = 25
+FILES = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json", "stages": "v3_stages_sample.json"}
+
+# Question 4 of the note, part 2: each answer and the planted-error class it matches.
+FAULTS = {
+    "analogy-made-identity": ["analogy-to-identity (Study B)", "identity-overreach (E1b)"],
+    "neighbouring-node": ["near-referent-drift (Study B)"],
+    "subject-widened": ["subject-expansion (Study B)"],
+    "unrelated-node": ["object-swap (E1b)"],
+    "direction-reversed": ["reversal (E1b)"],
+    "relation-otherwise-wrong": [],
+    "other": [],
+}
+# Catch rates of the planted classes, Fable 5 as the gate. Study B from
+# docs/experiments/study_b/RESULT.json (pre-registered rule); E1b from
+# docs/experiments/exp1b_expanded_calibration.md, whose score file is local.
+E1B_CAUGHT = {"reversal": (23, 25), "object-swap": (24, 25), "identity-overreach": (21, 25), "voice-flip": (18, 25)}
+STUDYB_RESULT = os.path.join(ROOT, "docs", "experiments", "study_b", "RESULT.json")
+OTHER_CLASSES = {"hedge-deletion (Study B)": "question 3 against the pipeline's confidence: commitment agreement",
+                 "voice-flip (E1b)": "question 2 against the pipeline's voice: voice agreement"}
 
 
 def wilson(k, n, z=1.96):
@@ -59,18 +96,64 @@ def wilson(k, n, z=1.96):
     return [round(100 * (c - h) / d, 1), round(100 * (c + h) / d, 1)]
 
 
+def wilson_raw(k, n, z=1.96):
+    """The Wilson interval as proportions, unrounded."""
+    if not n:
+        return (None, None)
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return ((c - h) / d, (c + h) / d)
+
+
 def pct(k, n):
     return round(100.0 * k / n, 1) if n else None
 
 
-def rate(items, recs, ok):
-    """k/n, Wilson interval and weighted estimate for answers in `ok`."""
+def share(values, ok):
+    values = list(values)
+    k, n = sum(v in ok for v in values), len(values)
+    return {"k": k, "n": n, "pct": pct(k, n), "ci95": wilson(k, n)}
+
+
+def counts(k, n):
+    return {"k": k, "n": n}
+
+
+def percentile_ci(draws):
+    draws = sorted(x for x in draws if x is not None)
+    if not draws:
+        return [None, None]
+    return [round(100 * draws[int(0.025 * len(draws))], 1), round(100 * draws[int(0.975 * len(draws)) - 1], 1)]
+
+
+def weighted_share(rows):
+    """rows: (weight, hit)."""
+    w = sum(x for x, _ in rows)
+    return sum(x for x, h in rows if h) / w if w else None
+
+
+def rate(items, recs, ok, boot=0):
+    """k/n with a Wilson interval, and the weighted estimate; with boot > 0, a
+    95% interval for the weighted estimate from a bootstrap that resamples items
+    inside each pipeline voice class."""
     ids = [i for i in recs if i in items]
     k = sum(recs[i]["support"] in ok for i in ids)
-    w = sum(items[i]["weight"] for i in ids)
-    wk = sum(items[i]["weight"] for i in ids if recs[i]["support"] in ok)
-    return {"k": k, "n": len(ids), "pct": pct(k, len(ids)), "ci95": wilson(k, len(ids)),
-            "weighted_pct": round(100 * wk / w, 1) if w else None}
+    rows = [(items[i]["weight"], recs[i]["support"] in ok) for i in ids]
+    wp = weighted_share(rows)
+    out = {"k": k, "n": len(ids), "pct": pct(k, len(ids)), "ci95": wilson(k, len(ids)),
+           "weighted_pct": round(100 * wp, 1) if wp is not None else None}
+    if boot:
+        by = collections.defaultdict(list)
+        for i in ids:
+            by[items[i]["pipeline_claim_type"]].append((items[i]["weight"], recs[i]["support"] in ok))
+        rng = random.Random(BOOT_SEED)
+        strata = [by[v] for v in sorted(by)]
+        out["weighted_ci95"] = percentile_ci(
+            weighted_share([rng.choice(s) for s in strata for _ in s]) for _ in range(boot))
+        out["weighted_ci95_method"] = f"bootstrap within pipeline voice class, {boot} draws, seed {BOOT_SEED}"
+    return out
 
 
 def kappa(pairs):
@@ -83,12 +166,108 @@ def kappa(pairs):
     return round((po - pe) / (1 - pe), 3) if pe < 1 else 1.0
 
 
-def refs_report(sample, readers):
+def confidence_class(conf):
+    """'high', 'medium' or 'low'; a confidence lowered from high counts as what it became."""
+    return str(conf or "").split("->")[-1].strip()
+
+
+def hedge_matches(hedge, conf):
+    return (hedge == "yes") == (confidence_class(conf) in ("medium", "low"))
+
+
+def reading_time(recs):
+    secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
+    if not secs:
+        return None
+    return {"items_timed": len(secs), "median_seconds": secs[len(secs) // 2],
+            "total_hours": round(sum(secs) / 3600, 2)}
+
+
+def fault_table(recs_iter):
+    c = collections.Counter(r.get("fault") for r in recs_iter if r.get("fault"))
+    return {f: {"count": c[f], "planted_classes": FAULTS[f]} for f in FAULTS}
+
+
+def planted_catch_rates():
+    """The catch rate of each planted class that a fault answer matches."""
+    out = {f"{k} (E1b)": {"caught": a, "n": n, "pct": pct(a, n), "gate": "claude-fable-5",
+                          "source": "docs/experiments/exp1b_expanded_calibration.md"}
+           for k, (a, n) in E1B_CAUGHT.items()}
+    if os.path.exists(STUDYB_RESULT):
+        r = json.load(open(STUDYB_RESULT))
+        for k, v in r["by_class"].items():
+            out[f"{k} (Study B)"] = {"caught": v["caught"], "n": v["n"], "pct": v["pct"], "gate": r.get("gate_model"),
+                                     "source": "docs/experiments/study_b/RESULT.json"}
+    return out
+
+
+# ---------- completeness (note, part 10) ----------
+
+def answered(rec, kind):
+    """True when the record answers every question its item asks."""
+    if kind == "recall":
+        return isinstance(rec.get("listed"), list) and all(r.get("match") for r in rec["listed"]) \
+            and isinstance(rec.get("graph_judgements"), dict)
+    if kind == "ab":
+        return all(rec.get(k) for k in ("support_A", "support_B", "voice", "prefer"))
+    s = rec.get("support")
+    if s not in ("supported", "partly", "not-supported") or rec.get("voice") not in VOICES:
+        return False
+    if s in SUPPORTED_OR_PARTLY and rec.get("hedge") not in ("yes", "no"):
+        return False
+    if s in PARTLY_OR_NOT and rec.get("fault") not in FAULTS:
+        return False
+    if rec.get("fault") == "other" and not str(rec.get("notes") or "").strip():
+        return False
+    return True
+
+
+def scope_of(name, recs, sample_n):
+    if name.endswith(REREAD):
+        return min(REREAD_SCOPE, sample_n)
+    firsts = {r.get("scope_first") for r in recs.values()}
+    if len(firsts) > 1:
+        raise ValueError(f"{name}: records carry different scopes {sorted(map(str, firsts))}")
+    f = firsts.pop() if firsts else None
+    return min(f, sample_n) if f else sample_n
+
+
+def incomplete(mode, sample, readers):
+    """reader -> the items in scope without a full answer. Empty when every reader is done."""
+    items = {it["item"]: it for it in sample["items"]}
+    out = {}
+    for name, recs in readers.items():
+        n = scope_of(name, recs, sample["n"])
+        missing = []
+        for i in range(1, n + 1):
+            kind = "recall" if mode == "recall" else "ab" if items[i].get("ab_order") else "single"
+            if i not in recs or not answered(recs[i], kind):
+                missing.append(i)
+        if missing:
+            out[name] = missing
+    return out
+
+
+# ---------- reading A (and D) ----------
+
+def agreement(a, b, field):
+    common = [x for x in sorted(set(a) & set(b)) if field in a[x] and field in b[x]]
+    pairs = [(a[x][field], b[x][field]) for x in common]
+    return {"n": len(pairs), "raw_agreement_pct": pct(sum(p == q for p, q in pairs), len(pairs)),
+            "cohens_kappa": kappa(pairs)}
+
+
+def refs_report(sample, readers, boot=BOOT):
     items = {it["item"]: it for it in sample["items"]}
     out = {"graph_release": sample["graph_release"], "sample_n": sample["n"], "readers": {}}
     for name, recs in readers.items():
         r = {"items_read": len(recs)}
-        r["supported"] = rate(items, recs, SUPPORTED)
+        sup = rate(items, recs, SUPPORTED, boot=boot)
+        # the note, part 5: the weighted figure is the headline, the unweighted one is reported beside it
+        r["supported_weighted_headline"] = {"pct": sup["weighted_pct"], "ci95": sup["weighted_ci95"],
+                                            "interval": sup["weighted_ci95_method"]}
+        r["supported_unweighted_beside_it"] = {"k": sup["k"], "n": sup["n"], "pct": sup["pct"], "ci95": sup["ci95"],
+                                               "interval": "Wilson 95%"}
         r["supported_or_partly"] = rate(items, recs, SUPPORTED_OR_PARTLY)
         r["support_answers"] = dict(collections.Counter(x["support"] for x in recs.values()))
         by_vol = collections.defaultdict(dict)
@@ -103,15 +282,29 @@ def refs_report(sample, readers):
         k = sum(a == b for a, b in pairs)
         r["voice_agreement"] = {"k": k, "n": len(pairs), "pct": pct(k, len(pairs)), "ci95": wilson(k, len(pairs)),
                                 "kappa_reader_vs_pipeline": kappa(pairs)}
-        r["voice_agreement_by_pipeline_voice"] = {
-            v: {"k": sum(a == b for a, b in pairs if a == v), "n": sum(a == v for a, _ in pairs)}
-            for v in VOICES if any(a == v for a, _ in pairs)}
+        r["voice_agreement_by_pipeline_voice"] = {}
+        for v in VOICES:
+            n = sum(a == v for a, _ in pairs)
+            if n:
+                kv = sum(a == b for a, b in pairs if a == v)
+                r["voice_agreement_by_pipeline_voice"][v] = {"k": kv, "n": n, "pct": pct(kv, n), "ci95": wilson(kv, n)}
         conf = collections.Counter(pairs)
         r["voice_confusion_pipeline_rows_reader_columns"] = {a: {b: conf[(a, b)] for b in VOICES} for a in VOICES}
-        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
-        if secs:
-            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+        hedged = [(rec["hedge"], items[i]["pipeline_confidence"]) for i, rec in recs.items()
+                  if rec["support"] in SUPPORTED_OR_PARTLY and rec.get("hedge")]
+        kc = sum(hedge_matches(h, c) for h, c in hedged)
+        r["commitment_agreement"] = {"k": kc, "n": len(hedged), "pct": pct(kc, len(hedged)),
+                                     "ci95": wilson(kc, len(hedged)),
+                                     "table_pipeline_confidence_rows_hedge_columns": {
+                                         c: {h: sum(1 for hh, cc in hedged if confidence_class(cc) == c and hh == h)
+                                             for h in ("yes", "no")} for c in ("high", "medium", "low")}}
+        r["fault_kinds"] = fault_table(recs.values())
+        t = reading_time(recs)
+        if t:
+            r["reading_time"] = t
         out["readers"][name] = r
+    out["planted_class_catch_rates"] = planted_catch_rates()
+    out["planted_classes_without_a_fault_row"] = OTHER_CLASSES
     names = list(readers)
     out["between_readers"] = {}
     for i in range(len(names)):
@@ -119,13 +312,18 @@ def refs_report(sample, readers):
             a, b = readers[names[i]], readers[names[j]]
             common = sorted(set(a) & set(b))
             entry = {"items_read_by_both": len(common)}
-            for field in ("support", "voice"):
-                pairs = [(a[x][field], b[x][field]) for x in common]
-                entry[field] = {"raw_agreement_pct": pct(sum(p == q for p, q in pairs), len(pairs)),
-                                "cohens_kappa": kappa(pairs)}
-            out["between_readers"][f"{names[i]} / {names[j]}"] = entry
+            for field in ("support", "voice", "hedge"):
+                entry[field] = agreement(a, b, field)
+            agree = [x for x in common if a[x]["support"] == b[x]["support"]]
+            entry["supported_where_both_agree_on_support"] = share((a[x]["support"] for x in agree), SUPPORTED)
+            key = f"{names[i]} / {names[j]}"
+            if names[j] == names[i] + REREAD or names[i] == names[j] + REREAD:
+                entry["reading_D"] = True
+            out["between_readers"][key] = entry
     return out
 
+
+# ---------- reading B ----------
 
 def paragraph_counts(rec):
     """captured, total, blind captured, blind total for one paragraph record."""
@@ -156,31 +354,32 @@ def recall_report(sample, readers, boot=BOOT):
         r = {"paragraphs_read": len(recs)}
         for blind, label in ((False, "recall"), (True, "blind_recall")):
             point = est(rows, blind)
-            draws = sorted(x for x in (est([rng.choice(v) for v in by.values() for _ in v], blind)
-                                       for _ in range(boot)) if x is not None)
             r[label] = {"pct": round(100 * point, 1) if point is not None else None,
-                        "ci95": [round(100 * draws[int(0.025 * len(draws))], 1),
-                                 round(100 * draws[int(0.975 * len(draws)) - 1], 1)] if draws else [None, None]}
+                        "ci95": percentile_ci(est([rng.choice(v) for v in by.values() for _ in v], blind)
+                                              for _ in range(boot))}
+        # a check, not a registered figure: the same bootstrap with no strata
+        rng = random.Random(BOOT_SEED)
+        r["recall_unstratified_bootstrap_check"] = {
+            "ci95": percentile_ci(est([rng.choice(rows) for _ in rows]) for _ in range(boot)),
+            "method": f"paragraphs resampled across all volumes, {boot} draws, seed {BOOT_SEED}"}
         r["captured_unweighted"] = sum(x[2] for x in rows)
         r["relations_unweighted"] = sum(x[3] for x in rows)
         r["graph_claims_judged"] = dict(collections.Counter(v for x in recs.values()
                                                             for v in x["graph_judgements"].values()))
         r["paragraphs_with_no_relation"] = sum(bool(x.get("no_relation")) for x in recs.values())
-        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
-        if secs:
-            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+        t = reading_time(recs)
+        if t:
+            r["reading_time"] = t
         out["readers"][name] = r
     return out
 
 
+# ---------- reading C ----------
+
 REMOVED = ("gate-rejected", "audit-dropped")
+STUDYB = "studyb-control"
 STAGE_GROUPS = ("gate-rejected", "audit-dropped", "kept-despite-finding", "corrected-node-relation",
-                "corrected-voice-confidence", "control")
-
-
-def share(values, ok):
-    k, n = sum(v in ok for v in values), len(values)
-    return {"k": k, "n": n, "pct": pct(k, n), "ci95": wilson(k, n)}
+                "corrected-voice-confidence", "control", STUDYB)
 
 
 def stage_answers(item, rec):
@@ -192,6 +391,78 @@ def stage_answers(item, rec):
     prop, corr = ("A", "B") if order == "proposal-A" else ("B", "A")
     pref = {prop: "proposal", corr: "correction"}.get(rec["prefer"], rec["prefer"])
     return {"proposal": rec[f"support_{prop}"], "correction": rec[f"support_{corr}"], "prefer": pref}
+
+
+def faulty_parts(item, rec):
+    """The parts of a Study B control the reader finds wrong (note, part 3)."""
+    parts = []
+    if rec["support"] in PARTLY_OR_NOT:
+        parts.append("support")
+    if rec["voice"] != item["pipeline_claim_type"]:
+        parts.append("voice")
+    if rec.get("hedge") and not hedge_matches(rec["hedge"], item["pipeline_confidence"]):
+        parts.append("hedge")
+    return parts
+
+
+def studyb_report(sample, items, recs):
+    meta = sample["studyb"]
+    gates = [g["key"] for g in meta["gates"]]
+    sb = [i for i in recs if items[i]["group"] == STUDYB]
+    faulty = {i: bool(faulty_parts(items[i], recs[i])) for i in sb}
+    flagged = [i for i in sb if items[i]["studyb_stratum"] == "flagged"]
+    unflagged = [i for i in sb if items[i]["studyb_stratum"] == "unflagged"]
+    pop_u = meta["unflagged_population"]
+    out = {"read": len(sb), "faulty": sum(faulty.values()),
+           "faulty_by_part": dict(collections.Counter(p for i in sb for p in faulty_parts(items[i], recs[i]))),
+           "faulty_rule": "support Partly or Not supported, or voice differs from the item's, "
+                          "or the hedge answer does not match the item's confidence"}
+    ku = sum(faulty[i] for i in unflagged)
+    out["unflagged_sample_faulty"] = {**share((faulty[i] for i in unflagged), {True}),
+                                      "estimates_population_of": pop_u}
+    # clean controls among the unflagged population: point, and the range from the
+    # Wilson interval on the sample, scaled by population over sample
+    nu = len(unflagged)
+    scale = pop_u / nu if nu else None
+    cu = nu - ku
+    lo, hi = wilson_raw(cu, nu)
+    clean_u = {"point": cu * scale if nu else None, "low": pop_u * lo if nu else None,
+               "high": pop_u * hi if nu else None}
+    out["unflagged_clean_estimate"] = {k: round(v, 2) if v is not None else None for k, v in clean_u.items()}
+    out["unflagged_scale"] = f"{pop_u}/{nu}"
+    per_gate = {}
+    for g in gates:
+        fl = [i for i in flagged if g in items[i]["gates_flagged"]]
+        kf = sum(faulty[i] for i in fl)
+        clean_flagged = [i for i in flagged if not faulty[i]]
+        passed_clean = sum(1 for i in clean_flagged if g not in items[i]["gates_flagged"])
+        faulty_flagged = [i for i in flagged if faulty[i]]
+
+        def spec(cu_):
+            return (passed_clean + cu_) / (len(clean_flagged) + cu_) if (len(clean_flagged) + cu_) else None
+
+        def catch(cu_):
+            fu = pop_u - cu_
+            return kf / (len(faulty_flagged) + fu) if (len(faulty_flagged) + fu) else None
+
+        if nu:
+            sp = {"point": spec(clean_u["point"]), "range": sorted([spec(clean_u["low"]), spec(clean_u["high"])])}
+            ca = {"point": catch(clean_u["point"]), "range": sorted([catch(clean_u["low"]), catch(clean_u["high"])])}
+        else:
+            sp = ca = {"point": None, "range": [None, None]}
+        r100 = lambda x: round(100 * x, 1) if x is not None else None  # noqa: E731
+        per_gate[g] = {
+            "flagged": len(fl), "flagged_and_faulty": {**share((faulty[i] for i in fl), {True})},
+            "corrected_specificity_pct": {"point": r100(sp["point"]), "range": [r100(x) for x in sp["range"]]},
+            "catch_rate_pct": {"point": r100(ca["point"]), "range": [r100(x) for x in ca["range"]]},
+        }
+    out["per_gate"] = per_gate
+    by_n = {}
+    for k in range(len(gates) + 1):
+        ids = [i for i in sb if len(items[i]["gates_flagged"]) == k]
+        by_n[str(k)] = counts(sum(faulty[i] for i in ids), len(ids))
+    out["faulty_by_number_of_gates_flagging"] = by_n
+    return out
 
 
 def stages_report(sample, readers):
@@ -206,32 +477,74 @@ def stages_report(sample, readers):
         pairs = by["corrected-node-relation"]
         r = {"items_read": len(recs),
              "removed_not_supported": share(removed, {"not-supported"}),
+             "rejected_not_supported": share(prop["gate-rejected"], {"not-supported"}),
+             "dropped_not_supported": share(prop["audit-dropped"], {"not-supported"}),
              "controls_not_supported": share(prop["control"], {"not-supported"}),
-             "kept_despite_finding_partly_or_not": share(prop["kept-despite-finding"], {"partly", "not-supported"}),
-             "corrections_preferred": share([a["prefer"] for a in pairs], {"correction"}),
+             "kept_despite_finding_partly_or_not": share(prop["kept-despite-finding"], PARTLY_OR_NOT),
              "by_group": {}}
+        lab = collections.defaultdict(collections.Counter)
+        for i, rec in recs.items():
+            if items[i]["group"] == "audit-dropped":
+                lab[items[i]["drop_label"]][rec["support"]] += 1
+        r["dropped_by_label_counts"] = {k: dict(v) for k, v in sorted(lab.items())}
+        # the two corrected groups: counts, no rate (each is under 20)
+        side = collections.Counter((a["proposal"], a["correction"]) for a in pairs)
+        r["reworded_corrections_counts"] = {
+            "n": len(pairs), "prefer_correction": sum(a["prefer"] == "correction" for a in pairs),
+            "preference": dict(collections.Counter(a["prefer"] for a in pairs)),
+            "support_proposal_rows_correction_columns": {
+                p: {c: side[(p, c)] for c in ("supported", "partly", "not-supported")}
+                for p in ("supported", "partly", "not-supported")}}
+        rl = [i for i in recs if items[i]["group"] == "corrected-voice-confidence"]
+        vc = [i for i in rl if items[i]["label_corrected"]["claim_type"] != items[i]["label_proposed"]["claim_type"]]
+        cc = [i for i in rl if items[i]["label_corrected"]["confidence"] != items[i]["label_proposed"]["confidence"]]
+        cc_asked = [i for i in cc if recs[i].get("hedge")]
+
+        def all_match(i):
+            it, rec = items[i], recs[i]
+            ok = True
+            if i in vc:
+                ok &= rec["voice"] == it["label_corrected"]["claim_type"]
+            if i in cc:
+                ok &= bool(rec.get("hedge")) and hedge_matches(rec["hedge"], it["label_corrected"]["confidence"])
+            return ok
+        r["relabelled_corrections_counts"] = {
+            "n": len(rl),
+            "matches_label_after_correction": sum(all_match(i) for i in rl),
+            "voice_changed": counts(sum(recs[i]["voice"] == items[i]["label_corrected"]["claim_type"] for i in vc), len(vc)),
+            "confidence_changed": {**counts(sum(hedge_matches(recs[i]["hedge"], items[i]["label_corrected"]["confidence"])
+                                                for i in cc_asked), len(cc)),
+                                   "hedge_not_asked": len(cc) - len(cc_asked),
+                                   # medium -> low, say: the hedge answer is yes for both, so it cannot
+                                   # tell the label after correction from the one before
+                                   "same_hedge_answer_before_and_after": sum(
+                                       hedge_matches("yes", items[i]["label_corrected"]["confidence"])
+                                       == hedge_matches("yes", items[i]["label_proposed"]["confidence"]) for i in cc)},
+            "rule": "an item matches when every label the gate changed matches the reader's answer: voice against "
+                    "the corrected claim type, hedge against the corrected confidence; an item judged Not supported "
+                    "has no hedge answer and does not match on confidence"}
         for g in STAGE_GROUPS:
             if not prop[g]:
                 continue
-            r["by_group"][g] = {"answers": dict(collections.Counter(prop[g])),
-                                "supported": share(prop[g], SUPPORTED),
-                                "not_supported": share(prop[g], {"not-supported"}),
-                                "partly_or_not": share(prop[g], {"partly", "not-supported"})}
-        if pairs:
-            r["by_group"]["corrected-node-relation"]["correction_answers"] = dict(
-                collections.Counter(a["correction"] for a in pairs))
-            r["by_group"]["corrected-node-relation"]["preference"] = dict(
-                collections.Counter(a["prefer"] for a in pairs))
-        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
-        if secs:
-            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+            r["by_group"][g] = {"answers": dict(collections.Counter(prop[g]))}
+        single = [rec for rec in recs.values() if "support" in rec]
+        r["fault_kinds"] = fault_table(single)
+        r["fault_kinds_by_group"] = {g: dict(collections.Counter(recs[i]["fault"] for i in recs
+                                                                 if items[i]["group"] == g and recs[i].get("fault")))
+                                     for g in STAGE_GROUPS}
+        if any(items[i]["group"] == STUDYB for i in recs):
+            r["studyb_controls"] = studyb_report(sample, items, recs)
+        t = reading_time(recs)
+        if t:
+            r["reading_time"] = t
         out["readers"][name] = r
+    out["planted_class_catch_rates"] = planted_catch_rates()
     return out
 
 
-def load_readers(mode):
+def load_readers(mode, review=None):
     out = {}
-    for path in sorted(glob.glob(os.path.join(REVIEW, f"v3_{mode}_*.json"))):
+    for path in sorted(glob.glob(os.path.join(review or REVIEW, f"v3_{mode}_*.json"))):
         name = os.path.basename(path)[len(f"v3_{mode}_"):-5]
         if name != "sample" and not name.startswith("smoke"):
             out[name] = {r["item"]: r for r in json.load(open(path))}
@@ -240,12 +553,23 @@ def load_readers(mode):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    mode = argv[0] if argv and argv[0] in ("refs", "recall", "stages") else "refs"
-    files = {"refs": "v3_reference_sample.json", "recall": "v3_recall_sample.json", "stages": "v3_stages_sample.json"}
-    sample = json.load(open(os.path.join(REVIEW, files[mode])))
+    time_only = "--time-only" in argv
+    argv = [a for a in argv if a != "--time-only"]
+    mode = argv[0] if argv and argv[0] in FILES else "refs"
+    sample = json.load(open(os.path.join(REVIEW, FILES[mode])))
     readers = load_readers(mode)
     if not readers:
         sys.exit("no reader records yet")
+    if time_only:
+        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs)}
+                          for name, recs in readers.items()}, indent=1))
+        return
+    gaps = incomplete(mode, sample, readers)
+    if gaps:
+        sys.exit("Refusing: a reading is not complete (registration note, part 10). Items without a full answer: "
+                 + "; ".join(f"{k}: {len(v)} ({', '.join(map(str, v[:12]))}{', ...' if len(v) > 12 else ''})"
+                             for k, v in gaps.items())
+                 + ". Use --time-only for reading time.")
     report = {"refs": refs_report, "recall": recall_report, "stages": stages_report}[mode](sample, readers)
     print(json.dumps(report, indent=1, ensure_ascii=False))
 

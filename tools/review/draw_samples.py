@@ -19,20 +19,35 @@ Two samples (backlog v3.0.0, items 5 and 6):
               reader only after the blind listing step. Read in --mode recall.
 
 A third sample, `stages` (reading C), comes from tools/findings/stage_items.json
-rather than from seed.json:
+and from the records of Study B rather than from seed.json:
 
-  stages      110 proposals from the windowed and second-pass generations, in
-              five groups by what the pipeline did with them: rejected by the
-              gate, dropped after an audit finding, kept despite a finding,
-              corrected by the gate (node or relation; voice or confidence),
-              and controls the gate and the audit both passed. The group stays
-              hidden from the reader. Read in --mode stages.
+  stages      185 items in six groups. 110 proposals from the windowed and
+              second-pass generations, in five groups by what the pipeline did
+              with them: rejected by the gate, dropped after an audit finding,
+              kept despite a finding, corrected by the gate (node or relation;
+              voice or confidence), and controls the gate and the audit both
+              passed. And 75 of the 100 clean controls of Study B: every
+              control that at least one of four gates flagged, plus 20 of those
+              none flagged. The group stays hidden from the reader. Read in
+              reading C of tools/review/server.py.
+
+The Study B draw reads only tracked files: the plant manifest for the controls
+and their locators, and the four gates' verdict records for the flags. Its size
+is set by STUDYB_READ_ALL_IF_FLAGGED_BY and STUDYB_UNFLAGGED_DRAWN below. To
+change it before any reading starts, edit those two lines, delete
+pipeline/review/v3_stages_sample.json and run the script again. The 110 stage
+items keep their selection, since they come from their own generator.
+
+  python3 tools/review/draw_samples.py --overlap   # Study B controls that are also an item of A or C
 
 The sample files hold ids, published quotes and locators only. No paragraph
 text: the server reads that from data/paragraphs.jsonl at serve time, and it
 never leaves this machine. The stages sample holds no quote or triple at all:
 most of its proposals were never published, so the server reads them from the
-local pipeline/work records.
+local pipeline/work records, and a Study B control from pipeline/work/study_b/
+items.json. For the relabelled group the file does carry the claim type and
+confidence before and after the gate's correction: labels, not text, and the
+server never sends them to the browser.
 """
 from __future__ import annotations
 
@@ -43,6 +58,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 
@@ -79,6 +95,22 @@ STAGE_GROUPS = [
     ("corrected-voice-confidence", 15, "gate CORRECTED, the correction changes claim type or confidence only"),
     ("control", 20, "gate TRUE, audit PASS, merged"),
 ]
+
+# Reading C, sixth group: the clean controls of Study B (Damian, 2026-11-13).
+STUDYB_MANIFEST = os.path.join(ROOT, "docs", "experiments", "study_b", "plant_manifest.json")
+STUDYB_GATES = [
+    # (key, gate, verdict record)
+    ("fable-5", "Fable 5, the original study", "docs/experiments/study_b/verdicts.jsonl"),
+    ("fable-5-2", "Fable 5.2", "docs/experiments/baselines/fable_current.json"),
+    ("opus-5-5", "Opus 5.5", "docs/experiments/baselines/self_verification_opus.json"),
+    ("gemini-3-1-pro", "Gemini 3.1 Pro", "docs/experiments/baselines/auditor_gemini_as_gate.json"),
+]
+STUDYB_FLAG_RULE = "verdict CORRECTED or FALSE (any flag)"
+# Every control flagged by at least one of these gates is read; the rest form the pool
+# from which STUDYB_UNFLAGGED_DRAWN are drawn. 75 = 55 + 20.
+STUDYB_READ_ALL_IF_FLAGGED_BY = ("fable-5", "fable-5-2", "opus-5-5", "gemini-3-1-pro")
+STUDYB_UNFLAGGED_DRAWN = 20
+STUDYB_GROUP = "studyb-control"
 
 VOLUME_ORDER = ["5", "6", "7", "8", "9i", "9ii", "11", "12", "13", "14", "16"]
 VOICES = ["jung-asserts", "jung-reports-parallel", "jung-quotes-source"]
@@ -245,22 +277,140 @@ def draw_stages(rng):
     return items, strata, hashlib.sha256(raw).hexdigest(), sum(excluded.values())
 
 
+def studyb_flags():
+    """n -> the keys of the gates that flagged that clean control, and the sha256 of each record."""
+    manifest = json.load(open(STUDYB_MANIFEST))
+    clean = {i["n"]: i for i in manifest["items"] if i["class"] == "clean"}
+    flags = {n: [] for n in clean}
+    digests = {"plant_manifest": hashlib.sha256(open(STUDYB_MANIFEST, "rb").read()).hexdigest()}
+    for key, _, path in STUDYB_GATES:
+        raw = open(os.path.join(ROOT, path), "rb").read()
+        digests[key] = hashlib.sha256(raw).hexdigest()
+        if path.endswith(".jsonl"):
+            verdicts = {json.loads(line)["n"]: json.loads(line)["verdict"] for line in raw.decode().splitlines() if line.strip()}
+        else:
+            verdicts = {i["n"]: i["verdict"] for i in json.loads(raw)["items"]}
+        assert set(clean) <= set(verdicts), f"{path} lacks a verdict on some control"
+        for n in clean:
+            if verdicts[n] in ("CORRECTED", "FALSE"):
+                flags[n].append(key)
+    return clean, flags, digests
+
+
+def draw_studyb(rng):
+    clean, flags, digests = studyb_flags()
+    read_all = sorted(n for n in clean if set(flags[n]) & set(STUDYB_READ_ALL_IF_FLAGGED_BY))
+    pool = sorted(n for n in clean if n not in set(read_all))
+    drawn = sorted(rng.sample(pool, STUDYB_UNFLAGGED_DRAWN))
+    items = []
+    for stratum, ns, weight in (("flagged", read_all, 1.0),
+                                ("unflagged", drawn, round(len(pool) / len(drawn), 4))):
+        for n in ns:
+            m = clean[n]
+            vol, para = re.fullmatch(r"CW(\w+) §(\d+)", m["citation"]).groups()
+            items.append({"id": f"studyb-{n}", "studyb_n": n, "volume": vol, "paragraph": int(para),
+                          # hidden from the reader by the server
+                          "group": STUDYB_GROUP, "studyb_stratum": stratum, "gates_flagged": flags[n],
+                          "pipeline_claim_type": m["presented"]["claim_type"],
+                          "pipeline_confidence": m["presented"]["confidence"],
+                          "weight": weight})
+    by_count = collections.Counter(len(flags[n]) for n in clean)
+    meta = {"controls": len(clean), "gates": [{"key": k, "gate": g, "record": p,
+                                               "flagged": sum(k in f for f in flags.values())}
+                                              for k, g, p in STUDYB_GATES],
+            "flag_rule": STUDYB_FLAG_RULE,
+            "read_all_if_flagged_by": list(STUDYB_READ_ALL_IF_FLAGGED_BY),
+            "flagged_read_all": len(read_all), "unflagged_population": len(pool),
+            "unflagged_drawn": len(drawn),
+            "controls_by_number_of_gates_flagging": {str(k): by_count[k] for k in range(len(STUDYB_GATES) + 1)},
+            "records_sha256": digests}
+    strata = [{"group": STUDYB_GROUP, "drop_label": None, "studyb_stratum": "flagged",
+               "population": len(read_all), "drawn": len(read_all)},
+              {"group": STUDYB_GROUP, "drop_label": None, "studyb_stratum": "unflagged",
+               "population": len(pool), "drawn": len(drawn)}]
+    return items, strata, meta
+
+
+def stamp_relabels(items):
+    """Claim type and confidence before and after the gate's correction, for the
+    relabelled group: read from the local pipeline/work records through the
+    server's own resolver, which checks every item id."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import server  # noqa: E402
+    want = [it for it in items if it["group"] == "corrected-voice-confidence"]
+    res = server.resolve_proposals(want, ROOT)
+    for it in want:
+        it["label_proposed"] = res[it["id"]]["label_proposed"]
+        it["label_corrected"] = res[it["id"]]["label_corrected"]
+
+
 def build_stages():
     items, strata, digest, other = draw_stages(random.Random(f"{SEED}-stages"))
+    stamp_relabels(items)
+    sb_items, sb_strata, sb_meta = draw_studyb(random.Random(f"{SEED}-studyb"))
+    items = items + sb_items
+    # one reading order over all six groups, from its own generator
+    random.Random(f"{SEED}-stages-order").shuffle(items)
+    for i, it in enumerate(items, 1):
+        it["item"] = i
     rules = {g: rule for g, _, rule in STAGE_GROUPS}
-    return {"sample": "stages", "unit": "proposed reference", "random_seed": SEED,
+    groups = [{"group": g, "drawn": n, "rule": rules[g]} for g, n, _ in STAGE_GROUPS]
+    groups.append({"group": STUDYB_GROUP, "drawn": len(sb_items),
+                   "rule": "a clean control of Study B: every one that at least one of the gates in "
+                           "studyb.read_all_if_flagged_by flagged, and a simple random sample of the rest"})
+    return {"sample": "stages", "unit": "proposed reference or Study B control", "random_seed": SEED,
             "drawn_by": "tools/review/draw_samples.py",
             "stage_items_sha256": digest, "stage_items_release": "v2.4.0",
             "design": "reading C: proposals from the windowed and second-pass generations of "
-                      "tools/findings/stage_items.json, in six disjoint groups assigned in the order listed "
+                      "tools/findings/stage_items.json, in five disjoint groups assigned in the order listed "
                       "(each proposal to the first group whose rule it meets); a fixed number drawn from each "
                       "by simple random sampling without replacement; audit-dropped split across its three "
-                      "labels by largest remainder; reading order shuffled; for corrected-node-relation, "
-                      "which side is shown as A is a balanced random assignment, recorded as ab_order",
-            "groups": [{"group": g, "drawn": n, "rule": rules[g]} for g, n, _ in STAGE_GROUPS],
+                      "labels by largest remainder; for corrected-node-relation, "
+                      "which side is shown as A is a balanced random assignment, recorded as ab_order. "
+                      "Sixth group: the clean controls of Study B, every control a listed gate flagged and a "
+                      "simple random sample of the rest (generator seeded '<seed>-studyb'). One reading order "
+                      "over all six groups (generator seeded '<seed>-stages-order')",
+            "groups": groups,
             "population": sum(s["population"] for s in strata),
             "population_outside_groups": other,
-            "n": len(items), "strata": strata, "items": items}
+            "studyb": sb_meta,
+            "n": len(items), "strata": strata + sb_strata, "items": items}
+
+
+def overlap_report():
+    """Study B controls that are the same reference (subject, relation, object,
+    volume, paragraph) as an item of reading A or of reading C's other groups, and
+    those that only share the paragraph. Reads the local records; prints counts."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import server  # noqa: E402
+    stages = json.load(open(STAGES_OUT))
+    refs = json.load(open(REF_OUT))
+    sb = [it for it in stages["items"] if it["group"] == STUDYB_GROUP]
+    others = [it for it in stages["items"] if it["group"] != STUDYB_GROUP]
+    claims = server.resolve_proposals(others, ROOT)
+    claims.update(server.resolve_studyb(sb, ROOT))
+    key = lambda c, it: (c["subject"], c["relation"], c["object"], str(it["volume"]), int(it["paragraph"]))
+    a_refs = {(it["subject"], it["relation"], it["object"], str(it["volume"]), int(it["paragraph"])): it["item"]
+              for it in refs["items"]}
+    c_refs = {}
+    for it in others:
+        c = claims[it["id"]]
+        for side in ("proposal", "correction"):
+            if side in c:
+                c_refs[key(c[side], it)] = it["item"]
+    a_paras = {(str(it["volume"]), int(it["paragraph"])) for it in refs["items"]}
+    c_paras = {(str(it["volume"]), int(it["paragraph"])) for it in others}
+    out = {"studyb_controls": len(sb), "same_reference_as_A": [], "same_reference_as_C": [],
+           "same_paragraph_as_A": 0, "same_paragraph_as_C": 0}
+    for it in sb:
+        k = key(claims[it["id"]]["proposal"], it)
+        if k in a_refs:
+            out["same_reference_as_A"].append({"C_item": it["item"], "A_item": a_refs[k]})
+        if k in c_refs:
+            out["same_reference_as_C"].append({"C_item": it["item"], "other_C_item": c_refs[k]})
+        out["same_paragraph_as_A"] += k[3:] in a_paras
+        out["same_paragraph_as_C"] += k[3:] in c_paras
+    return out
 
 
 def build():
@@ -288,7 +438,12 @@ def build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="redraw and compare with the files on disk")
+    ap.add_argument("--overlap", action="store_true",
+                    help="count Study B controls that are also an item of reading A or C (reads local records)")
     args = ap.parse_args()
+    if args.overlap:
+        print(json.dumps(overlap_report(), indent=1))
+        return
     refs, recall = build()
     stages = build_stages()
     if args.check:
