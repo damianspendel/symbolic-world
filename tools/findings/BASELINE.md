@@ -19,6 +19,6 @@ Backlog v3.0.0, item E. This note compares the checked pipeline with weaker ones
 
 ## Cautions the records raise
 
-- The site's "5,968 proposed became 5,582 merged" comes from the batch prose. Counted from the record files, the same windows give 5,905 proposals plus 63 that exist only in prose, and 5,583 merged, because one reference in `b-cw11-14` was deferred and merged later.
+- The site's "5,968 proposed became 5,582 merged" comes from the batch prose. Counted from the record files, the same windows give 5,905 proposals plus 63 that exist only in prose, and 5,583 merged, because the build deferred one reference in `b-cw11-14` and merged it later.
 - The second pass reused the first pass's batch names for CW 12 and 13 and overwrote its working files. The first pass's proposals for those windows are gone. Its gate and audit counts survive.
 - 666 references at v2.4.0 carry no stamp that names a window, so no window-level table can place them.
