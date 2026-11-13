@@ -3298,12 +3298,19 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <p>Readers of alchemy can follow Jung's reading of the ten Rosarium pictures in <a href="/opus">the opus</a>, and use the <a href="/atlas#/concordance">concordance</a>, which sets his psychological concepts beside the alchemical figures and operations he reads them through, with the citation for each pairing.</p>
 <p>Scholars can treat the atlas as an inspectable index to the Collected Works. Every link names its source paragraph, says whether Jung asserts the claim, reports a doctrine or quotes a source, and records who checked it. Disputes sit on the <a href="/disputes">public log</a>. The original structure and metadata are open for reuse under CC BY 4.0, and the quotations stay with their rights holders.</p>
 <p>The atlas maps what Jung says. A machine checks every quotation against the text. A documented procedure assigns the relation families, and a person can rule where the procedure disagrees. Neither step replaces scholarly review. The <a href="/method">method page</a> sets out what the checks cover and what they leave out.</p>
-<p>In case of concerns, please contact <a href="mailto:damian.spendel@gmail.com">the author</a>.</p>`
+<p>In case of concerns, please contact <a href="mailto:damian.spendel@gmail.com">the author</a>.</p>
+<p class="about-homage">With homage to the Buddha. May whatever good this work does benefit all sentient beings.</p>`
+    // the closing dedication (Damian, 2026-11-13: "at the end of the About, in
+    // a nice font"): the site's display serif, no new web font
+    const aboutStyle = `
+.about-homage { margin: 4.5rem 0 1rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--ink); text-wrap: balance; }
+@media (max-width: 720px) { .about-homage { margin-top: 3.5rem; font-size: 1.18rem; } }
+`
     registerPage({
       slug: 'about', title: 'About', where: 'about', nav: 'about',
       changefreq: 'monthly', priority: '0.5',
       description: 'Who The Symbolic World is for: analysts, students, readers of alchemy and scholars of Jung, and what each can check against the Collected Works.',
-      body: aboutBody
+      style: aboutStyle, body: aboutBody
     })
     V2_COPY.push(['public/about.html (generated)', stripEvidence(aboutBody)])
     console.log('about page: written')
