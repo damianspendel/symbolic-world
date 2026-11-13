@@ -25,7 +25,7 @@ def tag_exists(tag):
 
 class FindingsReproduce(unittest.TestCase):
     def test_each_expected_file_reproduces(self):
-        files = sorted(glob.glob(os.path.join(ROOT, "tools", "findings", "expected_*.json")))
+        files = sorted(glob.glob(os.path.join(ROOT, "tools", "findings", "expected_v*.json")))
         self.assertTrue(files, "no expected findings file")
         for path in files:
             expected = json.load(open(path))
@@ -41,7 +41,7 @@ class FindingsReproduce(unittest.TestCase):
                     self.assertEqual(got["findings"][name], value)
 
     def test_every_finding_has_expected_output(self):
-        for path in glob.glob(os.path.join(ROOT, "tools", "findings", "expected_*.json")):
+        for path in glob.glob(os.path.join(ROOT, "tools", "findings", "expected_v*.json")):
             names = set(json.load(open(path))["findings"])
             self.assertEqual(names, set(findings.FINDINGS), os.path.basename(path))
 

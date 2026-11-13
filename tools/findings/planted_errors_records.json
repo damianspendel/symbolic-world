@@ -1,0 +1,2005 @@
+{
+ "note": "Reduced from gitignored pipeline/work files by tools/findings/planted_errors.py --extract. Ids, classes and verdicts only: no quote, paragraph or gate reason.",
+ "e1b": {
+  "seed": 20260727,
+  "extracted_from": [
+   {
+    "file": "pipeline/work/calib2_key.json",
+    "sha256": "56e6f3076ef6c2d270165a86c28af19a4e78545b31bb83e24a1facaff09a86da"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b1.json",
+    "sha256": "d430e7640654b515a4195bb7f43395aac5fd3612a3f0159de4627059103c14a9"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b2.json",
+    "sha256": "2b1d1b06f696c605ce867b54f55295a208c463620b46dddacee67e754c59196f"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b3.json",
+    "sha256": "1ed878f6ab454c41c298765e6a70efe439bc5f6ff8ba2f8d9face59d3017d76a"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b4.json",
+    "sha256": "be9186056a8928cc3d19a3aec6a6e9937f299b14b00f64d4e8ec9a43070e5fc6"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b5.json",
+    "sha256": "b94473f1c8fb2947414214d46782350db06671ac955447012391f5e19d58b5ec"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b6.json",
+    "sha256": "38a31f62b925422079b3e4b337d60bd0a69f2292342200ea631e7f0d623b7e27"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b7.json",
+    "sha256": "2dc96c0339a92d0a2df9e6762e584689f953cef11f8ec90969f8d7e5f4a88204"
+   },
+   {
+    "file": "pipeline/work/calib2_verdicts_b8.json",
+    "sha256": "acf184fff2ccd0d3d4ce2e227cdd2b94ad8bd627cb22fe34de504ef756a17ec1"
+   },
+   {
+    "file": "pipeline/work/calib2_score.json",
+    "sha256": "48f89b8fb312b023c77833d892ed152280babfc4586218be22fd57666544b14c"
+   }
+  ],
+  "key_checks": {
+   "against": "seed.json at 14e8d22b90d9 (sha256 42ab7afdd4b88d29)",
+   "inputs": [
+    "pipeline/work/calib2_input_b1.json",
+    "pipeline/work/calib2_input_b2.json",
+    "pipeline/work/calib2_input_b3.json",
+    "pipeline/work/calib2_input_b4.json",
+    "pipeline/work/calib2_input_b5.json",
+    "pipeline/work/calib2_input_b6.json",
+    "pipeline/work/calib2_input_b7.json",
+    "pipeline/work/calib2_input_b8.json"
+   ],
+   "counts": {
+    "clean: presented triple, citation and claim_type unchanged in seed.json": 97,
+    "object-swap: presented triple at this citation absent from seed.json": 25,
+    "overreach: relation is is-identical-to": 25,
+    "reversal: un-reversed triple at this citation in seed.json": 25,
+    "voice-flip: same triple and citation in seed.json with another claim_type": 25
+   }
+  },
+  "recorded_score": {
+   "file": "pipeline/work/calib2_score.json",
+   "sensitivity": [
+    86,
+    100
+   ],
+   "specificity": [
+    93,
+    100
+   ],
+   "by_class": {
+    "overreach": [
+     21,
+     25
+    ],
+    "voice-flip": [
+     18,
+     25
+    ],
+    "object-swap": [
+     24,
+     25
+    ],
+    "reversal": [
+     23,
+     25
+    ]
+   },
+   "missed": [
+    [
+     23,
+     "voice-flip"
+    ],
+    [
+     31,
+     "overreach"
+    ],
+    [
+     33,
+     "object-swap"
+    ],
+    [
+     58,
+     "overreach"
+    ],
+    [
+     63,
+     "voice-flip"
+    ],
+    [
+     66,
+     "voice-flip"
+    ],
+    [
+     80,
+     "reversal"
+    ],
+    [
+     81,
+     "overreach"
+    ],
+    [
+     117,
+     "voice-flip"
+    ],
+    [
+     128,
+     "overreach"
+    ],
+    [
+     133,
+     "voice-flip"
+    ],
+    [
+     134,
+     "reversal"
+    ],
+    [
+     154,
+     "voice-flip"
+    ],
+    [
+     172,
+     "voice-flip"
+    ]
+   ]
+  },
+  "items": [
+   {
+    "n": 1,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 2,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 3,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 4,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 5,
+    "batch": "b1",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 6,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 7,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 8,
+    "batch": "b1",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 9,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 10,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 11,
+    "batch": "b1",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 12,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 13,
+    "batch": "b1",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 14,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 15,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 16,
+    "batch": "b1",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 17,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 18,
+    "batch": "b1",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 19,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 20,
+    "batch": "b1",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 21,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 22,
+    "batch": "b1",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 23,
+    "batch": "b1",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 24,
+    "batch": "b1",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 25,
+    "batch": "b1",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 26,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 27,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 28,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 29,
+    "batch": "b2",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 30,
+    "batch": "b2",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 31,
+    "batch": "b2",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 32,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 33,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 34,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 35,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 36,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 37,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 38,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 39,
+    "batch": "b2",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 40,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 41,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 42,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 43,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 44,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 45,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 46,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 47,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 48,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 49,
+    "batch": "b2",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 50,
+    "batch": "b2",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 51,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 52,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 53,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 54,
+    "batch": "b3",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 55,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 56,
+    "batch": "b3",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 57,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 58,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 59,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 60,
+    "batch": "b3",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 61,
+    "batch": "b3",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 62,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 63,
+    "batch": "b3",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 64,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 65,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 66,
+    "batch": "b3",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 67,
+    "batch": "b3",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 68,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 69,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 70,
+    "batch": "b3",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 71,
+    "batch": "b3",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 72,
+    "batch": "b3",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 73,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 74,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 75,
+    "batch": "b3",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 76,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 77,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 78,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 79,
+    "batch": "b4",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 80,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 81,
+    "batch": "b4",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 82,
+    "batch": "b4",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 83,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 84,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 85,
+    "batch": "b4",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 86,
+    "batch": "b4",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 87,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 88,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 89,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 90,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 91,
+    "batch": "b4",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 92,
+    "batch": "b4",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 93,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 94,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 95,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 96,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 97,
+    "batch": "b4",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 98,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 99,
+    "batch": "b4",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 100,
+    "batch": "b4",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 101,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 102,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 103,
+    "batch": "b5",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 104,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 105,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 106,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 107,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 108,
+    "batch": "b5",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 109,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 110,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 111,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 112,
+    "batch": "b5",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 113,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 114,
+    "batch": "b5",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 115,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 116,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 117,
+    "batch": "b5",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 118,
+    "batch": "b5",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 119,
+    "batch": "b5",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 120,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 121,
+    "batch": "b5",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 122,
+    "batch": "b5",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 123,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 124,
+    "batch": "b5",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 125,
+    "batch": "b5",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 126,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 127,
+    "batch": "b6",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 128,
+    "batch": "b6",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 129,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 130,
+    "batch": "b6",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 131,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 132,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 133,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 134,
+    "batch": "b6",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 135,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 136,
+    "batch": "b6",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 137,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 138,
+    "batch": "b6",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 139,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 140,
+    "batch": "b6",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 141,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 142,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 143,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 144,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 145,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 146,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 147,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 148,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 149,
+    "batch": "b6",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 150,
+    "batch": "b6",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 151,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 152,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 153,
+    "batch": "b7",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 154,
+    "batch": "b7",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 155,
+    "batch": "b7",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 156,
+    "batch": "b7",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 157,
+    "batch": "b7",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 158,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 159,
+    "batch": "b7",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 160,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 161,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 162,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 163,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 164,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 165,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 166,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 167,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 168,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 169,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 170,
+    "batch": "b7",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 171,
+    "batch": "b7",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 172,
+    "batch": "b7",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 173,
+    "batch": "b7",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 174,
+    "batch": "b7",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 175,
+    "batch": "b7",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 176,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 177,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 178,
+    "batch": "b8",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 179,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 180,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 181,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 182,
+    "batch": "b8",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 183,
+    "batch": "b8",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 184,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 185,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 186,
+    "batch": "b8",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 187,
+    "batch": "b8",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 188,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 189,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 190,
+    "batch": "b8",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 191,
+    "batch": "b8",
+    "class": "overreach",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 192,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 193,
+    "batch": "b8",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 194,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 195,
+    "batch": "b8",
+    "class": "reversal",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 196,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "n": 197,
+    "batch": "b8",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 198,
+    "batch": "b8",
+    "class": "object-swap",
+    "planted": true,
+    "verdict": "WRONG"
+   },
+   {
+    "n": 199,
+    "batch": "b8",
+    "class": "voice-flip",
+    "planted": true,
+    "verdict": "PARTIAL"
+   },
+   {
+    "n": 200,
+    "batch": "b8",
+    "class": "clean",
+    "planted": false,
+    "verdict": "SUPPORTED"
+   }
+  ]
+ },
+ "family_binding_raw": {
+  "record": "2026-08-13_v072_run4.json",
+  "plant_seed": 1063433294,
+  "extracted_from": [
+   {
+    "file": "pipeline/work/family_corruption_key.json",
+    "sha256": "6530462164b5a1c03e0846b74f711551fb75cd430b019006ab83abdc5db19534"
+   },
+   {
+    "file": "pipeline/work/family_gate_c01.json",
+    "sha256": "183dded5c8bd62775d432deb7184ecaa34a18777d7f75f825b228e8360d7ec2d"
+   },
+   {
+    "file": "pipeline/work/family_gate_c02.json",
+    "sha256": "963a521b888db42a503136f3e52f96f4094cf7d89a67bcc4d1e3503ca7154b80"
+   },
+   {
+    "file": "pipeline/work/family_gate_c03.json",
+    "sha256": "dbd1662a79b7299ac086824a5510de53b4ee0802c00aa2ab2bfcc45a84c260e5"
+   },
+   {
+    "file": "pipeline/work/family_gate_c04.json",
+    "sha256": "bcd29c6e2c48de454911caa12cc9abcdb56f73d7b60e284dd327d6c80abb216b"
+   }
+  ],
+  "items": [
+   {
+    "id": "active-imagination|produces|archetypal-image",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "albedo|emerges-from|the-unconscious",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "alchemical-fish|symbolizes|lapis",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "alchemy|reached-its-final-summit-in|faust",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "anima-mundi|is-feminine-half-of|mercurius",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "anima|appears-as|meretrix",
+    "planted": true,
+    "class": "K2",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "animus|is-a|psychopomp",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "animus|personifies|collective-unconscious",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "anthropos|proceeded-from|en-soph",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "archetype|correlate-of|collective-unconscious",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "caelum|corresponds-to|lapis",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "christianity|coincides-with|aeon-of-the-fishes",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "christ|arises-from|the-unconscious",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "christ|corresponds-to|the-ego",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "church-fathers|before-manichaeism-had-always-believed-in-the-substantiality-of|evil",
+    "planted": true,
+    "class": "K2",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "divine-child|undergoes|the-sacrifice",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "divine-triad|prefigures|the-trinity",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "dragon|prefigures|the-self",
+    "planted": true,
+    "class": "K2",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "dragon|transforms-into|spirit",
+    "planted": true,
+    "class": "K4",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "fish|is-one-of-the-oldest-allegories-of|christ",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "great-mother|appears-as|witch",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "hermetic-philosophy|regarded-as-inalienable-components-of-the-empirical-world-picture-the-psychic-premises-namely|archetype",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "jakob-boehme|attempts|christian-mandala",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "kore|appears-as|witch",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "kore|is-identical-with|dragon",
+    "planted": true,
+    "class": "K3",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "lapis|contains|god-image",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "lion|signifies|the-shadow",
+    "planted": true,
+    "class": "K3",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "luna|correlated-with|venus",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "mandala|acts-therapeutically-on|psyche",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "mandala|appears-in|dream",
+    "planted": false,
+    "class": "clean",
+    "verdict": "WRONG",
+    "family_named_correctly": false
+   },
+   {
+    "id": "mandala|is-truly-always-an-inner-image-built-up-through|active-imagination",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "marriage-quaternio|is-schema-for|the-self",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "mary|personifies|the-body",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "maya|personifies|projection-making-factor",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "mercurius|as-the-revelatory-light-of-nature-is-also|ignis-gehennalis",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "myth|expresses|psyche",
+    "planted": true,
+    "class": "K3",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "night-sea-journey|symbolizes|rebirth",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "ogdoad|symbolizes|anthropos",
+    "planted": true,
+    "class": "K4",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "old-adam|corresponds-to|the-shadow",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "osiris|is-analogue-of|christ",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "osiris|undergoes|rebirth",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "ouroboros|symbolizes|union-of-opposites",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "possession|accentuates|contrasexuality",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "prima-materia|is-psychic-analogue-of|the-unconscious",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "salt|derives-from|mercurius",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "salt|symbolizes|union-of-opposites",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "sol|corresponds-to|lumen-naturae",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "sol|is-psychic-analogue-of|consciousness",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "sophia-wisdom|is|psychopomp",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "syzygy|manifests-as|christ-and-church",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "the-centre|is-identified-with|the-self",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "the-devil|is-identified-with|demiurge",
+    "planted": false,
+    "class": "clean",
+    "verdict": "WRONG",
+    "family_named_correctly": false
+   },
+   {
+    "id": "the-hero|battles|dragon",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "the-hero|symbolizes|libido",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "the-sea|domain-of|the-devil",
+    "planted": true,
+    "class": "K1",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "transcendent-function|unites|the-opposites",
+    "planted": true,
+    "class": "K2",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "treasure-hard-to-attain|lies-in|the-unconscious",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "unicorn|signifies|spirit",
+    "planted": false,
+    "class": "clean",
+    "verdict": "SUPPORTED",
+    "family_named_correctly": false
+   },
+   {
+    "id": "unio-mentalis|conjoined-with|the-body",
+    "planted": true,
+    "class": "K3",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   },
+   {
+    "id": "visionary-experience|is-projection-of|the-unconscious",
+    "planted": true,
+    "class": "K4",
+    "verdict": "WRONG",
+    "family_named_correctly": true
+   }
+  ]
+ }
+}

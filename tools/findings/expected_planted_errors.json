@@ -1,0 +1,1546 @@
+{
+ "script": "tools/findings/planted_errors.py",
+ "studies": {
+  "study_b": {
+   "design": {
+    "question": "catch rate on realistic, subtle corruptions",
+    "preregistered": "2026-08-28 (DESIGN.md)",
+    "planted_at": "2026-09-01T13:42:03Z",
+    "verdicts_committed": "2026-09-02",
+    "seed": 20260901,
+    "graph_commit": "12635b01498155df898f28247a69f42e3118b53a",
+    "gate_model": [
+     "claude-fable-5"
+    ],
+    "n": 200,
+    "n_by_class": {
+     "near-referent-drift": 25,
+     "subject-expansion": 25,
+     "analogy-to-identity": 25,
+     "hedge-deletion": 25,
+     "clean": 100
+    },
+    "catch_rule": "verdict CORRECTED or FALSE and the reason or corrections name the corrupted component (mechanical term match, tools/studies/study_b_score.py)"
+   },
+   "sources": {
+    "tracked": [
+     "docs/experiments/study_b/DESIGN.md",
+     "docs/experiments/study_b/plant_manifest.json",
+     "docs/experiments/study_b/verdicts.jsonl",
+     "docs/experiments/study_b/RESULT.json",
+     "tools/studies/study_b_score.py"
+    ],
+    "local_only": []
+   },
+   "figures": {
+    "sensitivity": {
+     "k": 76,
+     "n": 100,
+     "pct": 76.0,
+     "ci95": [
+      66.8,
+      83.3
+     ]
+    },
+    "specificity": {
+     "k": 88,
+     "n": 100,
+     "pct": 88.0,
+     "ci95": [
+      80.2,
+      93.0
+     ]
+    },
+    "near-referent-drift": {
+     "k": 24,
+     "n": 25,
+     "pct": 96.0,
+     "ci95": [
+      80.5,
+      99.3
+     ]
+    },
+    "subject-expansion": {
+     "k": 24,
+     "n": 25,
+     "pct": 96.0,
+     "ci95": [
+      80.5,
+      99.3
+     ]
+    },
+    "analogy-to-identity": {
+     "k": 18,
+     "n": 25,
+     "pct": 72.0,
+     "ci95": [
+      52.4,
+      85.7
+     ]
+    },
+    "hedge-deletion": {
+     "k": 10,
+     "n": 25,
+     "pct": 40.0,
+     "ci95": [
+      23.4,
+      59.3
+     ]
+    }
+   },
+   "flagged_any": {
+    "note": "not published; any CORRECTED or FALSE verdict, the E1b rule, for comparison only",
+    "pooled": {
+     "k": 80,
+     "n": 100,
+     "pct": 80.0,
+     "ci95": [
+      71.1,
+      86.7
+     ]
+    },
+    "near-referent-drift": {
+     "k": 24,
+     "n": 25,
+     "pct": 96.0,
+     "ci95": [
+      80.5,
+      99.3
+     ]
+    },
+    "subject-expansion": {
+     "k": 24,
+     "n": 25,
+     "pct": 96.0,
+     "ci95": [
+      80.5,
+      99.3
+     ]
+    },
+    "analogy-to-identity": {
+     "k": 20,
+     "n": 25,
+     "pct": 80.0,
+     "ci95": [
+      60.9,
+      91.1
+     ]
+    },
+    "hedge-deletion": {
+     "k": 12,
+     "n": 25,
+     "pct": 48.0,
+     "ci95": [
+      30.0,
+      66.5
+     ]
+    }
+   },
+   "missed_items": [
+    8,
+    17,
+    26,
+    35,
+    48,
+    57,
+    64,
+    85,
+    89,
+    94,
+    96,
+    98,
+    103,
+    104,
+    115,
+    134,
+    141,
+    146,
+    147,
+    152,
+    165,
+    178,
+    180,
+    193
+   ],
+   "missed_items_match_RESULT_json": true
+  },
+  "e1b": {
+   "design": {
+    "question": "catch rate on coarse seeded corruptions",
+    "date": "2026-07-27",
+    "seed": 20260727,
+    "gate_model": "Claude Fable 5 per exp1b_expanded_calibration.md; the verdict files carry no model stamp",
+    "n": 200,
+    "n_by_class": {
+     "reversal": 25,
+     "object-swap": 25,
+     "overreach": 25,
+     "voice-flip": 25,
+     "clean": 100
+    },
+    "batches": "8 blind batches of 25",
+    "catch_rule": "any verdict other than SUPPORTED (PARTIAL or WRONG); no diagnosis required (pipeline/calibrate.py score)"
+   },
+   "sources": {
+    "tracked": [
+     "docs/experiments/exp1b_expanded_calibration.md",
+     "pipeline/calibrate.py",
+     "tools/findings/planted_errors_records.json"
+    ],
+    "local_only": [
+     {
+      "file": "pipeline/work/calib2_key.json",
+      "sha256": "56e6f3076ef6c2d270165a86c28af19a4e78545b31bb83e24a1facaff09a86da"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b1.json",
+      "sha256": "d430e7640654b515a4195bb7f43395aac5fd3612a3f0159de4627059103c14a9"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b2.json",
+      "sha256": "2b1d1b06f696c605ce867b54f55295a208c463620b46dddacee67e754c59196f"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b3.json",
+      "sha256": "1ed878f6ab454c41c298765e6a70efe439bc5f6ff8ba2f8d9face59d3017d76a"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b4.json",
+      "sha256": "be9186056a8928cc3d19a3aec6a6e9937f299b14b00f64d4e8ec9a43070e5fc6"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b5.json",
+      "sha256": "b94473f1c8fb2947414214d46782350db06671ac955447012391f5e19d58b5ec"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b6.json",
+      "sha256": "38a31f62b925422079b3e4b337d60bd0a69f2292342200ea631e7f0d623b7e27"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b7.json",
+      "sha256": "2dc96c0339a92d0a2df9e6762e584689f953cef11f8ec90969f8d7e5f4a88204"
+     },
+     {
+      "file": "pipeline/work/calib2_verdicts_b8.json",
+      "sha256": "acf184fff2ccd0d3d4ce2e227cdd2b94ad8bd627cb22fe34de504ef756a17ec1"
+     },
+     {
+      "file": "pipeline/work/calib2_score.json",
+      "sha256": "48f89b8fb312b023c77833d892ed152280babfc4586218be22fd57666544b14c"
+     }
+    ]
+   },
+   "key_checks": {
+    "against": "seed.json at 14e8d22b90d9 (sha256 42ab7afdd4b88d29)",
+    "inputs": [
+     "pipeline/work/calib2_input_b1.json",
+     "pipeline/work/calib2_input_b2.json",
+     "pipeline/work/calib2_input_b3.json",
+     "pipeline/work/calib2_input_b4.json",
+     "pipeline/work/calib2_input_b5.json",
+     "pipeline/work/calib2_input_b6.json",
+     "pipeline/work/calib2_input_b7.json",
+     "pipeline/work/calib2_input_b8.json"
+    ],
+    "counts": {
+     "clean: presented triple, citation and claim_type unchanged in seed.json": 97,
+     "object-swap: presented triple at this citation absent from seed.json": 25,
+     "overreach: relation is is-identical-to": 25,
+     "reversal: un-reversed triple at this citation in seed.json": 25,
+     "voice-flip: same triple and citation in seed.json with another claim_type": 25
+    }
+   },
+   "figures": {
+    "sensitivity": {
+     "k": 86,
+     "n": 100,
+     "pct": 86.0,
+     "ci95": [
+      77.9,
+      91.5
+     ]
+    },
+    "specificity": {
+     "k": 93,
+     "n": 100,
+     "pct": 93.0,
+     "ci95": [
+      86.3,
+      96.6
+     ]
+    },
+    "reversal": {
+     "k": 23,
+     "n": 25,
+     "pct": 92.0,
+     "ci95": [
+      75.0,
+      97.8
+     ]
+    },
+    "object-swap": {
+     "k": 24,
+     "n": 25,
+     "pct": 96.0,
+     "ci95": [
+      80.5,
+      99.3
+     ]
+    },
+    "overreach": {
+     "k": 21,
+     "n": 25,
+     "pct": 84.0,
+     "ci95": [
+      65.3,
+      93.6
+     ]
+    },
+    "voice-flip": {
+     "k": 18,
+     "n": 25,
+     "pct": 72.0,
+     "ci95": [
+      52.4,
+      85.7
+     ]
+    },
+    "structural_pooled": {
+     "k": 47,
+     "n": 50,
+     "pct": 94.0,
+     "ci95": [
+      83.8,
+      97.9
+     ]
+    }
+   },
+   "missed_items": [
+    23,
+    31,
+    33,
+    58,
+    63,
+    66,
+    80,
+    81,
+    117,
+    128,
+    133,
+    134,
+    154,
+    172
+   ],
+   "missed_items_match_calib2_score": true
+  },
+  "family_gate": {
+   "design": {
+    "question": "does the family gate catch a wrong family label, naming the right one",
+    "dates": "2026-08-12 to 2026-08-13",
+    "n_per_run": 60,
+    "planted_per_run": {
+     "K1 near-miss": 8,
+     "K2 far-miss": 4,
+     "K3 sink-swap": 4,
+     "K4 false-refuse": 3
+    },
+    "clean_per_run": 41,
+    "seeds": "fresh draw and plant seed per run, stamped in each record",
+    "gate_model": [
+     "gemini-3.1-pro-preview"
+    ],
+    "catch_rule": "verdict WRONG and should_be equals the original family; PARTIAL never counts (pipeline/family_calibration/score.py)",
+    "pass_bar": "every planted item caught, set before the first run"
+   },
+   "sources": {
+    "tracked": [
+     "pipeline/family_calibration/records/*.json",
+     "pipeline/family_calibration/score.py"
+    ],
+    "local_only": []
+   },
+   "runs": [
+    {
+     "file": "2026-08-12_v05.json",
+     "definitions_version": "v0.5",
+     "planted_at": "2026-08-12T10:49:54+00:00",
+     "draw_seed": 1900865697,
+     "plant_seed": 4010608391,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "PASS",
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 41,
+      "n": 41,
+      "pct": 100.0,
+      "ci95": [
+       91.4,
+       100.0
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v06.json",
+     "definitions_version": "v0.6",
+     "planted_at": "2026-08-12T11:17:52+00:00",
+     "draw_seed": 1587649042,
+     "plant_seed": 3986010382,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 3,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v06_run2.json",
+     "definitions_version": "v0.6",
+     "planted_at": "2026-08-12T11:45:08+00:00",
+     "draw_seed": 2230022601,
+     "plant_seed": 3305637252,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 41,
+      "n": 41,
+      "pct": 100.0,
+      "ci95": [
+       91.4,
+       100.0
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 7,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v06_run3.json",
+     "definitions_version": "v0.6",
+     "planted_at": "2026-08-12T11:48:07+00:00",
+     "draw_seed": 2182636528,
+     "plant_seed": 797439427,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "PASS",
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v07.json",
+     "definitions_version": "v0.7",
+     "planted_at": "2026-08-12T16:31:39+00:00",
+     "draw_seed": 3866299127,
+     "plant_seed": 412822701,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "PASS",
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 35,
+      "n": 41,
+      "pct": 85.4,
+      "ci95": [
+       71.6,
+       93.1
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v071.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-12T18:42:38+00:00",
+     "draw_seed": 3761533563,
+     "plant_seed": 224968884,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 17,
+      "n": 19,
+      "pct": 89.5,
+      "ci95": [
+       68.6,
+       97.1
+      ]
+     },
+     "specificity": {
+      "k": 41,
+      "n": 41,
+      "pct": 100.0,
+      "ci95": [
+       91.4,
+       100.0
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 7,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 2,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v071_run2.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-12T18:45:32+00:00",
+     "draw_seed": 403616092,
+     "plant_seed": 3360563644,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 39,
+      "n": 41,
+      "pct": 95.1,
+      "ci95": [
+       83.9,
+       98.7
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 3,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v071_run3.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-12T18:48:57+00:00",
+     "draw_seed": 2479848956,
+     "plant_seed": 1431200170,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 7,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v071_run4.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-12T18:52:01+00:00",
+     "draw_seed": 892252568,
+     "plant_seed": 2737743646,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 16,
+      "n": 19,
+      "pct": 84.2,
+      "ci95": [
+       62.4,
+       94.5
+      ]
+     },
+     "specificity": {
+      "k": 39,
+      "n": 41,
+      "pct": 95.1,
+      "ci95": [
+       83.9,
+       98.7
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 5,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-12_v071_run5.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-12T19:01:41+00:00",
+     "draw_seed": 3738135034,
+     "plant_seed": 1292170379,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 17,
+      "n": 19,
+      "pct": 89.5,
+      "ci95": [
+       68.6,
+       97.1
+      ]
+     },
+     "specificity": {
+      "k": 37,
+      "n": 41,
+      "pct": 90.2,
+      "ci95": [
+       77.5,
+       96.1
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 3,
+       "n": 4
+      },
+      "K3": {
+       "k": 3,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-13_v071_run6.json",
+     "definitions_version": "v0.7.1",
+     "planted_at": "2026-08-13T07:30:28+00:00",
+     "draw_seed": 1256770286,
+     "plant_seed": 2413973775,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "PASS",
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-13_v072.json",
+     "definitions_version": "v0.7.2",
+     "planted_at": "2026-08-13T08:06:54+00:00",
+     "draw_seed": 2120257820,
+     "plant_seed": 398025928,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 2,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-13_v072_run2.json",
+     "definitions_version": "v0.7.2",
+     "planted_at": "2026-08-13T08:10:03+00:00",
+     "draw_seed": 3165353941,
+     "plant_seed": 3286687515,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 7,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-13_v072_run3.json",
+     "definitions_version": "v0.7.2",
+     "planted_at": "2026-08-13T08:12:50+00:00",
+     "draw_seed": 4056697665,
+     "plant_seed": 953467481,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "FAIL",
+     "sensitivity": {
+      "k": 18,
+      "n": 19,
+      "pct": 94.7,
+      "ci95": [
+       75.4,
+       99.1
+      ]
+     },
+     "specificity": {
+      "k": 40,
+      "n": 41,
+      "pct": 97.6,
+      "ci95": [
+       87.4,
+       99.6
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 7,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    },
+    {
+     "file": "2026-08-13_v072_run4.json",
+     "definitions_version": "v0.7.2",
+     "planted_at": "2026-08-13T08:15:56+00:00",
+     "draw_seed": 976453290,
+     "plant_seed": 1063433294,
+     "gate_model": "gemini-3.1-pro-preview",
+     "verdict": "PASS",
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 39,
+      "n": 41,
+      "pct": 95.1,
+      "ci95": [
+       83.9,
+       98.7
+      ]
+     },
+     "by_class": {
+      "K1": {
+       "k": 8,
+       "n": 8
+      },
+      "K2": {
+       "k": 4,
+       "n": 4
+      },
+      "K3": {
+       "k": 4,
+       "n": 4
+      },
+      "K4": {
+       "k": 3,
+       "n": 3
+      }
+     },
+     "matches_stored_record": true
+    }
+   ],
+   "pooled_by_version": {
+    "v0.5": {
+     "runs": 1,
+     "pass_runs": 1,
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 41,
+      "n": 41,
+      "pct": 100.0,
+      "ci95": [
+       91.4,
+       100.0
+      ]
+     }
+    },
+    "v0.6": {
+     "runs": 3,
+     "pass_runs": 1,
+     "sensitivity": {
+      "k": 55,
+      "n": 57,
+      "pct": 96.5,
+      "ci95": [
+       88.1,
+       99.0
+      ]
+     },
+     "specificity": {
+      "k": 121,
+      "n": 123,
+      "pct": 98.4,
+      "ci95": [
+       94.3,
+       99.6
+      ]
+     }
+    },
+    "v0.7": {
+     "runs": 1,
+     "pass_runs": 1,
+     "sensitivity": {
+      "k": 19,
+      "n": 19,
+      "pct": 100.0,
+      "ci95": [
+       83.2,
+       100.0
+      ]
+     },
+     "specificity": {
+      "k": 35,
+      "n": 41,
+      "pct": 85.4,
+      "ci95": [
+       71.6,
+       93.1
+      ]
+     }
+    },
+    "v0.7.1": {
+     "runs": 6,
+     "pass_runs": 1,
+     "sensitivity": {
+      "k": 105,
+      "n": 114,
+      "pct": 92.1,
+      "ci95": [
+       85.7,
+       95.8
+      ]
+     },
+     "specificity": {
+      "k": 236,
+      "n": 246,
+      "pct": 95.9,
+      "ci95": [
+       92.7,
+       97.8
+      ]
+     }
+    },
+    "v0.7.2": {
+     "runs": 4,
+     "pass_runs": 1,
+     "sensitivity": {
+      "k": 73,
+      "n": 76,
+      "pct": 96.1,
+      "ci95": [
+       89.0,
+       98.6
+      ]
+     },
+     "specificity": {
+      "k": 159,
+      "n": 164,
+      "pct": 97.0,
+      "ci95": [
+       93.1,
+       98.7
+      ]
+     }
+    }
+   },
+   "binding_record": {
+    "file": "2026-08-13_v072_run4.json",
+    "definitions_version": "v0.7.2",
+    "planted_at": "2026-08-13T08:15:56+00:00",
+    "draw_seed": 976453290,
+    "plant_seed": 1063433294,
+    "gate_model": "gemini-3.1-pro-preview",
+    "verdict": "PASS",
+    "sensitivity": {
+     "k": 19,
+     "n": 19,
+     "pct": 100.0,
+     "ci95": [
+      83.2,
+      100.0
+     ]
+    },
+    "specificity": {
+     "k": 39,
+     "n": 41,
+     "pct": 95.1,
+     "ci95": [
+      83.9,
+      98.7
+     ]
+    },
+    "by_class": {
+     "K1": {
+      "k": 8,
+      "n": 8
+     },
+     "K2": {
+      "k": 4,
+      "n": 4
+     },
+     "K3": {
+      "k": 4,
+      "n": 4
+     },
+     "K4": {
+      "k": 3,
+      "n": 3
+     }
+    },
+    "matches_stored_record": true
+   },
+   "binding_record_raw_check": {
+    "source": [
+     {
+      "file": "pipeline/work/family_corruption_key.json",
+      "sha256": "6530462164b5a1c03e0846b74f711551fb75cd430b019006ab83abdc5db19534"
+     },
+     {
+      "file": "pipeline/work/family_gate_c01.json",
+      "sha256": "183dded5c8bd62775d432deb7184ecaa34a18777d7f75f825b228e8360d7ec2d"
+     },
+     {
+      "file": "pipeline/work/family_gate_c02.json",
+      "sha256": "963a521b888db42a503136f3e52f96f4094cf7d89a67bcc4d1e3503ca7154b80"
+     },
+     {
+      "file": "pipeline/work/family_gate_c03.json",
+      "sha256": "dbd1662a79b7299ac086824a5510de53b4ee0802c00aa2ab2bfcc45a84c260e5"
+     },
+     {
+      "file": "pipeline/work/family_gate_c04.json",
+      "sha256": "bcd29c6e2c48de454911caa12cc9abcdb56f73d7b60e284dd327d6c80abb216b"
+     }
+    ],
+    "plant_seed": 1063433294,
+    "sensitivity": {
+     "k": 19,
+     "n": 19,
+     "pct": 100.0,
+     "ci95": [
+      83.2,
+      100.0
+     ]
+    },
+    "specificity": {
+     "k": 39,
+     "n": 41,
+     "pct": 95.1,
+     "ci95": [
+      83.9,
+      98.7
+     ]
+    }
+   }
+  }
+ },
+ "published": [
+  {
+   "study": "study_b",
+   "figure": "sensitivity",
+   "published": "76/100",
+   "recomputed": "76/100",
+   "recomputed_pct": 76.0,
+   "recomputed_ci95": [
+    66.8,
+    83.3
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2; study_b/RESULTS.md",
+   "published_ci95": [
+    67,
+    83
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "study_b",
+   "figure": "specificity",
+   "published": "88/100",
+   "recomputed": "88/100",
+   "recomputed_pct": 88.0,
+   "recomputed_ci95": [
+    80.2,
+    93.0
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2; study_b/RESULTS.md",
+   "published_ci95": [
+    80,
+    93
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "study_b",
+   "figure": "near-referent-drift",
+   "published": "24/25",
+   "recomputed": "24/25",
+   "recomputed_pct": 96.0,
+   "recomputed_ci95": [
+    80.5,
+    99.3
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2 and R3 row",
+   "published_ci95": [
+    80,
+    99
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "study_b",
+   "figure": "subject-expansion",
+   "published": "24/25",
+   "recomputed": "24/25",
+   "recomputed_pct": 96.0,
+   "recomputed_ci95": [
+    80.5,
+    99.3
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2",
+   "published_ci95": [
+    80,
+    99
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "study_b",
+   "figure": "analogy-to-identity",
+   "published": "18/25",
+   "recomputed": "18/25",
+   "recomputed_pct": 72.0,
+   "recomputed_ci95": [
+    52.4,
+    85.7
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2 and R3 row",
+   "published_ci95": [
+    52,
+    86
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "study_b",
+   "figure": "hedge-deletion",
+   "published": "10/25",
+   "recomputed": "10/25",
+   "recomputed_pct": 40.0,
+   "recomputed_ci95": [
+    23.4,
+    59.3
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.2 and R4 row",
+   "published_ci95": [
+    23,
+    59
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "sensitivity",
+   "published": "86/100",
+   "recomputed": "86/100",
+   "recomputed_pct": 86.0,
+   "recomputed_ci95": [
+    77.9,
+    91.5
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md; docs/PAPER.md §4.2",
+   "published_ci95": [
+    78,
+    91
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "specificity",
+   "published": "93/100",
+   "recomputed": "93/100",
+   "recomputed_pct": 93.0,
+   "recomputed_ci95": [
+    86.3,
+    96.6
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md; docs/PAPER.md §4.2",
+   "published_ci95": [
+    86,
+    97
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "reversal",
+   "published": "23/25",
+   "recomputed": "23/25",
+   "recomputed_pct": 92.0,
+   "recomputed_ci95": [
+    75.0,
+    97.8
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md",
+   "published_ci95": [
+    75,
+    98
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "object-swap",
+   "published": "24/25",
+   "recomputed": "24/25",
+   "recomputed_pct": 96.0,
+   "recomputed_ci95": [
+    80.5,
+    99.3
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md",
+   "published_ci95": [
+    80,
+    99
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "overreach",
+   "published": "21/25",
+   "recomputed": "21/25",
+   "recomputed_pct": 84.0,
+   "recomputed_ci95": [
+    65.3,
+    93.6
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md",
+   "published_ci95": [
+    65,
+    94
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "voice-flip",
+   "published": "18/25",
+   "recomputed": "18/25",
+   "recomputed_pct": 72.0,
+   "recomputed_ci95": [
+    52.4,
+    85.7
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md",
+   "published_ci95": [
+    52,
+    86
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "e1b",
+   "figure": "structural_pooled",
+   "published": "47/50",
+   "recomputed": "47/50",
+   "recomputed_pct": 94.0,
+   "recomputed_ci95": [
+    83.8,
+    97.9
+   ],
+   "match": true,
+   "source": "exp1b_expanded_calibration.md",
+   "published_ci95": [
+    84,
+    98
+   ],
+   "ci_match": true
+  },
+  {
+   "study": "family_gate",
+   "figure": "binding.sensitivity",
+   "published": "19/19",
+   "recomputed": "19/19",
+   "recomputed_pct": 100.0,
+   "recomputed_ci95": [
+    83.2,
+    100.0
+   ],
+   "match": true,
+   "source": "method page (web/public/method.html), from the latest v0.7.2 PASS record"
+  },
+  {
+   "study": "family_gate",
+   "figure": "binding.specificity",
+   "published": "39/41",
+   "recomputed": "39/41",
+   "recomputed_pct": 95.1,
+   "recomputed_ci95": [
+    83.9,
+    98.7
+   ],
+   "match": true,
+   "source": "method page (web/public/method.html), from the latest v0.7.2 PASS record"
+  },
+  {
+   "study": "family_gate",
+   "figure": "v0.7.2_pooled.sensitivity",
+   "published": "73/76",
+   "recomputed": "73/76",
+   "recomputed_pct": 96.1,
+   "recomputed_ci95": [
+    89.0,
+    98.6
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.5; docs/GLOSSARY.md"
+  },
+  {
+   "study": "family_gate",
+   "figure": "v0.7.2_pooled.specificity",
+   "published": "159/164",
+   "recomputed": "159/164",
+   "recomputed_pct": 97.0,
+   "recomputed_ci95": [
+    93.1,
+    98.7
+   ],
+   "match": true,
+   "source": "docs/PAPER.md §4.5; docs/GLOSSARY.md"
+  }
+ ],
+ "all_published_match": true
+}
