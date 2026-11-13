@@ -8,8 +8,9 @@ It states no results. Every number comes from the command below, and
 
 ```
 python3 tools/findings/ablation.py              # full output, every window
-python3 tools/findings/ablation.py --summary    # overall, per volume, per generation
+python3 tools/findings/ablation.py --summary    # overall, per volume, per generation, per era
 python3 tools/findings/extract_ablation_counts.py --check   # only where pipeline/work exists
+python3 tools/findings/extract_stage_items.py --check       # the per-item table, same condition
 ```
 
 ## Stages
@@ -75,6 +76,95 @@ The pipeline changed shape three times, and the records changed with it.
 - `trilogy-second-pass`: the 26 windows over CW 14, 12 and 13 run from
   2026-11-11. The same stages, with the adjudication in a JSON file read by
   `pipeline/mining/merge_trilogy.py`.
+
+## Eras
+
+Generations follow the shape of the records. Eras follow the method, and the
+paper reports by era. Each batch gets one label from its place in the batch list
+of `pipeline/state.json` at the tag, which lists batches in the order they ran.
+
+| Era | Batches | Rule |
+|---|---|---|
+| `july` | the CW 14 candidate sets and `cw8_candidates1` | every batch listed before `b-cw12-1` |
+| `windowed-pre-form-rule` | `b-cw12-1` to `b-cw9ii-2`, with `b-union-1` and `b-union-2` | from `b-cw12-1` up to the batch before `b-cw9ii-3` |
+| `form-rule` | `b-cw9ii-3` to `b-cw6-5` | from `b-cw9ii-3` on, first pass |
+| `second-pass` | `b-cw14-*` and every `*-pass2` id | the trilogy pass begun on 2026-11-11 |
+
+The two inner boundaries come from the working context. The clause-predicate
+defect begins at `b-cw12-1`, the first windowed `b-` batch. The form rule went
+into the miner's briefing on 2026-08-05, and `b-cw9ii-3` was the first batch
+mined under it. The two `b-union` batches ran between `b-cw12-3` and `b-cw12-4`
+and fall in the second era by the same rule.
+
+The records show one more break inside `form-rule`: from `b-cw9i-1` on, the
+pipeline adds a pre-check file and the gate's labels change from `SUPPORTED`,
+`PARTIAL` and `WRONG` to `TRUE`, `CORRECTED` and `FALSE`. That break is the
+`staged` to `windowed` change of generation, and the output already reports it
+under `by_generation`. It does not change the miner's instructions, so the era
+labels do not split there.
+
+`ablation.py` gives each window its `era` and reports `by_era` with the same two
+summaries as the other groupings. No window in `july` or
+`windowed-pre-form-rule` has a count at every stage, so for those eras only
+`columns` carries numbers.
+
+## Per-item table
+
+`tools/findings/extract_stage_items.py` writes `tools/findings/stage_items.json`:
+one row for each proposed reference in each of the 134 windows, with its label
+at each stage. It reads the same records as `extract_ablation_counts.py` and
+follows each reference through them in the order the merge scripts do.
+
+A row holds the batch, volume, paragraph, era, generation, the record the
+proposal was read from and its position there, and these stage fields:
+
+| Field | Values |
+|---|---|
+| `precheck` | `pass`, `fail`, or null where the window has no pre-check record |
+| `gate` | the gate's label as written, or null |
+| `gate_corrections` | the fields the gate's correction changed (rule 7), with `stage2:` flags |
+| `gate_kept` | whether the reference left the gate: `FALSE` drops it; in the staged generations, presence in the post-gate file decides |
+| `audit` | the auditor's label as written, or null |
+| `adjudication` | for a flagged reference, the outcome the replay gives (rule 4); `kept-after-finding` or `dropped-after-finding` where only a post-audit file says what survived |
+| `kept` | survived adjudication |
+| `merged` | carries this window's stamp at the tag; null for windows no stamp names |
+| `claim_id` | the RDF claim id (`tools/query/export_rdf.claim_ids`) of the merged reference |
+| `dropped_at` | `precheck`, `gate`, `adjudication`, `not-recorded`, or null |
+
+The row holds no node id, relation, quote, reason or note. The id is the first
+16 hex digits of the sha256 of `batch|subject|relation|object|volume|paragraph`
+over the proposal as the miner wrote it, with `#2`, `#3` appended for a repeat
+within one window. The review app recomputes it from the local record.
+
+Rows come from the proposals file where one belongs to the window. Where none
+does, they come from the nearest earlier record, and the window's `missing`
+list says which: the pre-checked file with its dropped list (`b-cw9i-3`), or the
+gate's input (the first pass over CW 12 and CW 13, whose proposals the second
+pass overwrote). The July rows come from the candidate sets in git; their gate
+verdicts are numbered by edge and apply to every reference of the edge.
+
+The staged generations key their audit verdicts by a number `n`, and which list
+`n` counts differs by window. The table uses one rule per window, records it in
+`audit_alignment`, and checks it: each merged reference's stamp at the tag
+records the auditor's label, and the label the alignment gives must match it.
+All aligned windows pass the check. The one mismatch, in `b-cw12-5`, is a
+`WRONG` verdict whose stamp reads `SPLIT-ADJUDICATED`, which is what
+adjudication made of it. Two windows cannot be checked this way. `b-cw12-4` has
+no stamps, and its audit's numbers are read as the gate's own (the audit skips
+the one number the gate run dropped). `b-union-2`'s stamps were rewritten
+after merge and record no audit label. The plain-name audit chunks of
+`b-cw12-1` to `-3` belong to the second pass, so those rows have no audit.
+
+A merged row is matched to its stamped reference by the final triple and
+locator, then by subject, object and locator, then by locator where one row and
+one reference remain. `merged_unmatched` counts what is left on each side.
+
+`tests/test_stage_items.py` requires the rows to add up to `ablation.py`'s count
+for every window and stage where both give one, 893 pairs at v2.4.0. Two
+exclusions apply. A gate recorded only as a tally (`b-cw9ii-3` to `-7`) has no
+rows to count, and a stamped reference that matches no row (one in `b-cw11-14`,
+which `ablation.py` already marks inconsistent) is subtracted from the merged
+count.
 
 ## Rules
 

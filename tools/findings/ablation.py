@@ -43,6 +43,37 @@ VOLUME_ORDER = ["5", "6", "7", "8", "9i", "9ii", "11", "12", "13", "14", "16", "
 # windowed: pre-check, gate, cross-vendor, merge script (b-cw9i-1 to b-cw6-5)
 # trilogy-second-pass: the same with an adjudication file (b-cw14-*, *-pass2)
 GENERATION_ORDER = ["july-tracked", "staged-first-pass", "staged", "windowed", "trilogy-second-pass"]
+# Eras (ABLATION.md, "Eras"): by the batch's place in state.json's batch list, which
+# is the order the batches ran. The windowed b-* batches begin at b-cw12-1; the form
+# rule binds from b-cw9ii-3; the second pass is the -pass2 ids and the b-cw14-* ids.
+ERA_ORDER = ["july", "windowed-pre-form-rule", "form-rule", "second-pass"]
+FIRST_WINDOWED = "b-cw12-1"
+FIRST_FORM_RULE = "b-cw9ii-3"
+
+
+ERA_RULES = {
+    "july": "before b-cw12-1 in state.json: the CW 14 candidate sets and cw8_candidates1",
+    "windowed-pre-form-rule": "b-cw12-1 up to b-cw9ii-2 in state.json order, before the form rule",
+    "form-rule": "b-cw9ii-3 onward in state.json order, first pass",
+    "second-pass": "the trilogy second pass from 2026-11-11: b-cw14-* and *-pass2",
+}
+
+
+def eras(batch_ids):
+    """Era label for every batch id in state.json order."""
+    ids = list(batch_ids)
+    i_win, i_form = ids.index(FIRST_WINDOWED), ids.index(FIRST_FORM_RULE)
+    out = {}
+    for i, bid in enumerate(ids):
+        if bid.endswith("-pass2") or re.match(r"b-cw14-\d+$", bid):
+            out[bid] = "second-pass"
+        elif i < i_win:
+            out[bid] = "july"
+        elif i < i_form:
+            out[bid] = "windowed-pre-form-rule"
+        else:
+            out[bid] = "form-rule"
+    return out
 # the trilogy second pass began on 2026-11-11 (pipeline/mining/trilogy_windows.json);
 # its CW 12 and CW 13 windows reuse the first pass's batch names in their audit
 # stamps, so a stamp's date says which pass wrote it
@@ -73,27 +104,38 @@ def sha(release, path):
 
 # ------------------------------------------------------------ tracked records
 
+STAMP_PATTERNS = [
+    (re.compile(r"pre-merge, (b-[a-z0-9-]+), ([A-Za-z-]+), (\d{4}-\d{2}-\d{2})"), ""),
+    (re.compile(r"post-merge repair, (b-[a-z0-9-]+), ([A-Za-z-]+), (\d{4}-\d{2}-\d{2})"), "post-merge:"),
+    (re.compile(r"\((b-[a-z0-9-]+) post-merge check, (\d{4}-\d{2}-\d{2})"), "post-merge:")]
+
+
+def stamp_of(ref):
+    """(batch name, second pass?, label) for a reference whose audit stamp names a
+    window, else None."""
+    s = str(ref.get("crossvendor_checked") or "")
+    for pat, prefix in STAMP_PATTERNS:
+        m = pat.search(s)
+        if m:
+            if len(m.groups()) == 3:
+                name, lab, date = m.groups()
+            else:
+                (name, date), lab = m.groups(), "CHECKED"
+            # only the CW 12 and CW 13 names were used by both passes
+            second = bool(re.match(r"b-cw1[23]-\d+$", name)) and date >= SECOND_PASS_FROM
+            return name, second, prefix + lab
+    return None
+
+
 def stamps(seed):
     """Per batch name and pass: how many references at the tag carry its audit stamp,
     by the label the stamp records."""
     out = collections.defaultdict(collections.Counter)
-    pats = [(re.compile(r"pre-merge, (b-[a-z0-9-]+), ([A-Za-z-]+), (\d{4}-\d{2}-\d{2})"), ""),
-            (re.compile(r"post-merge repair, (b-[a-z0-9-]+), ([A-Za-z-]+), (\d{4}-\d{2}-\d{2})"), "post-merge:"),
-            (re.compile(r"\((b-[a-z0-9-]+) post-merge check, (\d{4}-\d{2}-\d{2})"), "post-merge:")]
     for e in seed["edges"]:
         for r in e.get("references") or []:
-            s = str(r.get("crossvendor_checked") or "")
-            for pat, prefix in pats:
-                m = pat.search(s)
-                if m:
-                    if len(m.groups()) == 3:
-                        name, lab, date = m.groups()
-                    else:
-                        (name, date), lab = m.groups(), "CHECKED"
-                    # only the CW 12 and CW 13 names were used by both passes
-                    second = bool(re.match(r"b-cw1[23]-\d+$", name)) and date >= SECOND_PASS_FROM
-                    out[(name, second)][prefix + lab] += 1
-                    break
+            st = stamp_of(r)
+            if st:
+                out[(st[0], st[1])][st[2]] += 1
     return out
 
 
@@ -177,7 +219,7 @@ def verdict_split(verdicts, keep):
     return a, sum(verdicts.values()) - a
 
 
-def row(b, local, tracked, st, release):
+def row(b, local, tracked, st, release, era=None):
     bid = b["id"]
     base = bid[:-len("-pass2")] if bid.endswith("-pass2") else bid
     loc = local.get(bid) or {}
@@ -185,7 +227,7 @@ def row(b, local, tracked, st, release):
     second = bid.endswith("-pass2")
     missing = list(loc.get("missing") or [])
     notes = [f"{k}: {v}" for k, v in sorted(loc.items()) if k.endswith("window_note")]
-    r = {"id": bid, "window": b.get("window"), "volume": volume_of(b), "generation": gen}
+    r = {"id": bid, "window": b.get("window"), "volume": volume_of(b), "generation": gen, "era": era}
 
     # proposals and pre-check
     proposed, prechecked = loc.get("proposed"), loc.get("prechecked")
@@ -394,7 +436,8 @@ def run(release=DEFAULT_RELEASE):
     local = counts["batches"]
     tracked, orphans = tracked_july(release)
     st = stamps(seed)
-    rows = [row(b, local, tracked, st, release) for b in state["batches"]
+    era = eras(b["id"] for b in state["batches"])
+    rows = [row(b, local, tracked, st, release, era[b["id"]]) for b in state["batches"]
             if str(b.get("status", "")).startswith("merged") and not NOT_MINING.match(b["id"])]
 
     by_vol = collections.defaultdict(list)
@@ -405,6 +448,11 @@ def run(release=DEFAULT_RELEASE):
     for r in rows:
         by_gen[r["generation"]].append(r)
     generations = {g: aggregate(by_gen[g]) for g in GENERATION_ORDER if g in by_gen}
+    by_era = collections.defaultdict(list)
+    for r in rows:
+        by_era[r["era"]].append(r)
+    era_rows = {e: {"rule": ERA_RULES[e], "batches": [r["id"] for r in by_era[e]], **aggregate(by_era[e])}
+                for e in ERA_ORDER if e in by_era}
 
     # the site's figure, recomputed the way web/build-atlas.mjs computes it, and the
     # same windows counted from the records instead of the prose
@@ -441,6 +489,7 @@ def run(release=DEFAULT_RELEASE):
         "overall": aggregate(rows),
         "by_volume": volumes,
         "by_generation": generations,
+        "by_era": era_rows,
         "windows_by_status": {k: by_status[k] for k in ("complete", "partial", "inconsistent", "missing")},
         "site_figure": site_figure,
         "orphan_records": orphans,
@@ -449,7 +498,7 @@ def run(release=DEFAULT_RELEASE):
 
 
 def summary(out):
-    keep = ("release", "inputs", "graph", "overall", "by_volume", "by_generation", "site_figure")
+    keep = ("release", "inputs", "graph", "overall", "by_volume", "by_generation", "by_era", "site_figure")
     s = {k: out[k] for k in keep}
     s["problem_windows"] = [{"id": r["id"], "status": r["status"], "issues": r["issues"], "missing": r["missing"]}
                             for r in out["windows"] if r["status"] != "complete"]
