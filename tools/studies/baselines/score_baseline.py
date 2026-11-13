@@ -45,6 +45,13 @@ RUNS = {
            "label": "Auditor family as the gate: gemini-3.1-pro-preview"},
     "r3": {"name": "fable_current",
            "label": "Planted errors on the current Fable model"},
+    # repeat runs, the same runner on fresh, blind gates (README "Repeat runs")
+    "r4": {"name": "repeat_opus_run2", "label": "Repeat run 2 of r1: Opus (claude-opus-5-5) as the gate"},
+    "r5": {"name": "repeat_opus_run3", "label": "Repeat run 3 of r1: Opus (claude-opus-5-5) as the gate"},
+    "r6": {"name": "repeat_gemini_run2", "label": "Repeat run 2 of r2: gemini-3.1-pro-preview as the gate"},
+    "r7": {"name": "repeat_gemini_run3", "label": "Repeat run 3 of r2: gemini-3.1-pro-preview as the gate"},
+    "r8": {"name": "repeat_fable_run2", "label": "Repeat run 2 of r3: the current Fable model as the gate"},
+    "r9": {"name": "repeat_fable_run3", "label": "Repeat run 3 of r3: the current Fable model as the gate"},
     "study_b": {"name": None,
                 "label": "Study B as recorded (claude-fable-5, 2026-09-01/02): reproduction check"},
 }

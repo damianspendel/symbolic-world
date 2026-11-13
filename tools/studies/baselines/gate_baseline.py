@@ -12,6 +12,10 @@ nothing about the run):
   r2  auditor family as the gate: gemini-3.1-pro-preview by API
   r3  the current Fable model, as a Claude Code subagent (Study B's own path)
 
+Repeat runs (README "Repeat runs"), the same runner on fresh, blind gates:
+
+  r4, r5  Opus again          r6, r7  Gemini again          r8, r9  Fable again
+
 Study B's mechanism (tools/studies/study_b_gate.py, the jungkg-study-b task):
 the prompt is study_b_gate.PROMPT, written to GATE_PROMPT.md; the items are
 items.json with paragraph_text joined from the local corpus, in chunks of 25;
@@ -21,7 +25,8 @@ one blind subagent judges one chunk and returns a JSON array of
   prepare  RUN              write GATE_PROMPT.md and gate_input_c01..c08.json
                             under pipeline/work/baselines/RUN/ and check them
                             item for item against Study B's own gate inputs
-  gemini   [--model M]      gate r2 through the Gemini API, one call per chunk,
+  gemini   [--run R] [--model M]
+                            gate r2 (or r6, r7) through the Gemini API, one call per chunk,
                             resumable; usage tokens logged per call
   collect  RUN --model ID   validate raw_cNN.json and write the stamped
                             verdicts to pipeline/work/baselines/RUN/verdicts.jsonl
@@ -46,7 +51,8 @@ import study_b_gate  # noqa: E402  the Study B prompt and corpus loader, unchang
 STUDY_B_WORK = ROOT / "pipeline" / "work" / "study_b"
 BASE = ROOT / "pipeline" / "work" / "baselines"
 CHUNK = 25  # Study B's batch size (prepare --chunk 25)
-RUNS = ("r1", "r2", "r3")
+RUNS = ("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9")
+GEMINI_RUNS = ("r2", "r6", "r7")
 GEMINI_MODEL = "gemini-3.1-pro-preview"
 
 
@@ -88,14 +94,16 @@ def prepare(run):
     return 0
 
 
-def gemini(model):
-    d = run_dir("r2")
+def gemini(model, run="r2"):
+    if run not in GEMINI_RUNS:
+        raise SystemExit(f"{run} is not a Gemini run; expected one of {GEMINI_RUNS}")
+    d = run_dir(run)
     key = (ROOT / "pipeline" / "work" / "gemini.key").read_text().strip()
     prompt = (d / "GATE_PROMPT.md").read_text(encoding="utf-8").rstrip("\n")
     usage_log = d / "usage.jsonl"
     chunks = sorted(d.glob("gate_input_c*.json"))
     if len(chunks) != 8:
-        raise SystemExit("run `prepare r2` first")
+        raise SystemExit(f"run `prepare {run}` first")
     consecutive_failures = 0
     for path in chunks:
         cid = path.stem.split("_")[-1]
@@ -203,6 +211,7 @@ if __name__ == "__main__":
     p = sub.add_parser("prepare")
     p.add_argument("run", choices=RUNS)
     g = sub.add_parser("gemini")
+    g.add_argument("--run", default="r2", choices=GEMINI_RUNS)
     g.add_argument("--model", default=GEMINI_MODEL)
     c = sub.add_parser("collect")
     c.add_argument("run", choices=RUNS)
@@ -211,5 +220,5 @@ if __name__ == "__main__":
     if a.cmd == "prepare":
         sys.exit(prepare(a.run))
     if a.cmd == "gemini":
-        sys.exit(gemini(a.model))
+        sys.exit(gemini(a.model, a.run))
     sys.exit(collect(a.run, a.model))

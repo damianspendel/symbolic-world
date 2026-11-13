@@ -1,0 +1,1097 @@
+{
+ "design": "three runs per gate on the 200 Study B items; flagged = CORRECTED or FALSE, passed = TRUE",
+ "run_coverage": {
+  "three_runs": {
+   "opus": [
+    "r1",
+    "r4",
+    "r5"
+   ],
+   "gemini": [
+    "r2",
+    "r6",
+    "r7"
+   ],
+   "fable": [
+    "r3",
+    "r8",
+    "r9"
+   ]
+  },
+  "first_run": "r1, r2, r3 (2026-11-13, commit 6756105e); the repeats are r4 to r9, the same day",
+  "not_repeated": {
+   "claude-fable-5": "Study B's original gate keeps its one run (2026-09-01/02). The Claude Code subagent model setting takes only the aliases sonnet, opus, haiku and fable; fable resolved to claude-fable-5-2, and the run has no other sanctioned way to call claude-fable-5."
+  }
+ },
+ "flag_reference": "first_round_flagged_controls are the controls flagged by at least one gate in the first run (r1, r2 or r3); reading C's Study B group uses those first-run flags only",
+ "first_round_flagged_controls": 55,
+ "first_round_flagged_control_items": [
+  2,
+  3,
+  11,
+  14,
+  19,
+  20,
+  24,
+  32,
+  36,
+  46,
+  47,
+  49,
+  50,
+  52,
+  53,
+  55,
+  60,
+  63,
+  66,
+  67,
+  68,
+  69,
+  70,
+  72,
+  73,
+  78,
+  90,
+  92,
+  93,
+  99,
+  100,
+  101,
+  102,
+  105,
+  106,
+  107,
+  108,
+  110,
+  112,
+  118,
+  121,
+  126,
+  129,
+  130,
+  133,
+  140,
+  144,
+  148,
+  153,
+  155,
+  161,
+  179,
+  182,
+  183,
+  197
+ ],
+ "gates": {
+  "opus": {
+   "model": "claude-opus-5-5",
+   "runs": {
+    "r1": {
+     "file": "self_verification_opus.json",
+     "gate_model": "claude-opus-5-5",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 87,
+       "n": 100,
+       "ci95": [
+        79.0,
+        92.2
+       ]
+      },
+      "specificity": {
+       "k": 60,
+       "n": 100,
+       "ci95": [
+        50.2,
+        69.1
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 92,
+       "n": 100,
+       "ci95": [
+        85.0,
+        95.9
+       ]
+      },
+      "specificity": {
+       "k": 60,
+       "n": 100,
+       "ci95": [
+        50.2,
+        69.1
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 68,
+      "CORRECTED": 108,
+      "FALSE": 24
+     }
+    },
+    "r4": {
+     "file": "repeat_opus_run2.json",
+     "gate_model": "claude-opus-5-5",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 84,
+       "n": 100,
+       "ci95": [
+        75.6,
+        89.9
+       ]
+      },
+      "specificity": {
+       "k": 57,
+       "n": 100,
+       "ci95": [
+        47.2,
+        66.3
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 89,
+       "n": 100,
+       "ci95": [
+        81.4,
+        93.7
+       ]
+      },
+      "specificity": {
+       "k": 57,
+       "n": 100,
+       "ci95": [
+        47.2,
+        66.3
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 68,
+      "CORRECTED": 110,
+      "FALSE": 22
+     }
+    },
+    "r5": {
+     "file": "repeat_opus_run3.json",
+     "gate_model": "claude-opus-5-5",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 85,
+       "n": 100,
+       "ci95": [
+        76.7,
+        90.7
+       ]
+      },
+      "specificity": {
+       "k": 57,
+       "n": 100,
+       "ci95": [
+        47.2,
+        66.3
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 90,
+       "n": 100,
+       "ci95": [
+        82.6,
+        94.5
+       ]
+      },
+      "specificity": {
+       "k": 57,
+       "n": 100,
+       "ci95": [
+        47.2,
+        66.3
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 67,
+      "CORRECTED": 107,
+      "FALSE": 26
+     }
+    }
+   },
+   "spread_min_max": {
+    "pre_registered.sensitivity": [
+     84,
+     87
+    ],
+    "pre_registered.specificity": [
+     57,
+     60
+    ],
+    "any_flag.sensitivity": [
+     89,
+     92
+    ],
+    "any_flag.specificity": [
+     57,
+     60
+    ]
+   },
+   "pairwise": {
+    "r1-r4": {
+     "planted": {
+      "same": 95,
+      "n": 100,
+      "cohen_kappa": 0.71
+     },
+     "controls": {
+      "same": 87,
+      "n": 100,
+      "cohen_kappa": 0.733
+     },
+     "all": {
+      "same": 182,
+      "n": 200,
+      "cohen_kappa": 0.799
+     }
+    },
+    "r1-r5": {
+     "planted": {
+      "same": 96,
+      "n": 100,
+      "cohen_kappa": 0.756
+     },
+     "controls": {
+      "same": 89,
+      "n": 100,
+      "cohen_kappa": 0.774
+     },
+     "all": {
+      "same": 185,
+      "n": 200,
+      "cohen_kappa": 0.832
+     }
+    },
+    "r4-r5": {
+     "planted": {
+      "same": 93,
+      "n": 100,
+      "cohen_kappa": 0.628
+     },
+     "controls": {
+      "same": 88,
+      "n": 100,
+      "cohen_kappa": 0.755
+     },
+     "all": {
+      "same": 181,
+      "n": 200,
+      "cohen_kappa": 0.788
+     }
+    }
+   },
+   "fleiss_kappa": {
+    "planted": 0.695,
+    "controls": 0.754,
+    "all": 0.806
+   },
+   "first_round_55": {
+    "changed_class_between_runs": 12,
+    "flagged_in_every_run": 32,
+    "passed_in_every_run": 11,
+    "changed_items": [
+     2,
+     14,
+     47,
+     55,
+     72,
+     73,
+     102,
+     112,
+     130,
+     148,
+     153,
+     183
+    ]
+   },
+   "controls_100": {
+    "flagged_in_every_run": 32,
+    "flagged_in_at_least_one_run": 50,
+    "flagged_in_every_run_items": [
+     3,
+     11,
+     19,
+     20,
+     24,
+     32,
+     36,
+     46,
+     52,
+     53,
+     60,
+     67,
+     78,
+     90,
+     93,
+     99,
+     100,
+     105,
+     106,
+     107,
+     108,
+     110,
+     121,
+     126,
+     129,
+     133,
+     140,
+     155,
+     161,
+     179,
+     182,
+     197
+    ],
+    "flagged_in_some_run_items": [
+     2,
+     3,
+     11,
+     14,
+     16,
+     19,
+     20,
+     24,
+     31,
+     32,
+     34,
+     36,
+     44,
+     45,
+     46,
+     47,
+     52,
+     53,
+     55,
+     60,
+     67,
+     72,
+     73,
+     78,
+     90,
+     93,
+     99,
+     100,
+     102,
+     105,
+     106,
+     107,
+     108,
+     110,
+     112,
+     121,
+     126,
+     129,
+     130,
+     133,
+     140,
+     148,
+     153,
+     155,
+     161,
+     167,
+     179,
+     182,
+     183,
+     197
+    ]
+   },
+   "planted_100": {
+    "changed_class_between_runs": 8,
+    "changed_items": [
+     8,
+     17,
+     41,
+     85,
+     89,
+     104,
+     134,
+     165
+    ]
+   }
+  },
+  "gemini": {
+   "model": "gemini-3.1-pro-preview",
+   "runs": {
+    "r2": {
+     "file": "auditor_gemini_as_gate.json",
+     "gate_model": "gemini-3.1-pro-preview",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 75,
+       "n": 100,
+       "ci95": [
+        65.7,
+        82.5
+       ]
+      },
+      "specificity": {
+       "k": 70,
+       "n": 100,
+       "ci95": [
+        60.4,
+        78.1
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 82,
+       "n": 100,
+       "ci95": [
+        73.3,
+        88.3
+       ]
+      },
+      "specificity": {
+       "k": 70,
+       "n": 100,
+       "ci95": [
+        60.4,
+        78.1
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 88,
+      "CORRECTED": 80,
+      "FALSE": 32
+     }
+    },
+    "r6": {
+     "file": "repeat_gemini_run2.json",
+     "gate_model": "gemini-3.1-pro-preview",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 77,
+       "n": 100,
+       "ci95": [
+        67.8,
+        84.2
+       ]
+      },
+      "specificity": {
+       "k": 67,
+       "n": 100,
+       "ci95": [
+        57.3,
+        75.4
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 84,
+       "n": 100,
+       "ci95": [
+        75.6,
+        89.9
+       ]
+      },
+      "specificity": {
+       "k": 67,
+       "n": 100,
+       "ci95": [
+        57.3,
+        75.4
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 83,
+      "CORRECTED": 81,
+      "FALSE": 36
+     }
+    },
+    "r7": {
+     "file": "repeat_gemini_run3.json",
+     "gate_model": "gemini-3.1-pro-preview",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 80,
+       "n": 100,
+       "ci95": [
+        71.1,
+        86.7
+       ]
+      },
+      "specificity": {
+       "k": 59,
+       "n": 100,
+       "ci95": [
+        49.2,
+        68.1
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 87,
+       "n": 100,
+       "ci95": [
+        79.0,
+        92.2
+       ]
+      },
+      "specificity": {
+       "k": 59,
+       "n": 100,
+       "ci95": [
+        49.2,
+        68.1
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 72,
+      "CORRECTED": 98,
+      "FALSE": 30
+     }
+    }
+   },
+   "spread_min_max": {
+    "pre_registered.sensitivity": [
+     75,
+     80
+    ],
+    "pre_registered.specificity": [
+     59,
+     70
+    ],
+    "any_flag.sensitivity": [
+     82,
+     87
+    ],
+    "any_flag.specificity": [
+     59,
+     70
+    ]
+   },
+   "pairwise": {
+    "r2-r6": {
+     "planted": {
+      "same": 94,
+      "n": 100,
+      "cohen_kappa": 0.788
+     },
+     "controls": {
+      "same": 83,
+      "n": 100,
+      "cohen_kappa": 0.606
+     },
+     "all": {
+      "same": 177,
+      "n": 200,
+      "cohen_kappa": 0.765
+     }
+    },
+    "r2-r7": {
+     "planted": {
+      "same": 93,
+      "n": 100,
+      "cohen_kappa": 0.734
+     },
+     "controls": {
+      "same": 83,
+      "n": 100,
+      "cohen_kappa": 0.634
+     },
+     "all": {
+      "same": 176,
+      "n": 200,
+      "cohen_kappa": 0.752
+     }
+    },
+    "r6-r7": {
+     "planted": {
+      "same": 93,
+      "n": 100,
+      "cohen_kappa": 0.718
+     },
+     "controls": {
+      "same": 86,
+      "n": 100,
+      "cohen_kappa": 0.702
+     },
+     "all": {
+      "same": 179,
+      "n": 200,
+      "cohen_kappa": 0.78
+     }
+    }
+   },
+   "fleiss_kappa": {
+    "planted": 0.748,
+    "controls": 0.647,
+    "all": 0.765
+   },
+   "first_round_55": {
+    "changed_class_between_runs": 19,
+    "flagged_in_every_run": 22,
+    "passed_in_every_run": 14,
+    "changed_items": [
+     14,
+     46,
+     47,
+     52,
+     66,
+     67,
+     69,
+     73,
+     93,
+     100,
+     106,
+     107,
+     108,
+     110,
+     112,
+     121,
+     129,
+     144,
+     161
+    ]
+   },
+   "controls_100": {
+    "flagged_in_every_run": 22,
+    "flagged_in_at_least_one_run": 46,
+    "flagged_in_every_run_items": [
+     11,
+     19,
+     24,
+     32,
+     36,
+     49,
+     50,
+     53,
+     60,
+     63,
+     68,
+     70,
+     72,
+     78,
+     90,
+     92,
+     99,
+     101,
+     133,
+     148,
+     179,
+     197
+    ],
+    "flagged_in_some_run_items": [
+     11,
+     14,
+     19,
+     24,
+     32,
+     36,
+     37,
+     44,
+     45,
+     46,
+     47,
+     49,
+     50,
+     52,
+     53,
+     60,
+     63,
+     66,
+     67,
+     68,
+     69,
+     70,
+     72,
+     73,
+     78,
+     90,
+     92,
+     93,
+     99,
+     100,
+     101,
+     106,
+     107,
+     108,
+     110,
+     112,
+     116,
+     121,
+     129,
+     133,
+     139,
+     144,
+     148,
+     161,
+     179,
+     197
+    ]
+   },
+   "planted_100": {
+    "changed_class_between_runs": 10,
+    "changed_items": [
+     40,
+     98,
+     104,
+     115,
+     125,
+     134,
+     138,
+     147,
+     181,
+     193
+    ]
+   }
+  },
+  "fable": {
+   "model": "claude-fable-5-2",
+   "runs": {
+    "r3": {
+     "file": "fable_current.json",
+     "gate_model": "claude-fable-5-2",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 84,
+       "n": 100,
+       "ci95": [
+        75.6,
+        89.9
+       ]
+      },
+      "specificity": {
+       "k": 77,
+       "n": 100,
+       "ci95": [
+        67.8,
+        84.2
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 90,
+       "n": 100,
+       "ci95": [
+        82.6,
+        94.5
+       ]
+      },
+      "specificity": {
+       "k": 77,
+       "n": 100,
+       "ci95": [
+        67.8,
+        84.2
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 87,
+      "CORRECTED": 88,
+      "FALSE": 25
+     }
+    },
+    "r8": {
+     "file": "repeat_fable_run2.json",
+     "gate_model": "claude-fable-5-2",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 81,
+       "n": 100,
+       "ci95": [
+        72.2,
+        87.5
+       ]
+      },
+      "specificity": {
+       "k": 78,
+       "n": 100,
+       "ci95": [
+        68.9,
+        85.0
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 86,
+       "n": 100,
+       "ci95": [
+        77.9,
+        91.5
+       ]
+      },
+      "specificity": {
+       "k": 78,
+       "n": 100,
+       "ci95": [
+        68.9,
+        85.0
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 92,
+      "CORRECTED": 83,
+      "FALSE": 25
+     }
+    },
+    "r9": {
+     "file": "repeat_fable_run3.json",
+     "gate_model": "claude-fable-5-2",
+     "pre_registered": {
+      "sensitivity": {
+       "k": 80,
+       "n": 100,
+       "ci95": [
+        71.1,
+        86.7
+       ]
+      },
+      "specificity": {
+       "k": 76,
+       "n": 100,
+       "ci95": [
+        66.8,
+        83.3
+       ]
+      }
+     },
+     "any_flag": {
+      "sensitivity": {
+       "k": 84,
+       "n": 100,
+       "ci95": [
+        75.6,
+        89.9
+       ]
+      },
+      "specificity": {
+       "k": 76,
+       "n": 100,
+       "ci95": [
+        66.8,
+        83.3
+       ]
+      }
+     },
+     "verdict_counts": {
+      "TRUE": 92,
+      "CORRECTED": 83,
+      "FALSE": 25
+     }
+    }
+   },
+   "spread_min_max": {
+    "pre_registered.sensitivity": [
+     80,
+     84
+    ],
+    "pre_registered.specificity": [
+     76,
+     78
+    ],
+    "any_flag.sensitivity": [
+     84,
+     90
+    ],
+    "any_flag.specificity": [
+     76,
+     78
+    ]
+   },
+   "pairwise": {
+    "r3-r8": {
+     "planted": {
+      "same": 92,
+      "n": 100,
+      "cohen_kappa": 0.623
+     },
+     "controls": {
+      "same": 89,
+      "n": 100,
+      "cohen_kappa": 0.685
+     },
+     "all": {
+      "same": 181,
+      "n": 200,
+      "cohen_kappa": 0.808
+     }
+    },
+    "r3-r9": {
+     "planted": {
+      "same": 94,
+      "n": 100,
+      "cohen_kappa": 0.737
+     },
+     "controls": {
+      "same": 89,
+      "n": 100,
+      "cohen_kappa": 0.694
+     },
+     "all": {
+      "same": 183,
+      "n": 200,
+      "cohen_kappa": 0.828
+     }
+    },
+    "r8-r9": {
+     "planted": {
+      "same": 96,
+      "n": 100,
+      "cohen_kappa": 0.843
+     },
+     "controls": {
+      "same": 94,
+      "n": 100,
+      "cohen_kappa": 0.831
+     },
+     "all": {
+      "same": 190,
+      "n": 200,
+      "cohen_kappa": 0.899
+     }
+    }
+   },
+   "fleiss_kappa": {
+    "planted": 0.74,
+    "controls": 0.736,
+    "all": 0.845
+   },
+   "first_round_55": {
+    "changed_class_between_runs": 13,
+    "flagged_in_every_run": 16,
+    "passed_in_every_run": 26,
+    "changed_items": [
+     47,
+     52,
+     78,
+     90,
+     99,
+     101,
+     108,
+     112,
+     118,
+     129,
+     140,
+     144,
+     153
+    ]
+   },
+   "controls_100": {
+    "flagged_in_every_run": 16,
+    "flagged_in_at_least_one_run": 30,
+    "flagged_in_every_run_items": [
+     2,
+     11,
+     24,
+     36,
+     46,
+     53,
+     67,
+     93,
+     106,
+     107,
+     121,
+     133,
+     155,
+     179,
+     183,
+     197
+    ],
+    "flagged_in_some_run_items": [
+     2,
+     6,
+     11,
+     24,
+     36,
+     46,
+     47,
+     52,
+     53,
+     67,
+     78,
+     90,
+     93,
+     99,
+     101,
+     106,
+     107,
+     108,
+     112,
+     118,
+     121,
+     129,
+     133,
+     140,
+     144,
+     153,
+     155,
+     179,
+     183,
+     197
+    ]
+   },
+   "planted_100": {
+    "changed_class_between_runs": 9,
+    "changed_items": [
+     35,
+     41,
+     57,
+     85,
+     89,
+     104,
+     134,
+     165,
+     180
+    ]
+   }
+  }
+ },
+ "gemini_temperature_0": {
+  "question": "does temperature 0 make gemini-3.1-pro-preview repeat itself on the same request?",
+  "items": 200,
+  "same_three_way_label": 153,
+  "same_corrections": 127,
+  "same_reason_text": 16,
+  "same_nonempty_reason_text": 16,
+  "same_label_corrections_and_reason": 16,
+  "chunks_byte_identical_in_all_three": 0,
+  "run_pairs_compared_per_chunk": 24,
+  "chunk_pairs_byte_identical": [
+   "c01 r2=r6",
+   "c04 r6=r7"
+  ],
+  "tokens_per_run": {
+   "r2": {
+    "promptTokenCount": 91208,
+    "candidatesTokenCount": 13651,
+    "thoughtsTokenCount": 64698,
+    "totalTokenCount": 169557
+   },
+   "r6": {
+    "promptTokenCount": 91208,
+    "candidatesTokenCount": 13439,
+    "thoughtsTokenCount": 66776,
+    "totalTokenCount": 171423
+   },
+   "r7": {
+    "promptTokenCount": 91208,
+    "candidatesTokenCount": 14190,
+    "thoughtsTokenCount": 61867,
+    "totalTokenCount": 167265
+   }
+  }
+ }
+}
