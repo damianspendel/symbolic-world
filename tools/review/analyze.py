@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
-"""Numbers from the v3.0.0 reading records (backlog v3.0.0, items 5 and 6).
+"""Numbers from the v3.0.0 reading records (backlog v3.0.0, items 5, 6, C and D).
 
-  python3 tools/review/analyze.py refs      # every pipeline/review/v3_refs_<reader>.json
-  python3 tools/review/analyze.py recall    # every pipeline/review/v3_recall_<reader>.json
+  python3 tools/review/analyze.py refs     # JSON, from every pipeline/review/v3_refs_<reader>.json
+  python3 tools/review/analyze.py recall   # JSON, from every pipeline/review/v3_recall_<reader>.json
 
-Definitions are in docs/READING_PROTOCOL_v3.md. Estimates are weighted by the
-stratum weight each sample item carries (population of its cell over the number
-drawn from it). Intervals: Wilson 95% on the unweighted count for the reference
-rates, a stratified bootstrap (paragraphs resampled inside each volume, fixed
-seed) for recall. Reader files named smoke-* are skipped.
+Definitions are in docs/READING_PROTOCOL_v3.md.
+
+References (item D): support accuracy overall, by volume and by the pipeline's
+voice label; agreement of the reader's voice with the pipeline's, with the full
+confusion matrix; and, where two readers read the same items, raw agreement and
+Cohen's kappa on both questions. Rates carry a Wilson 95% interval on the
+unweighted count, and a weighted point estimate that uses each item's stratum
+weight (population of its cell over the number drawn from it).
+
+Recall (item C): captured over total, weighted by volume, with a 95% interval
+from a stratified bootstrap (paragraphs resampled inside each volume, 10,000
+draws, fixed seed), and the blind recall from the step-1 list alone.
+
+Reader files named smoke-* are skipped. The functions take records as
+arguments, so tests/test_review_analyze.py runs them on synthetic records.
 """
 from __future__ import annotations
 
@@ -24,29 +34,136 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REVIEW = os.path.join(ROOT, "pipeline", "review")
 BOOT = 10_000
 BOOT_SEED = 20261113
+VOICES = ["jung-asserts", "jung-reports-parallel", "jung-quotes-source"]
+SUPPORTED = {"supported"}
+SUPPORTED_OR_PARTLY = {"supported", "partly"}
 
 
 def wilson(k, n, z=1.96):
     if not n:
-        return (float("nan"),) * 2
+        return [None, None]
     p = k / n
     d = 1 + z * z / n
     c = p + z * z / (2 * n)
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (c - h) / d, (c + h) / d
+    return [round(100 * (c - h) / d, 1), round(100 * (c + h) / d, 1)]
+
+
+def pct(k, n):
+    return round(100.0 * k / n, 1) if n else None
+
+
+def rate(items, recs, ok):
+    """k/n, Wilson interval and weighted estimate for answers in `ok`."""
+    ids = [i for i in recs if i in items]
+    k = sum(recs[i]["support"] in ok for i in ids)
+    w = sum(items[i]["weight"] for i in ids)
+    wk = sum(items[i]["weight"] for i in ids if recs[i]["support"] in ok)
+    return {"k": k, "n": len(ids), "pct": pct(k, len(ids)), "ci95": wilson(k, len(ids)),
+            "weighted_pct": round(100 * wk / w, 1) if w else None}
 
 
 def kappa(pairs):
     n = len(pairs)
     if not n:
-        return float("nan")
+        return None
     po = sum(a == b for a, b in pairs) / n
     ca, cb = collections.Counter(a for a, _ in pairs), collections.Counter(b for _, b in pairs)
     pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / (n * n)
-    return (po - pe) / (1 - pe) if pe < 1 else 1.0
+    return round((po - pe) / (1 - pe), 3) if pe < 1 else 1.0
 
 
-def readers(mode):
+def refs_report(sample, readers):
+    items = {it["item"]: it for it in sample["items"]}
+    out = {"graph_release": sample["graph_release"], "sample_n": sample["n"], "readers": {}}
+    for name, recs in readers.items():
+        r = {"items_read": len(recs)}
+        r["supported"] = rate(items, recs, SUPPORTED)
+        r["supported_or_partly"] = rate(items, recs, SUPPORTED_OR_PARTLY)
+        r["support_answers"] = dict(collections.Counter(x["support"] for x in recs.values()))
+        by_vol = collections.defaultdict(dict)
+        for i, rec in recs.items():
+            by_vol[items[i]["volume"]][i] = rec
+        r["supported_by_volume"] = {v: rate(items, rs, SUPPORTED) for v, rs in sorted(by_vol.items())}
+        by_voice = collections.defaultdict(dict)
+        for i, rec in recs.items():
+            by_voice[items[i]["pipeline_claim_type"]][i] = rec
+        r["supported_by_pipeline_voice"] = {v: rate(items, by_voice[v], SUPPORTED) for v in VOICES if by_voice[v]}
+        pairs = [(items[i]["pipeline_claim_type"], rec["voice"]) for i, rec in recs.items()]
+        k = sum(a == b for a, b in pairs)
+        r["voice_agreement"] = {"k": k, "n": len(pairs), "pct": pct(k, len(pairs)), "ci95": wilson(k, len(pairs)),
+                                "kappa_reader_vs_pipeline": kappa(pairs)}
+        r["voice_agreement_by_pipeline_voice"] = {
+            v: {"k": sum(a == b for a, b in pairs if a == v), "n": sum(a == v for a, _ in pairs)}
+            for v in VOICES if any(a == v for a, _ in pairs)}
+        conf = collections.Counter(pairs)
+        r["voice_confusion_pipeline_rows_reader_columns"] = {a: {b: conf[(a, b)] for b in VOICES} for a in VOICES}
+        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
+        if secs:
+            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+        out["readers"][name] = r
+    names = list(readers)
+    out["between_readers"] = {}
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = readers[names[i]], readers[names[j]]
+            common = sorted(set(a) & set(b))
+            entry = {"items_read_by_both": len(common)}
+            for field in ("support", "voice"):
+                pairs = [(a[x][field], b[x][field]) for x in common]
+                entry[field] = {"raw_agreement_pct": pct(sum(p == q for p, q in pairs), len(pairs)),
+                                "cohens_kappa": kappa(pairs)}
+            out["between_readers"][f"{names[i]} / {names[j]}"] = entry
+    return out
+
+
+def paragraph_counts(rec):
+    """captured, total, blind captured, blind total for one paragraph record."""
+    rows = rec["listed"]
+    matched = {r["match"] for r in rows if r["match"].startswith("G")}
+    missing = sum(r["match"] == "missing" for r in rows)
+    accepted_unlisted = sum(1 for g, v in rec["graph_judgements"].items()
+                            if v in SUPPORTED_OR_PARTLY and g not in matched)
+    captured = len(matched) + accepted_unlisted
+    return captured, captured + missing, len(matched), len(matched) + missing
+
+
+def recall_report(sample, readers, boot=BOOT):
+    items = {it["item"]: it for it in sample["items"]}
+    out = {"graph_release": sample["graph_release"], "sample_n": sample["n"], "readers": {}}
+    for name, recs in readers.items():
+        rows = [(items[i]["stratum"], items[i]["weight"], *paragraph_counts(r)) for i, r in recs.items()]
+
+        def est(rs, blind=False):
+            num = sum(w * (bc if blind else c) for _, w, c, t, bc, bt in rs)
+            den = sum(w * (bt if blind else t) for _, w, c, t, bc, bt in rs)
+            return num / den if den else None
+
+        by = collections.defaultdict(list)
+        for row in rows:
+            by[row[0]].append(row)
+        rng = random.Random(BOOT_SEED)
+        r = {"paragraphs_read": len(recs)}
+        for blind, label in ((False, "recall"), (True, "blind_recall")):
+            point = est(rows, blind)
+            draws = sorted(x for x in (est([rng.choice(v) for v in by.values() for _ in v], blind)
+                                       for _ in range(boot)) if x is not None)
+            r[label] = {"pct": round(100 * point, 1) if point is not None else None,
+                        "ci95": [round(100 * draws[int(0.025 * len(draws))], 1),
+                                 round(100 * draws[int(0.975 * len(draws)) - 1], 1)] if draws else [None, None]}
+        r["captured_unweighted"] = sum(x[2] for x in rows)
+        r["relations_unweighted"] = sum(x[3] for x in rows)
+        r["graph_claims_judged"] = dict(collections.Counter(v for x in recs.values()
+                                                            for v in x["graph_judgements"].values()))
+        r["paragraphs_with_no_relation"] = sum(bool(x.get("no_relation")) for x in recs.values())
+        secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
+        if secs:
+            r["reading_time"] = {"median_seconds": secs[len(secs) // 2], "total_hours": round(sum(secs) / 3600, 2)}
+        out["readers"][name] = r
+    return out
+
+
+def load_readers(mode):
     out = {}
     for path in sorted(glob.glob(os.path.join(REVIEW, f"v3_{mode}_*.json"))):
         name = os.path.basename(path)[len(f"v3_{mode}_"):-5]
@@ -55,105 +172,17 @@ def readers(mode):
     return out
 
 
-def pct(x):
-    return f"{100 * x:.1f}%"
-
-
-def refs():
-    sample = json.load(open(os.path.join(REVIEW, "v3_reference_sample.json")))
-    items = {it["item"]: it for it in sample["items"]}
-    rs = readers("refs")
-    if not rs:
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    mode = argv[0] if argv and argv[0] in ("refs", "recall") else "refs"
+    sample = json.load(open(os.path.join(REVIEW, "v3_reference_sample.json" if mode == "refs"
+                                         else "v3_recall_sample.json")))
+    readers = load_readers(mode)
+    if not readers:
         sys.exit("no reader records yet")
-    for name, recs in rs.items():
-        n = len(recs)
-        print(f"== reader {name}: {n} of {sample['n']} items, release {sample['graph_release']}")
-        w_all = sum(items[i]["weight"] for i in recs)
-        for label, ok in (("supported", {"supported"}), ("supported or partly", {"supported", "partly"})):
-            k = sum(r["support"] in ok for r in recs.values())
-            wk = sum(items[i]["weight"] for i, r in recs.items() if r["support"] in ok)
-            lo, hi = wilson(k, n)
-            print(f"  {label}: {k}/{n} = {pct(k / n)} (95% CI {pct(lo)} to {pct(hi)}); weighted {pct(wk / w_all)}")
-        agree = [(items[i]["pipeline_claim_type"], r["voice"]) for i, r in recs.items()]
-        k = sum(a == b for a, b in agree)
-        lo, hi = wilson(k, n)
-        print(f"  voice agrees with the pipeline: {k}/{n} = {pct(k / n)} (95% CI {pct(lo)} to {pct(hi)})")
-        for v in ("jung-asserts", "jung-reports-parallel", "jung-quotes-source"):
-            sub = [(a, b) for a, b in agree if a == v]
-            if sub:
-                kk = sum(a == b for a, b in sub)
-                print(f"    pipeline says {v}: {kk}/{len(sub)} agree")
-        conf = collections.Counter(agree)
-        print("  confusion, pipeline -> reader:", {f"{a} -> {b}": c for (a, b), c in sorted(conf.items()) if a != b})
-        secs = [r.get("seconds", 0) for r in recs.values() if r.get("seconds")]
-        if secs:
-            print(f"  reading time: median {sorted(secs)[len(secs) // 2]} s per item, total {sum(secs) / 3600:.1f} h")
-    names = list(rs)
-    for i in range(len(names)):
-        for j in range(i + 1, len(names)):
-            a, b = rs[names[i]], rs[names[j]]
-            common = sorted(set(a) & set(b))
-            print(f"== {names[i]} and {names[j]}: {len(common)} items read by both")
-            for field in ("support", "voice"):
-                pairs = [(a[x][field], b[x][field]) for x in common]
-                po = sum(p == q for p, q in pairs) / max(len(pairs), 1)
-                print(f"  {field}: raw agreement {pct(po)}, Cohen's kappa {kappa(pairs):.2f}")
-
-
-def paragraph_counts(rec):
-    """captured, total and the blind-only pair for one paragraph record."""
-    rows = rec["listed"]
-    matched = {r["match"] for r in rows if r["match"].startswith("G")}
-    missing = sum(r["match"] == "missing" for r in rows)
-    accepted_unlisted = sum(1 for g, v in rec["graph_judgements"].items()
-                            if v in ("supported", "partly") and g not in matched)
-    captured = len(matched) + accepted_unlisted
-    return captured, captured + missing, len(matched), len(matched) + missing
-
-
-def recall():
-    sample = json.load(open(os.path.join(REVIEW, "v3_recall_sample.json")))
-    items = {it["item"]: it for it in sample["items"]}
-    rs = readers("recall")
-    if not rs:
-        sys.exit("no reader records yet")
-    for name, recs in rs.items():
-        print(f"== reader {name}: {len(recs)} of {sample['n']} paragraphs, release {sample['graph_release']}")
-        rows = [(items[i]["stratum"], items[i]["weight"], *paragraph_counts(r)) for i, r in recs.items()]
-
-        def est(rs_, blind=False):
-            num = sum(w * (b_c if blind else c) for _, w, c, t, b_c, b_t in rs_)
-            den = sum(w * (b_t if blind else t) for _, w, c, t, b_c, b_t in rs_)
-            return num / den if den else float("nan")
-
-        by = collections.defaultdict(list)
-        for row in rows:
-            by[row[0]].append(row)
-        rng = random.Random(BOOT_SEED)
-        for blind in (False, True):
-            boots = []
-            for _ in range(BOOT):
-                draw = [rng.choice(v) for v in by.values() for _ in v]
-                boots.append(est(draw, blind))
-            boots = sorted(b for b in boots if b == b)
-            label = "blind recall (reader's own list only)" if blind else "recall"
-            if not boots:
-                print(f"  {label}: no relations listed yet")
-                continue
-            lo, hi = boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots)) - 1]
-            print(f"  {label}: {pct(est(rows, blind))} (95% bootstrap CI {pct(lo)} to {pct(hi)})")
-        tot = collections.Counter()
-        for _, _, c, t, b_c, b_t in rows:
-            tot["captured"] += c
-            tot["relations"] += t
-        print(f"  unweighted: {tot['captured']} of {tot['relations']} relations in the graph")
-        judged = collections.Counter(v for r in recs.values() for v in r["graph_judgements"].values())
-        print(f"  graph claims on these paragraphs, as judged: {dict(judged)}")
-        print(f"  paragraphs with no relation: {sum(bool(r.get('no_relation')) for r in recs.values())}")
-        secs = [r.get("seconds", 0) for r in recs.values() if r.get("seconds")]
-        if secs:
-            print(f"  reading time: median {sorted(secs)[len(secs) // 2]} s per paragraph, total {sum(secs) / 3600:.1f} h")
+    report = (refs_report if mode == "refs" else recall_report)(sample, readers)
+    print(json.dumps(report, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    {"refs": refs, "recall": recall}[sys.argv[1] if len(sys.argv) > 1 else "refs"]()
+    main()
