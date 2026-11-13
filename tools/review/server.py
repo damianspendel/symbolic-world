@@ -61,7 +61,9 @@ READINGS = {
     "C": ("stages", "C. Stage decisions and study controls", "", None),
     "D": ("refs", "D. Re-read", "-reread", 25),
 }
-HIDDEN = {"pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "in_july_sample"}
+# "source" is hidden too: the pipeline names a source mostly on claims it labels reports or quotes,
+# so showing it would give away the voice label (registration note, part 2).
+HIDDEN = {"pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "in_july_sample", "source"}
 SPLITTER = "v1"  # sentence numbering; recorded with every recall record
 SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]?\s+(?=["“‘(]?[A-Z0-9])')
 READER = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
@@ -177,7 +179,7 @@ def build_bundle(samples, root=ROOT):
     st = samples["stages"]["items"]
     claims = resolve_proposals([it for it in st if not it["id"].startswith("studyb-")], root)
     claims.update(resolve_studyb([it for it in st if it["id"].startswith("studyb-")], root))
-    keep = ("proposal", "correction", "quote", "source")  # labels stay out: the browser never needs them
+    keep = ("proposal", "correction", "quote")  # labels and the named source stay out: the browser never needs them
     return {"made_by": "tools/review/server.py --export-bundle", "local_only": True,
             "paragraphs": paragraphs,
             "stage_claims": {i: {k: v for k, v in c.items() if k in keep} for i, c in claims.items()}}
@@ -190,7 +192,7 @@ def public_item(mode, item, bundle):
     if mode == "stages":
         c = bundle["stage_claims"][item["id"]]
         out = {"item": item["item"], "volume": item["volume"], "paragraph": item["paragraph"],
-               "page": p.get("page"), "paragraph_text": p["text"], "quote": c["quote"], "source": c["source"]}
+               "page": p.get("page"), "paragraph_text": p["text"], "quote": c["quote"]}
         if item.get("ab_order"):
             a, b = ((c["proposal"], c["correction"]) if item["ab_order"] == "proposal-A"
                     else (c["correction"], c["proposal"]))
@@ -634,7 +636,7 @@ function renderClaim(){
   ans={}; ['support','voice','hedge','fault','support_A','support_B','prefer'].forEach(k=>{if(prev[k]) ans[k]=prev[k];});
   document.getElementById('app').innerHTML=`
   ${it.claims.map(claimLine).join('')}
-  <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''}${it.source?` · source named: ${esc(it.source)}`:''}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
+  <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
   <blockquote>${esc(it.quote)} <button id="cpq" style="font-size:.7rem;padding:.1rem .45rem">copy opening (c)</button></blockquote>
   <div class="para" id="para">${hl(it.paragraph_text,it.quote)}</div>
   <div id="qs"></div>

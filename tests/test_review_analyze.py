@@ -371,7 +371,9 @@ class Stages(unittest.TestCase):
             return it["label_corrected"]["claim_type"] if "label_corrected" in it else it.get("pipeline_claim_type", "jung-asserts")
         recs = stage_records(lambda it, side: "supported", voice_for=voice)
         rl = analyze.stages_report(STAGES, {"a": recs})["readers"]["a"]["relabelled_corrections_counts"]
-        self.assertEqual((rl["n"], rl["matches_label_after_correction"]), (15, 15))
+        # the two medium -> low corrections are counted apart, never as matches or mismatches
+        self.assertEqual((rl["n"], rl["matches_label_after_correction"], rl["does_not_match"],
+                          rl["apart_hedge_cannot_show_the_change"], rl["apart_no_hedge_answer"]), (15, 13, 0, 2, 0))
         self.assertNotIn("ci95", rl)
         n_conf = sum(it["label_corrected"]["confidence"] != it["label_proposed"]["confidence"] for it in relab)
         self.assertEqual(rl["confidence_changed"], {"k": n_conf, "n": n_conf, "hedge_not_asked": 0,
@@ -383,11 +385,14 @@ class Stages(unittest.TestCase):
                               hedge_for=lambda it: ("yes" if analyze.confidence_class(it["label_proposed"]["confidence"])
                                                     in ("medium", "low") else "no") if "label_proposed" in it else "no")
         rl2 = analyze.stages_report(STAGES, {"a": recs2})["readers"]["a"]["relabelled_corrections_counts"]
-        # only the corrections the hedge answer cannot see (medium -> low) still match
-        same = sum(analyze.hedge_matches("yes", it["label_corrected"]["confidence"])
-                   == analyze.hedge_matches("yes", it["label_proposed"]["confidence"])
-                   and it["label_corrected"]["claim_type"] == it["label_proposed"]["claim_type"] for it in relab)
-        self.assertEqual(rl2["matches_label_after_correction"], same)
+        # answering with the labels before correction matches nothing; the two the hedge cannot show stay apart
+        self.assertEqual((rl2["matches_label_after_correction"], rl2["does_not_match"],
+                          rl2["apart_hedge_cannot_show_the_change"]), (0, 13, 2))
+        # a Not supported answer has no hedge: counted apart, not as a mismatch
+        recs3 = stage_records(lambda it, side: "not-supported", voice_for=voice)
+        rl3 = analyze.stages_report(STAGES, {"a": recs3})["readers"]["a"]["relabelled_corrections_counts"]
+        self.assertEqual(rl3["apart_no_hedge_answer"], n_conf)
+        self.assertEqual(rl3["matches_label_after_correction"] + rl3["does_not_match"], 15 - n_conf)
         self.assertEqual(rl2["confidence_changed"]["same_hedge_answer_before_and_after"], 2)
 
     def test_sides_are_unblinded_by_ab_order(self):

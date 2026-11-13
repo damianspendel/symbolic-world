@@ -508,9 +508,23 @@ def stages_report(sample, readers):
             if i in cc:
                 ok &= bool(rec.get("hedge")) and hedge_matches(rec["hedge"], it["label_corrected"]["confidence"])
             return ok
+        # Counted apart, never as a mismatch (registration note, part 5): an item whose confidence
+        # changed but which has no hedge answer (judged Not supported), and an item whose confidence
+        # change the hedge answer cannot show (medium -> low, say: yes fits both).
+        no_hedge = [i for i in cc if not recs[i].get("hedge")]
+        cannot_tell = [i for i in cc if recs[i].get("hedge") and
+                       hedge_matches("yes", items[i]["label_corrected"]["confidence"])
+                       == hedge_matches("yes", items[i]["label_proposed"]["confidence"])
+                       and hedge_matches("no", items[i]["label_corrected"]["confidence"])
+                       == hedge_matches("no", items[i]["label_proposed"]["confidence"])]
+        apart = set(no_hedge) | set(cannot_tell)
+        scored = [i for i in rl if i not in apart]
         r["relabelled_corrections_counts"] = {
             "n": len(rl),
-            "matches_label_after_correction": sum(all_match(i) for i in rl),
+            "matches_label_after_correction": sum(all_match(i) for i in scored),
+            "does_not_match": sum(not all_match(i) for i in scored),
+            "apart_no_hedge_answer": len(no_hedge),
+            "apart_hedge_cannot_show_the_change": len([i for i in cannot_tell if i not in no_hedge]),
             "voice_changed": counts(sum(recs[i]["voice"] == items[i]["label_corrected"]["claim_type"] for i in vc), len(vc)),
             "confidence_changed": {**counts(sum(hedge_matches(recs[i]["hedge"], items[i]["label_corrected"]["confidence"])
                                                 for i in cc_asked), len(cc)),
@@ -521,8 +535,9 @@ def stages_report(sample, readers):
                                        hedge_matches("yes", items[i]["label_corrected"]["confidence"])
                                        == hedge_matches("yes", items[i]["label_proposed"]["confidence"]) for i in cc)},
             "rule": "an item matches when every label the gate changed matches the reader's answer: voice against "
-                    "the corrected claim type, hedge against the corrected confidence; an item judged Not supported "
-                    "has no hedge answer and does not match on confidence"}
+                    "the corrected claim type, hedge against the corrected confidence. Items with no hedge answer "
+                    "(judged Not supported) and items whose confidence change the hedge answer cannot show are "
+                    "counted apart, not as mismatches"}
         for g in STAGE_GROUPS:
             if not prop[g]:
                 continue

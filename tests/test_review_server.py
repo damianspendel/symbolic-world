@@ -168,7 +168,7 @@ class ReadingServer(unittest.TestCase):
             it = self.get_json(f"/api/item/{reading}/{n}?reader={READER}")
             self.assertIn(MARK, it["paragraph_text"])
             for k in ("pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "group", "id", "batch",
-                      "ab_order", "gates_flagged", "label_proposed", "label_corrected", "studyb_n"):
+                      "ab_order", "gates_flagged", "label_proposed", "label_corrected", "studyb_n", "source"):
                 self.assertNotIn(k, it, (reading, k))
         stages = self.samples["v3_stages_sample.json"]["items"]
         ab = next(x for x in stages if x.get("ab_order"))
@@ -178,7 +178,7 @@ class ReadingServer(unittest.TestCase):
         sb = next(x for x in stages if x["group"] == "studyb-control")
         it = self.get_json(f"/api/item/C/{sb['item']}?reader={READER}")
         self.assertEqual(it["kind"], "single")
-        self.assertEqual(set(it), {"item", "volume", "paragraph", "page", "paragraph_text", "quote", "source",
+        self.assertEqual(set(it), {"item", "volume", "paragraph", "page", "paragraph_text", "quote",
                                    "claims", "kind", "record"})
         rec = self.get_json(f"/api/item/B/1?reader={READER}")
         self.assertEqual(rec["kind"], "recall")
