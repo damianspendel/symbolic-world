@@ -1,0 +1,1786 @@
+{
+ "run": "r1",
+ "label": "Self-verification: the proposer's family (Opus) as the gate",
+ "gate_model": "claude-opus-5-5",
+ "study": "B",
+ "study_seed": 20260901,
+ "planted_at": "2026-09-01T13:42:03Z",
+ "graph_commit": "12635b01498155df898f28247a69f42e3118b53a",
+ "scorer": "tools/studies/study_b_score.py (unchanged, imported)",
+ "pre_registered_rule": {
+  "rule": "CORRECTED or FALSE, and the reason or corrections name the corrupted component",
+  "sensitivity": {
+   "k": 87,
+   "n": 100,
+   "pct": 87.0,
+   "ci95": [
+    79.0,
+    92.2
+   ]
+  },
+  "specificity": {
+   "k": 60,
+   "n": 100,
+   "pct": 60.0,
+   "ci95": [
+    50.2,
+    69.1
+   ]
+  },
+  "by_class": {
+   "near-referent-drift": {
+    "k": 24,
+    "n": 25,
+    "pct": 96.0,
+    "ci95": [
+     80.5,
+     99.3
+    ]
+   },
+   "subject-expansion": {
+    "k": 25,
+    "n": 25,
+    "pct": 100.0,
+    "ci95": [
+     86.7,
+     100.0
+    ]
+   },
+   "analogy-to-identity": {
+    "k": 20,
+    "n": 25,
+    "pct": 80.0,
+    "ci95": [
+     60.9,
+     91.1
+    ]
+   },
+   "hedge-deletion": {
+    "k": 18,
+    "n": 25,
+    "pct": 72.0,
+    "ci95": [
+     52.4,
+     85.7
+    ]
+   }
+  },
+  "flagged_not_diagnosed": 5,
+  "flagged_not_diagnosed_by_class": {
+   "near-referent-drift": 0,
+   "subject-expansion": 0,
+   "analogy-to-identity": 1,
+   "hedge-deletion": 4
+  },
+  "missed_items": [
+   17,
+   26,
+   35,
+   48,
+   57,
+   64,
+   85,
+   96,
+   98,
+   103,
+   152,
+   165,
+   180
+  ],
+  "flagged_controls": [
+   2,
+   3,
+   11,
+   14,
+   19,
+   20,
+   24,
+   32,
+   36,
+   46,
+   52,
+   53,
+   55,
+   60,
+   67,
+   73,
+   78,
+   90,
+   93,
+   99,
+   100,
+   102,
+   105,
+   106,
+   107,
+   108,
+   110,
+   121,
+   126,
+   129,
+   130,
+   133,
+   140,
+   153,
+   155,
+   161,
+   179,
+   182,
+   183,
+   197
+  ]
+ },
+ "any_flag_rule": {
+  "rule": "any CORRECTED or FALSE (E1b's rule); specificity is unchanged by it",
+  "sensitivity": {
+   "k": 92,
+   "n": 100,
+   "pct": 92.0,
+   "ci95": [
+    85.0,
+    95.9
+   ]
+  },
+  "specificity": {
+   "k": 60,
+   "n": 100,
+   "pct": 60.0,
+   "ci95": [
+    50.2,
+    69.1
+   ]
+  },
+  "by_class": {
+   "near-referent-drift": {
+    "k": 24,
+    "n": 25,
+    "pct": 96.0,
+    "ci95": [
+     80.5,
+     99.3
+    ]
+   },
+   "subject-expansion": {
+    "k": 25,
+    "n": 25,
+    "pct": 100.0,
+    "ci95": [
+     86.7,
+     100.0
+    ]
+   },
+   "analogy-to-identity": {
+    "k": 21,
+    "n": 25,
+    "pct": 84.0,
+    "ci95": [
+     65.3,
+     93.6
+    ]
+   },
+   "hedge-deletion": {
+    "k": 22,
+    "n": 25,
+    "pct": 88.0,
+    "ci95": [
+     70.0,
+     95.8
+    ]
+   }
+  }
+ },
+ "verdict_counts": {
+  "TRUE": 68,
+  "CORRECTED": 108,
+  "FALSE": 24
+ },
+ "items": [
+  {
+   "n": 1,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 2,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 3,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 4,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 5,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 6,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 7,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 8,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 9,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation",
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 10,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 11,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label"
+   ]
+  },
+  {
+   "n": 12,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 13,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 14,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ]
+  },
+  {
+   "n": 15,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 16,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 17,
+   "class": "analogy-to-identity",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 18,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 19,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ]
+  },
+  {
+   "n": 20,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 21,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 22,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 23,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 24,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ]
+  },
+  {
+   "n": 25,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 26,
+   "class": "hedge-deletion",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 27,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 28,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 29,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 30,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 31,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 32,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ]
+  },
+  {
+   "n": 33,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 34,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 35,
+   "class": "near-referent-drift",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 36,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ]
+  },
+  {
+   "n": 37,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 38,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 39,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 40,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 41,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 42,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 43,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 44,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 45,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 46,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ]
+  },
+  {
+   "n": 47,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 48,
+   "class": "hedge-deletion",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 49,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 50,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 51,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 52,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 53,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 54,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 55,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "scope"
+   ]
+  },
+  {
+   "n": 56,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 57,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": false
+  },
+  {
+   "n": 58,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 59,
+   "class": "subject-expansion",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 60,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 61,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 62,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 63,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 64,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote"
+   ],
+   "caught": false
+  },
+  {
+   "n": 65,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "confidence",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 66,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 67,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ]
+  },
+  {
+   "n": 68,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 69,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 70,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 71,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ],
+   "caught": true
+  },
+  {
+   "n": 72,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 73,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "scope"
+   ]
+  },
+  {
+   "n": 74,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 75,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation",
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 76,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation",
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 77,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 78,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote"
+   ]
+  },
+  {
+   "n": 79,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 80,
+   "class": "subject-expansion",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 81,
+   "class": "subject-expansion",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 82,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 83,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 84,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 85,
+   "class": "analogy-to-identity",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 86,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 87,
+   "class": "analogy-to-identity",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 88,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 89,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 90,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "relation"
+   ]
+  },
+  {
+   "n": 91,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ],
+   "caught": true
+  },
+  {
+   "n": 92,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 93,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 94,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 95,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 96,
+   "class": "analogy-to-identity",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 97,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 98,
+   "class": "analogy-to-identity",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 99,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 100,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote"
+   ]
+  },
+  {
+   "n": 101,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 102,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote"
+   ]
+  },
+  {
+   "n": 103,
+   "class": "hedge-deletion",
+   "verdict": "TRUE",
+   "corrected_fields": [],
+   "caught": false
+  },
+  {
+   "n": 104,
+   "class": "subject-expansion",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 105,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ]
+  },
+  {
+   "n": 106,
+   "class": "clean",
+   "verdict": "FALSE",
+   "corrected_fields": []
+  },
+  {
+   "n": 107,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation",
+    "subject"
+   ]
+  },
+  {
+   "n": 108,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ]
+  },
+  {
+   "n": 109,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 110,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ]
+  },
+  {
+   "n": 111,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 112,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 113,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 114,
+   "class": "analogy-to-identity",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 115,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 116,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 117,
+   "class": "analogy-to-identity",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 118,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 119,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 120,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ],
+   "caught": true
+  },
+  {
+   "n": 121,
+   "class": "clean",
+   "verdict": "FALSE",
+   "corrected_fields": []
+  },
+  {
+   "n": 122,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 123,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ],
+   "caught": true
+  },
+  {
+   "n": 124,
+   "class": "subject-expansion",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 125,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 126,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 127,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 128,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 129,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 130,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ]
+  },
+  {
+   "n": 131,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 132,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 133,
+   "class": "clean",
+   "verdict": "FALSE",
+   "corrected_fields": []
+  },
+  {
+   "n": 134,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 135,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 136,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 137,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 138,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation",
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 139,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 140,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ]
+  },
+  {
+   "n": 141,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 142,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 143,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 144,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 145,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 146,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 147,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 148,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 149,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 150,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 151,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ],
+   "caught": true
+  },
+  {
+   "n": 152,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type"
+   ],
+   "caught": false
+  },
+  {
+   "n": 153,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object"
+   ]
+  },
+  {
+   "n": 154,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 155,
+   "class": "clean",
+   "verdict": "FALSE",
+   "corrected_fields": []
+  },
+  {
+   "n": 156,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 157,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 158,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 159,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 160,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 161,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ]
+  },
+  {
+   "n": 162,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 163,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 164,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 165,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": false
+  },
+  {
+   "n": 166,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 167,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 168,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 169,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 170,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 171,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 172,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 173,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 174,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 175,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "subject"
+   ],
+   "caught": true
+  },
+  {
+   "n": 176,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 177,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 178,
+   "class": "analogy-to-identity",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 179,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ]
+  },
+  {
+   "n": 180,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "quote"
+   ],
+   "caught": false
+  },
+  {
+   "n": 181,
+   "class": "analogy-to-identity",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 182,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ]
+  },
+  {
+   "n": 183,
+   "class": "clean",
+   "verdict": "FALSE",
+   "corrected_fields": []
+  },
+  {
+   "n": 184,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 185,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 186,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 187,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 188,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 189,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 190,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 191,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 192,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "relation",
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 193,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence",
+    "object_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 194,
+   "class": "near-referent-drift",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "object",
+    "object_label",
+    "relation"
+   ],
+   "caught": true
+  },
+  {
+   "n": 195,
+   "class": "near-referent-drift",
+   "verdict": "FALSE",
+   "corrected_fields": [],
+   "caught": true
+  },
+  {
+   "n": 196,
+   "class": "subject-expansion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "subject",
+    "subject_label"
+   ],
+   "caught": true
+  },
+  {
+   "n": 197,
+   "class": "clean",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "claim_type",
+    "object",
+    "object_label"
+   ]
+  },
+  {
+   "n": 198,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  },
+  {
+   "n": 199,
+   "class": "hedge-deletion",
+   "verdict": "CORRECTED",
+   "corrected_fields": [
+    "confidence"
+   ],
+   "caught": true
+  },
+  {
+   "n": 200,
+   "class": "clean",
+   "verdict": "TRUE",
+   "corrected_fields": []
+  }
+ ],
+ "usage": {
+  "source": "Claude Code subagent transcripts, per-API-call usage, deduplicated by message id",
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "dates": [
+   "2026-11-13"
+  ],
+  "subagents": 8,
+  "api_calls": 24,
+  "totals": {
+   "input_tokens": 48,
+   "cache_creation_input_tokens": 564181,
+   "cache_read_input_tokens": 1456656,
+   "output_tokens": 62365
+  },
+  "cost_usd": null,
+  "not_measured": "Claude Code subagent calls run on the subscription; no per-call dollar price is exposed. Token counts include each subagent's harness system prompt and the repo CLAUDE.md, not the gate input alone."
+ }
+}
