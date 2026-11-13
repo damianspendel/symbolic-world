@@ -1,0 +1,817 @@
+{
+ "drawn_on": "2026-11-13",
+ "graph_release": "v2.4.0",
+ "seed_sha256": "42ab7afdd4b88d29f355758dd61d4b547e4dc6365fd1dd95ef027b3f29ac6903",
+ "random_seed": 20261113,
+ "drawn_by": "tools/review/draw_samples.py",
+ "sample": "recall",
+ "unit": "paragraph",
+ "design": "stratified by volume, proportional allocation by largest remainder, simple random sampling without replacement inside each volume; population is every extracted paragraph, cited or not",
+ "population": 6936,
+ "corpus_sha256": "951b9c51fd47c4a0e8a025530d72743de4b52c7774e864bb22fab3fdb3377171",
+ "n": 40,
+ "strata": [
+  {
+   "stratum": "CW 5",
+   "population": 682,
+   "drawn": 4
+  },
+  {
+   "stratum": "CW 6",
+   "population": 289,
+   "drawn": 2
+  },
+  {
+   "stratum": "CW 7",
+   "population": 406,
+   "drawn": 2
+  },
+  {
+   "stratum": "CW 8",
+   "population": 997,
+   "drawn": 6
+  },
+  {
+   "stratum": "CW 9i",
+   "population": 715,
+   "drawn": 4
+  },
+  {
+   "stratum": "CW 9ii",
+   "population": 429,
+   "drawn": 2
+  },
+  {
+   "stratum": "CW 11",
+   "population": 1016,
+   "drawn": 6
+  },
+  {
+   "stratum": "CW 12",
+   "population": 565,
+   "drawn": 3
+  },
+  {
+   "stratum": "CW 13",
+   "population": 482,
+   "drawn": 3
+  },
+  {
+   "stratum": "CW 14",
+   "population": 791,
+   "drawn": 5
+  },
+  {
+   "stratum": "CW 16",
+   "population": 564,
+   "drawn": 3
+  }
+ ],
+ "items": [
+  {
+   "volume": "11",
+   "paragraph": 3,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [
+    {
+     "edge_index": 2112,
+     "ref_index": 0,
+     "claim_id": "db9d70e2f7987886-11-3",
+     "subject": "the-unconscious",
+     "relation": "contains",
+     "object": "religious-function",
+     "quote": "facts which demonstrate the existence of an authentic religious function in the unconscious",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 1
+  },
+  {
+   "volume": "5",
+   "paragraph": 621,
+   "stratum": "CW 5",
+   "weight": 170.5,
+   "graph_claims": [],
+   "item": 2
+  },
+  {
+   "volume": "9i",
+   "paragraph": 40,
+   "stratum": "CW 9i",
+   "weight": 178.75,
+   "graph_claims": [
+    {
+     "edge_index": 1164,
+     "ref_index": 0,
+     "claim_id": "e924f7348dd9558f-9i-40",
+     "subject": "water",
+     "relation": "symbolizes",
+     "object": "the-unconscious",
+     "quote": "Water is the commonest symbol for the unconscious.",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 1165,
+     "ref_index": 1,
+     "claim_id": "a5eb7a602a1625e8-9i-40",
+     "subject": "spirit",
+     "relation": "turns-to",
+     "object": "water",
+     "quote": "Psychologically, therefore, water means spirit that has become unconscious.",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 1166,
+     "ref_index": 0,
+     "claim_id": "85ea81e47f54251f-9i-40",
+     "subject": "consciousness",
+     "relation": "descends-into",
+     "object": "the-unconscious",
+     "quote": "The descent into the depths always seems to precede the ascent.",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 3
+  },
+  {
+   "volume": "13",
+   "paragraph": 86,
+   "stratum": "CW 13",
+   "weight": 160.6667,
+   "graph_claims": [
+    {
+     "edge_index": 2287,
+     "ref_index": 2,
+     "claim_id": "7e4f48271588c185-13-86",
+     "subject": "ion",
+     "relation": "undergoes",
+     "object": "dismemberment",
+     "quote": "pierced me through with the sword, and dismembered me in accordance with the rule of harmony",
+     "pipeline_claim_type": "jung-quotes-source"
+    },
+    {
+     "edge_index": 4880,
+     "ref_index": 0,
+     "claim_id": "85c1257a6928d31c-13-86",
+     "subject": "meridian-of-the-sun",
+     "relation": "undergoes",
+     "object": "beheading",
+     "quote": "who was named the Meridian of the Sun. ... “Cut off his head, immolate his body",
+     "pipeline_claim_type": "jung-quotes-source"
+    }
+   ],
+   "item": 4
+  },
+  {
+   "volume": "8",
+   "paragraph": 806,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [],
+   "item": 5
+  },
+  {
+   "volume": "5",
+   "paragraph": 313,
+   "stratum": "CW 5",
+   "weight": 170.5,
+   "graph_claims": [
+    {
+     "edge_index": 2891,
+     "ref_index": 1,
+     "claim_id": "93f4c76a268f0422-5-313",
+     "subject": "city",
+     "relation": "symbolizes",
+     "object": "the-mother",
+     "quote": "The symbol-creating process substitutes for the mother the city",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 2898,
+     "ref_index": 0,
+     "claim_id": "f8aa688351882489-5-313",
+     "subject": "church",
+     "relation": "substitutes-for",
+     "object": "the-mother",
+     "quote": "The symbol-creating process substitutes for the mother the city, the well, the cave, the Church, etc.",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 2899,
+     "ref_index": 0,
+     "claim_id": "c54f324a3c86bbee-5-313",
+     "subject": "incest-taboo",
+     "relation": "enables",
+     "object": "canalization-of-libido",
+     "quote": "Because the incest taboo opposes the libido and blocks the path to regression, it is possible for the libido to be canalized",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 2900,
+     "ref_index": 0,
+     "claim_id": "18190b7d28279c32-5-313",
+     "subject": "canalization-of-libido",
+     "relation": "leads-to",
+     "object": "progression",
+     "quote": "it is possible for the libido to be canalized into the mother analogies ... In that way the libido becomes progressive again",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 6
+  },
+  {
+   "volume": "16",
+   "paragraph": 366,
+   "stratum": "CW 16",
+   "weight": 188.0,
+   "graph_claims": [
+    {
+     "edge_index": 3334,
+     "ref_index": 1,
+     "claim_id": "9746ea05f9179a9a-16-366",
+     "subject": "the-analyst",
+     "relation": "requires",
+     "object": "training-analysis",
+     "quote": "anybody who intends to practise psychotherapy should first submit to a training analysis",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 7
+  },
+  {
+   "volume": "8",
+   "paragraph": 56,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [
+    {
+     "edge_index": 1561,
+     "ref_index": 0,
+     "claim_id": "953562318c6c4e2e-8-56",
+     "subject": "libido",
+     "relation": "abbreviates",
+     "object": "energic-standpoint",
+     "quote": "Libido, therefore, is nothing but an abbreviated expression for the “energic standpoint.”",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 8
+  },
+  {
+   "volume": "11",
+   "paragraph": 765,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [],
+   "item": 9
+  },
+  {
+   "volume": "14",
+   "paragraph": 699,
+   "stratum": "CW 14",
+   "weight": 158.2,
+   "graph_claims": [
+    {
+     "edge_index": 673,
+     "ref_index": 1,
+     "claim_id": "747d97454debbc99-14-699",
+     "subject": "mercurius",
+     "relation": "is",
+     "object": "anima-mundi",
+     "quote": "inwardly he is a “deus terrenus” and an anima mundi",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 10
+  },
+  {
+   "volume": "5",
+   "paragraph": 544,
+   "stratum": "CW 5",
+   "weight": 170.5,
+   "graph_claims": [],
+   "item": 11
+  },
+  {
+   "volume": "7",
+   "paragraph": 15,
+   "stratum": "CW 7",
+   "weight": 203.0,
+   "graph_claims": [
+    {
+     "edge_index": 3502,
+     "ref_index": 2,
+     "claim_id": "1b2ffb314e8864d0-7-15",
+     "subject": "erotic-conflict",
+     "relation": "causes",
+     "object": "neurosis",
+     "quote": "with the discovery that not the trauma but a hidden erotic conflict is the root of the neurosis, the trauma loses its causal significance",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 12
+  },
+  {
+   "volume": "9i",
+   "paragraph": 421,
+   "stratum": "CW 9i",
+   "weight": 178.75,
+   "graph_claims": [
+    {
+     "edge_index": 1379,
+     "ref_index": 0,
+     "claim_id": "d03b95b28a6be52e-9i-421",
+     "subject": "spirit",
+     "relation": "appears-as",
+     "object": "helpful-animal",
+     "quote": "In these circumstances we can say with some justification that the archetype of the spirit is being expressed through an animal form",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 1380,
+     "ref_index": 0,
+     "claim_id": "15e9cd5909608c51-9i-421",
+     "subject": "helpful-animal",
+     "relation": "assists",
+     "object": "the-hero",
+     "quote": "Again and again in fairytales we encounter the motif of helpful animals",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 13
+  },
+  {
+   "volume": "14",
+   "paragraph": 448,
+   "stratum": "CW 14",
+   "weight": 158.2,
+   "graph_claims": [],
+   "item": 14
+  },
+  {
+   "volume": "9ii",
+   "paragraph": 157,
+   "stratum": "CW 9ii",
+   "weight": 214.5,
+   "graph_claims": [
+    {
+     "edge_index": 1009,
+     "ref_index": 0,
+     "claim_id": "89185f0ed815cbfc-9ii-157",
+     "subject": "the-north",
+     "relation": "is-abode-of",
+     "object": "the-devil",
+     "quote": "the idea of the North as the region of the devil, unbelievers, and all things evil",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 15
+  },
+  {
+   "volume": "8",
+   "paragraph": 834,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [],
+   "item": 16
+  },
+  {
+   "volume": "14",
+   "paragraph": 697,
+   "stratum": "CW 14",
+   "weight": 158.2,
+   "graph_claims": [
+    {
+     "edge_index": 4451,
+     "ref_index": 1,
+     "claim_id": "fd6a6aea74ad6ce8-14-697",
+     "subject": "caelum",
+     "relation": "identified-with",
+     "object": "veritas",
+     "quote": "his chemical caelum coincided with the heavenly substance in the body, the “truth.”",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 17
+  },
+  {
+   "volume": "8",
+   "paragraph": 421,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [],
+   "item": 18
+  },
+  {
+   "volume": "14",
+   "paragraph": 185,
+   "stratum": "CW 14",
+   "weight": 158.2,
+   "graph_claims": [
+    {
+     "edge_index": 250,
+     "ref_index": 0,
+     "claim_id": "72a31a342c837b78-14-185",
+     "subject": "dove",
+     "relation": "heralds",
+     "object": "hierosgamos",
+     "quote": "The appearance of a pair of doves points to the imminent marriage of the filius regius",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 251,
+     "ref_index": 0,
+     "claim_id": "3b3c7f668309b336-14-185",
+     "subject": "lapis",
+     "relation": "amplified-by",
+     "object": "shulamite",
+     "quote": "the lapis in its dark, feminine form appears instead of the dog and is compared to the Shulamite",
+     "pipeline_claim_type": "jung-reports-parallel"
+    },
+    {
+     "edge_index": 4171,
+     "ref_index": 0,
+     "claim_id": "21beed067275d145-14-185",
+     "subject": "rabid-dog",
+     "relation": "undergoes",
+     "object": "sublimatio",
+     "quote": "the evil itself, the mad dog, is sublimated and changed into an eagle at the plenilunium",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 19
+  },
+  {
+   "volume": "8",
+   "paragraph": 437,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [],
+   "item": 20
+  },
+  {
+   "volume": "11",
+   "paragraph": 891,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [],
+   "item": 21
+  },
+  {
+   "volume": "9i",
+   "paragraph": 541,
+   "stratum": "CW 9i",
+   "weight": 178.75,
+   "graph_claims": [
+    {
+     "edge_index": 1458,
+     "ref_index": 0,
+     "claim_id": "3ece5ef47d91e1b6-9i-541",
+     "subject": "lightning",
+     "relation": "represents",
+     "object": "intuition",
+     "quote": "The patient’s association to lightning was that it might stand for intuition , a conjecture that is not far off the mark",
+     "pipeline_claim_type": "jung-quotes-source"
+    },
+    {
+     "edge_index": 1459,
+     "ref_index": 0,
+     "claim_id": "3572a0442c770a61-9i-541",
+     "subject": "inferior-function",
+     "relation": "depends-on",
+     "object": "the-self",
+     "quote": "It depends not on the ego but on the self",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 1460,
+     "ref_index": 0,
+     "claim_id": "9a25f55fe04ce3b9-9i-541",
+     "subject": "the-self",
+     "relation": "is-hidden-in",
+     "object": "lapis",
+     "quote": "It is, in fact, the secret of the stone, of the lapis philosophorum , in so far as this is the prima materia",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 22
+  },
+  {
+   "volume": "16",
+   "paragraph": 21,
+   "stratum": "CW 16",
+   "weight": 188.0,
+   "graph_claims": [
+    {
+     "edge_index": 3190,
+     "ref_index": 0,
+     "claim_id": "35cfbec2e15404ca-16-21",
+     "subject": "oxford-group",
+     "relation": "prescribes",
+     "object": "confession",
+     "quote": "the Oxford Group movement, which prescribes lay confession as a substitute, and group experience instead of absolution",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 23
+  },
+  {
+   "volume": "8",
+   "paragraph": 650,
+   "stratum": "CW 8",
+   "weight": 166.1667,
+   "graph_claims": [
+    {
+     "edge_index": 1913,
+     "ref_index": 1,
+     "claim_id": "fc1fb09a7af6382f-8-650",
+     "subject": "spirit-of-the-age",
+     "relation": "enforces",
+     "object": "materialism",
+     "quote": "this something is postulated or denied according to the temperament of the individual or as the spirit of the age dictates",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 24
+  },
+  {
+   "volume": "7",
+   "paragraph": 106,
+   "stratum": "CW 7",
+   "weight": 203.0,
+   "graph_claims": [
+    {
+     "edge_index": 3566,
+     "ref_index": 0,
+     "claim_id": "009511900cfc7e9b-7-106",
+     "subject": "robert-mayer",
+     "relation": "created",
+     "object": "principle-of-constancy",
+     "quote": "the idea of the conservation of energy. Robert Mayer, the real creator of this idea, was a physician",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 25
+  },
+  {
+   "volume": "14",
+   "paragraph": 767,
+   "stratum": "CW 14",
+   "weight": 158.2,
+   "graph_claims": [
+    {
+     "edge_index": 203,
+     "ref_index": 0,
+     "claim_id": "1a439717b4c9aa9c-14-767",
+     "subject": "caelum",
+     "relation": "unites-with",
+     "object": "unus-mundus",
+     "quote": "the union of the alchemically produced caelum with the unus mundus",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 26
+  },
+  {
+   "volume": "11",
+   "paragraph": 585,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [],
+   "item": 27
+  },
+  {
+   "volume": "9ii",
+   "paragraph": 187,
+   "stratum": "CW 9ii",
+   "weight": 214.5,
+   "graph_claims": [
+    {
+     "edge_index": 1016,
+     "ref_index": 0,
+     "claim_id": "10ed1e112d4e8e3d-9ii-187",
+     "subject": "fish",
+     "relation": "symbolizes",
+     "object": "soul",
+     "quote": "It even seems to have been regarded as a symbol for the soul, if we are to judge by a painting",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 1023,
+     "ref_index": 0,
+     "claim_id": "825d4ae51cc0dcda-9ii-187",
+     "subject": "set-typhon",
+     "relation": "opposes",
+     "object": "osiris",
+     "quote": "In later times he was a god of death, destruction, and the desert, the treacherous opponent of his brother Osiris.",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 28
+  },
+  {
+   "volume": "16",
+   "paragraph": 489,
+   "stratum": "CW 16",
+   "weight": 188.0,
+   "graph_claims": [],
+   "item": 29
+  },
+  {
+   "volume": "5",
+   "paragraph": 263,
+   "stratum": "CW 5",
+   "weight": 170.5,
+   "graph_claims": [
+    {
+     "edge_index": 2862,
+     "ref_index": 0,
+     "claim_id": "a2b66a540d55ad41-5-263",
+     "subject": "repression",
+     "relation": "directed-against",
+     "object": "instinct",
+     "quote": "Repression, as we have seen, is not directed solely against sexuality, but against the instincts in general",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 2863,
+     "ref_index": 0,
+     "claim_id": "ebc8576a0cab52a9-5-263",
+     "subject": "theriomorphic-symbol",
+     "relation": "represents",
+     "object": "instinct",
+     "quote": "the animals which represent the instincts to appear at the same time as attributes of the parents",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 30
+  },
+  {
+   "volume": "11",
+   "paragraph": 692,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [
+    {
+     "edge_index": 2462,
+     "ref_index": 1,
+     "claim_id": "7a7c47b45772e3fb-11-692",
+     "subject": "holy-ghost",
+     "relation": "indwells",
+     "object": "man",
+     "quote": "He is the spirit of physical and spiritual procreation who from now on shall make his abode in creaturely man.",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 31
+  },
+  {
+   "volume": "12",
+   "paragraph": 424,
+   "stratum": "CW 12",
+   "weight": 188.3333,
+   "graph_claims": [],
+   "item": 32
+  },
+  {
+   "volume": "13",
+   "paragraph": 186,
+   "stratum": "CW 13",
+   "weight": 160.6667,
+   "graph_claims": [
+    {
+     "edge_index": 4948,
+     "ref_index": 0,
+     "claim_id": "25fb26641693d668-13-186",
+     "subject": "fire",
+     "relation": "undergoes",
+     "object": "circulatio",
+     "quote": "The fire that originates in the centre carries everything upward ... “The physiochemists call this movement circular, and they imitate it in their operations.”",
+     "pipeline_claim_type": "jung-reports-parallel"
+    }
+   ],
+   "item": 33
+  },
+  {
+   "volume": "12",
+   "paragraph": 205,
+   "stratum": "CW 12",
+   "weight": 188.3333,
+   "graph_claims": [],
+   "item": 34
+  },
+  {
+   "volume": "6",
+   "paragraph": 797,
+   "stratum": "CW 6",
+   "weight": 144.5,
+   "graph_claims": [
+    {
+     "edge_index": 4001,
+     "ref_index": 0,
+     "claim_id": "bac00b8cda14c62e-6-797",
+     "subject": "soul",
+     "relation": "distinguished-from",
+     "object": "psyche",
+     "quote": "to make a conceptual distinction between soul and psyche . By psyche I understand the totality of all psychic processes, conscious as well as unconscious.",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 4002,
+     "ref_index": 0,
+     "claim_id": "73421370e2044ec9-6-797",
+     "subject": "soul",
+     "relation": "is-a",
+     "object": "functional-complex",
+     "quote": "By soul, on the other hand, I understand a clearly demarcated functional complex that can best be described as a “personality.”",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 35
+  },
+  {
+   "volume": "6",
+   "paragraph": 559,
+   "stratum": "CW 6",
+   "weight": 144.5,
+   "graph_claims": [
+    {
+     "edge_index": 3773,
+     "ref_index": 1,
+     "claim_id": "4c911fe75ebf4ab6-6-559",
+     "subject": "extraverted-type",
+     "relation": "contrasts-with",
+     "object": "introverted-type",
+     "quote": "the peculiar nature of the extravert constantly urges him to expend and propagate himself ... while the tendency of the introvert is to defend himself",
+     "pipeline_claim_type": "jung-asserts"
+    },
+    {
+     "edge_index": 3775,
+     "ref_index": 0,
+     "claim_id": "ce221eea9a098214-6-559",
+     "subject": "attitude-type",
+     "relation": "is-process-of",
+     "object": "adaptation",
+     "quote": "The typical attitudes to the object, therefore, are processes of adaptation.",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 36
+  },
+  {
+   "volume": "12",
+   "paragraph": 63,
+   "stratum": "CW 12",
+   "weight": 188.3333,
+   "graph_claims": [
+    {
+     "edge_index": 635,
+     "ref_index": 0,
+     "claim_id": "3a0c09463db079c5-12-63",
+     "subject": "temenos",
+     "relation": "is-taboo-area-where-dreamer-can-meet",
+     "object": "the-unconscious",
+     "quote": "he has succeeded in establishing a protected temenos ... a taboo area where he will be able to meet the unconscious",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 37
+  },
+  {
+   "volume": "9i",
+   "paragraph": 117,
+   "stratum": "CW 9i",
+   "weight": 178.75,
+   "graph_claims": [],
+   "item": 38
+  },
+  {
+   "volume": "11",
+   "paragraph": 169,
+   "stratum": "CW 11",
+   "weight": 169.3333,
+   "graph_claims": [],
+   "item": 39
+  },
+  {
+   "volume": "13",
+   "paragraph": 350,
+   "stratum": "CW 13",
+   "weight": 160.6667,
+   "graph_claims": [
+    {
+     "edge_index": 839,
+     "ref_index": 0,
+     "claim_id": "eec4e53c6a498827-13-350",
+     "subject": "psychoid",
+     "relation": "is-the-form-underlying-and-retaining-its-character-at-all-stages-of-development-of",
+     "object": "archetypal-image",
+     "quote": "The psychoid form underlying any archetypal image retains its character at all stages of development, though empirically it is capable of endless variations.",
+     "pipeline_claim_type": "jung-asserts"
+    }
+   ],
+   "item": 40
+  }
+ ]
+}
