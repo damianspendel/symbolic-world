@@ -133,6 +133,19 @@ def identity_voice(release):
             bound_high[vol][0 if not own else 1] += 1
         if SELF in (e["subject"], e["object"]) and f in ("symbolization", IDENTITY):
             self_counts[f"{f}, {'jung-asserts' if own else 'other voice'}"] += 1
+    types = {n["id"]: n["type"] for n in seed["nodes"]}
+
+    def stratified(key, control=lambda f: True):
+        cells = collections.defaultdict(lambda: [0, 0, 0, 0])
+        for e, r in refs(seed):
+            f = family(e)
+            if not f or not (f == IDENTITY or control(f)):
+                continue
+            other = r["claim_type"] != ASSERTS
+            cells[key(e, r)][(0 if other else 1) if f == IDENTITY else (2 if other else 3)] += 1
+        return mantel_haenszel(cells)
+
+    by_types = lambda e, r: (str(r["volume"]), types[e["subject"]], types[e["object"]])
     shares = {f: {"jung_asserts_pct": pct(*by_family[f]), "references": by_family[f][1],
                   "ci95": wilson(*by_family[f])}
               for f in (IDENTITY, "symbolization", "classification")}
@@ -150,12 +163,39 @@ def identity_voice(release):
         "gap_holds_in_every_listed_volume": all(p["identity_pct"] < p["symbolization_pct"]
                                                 for p in per_volume.values()),
         "odds_other_voice_identity_vs_other_assigned_families_by_volume": mantel_haenszel(strata),
+        "same_test_within_volume_and_subject_type": stratified(
+            lambda e, r: (str(r["volume"]), types[e["subject"]]))["odds_ratio"],
+        "same_test_within_volume_subject_type_and_object_type": stratified(by_types),
+        "identity_vs_symbolization_within_volume_subject_type_and_object_type": stratified(
+            by_types, lambda f: f == "symbolization"),
         "bounds_if_pending_relations_were_ruled": {
             "all_pending_ruled_other_family": mantel_haenszel(bound_low)["odds_ratio"],
             "all_pending_ruled_identity": mantel_haenszel(bound_high)["odds_ratio"],
         },
         "the_self_references": dict(sorted(self_counts.items())),
     }
+
+
+def voice_by_subject_type(release):
+    """Claims about alchemical substances are mostly reported, claims about
+    concepts mostly Jung's own. Proposed by Gemini 3.1 Pro on 2026-11-13 from the
+    v2.4.0 table, verified and scripted here."""
+    seed, _ = seed_at(release)
+    types = {n["id"]: n["type"] for n in seed["nodes"]}
+    c = collections.defaultdict(lambda: [0, 0])
+    cells = collections.defaultdict(lambda: [0, 0, 0, 0])
+    for e, r in refs(seed):
+        t, own = types[e["subject"]], r["claim_type"] == ASSERTS
+        c[t][0] += own
+        c[t][1] += 1
+        if t in ("Substance", "Concept"):
+            cells[str(r["volume"])][(0 if not own else 1) if t == "Substance" else (2 if not own else 3)] += 1
+    return {"claim": "the voice of a claim depends on the kind of thing it is about: claims whose "
+                     "subject is a substance are far less often Jung's own than claims about concepts",
+            "proposed_by": "gemini-3.1-pro-preview, 2026-11-13; verified by script",
+            "jung_asserts_pct_by_subject_type": {t: {"pct": pct(*c[t]), "references": c[t][1]}
+                                                 for t in sorted(c, key=lambda t: -c[t][1])},
+            "odds_other_voice_substance_vs_concept_subject_by_volume": mantel_haenszel(cells)}
 
 
 def voice_by_volume(release):
@@ -218,7 +258,7 @@ def named_sources(release):
             "top_authors": dict(authors.most_common(10))}
 
 
-FINDINGS = {f.__name__: f for f in (identity_voice, voice_by_volume, one_pass_share, concept_spread, named_sources)}
+FINDINGS = {f.__name__: f for f in (identity_voice, voice_by_subject_type, voice_by_volume, one_pass_share, concept_spread, named_sources)}
 
 
 def run(release, names):

@@ -84,6 +84,25 @@
     "cmh_chi2": 43.9,
     "p_value": 3.4e-11
    },
+   "same_test_within_volume_and_subject_type": 2.16,
+   "same_test_within_volume_subject_type_and_object_type": {
+    "odds_ratio": 1.59,
+    "ci95": [
+     1.22,
+     2.07
+    ],
+    "cmh_chi2": 12.4,
+    "p_value": 0.00042
+   },
+   "identity_vs_symbolization_within_volume_subject_type_and_object_type": {
+    "odds_ratio": 3.99,
+    "ci95": [
+     2.5,
+     6.35
+    ],
+    "cmh_chi2": 42.7,
+    "p_value": 6.3e-11
+   },
    "bounds_if_pending_relations_were_ruled": {
     "all_pending_ruled_other_family": 2.03,
     "all_pending_ruled_identity": 1.51
@@ -92,6 +111,45 @@
     "archetypal-identity, jung-asserts": 18,
     "archetypal-identity, other voice": 8,
     "symbolization, jung-asserts": 109
+   }
+  },
+  "voice_by_subject_type": {
+   "claim": "the voice of a claim depends on the kind of thing it is about: claims whose subject is a substance are far less often Jung's own than claims about concepts",
+   "proposed_by": "gemini-3.1-pro-preview, 2026-11-13; verified by script",
+   "jung_asserts_pct_by_subject_type": {
+    "Concept": {
+     "pct": 92.1,
+     "references": 2880
+    },
+    "Figure": {
+     "pct": 66.3,
+     "references": 1701
+    },
+    "Symbol": {
+     "pct": 65.8,
+     "references": 1076
+    },
+    "Operation": {
+     "pct": 73.3,
+     "references": 484
+    },
+    "Motif": {
+     "pct": 81.2,
+     "references": 479
+    },
+    "Substance": {
+     "pct": 38.2,
+     "references": 267
+    }
+   },
+   "odds_other_voice_substance_vs_concept_subject_by_volume": {
+    "odds_ratio": 6.98,
+    "ci95": [
+     4.9,
+     9.95
+    ],
+    "cmh_chi2": 136.3,
+    "p_value": 1.8e-31
    }
   },
   "voice_by_volume": {
