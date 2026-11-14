@@ -1260,6 +1260,66 @@ const bindingCalib = calibRecords
   .filter(r => r.definitions_version === famVersion && r.verdict === 'PASS')
   .sort((a, b) => String(a.planted_at || a.file).localeCompare(String(b.planted_at || b.file)))
   .pop()
+// The method page reports the family gate pooled over every calibration run at
+// the binding ruleset, PASS and FAIL alike (v2.4.1, method correction A; the
+// "Best of N" rule in docs/GLOSSARY.md: report the pooled rate, not the best
+// run). The releases pin above still names the PASS record. A Wilson 95%
+// interval goes with the pooled sensitivity. The build refuses if the runs did
+// not plant the same number of errors, since the copy says each run planted the
+// same count.
+const poolRuns = calibRecords.filter(r => r.definitions_version === famVersion)
+const pooledCalib = poolRuns.length ? (() => {
+  const perRun = [...new Set(poolRuns.map(r => r.sensitivity.of))]
+  if (perRun.length !== 1) {
+    console.error(`METHOD PAGE: the ${famVersion} calibration runs planted different error counts (${perRun.join(', ')}); ` +
+      `the copy says each run planted the same number, so the build refuses.`)
+    process.exit(1)
+  }
+  const caught = poolRuns.reduce((n, r) => n + r.sensitivity.caught, 0)
+  const planted = poolRuns.reduce((n, r) => n + r.sensitivity.of, 0)
+  const z = 1.959963984540054, p = caught / planted, d = 1 + z * z / planted
+  const centre = (p + z * z / (2 * planted)) / d
+  const half = z * Math.sqrt(p * (1 - p) / planted + z * z / (4 * planted * planted)) / d
+  return {
+    runs: poolRuns.length, failed: poolRuns.filter(r => r.verdict !== 'PASS').length, planted_per_run: perRun[0],
+    caught, planted,
+    clean: poolRuns.reduce((n, r) => n + r.specificity.clean_left_alone, 0),
+    clean_of: poolRuns.reduce((n, r) => n + r.specificity.of, 0),
+    caught_pct: (100 * p).toFixed(1), caught_lo: (100 * (centre - half)).toFixed(1), caught_hi: (100 * (centre + half)).toFixed(1)
+  }
+})() : null
+// The auditor's findings and how adjudication settled them (v2.4.1, method
+// correction C), bound in v3.0.0 to tools/findings/ablation.py's recorded
+// output, expected_ablation_v2.4.0.json, which tests/test_ablation.py holds
+// equal to a fresh run of the script. Outcome classes: dropped-* is upheld and
+// dropped, kept-*-corrected is upheld as a correction, kept-finding-overruled
+// is overruled, deferred is deferred. The build refuses an outcome it cannot
+// place, since the copy would then leave it out. docs/METHOD_CLAIMS.json maps
+// each token to its output key.
+const ABLATION_OUTPUT = here('../tools/findings/expected_ablation_v2.4.0.json')
+const auditAdj = (() => {
+  if (!existsSync(ABLATION_OUTPUT)) {
+    console.error(`METHOD PAGE: ${ABLATION_OUTPUT} is missing; step 4 of the copy states its figures, so the build refuses.`)
+    process.exit(1)
+  }
+  const abl = JSON.parse(readFileSync(ABLATION_OUTPUT, 'utf8'))
+  const o = abl.overall.adjudication_outcomes
+  const cls = k => k.startsWith('dropped-') ? 'dropped' : /^kept-.*-corrected$/.test(k) ? 'corrected'
+    : k === 'kept-finding-overruled' ? 'overruled' : k === 'deferred' ? 'deferred' : null
+  const unplaced = Object.keys(o).filter(k => !cls(k))
+  if (unplaced.length) {
+    console.error(`METHOD PAGE: adjudication outcome(s) ${unplaced.join(', ')} in ${ABLATION_OUTPUT} fit none of the copy's four classes; the build refuses.`)
+    process.exit(1)
+  }
+  const sum = c => Object.entries(o).filter(([k]) => cls(k) === c).reduce((n, [, v]) => n + v, 0)
+  return {
+    audit_windows: abl.overall.windows,
+    audit_adj_windows: abl.windows.filter(w => w.adjudication_outcomes && Object.keys(w.adjudication_outcomes).length).length,
+    audit_findings: Object.values(o).reduce((n, v) => n + v, 0),
+    audit_dropped: sum('dropped'), audit_corrected: sum('corrected'),
+    audit_overruled: sum('overruled'), audit_deferred: sum('deferred')
+  }
+})()
 const methodPath = here('../docs/METHOD_COPY.md')
 let methodHTML = '', methodTokens = {}
 if (existsSync(methodPath)) {
@@ -1319,13 +1379,25 @@ if (existsSync(methodPath)) {
       return { arms_agreed: agreed, arms_compared: compared, arms_pct: (100 * agreed / compared).toFixed(1),
         arms_other: seed.edges.length - compared }
     })(),
-    // the family gate's calibration in force (A3 of the method review): the
-    // same record the releases pin names
+    // the family gate's calibration at the binding ruleset, pooled over every
+    // run (v2.4.1, method correction A); the releases pin still names the PASS
+    // record
     ruleset: famVersion,
-    cal_caught: bindingCalib ? bindingCalib.sensitivity.caught : 0,
-    cal_planted: bindingCalib ? bindingCalib.sensitivity.of : 0,
-    cal_clean: bindingCalib ? bindingCalib.specificity.clean_left_alone : 0,
-    cal_clean_of: bindingCalib ? bindingCalib.specificity.of : 0
+    cal_runs: pooledCalib ? pooledCalib.runs : 0,
+    cal_failed: pooledCalib ? pooledCalib.failed : 0,
+    cal_planted_per_run: pooledCalib ? pooledCalib.planted_per_run : 0,
+    cal_caught: pooledCalib ? pooledCalib.caught : 0,
+    cal_planted: pooledCalib ? pooledCalib.planted : 0,
+    cal_caught_pct: pooledCalib ? pooledCalib.caught_pct : '0.0',
+    cal_caught_lo: pooledCalib ? pooledCalib.caught_lo : '0.0',
+    cal_caught_hi: pooledCalib ? pooledCalib.caught_hi : '0.0',
+    cal_clean: pooledCalib ? pooledCalib.clean : 0,
+    cal_clean_of: pooledCalib ? pooledCalib.clean_of : 0,
+    // edges a person settled (v2.4.1, method correction D3): relation_family.by
+    // starting "human-adjudication"; a precedent drawn from a ruling is not counted
+    human_rulings: seed.edges.filter(e => String((e.relation_family || {}).by || '').startsWith('human-adjudication')).length,
+    // step 4's audit findings (method correction C), from the ablation output
+    ...auditAdj
   }
 
   // the two figures, rendered in the page's own node/relation styling
@@ -4258,6 +4330,9 @@ ${cards}
 const METHOD_CONSTANTS = new Set([
   248, 669, 699,        // the release the paper describes, pinned to v1.3.0
   5281, 21631523        // the concept DOI
+  // (v2.4.1 froze the audit-finding figures 134, 404, 176 and 139 here; on
+  // v3.0.0 they bind as {{audit_*}} tokens to tools/findings/ablation.py's
+  // output, so they join the allowlist as method tokens instead.)
 ])
 if (methodHTML) {
   const methodStyle = `
