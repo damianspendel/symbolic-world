@@ -536,7 +536,10 @@
      "binding": "{{audit_findings}} in docs/METHOD_COPY.md"
     }
    ],
-   "open_finding": "As worded, the figure is the windows whose records hold the adjudication: ablation.py gives 92 (windows[].adjudication_record). The page's 87 counts the windows where adjudication settled at least one finding (windows[].adjudication_outcomes non-empty); five windows hold an adjudication with nothing to settle. Proposed to Damian: 'In the 92 of 134 windows ...', or keep 87 and say 'whose records show findings adjudicated'."
+   "open_finding": "As worded, the figure is the windows whose records hold the adjudication: ablation.py gives 92 (windows[].adjudication_record). The page's 87 counts the windows where adjudication settled at least one finding (windows[].adjudication_outcomes non-empty); five windows hold an adjudication with nothing to settle. Proposed to Damian: 'In the 92 of 134 windows ...', or keep 87 and say 'whose records show findings adjudicated'.",
+   "open_finding_tolerates": [
+    "steps-audit-windows: the page shows 87, ablation.windows_with_adjudication_record gives 92"
+   ]
   },
   {
    "id": "steps-audit-outcomes",
@@ -802,7 +805,10 @@
      "equals": true
     }
    ],
-   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Proposed to Damian: a record fix that stamps those 50 with the ruleset in force on their date, or narrower wording."
+   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Proposed to Damian: a record fix that stamps those 50 with the ruleset in force on their date, or narrower wording.",
+   "open_finding_tolerates": [
+    "oversight-ruleset: asserts families.assignments_carry_ruleset = True, the record gives False"
+   ]
   },
   {
    "id": "oversight-two-unclassified",

@@ -122,5 +122,11 @@ class CheckCatches(unittest.TestCase):
         self.assertTrue(any("steps-audit-windows" in p and "no longer reproduces" in p for p in problems), problems)
 
 
+    def test_open_finding_excuses_only_its_own_mismatch(self):
+        # another figure in the same sentence going wrong fails, open finding or not
+        problems = check_altered("In the 87 of 134 windows", "In the 87 of 135 windows")
+        self.assertTrue(any("steps-audit-windows" in p and "135" in p for p in problems), problems)
+
+
 if __name__ == "__main__":
     unittest.main()

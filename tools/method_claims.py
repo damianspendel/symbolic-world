@@ -636,8 +636,15 @@ def check(reg=None, pages=None):
             seen_claims.add(c["id"])
             found = _claim_problems(c, figures_in(s), unavailable)
             if c.get("open_finding"):
-                if found:
-                    open_findings.append(f"{c['id']}: {c['open_finding']} [{'; '.join(found)}]")
+                # An open finding excuses only the mismatch it records (open_finding_tolerates);
+                # any other mismatch in the same sentence fails like any claim.
+                tolerated = set(c.get("open_finding_tolerates") or [])
+                if not tolerated:
+                    problems.append(f"{c['id']}: an open finding must name the mismatch it tolerates")
+                excused = [f for f in found if f in tolerated]
+                problems.extend(f for f in found if f not in tolerated)
+                if excused:
+                    open_findings.append(f"{c['id']}: {c['open_finding']} [{'; '.join(excused)}]")
                 else:
                     problems.append(f"{c['id']}: the open finding no longer reproduces; clear it from the register")
             else:
