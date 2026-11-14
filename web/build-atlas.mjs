@@ -130,6 +130,12 @@ const OG_IMAGE_META = EMIT_OG_IMAGE ? `<meta property="og:image" content="https:
 // fails a lingering about.html as unexpected.
 const EMIT_ABOUT_PAGE = true
 
+// The latest release's version DOI, shown in the how-to-cite block on /about
+// beside the concept DOI. Update it at each release, once Zenodo has minted
+// the new version's DOI.
+const LATEST_RELEASE = { version: 'v2.4.1', doi: '10.5281/zenodo.24201995' }
+const CONCEPT_DOI = '10.5281/zenodo.21631523'
+
 // The off switch for the /routes page (spec-instrument-v1, stage I3; own page
 // and menu entry by Damian's ruling 2026-10-13 — routes are the beginner
 // surface, the query panel stays the advanced one). When false: the page is
@@ -3385,10 +3391,19 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <p>Scholars can treat the atlas as an inspectable index to the Collected Works. Every link names its source paragraph, says whether Jung asserts the claim, reports a doctrine or quotes a source, and records who checked it. Disputes sit on the <a href="/disputes">public log</a>. The original structure and metadata are open for reuse under CC BY 4.0, and the quotations stay with their rights holders.</p>
 <p>The atlas maps what Jung says. A machine checks every quotation against the text. A documented procedure assigns the relation families, and a person can rule where the procedure disagrees. Neither step replaces scholarly review. The <a href="/method">method page</a> sets out what the checks cover and what they leave out.</p>
 <p>In case of concerns, please contact <a href="mailto:damian.spendel@gmail.com">the author</a>.</p>
+<h2 id="cite">How to cite</h2>
+<p>Cite the version DOI to reproduce a number, and the concept DOI to refer to the resource.</p>
+<ul class="about-cite">
+<li>Concept DOI, all versions: <a href="https://doi.org/${CONCEPT_DOI}">${CONCEPT_DOI}</a></li>
+<li>Version DOI, ${LATEST_RELEASE.version}: <a href="https://doi.org/${LATEST_RELEASE.doi}">${LATEST_RELEASE.doi}</a></li>
+</ul>
 <p class="about-homage">With homage to the Buddha. May whatever good this work does benefit all sentient beings.</p>`
     // the closing dedication (Damian, 2026-11-13: "at the end of the About, in
     // a nice font"): the site's display serif, no new web font
     const aboutStyle = `
+.about-cite { padding-left: 1.2rem; margin: .4rem 0 1rem; }
+.about-cite li { margin: .3rem 0; }
+.about-cite a { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
 .about-homage { margin: 4.5rem 0 1rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--ink); text-wrap: balance; }
 @media (max-width: 720px) { .about-homage { margin-top: 3.5rem; font-size: 1.18rem; } }
 `
