@@ -377,7 +377,9 @@ check('repo /v1.3 == frozen baseline', proc.stdout.strip() == V13_BASELINE,
 
 print('== gates ==')
 for name, cmd in [('paper facts', 'python3 tools/check_paper_facts.py'),
-                  ('test harness', 'python3 tests/test_graph.py')]:
+                  ('test harness', 'python3 tests/test_graph.py'),
+                  # BACKLOG item 17: no volume over its quoted-share cap
+                  ('quoted share', 'python3 tools/findings/quote_share_report.py')]:
     p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=ROOT)
     check(name, p.returncode == 0, (p.stdout + p.stderr).strip().splitlines()[-1] if (p.stdout or p.stderr) else '')
 p = subprocess.run('git rev-parse master origin/master', shell=True,

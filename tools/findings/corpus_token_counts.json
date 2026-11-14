@@ -1,0 +1,52 @@
+{
+ "about": "Letter tokens per volume of the local corpus, the denominators of the quoted share. Counts only, no corpus text. Written and checked by tools/findings/corpus_token_counts.py.",
+ "source": "data/paragraphs.jsonl (local-only, gitignored)",
+ "tokenizer": "tests/test_graph.py words(): re.findall(r\"[a-z]+\", text.lower())",
+ "volumes": {
+  "5": {
+   "paragraphs": 682,
+   "letter_tokens": 138468
+  },
+  "6": {
+   "paragraphs": 289,
+   "letter_tokens": 58925
+  },
+  "7": {
+   "paragraphs": 406,
+   "letter_tokens": 86573
+  },
+  "8": {
+   "paragraphs": 997,
+   "letter_tokens": 185286
+  },
+  "9i": {
+   "paragraphs": 715,
+   "letter_tokens": 130812
+  },
+  "9ii": {
+   "paragraphs": 429,
+   "letter_tokens": 84293
+  },
+  "11": {
+   "paragraphs": 1016,
+   "letter_tokens": 210474
+  },
+  "12": {
+   "paragraphs": 565,
+   "letter_tokens": 101544
+  },
+  "13": {
+   "paragraphs": 482,
+   "letter_tokens": 107145
+  },
+  "14": {
+   "paragraphs": 791,
+   "letter_tokens": 171882
+  },
+  "16": {
+   "paragraphs": 564,
+   "letter_tokens": 111101
+  }
+ },
+ "total_letter_tokens": 1386503
+}
