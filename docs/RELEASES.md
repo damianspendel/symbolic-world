@@ -18,7 +18,12 @@
      tokens in double braces and bound from the graph, the calibration records
      and the committed experiment receipts by web/build-atlas.mjs; a token the
      build cannot bind fails the build rather than shipping as literal braces.
-     Where a number is small and not count-like, write the word.
+     Where a number is small and not count-like, write the word. The quoted
+     share binds from tools/findings/quote_share_report.py --json as
+     {{quote_share_aggregate}}, the aggregate percentage,
+     {{quote_share_highest}}, the highest volume and its percentage, and
+     {{quote_share_table}}, the per-volume table, which goes on a line of its
+     own outside a list.
 
      ORDER. Entries are sorted newest-first by the version in their heading, so
      a new entry can be appended anywhere in the file. -->

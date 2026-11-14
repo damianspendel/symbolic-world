@@ -7,7 +7,11 @@ pin the gate's behaviour on synthetic caps and graphs, so a breach is shown to
 fail without editing the repo's constants. The corpus comparison runs only
 where data/paragraphs.jsonl exists and skips with the reason elsewhere.
 """
+import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -75,6 +79,61 @@ class Synthetic(unittest.TestCase):
     def test_aggregate_cap_constant_is_damians(self):
         # unset until Damian sets it; when set it must be a percentage
         self.assertTrue(qsr.AGGREGATE_CAP_PCT is None or 0 < qsr.AGGREGATE_CAP_PCT < 100)
+
+
+NODE = shutil.which("node")
+
+
+@unittest.skipUnless(NODE, "node is not on PATH")
+class ReleaseTokens(unittest.TestCase):
+    """docs/RELEASES.md binds {{quote_share_aggregate}}, {{quote_share_highest}}
+    and {{quote_share_table}} through web/quote-share.mjs. Each must render the
+    report's live figures, and every 3- or 4-digit figure it prints must be on
+    the list the build hands the copy contract."""
+
+    @classmethod
+    def setUpClass(cls):
+        module = os.path.join(ROOT, "web", "quote-share.mjs")
+        script = (f"import {{ readQuoteShare, quoteShareTokens }} from {json.dumps(module)};"
+                  f"const r = readQuoteShare({json.dumps(ROOT + os.sep)});"
+                  "console.log(JSON.stringify(r && quoteShareTokens(r)))")
+        out = subprocess.run([NODE, "--input-type=module", "-e", script],
+                             capture_output=True, text=True, cwd=ROOT)
+        assert out.returncode == 0, out.stderr
+        cls.built = json.loads(out.stdout)
+        assert cls.built, "web/quote-share.mjs read no report"
+        cls.report = qsr.compute(qsr.load_seed(), qsr.load_counts())
+
+    def test_aggregate_token(self):
+        self.assertEqual(self.built["tokens"]["quote_share_aggregate"],
+                         f"{self.report['aggregate']['pct']:.2f}%")
+
+    def test_highest_token(self):
+        hi = max(self.report["volumes"], key=lambda r: r["pct"])
+        self.assertEqual(self.built["tokens"]["quote_share_highest"],
+                         f"CW {hi['volume']} at {hi['pct']:.2f}%")
+
+    def test_table_token(self):
+        lines = self.built["tokens"]["quote_share_table"].split("\n")
+        # the shape renderMarkdown in web/build-atlas.mjs reads as a table
+        self.assertTrue(lines[0].startswith("|"))
+        self.assertRegex(lines[1], r"^\|[\s:|-]+\|?\s*$")
+        self.assertEqual(lines[2:-1], [f"| CW {r['volume']} | {r['quoted']} | {r['corpus']} | {r['pct']:.2f}% |"
+                                       for r in self.report["volumes"]])
+        a = self.report["aggregate"]
+        self.assertEqual(lines[-1], f"| All {a['volumes']} volumes | {a['quoted']} | {a['corpus']} | {a['pct']:.2f}% |")
+
+    def test_every_printed_figure_is_on_the_copy_allowlist(self):
+        allowed = set(self.built["numbers"])
+        for name, text in self.built["tokens"].items():
+            for m in re.findall(r"\b\d{3,4}\b", text):
+                self.assertIn(int(m), allowed, f"{name}: {m}")
+
+    def test_build_binds_the_tokens_into_the_release_entries(self):
+        with open(os.path.join(ROOT, "web", "build-atlas.mjs"), encoding="utf-8") as f:
+            js = f.read()
+        self.assertIn("...(quoteShare ? quoteShare.tokens : {})", js)
+        self.assertIn("derived(...quoteShare.numbers)", js)
 
 
 class CorpusCounts(unittest.TestCase):

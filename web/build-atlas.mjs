@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs'
 import { familyMap, byKind } from './family-map.mjs'
 import { byVolume, select as querySelect, routesBetween } from './query-semantics.mjs'
+import { readQuoteShare, quoteShareTokens } from './quote-share.mjs'
 
 // The off switch for the per-concept static pages (spec-concept-pages-v1).
 // When false: no concept page is registered, no sitemap entry is written, and
@@ -1676,6 +1677,13 @@ if (existsSync(releasesPath)) {
   }
   const state = JSON.parse(readFileSync(here('../pipeline/state.json'), 'utf8'))
   const mergedBatches = state.batches.filter(b => String(b.status || '').startsWith('merged')).length
+  // BACKLOG item 17 — the quoted share, from tools/findings/quote_share_report.py
+  // --json through web/quote-share.mjs. When the report does not run, the three
+  // tokens stay unbound and an entry that uses one fails the build below.
+  const quoteShareReport = readQuoteShare(repoDir)
+  const quoteShare = quoteShareReport ? quoteShareTokens(quoteShareReport) : null
+  if (quoteShare) derived(...quoteShare.numbers)
+  else console.warn('releases: tools/findings/quote_share_report.py --json did not run; the {{quote_share_*}} tokens are unbound')
   const relTokens = {
     ruleset: famVersion,
     calibration_record: bindingCalib.file,
@@ -1701,7 +1709,8 @@ if (existsSync(releasesPath)) {
     // the paper's assertions to — a retrospective entry states them, and they
     // do not move
     frozen_nodes: meta.frozen.nodes, frozen_edges: meta.frozen.edges,
-    frozen_refs: meta.frozen.references
+    frozen_refs: meta.frozen.references,
+    ...(quoteShare ? quoteShare.tokens : {})
   }
   derived(...Object.values(relTokens))
   // A released entry states what that release shipped with, so its figures come
@@ -1737,6 +1746,9 @@ if (existsSync(releasesPath)) {
     if (recPath && existsSync(recPath)) {
       tokens = JSON.parse(readFileSync(recPath, 'utf8')).tokens; source = `docs/releases/${tag}.json`
       derived(...Object.values(tokens))
+      // the quoted-share table is a string of figures; its integers come from the
+      // same record, so they join the allowlist as the record's other figures do
+      if (tokens.quote_share_table) derived(...(String(tokens.quote_share_table).match(/\d+/g) || []))
     } else if (/^status:\s*released/im.test(chunk)) {
       console.error(`RELEASES PAGE: '${chunk.split('\n')[0]}' says released but has no docs/releases/${tag}.json. ` +
         `A released entry binds from its own record; write it at the freeze with --write-release-record=${tag}.`)
