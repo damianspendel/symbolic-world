@@ -1,0 +1,1952 @@
+{
+ "_about": "The /method claims register (BACKLOG v3.0.0 item 24). Every sentence on /method and on /evidence is either a claim, mapped to the record or script that proves it, or listed as non-factual. python3 tools/method_claims.py runs the check; tests/test_method_claims.py runs it in CI. The pages read are the generated files below; rebuild them before checking a copy change.",
+ "_rule": [
+  "A sentence on /method, or on /evidence, counts as factual when it says something about the graph, its records, the pipeline that built it, the tests that check it, the people who rule on it, or its releases that a record could show to be false. Each factual sentence is a claim below.",
+  "A sentence carrying a number in digits is always a claim, never non-factual. A number word from two to twenty is a figure too: in a claim it is sourced or listed as a label, and a non-factual sentence may carry one only as a listed label. 'one' is not counted as a figure, since the pages use it as an article far more than as a count.",
+  "Non-factual, each listed under non_factual with its kind so a reader can check the call: headings, card titles and link labels (heading); the page's own term definitions (definition); what the interface does on a click or a hover (interface) and what the reader should do (instruction), which are checked by using the page and not by a record; reasons for a design choice (rationale); statements of what a check or the map does not claim (scope); captions that name a figure (caption) and the legend's labels (figure label); what would close a known limit (plan); descriptions of a linked page (navigation); and history no project record could settle (background).",
+  "Each claim names how it is proved: figures (each a source, compared with the number the page shows, in order), labels (numbers that are identifiers or parts of a definition, fixed text), facts (a source that must give the stated value, or a file that must contain a passage) and, where no field can prove it, a basis that names the record a reader checks by hand. Each figure records 'shown', the number the page carried when the entry was written, and 'binding', where the page gets it. The check compares the page with the source, not with 'shown', so a live count can move. A figure with a 'value' is frozen: the register's value must also equal the source.",
+  "An open_finding marks a claim whose record does not support it as worded. The check reports it and keeps passing; when the record and the page agree again the check fails until the open_finding is removed."
+ ],
+ "_sources": {
+  "graph.*": "seed.json: nodes, edges, edges[].references[] and their fields",
+  "works.*": "works.json: the Collected Works volumes and their paragraph ranges",
+  "audit.*": "seed.json: references[].crossvendor_checked (the audit stamp); pipeline/state.json for batch order",
+  "ablation.*": "python3 tools/findings/ablation.py (release v2.4.0): overall.windows, overall.adjudication_outcomes, overall.funnel_complete_windows, windows[].adjudication_record and .adjudication_outcomes, site_figure",
+  "state.*": "pipeline/state.json: batches[].models (proposer, gate, auditor ids, recorded since 2026-11-06)",
+  "rule.*": "tests/test_graph.py: MAX_QUOTE_WORDS, words(), canaries() and its cases; running it needs the local corpus",
+  "human.*": "web/public/validations.json; seed.json relation_family.by starting 'human-adjudication'; web/src/pending.json items",
+  "ledger.*": "web/public/ledger.html: class=\"refrow\" rows and the human chips",
+  "disputes.*": "web/public/disputes.json: disputes[] with objection and outcome",
+  "families.*": "docs/FAMILY_DEFINITIONS.md (header version, '### N. name' sections); seed.json relation_family.by and .state; pipeline/family/classify_gemini_full.py MODEL; pipeline/family/OPUS_ARM_PROMPT.md",
+  "calib.*": "python3 tools/findings/planted_errors.py: studies.family_gate.pooled_by_version.<ruleset> (runs, pass_runs, sensitivity k/n/pct/ci95, specificity k/n), its wilson_raw z; pipeline/family_calibration/records/*.json (verdict, sensitivity, gate_model)",
+  "ev.*": "docs/experiments/external_validity_2026-08/results.json; web/public/ontology.html id=\"checked\"",
+  "v130.*": "git show v1.3.0:seed.json; web/public/v1.3/",
+  "export.*": "tools/query/export_rdf.py LICENSE; the sizes of the generated files under web/public/ (build output, not in CI)",
+  "cite.*": ".zenodo.json title and creators; CITATION.cff"
+ },
+ "pages": {
+  "/method": "web/public/method.html",
+  "/evidence": "web/public/evidence.html"
+ },
+ "claims": [
+  {
+   "id": "what-counts",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "The Symbolic World is a map of C. G. Jung's symbolic thought: 1244 symbols, figures and concepts, joined by 5132 relations, resting on 6887 citations to his Collected Works (CW).",
+   "figures": [
+    {
+     "source": "graph.nodes",
+     "shown": "1244",
+     "binding": "{{nodes}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "graph.edges",
+     "shown": "5132",
+     "binding": "{{edges}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "graph.references",
+     "shown": "6887",
+     "binding": "{{refs}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "what-proposer-gate",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "An AI model from the Opus family proposed each claim from a window of paragraphs, and a model of a different family (Fable) judged it against its source paragraph.",
+   "facts": [
+    {
+     "source": "graph.all_refs_gated_by_fable",
+     "equals": true
+    },
+    {
+     "source": "state.recorded_models_split",
+     "equals": true
+    }
+   ],
+   "note": "Every reference's verified_by names claude-fable. The proposer's exact model id is recorded per batch only since 2026-11-06 (pipeline/mining/record_models.py, 40 batches); every recorded proposer is claude-opus. For earlier batches the proposer family rests on the runbook (pipeline/README.md, pipeline/mining/PROMPTS.md)."
+  },
+  {
+   "id": "what-audit-stamps",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "An auditor from another vendor (Google's Gemini) then re-read the result: 99% of the 6887 citations carry an audit stamp, and all but 14 of the stamps name the audit and its date.",
+   "figures": [
+    {
+     "source": "audit.stamped_pct",
+     "shown": "99",
+     "binding": "{{xv_pct}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "graph.references",
+     "shown": "6887",
+     "binding": "{{refs}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "audit.stamps_bare",
+     "shown": "14",
+     "binding": "{{stamps_bare}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "audit.stamps_name_gemini",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "what-ledger-entry",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "Each claim is a ledger entry: the exact paragraph, a verbatim quote, and a record of which model, or which person, checked what.",
+   "facts": [
+    {
+     "source": "ledger.every_reference",
+     "equals": true
+    },
+    {
+     "source": "graph.all_refs_quoted",
+     "equals": true
+    },
+    {
+     "source": "graph.all_refs_stamped_with_date_and_verdict",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "what-figure-claim",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "Lapis philosophorum is-projection-of → The Self CW 9ii §264",
+   "facts": [
+    {
+     "source": "graph.claim_lapis_9ii_264",
+     "equals": true
+    }
+   ],
+   "note": "The drawn figure: the edge lapis|is-projection-of|the-self with its CW 9ii §264 reference."
+  },
+  {
+   "id": "what-figure-reading",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "Read it as: Jung says, at paragraph 264 of Aion, that the stone (lapis) is a projection of the self.",
+   "labels": [
+    {
+     "text": "264",
+     "why": "the paragraph of the drawn citation; the fact below checks it"
+    }
+   ],
+   "facts": [
+    {
+     "source": "graph.claim_lapis_9ii_264",
+     "equals": true
+    },
+    {
+     "source": "works.cw9ii_is_aion",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "corpus-single-source",
+   "page": "/method",
+   "section": "One corpus",
+   "sentence": "Everything comes from a single source: the Bollingen edition of the Collected Works, in English.",
+   "facts": [
+    {
+     "source": "graph.all_refs_in_works",
+     "equals": true
+    }
+   ],
+   "note": "Every reference falls inside a work's paragraph range in works.json, which lists the Collected Works volumes only. That the text is the Bollingen edition in English is a fact about the corpus file, which is local-only (data/)."
+  },
+  {
+   "id": "corpus-no-secondary",
+   "page": "/method",
+   "section": "One corpus",
+   "sentence": "No secondary literature, no commentary, no symbol dictionaries.",
+   "facts": [
+    {
+     "source": "graph.all_refs_in_works",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "corpus-works-bar",
+   "page": "/method",
+   "section": "One corpus",
+   "sentence": "CW 5 CW 6 CW 7 CW 8 CW 9i CW 9ii CW 11 CW 12 CW 13 CW 14 CW 16",
+   "labels": [
+    {
+     "text": "5",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "6",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "7",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "8",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "11",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "12",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "13",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "14",
+     "why": "a volume label of the works bar"
+    },
+    {
+     "text": "16",
+     "why": "a volume label of the works bar"
+    }
+   ],
+   "facts": [
+    {
+     "source": "graph.volumes_cited",
+     "equals": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9i",
+      "9ii",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atlas-six-kinds",
+   "page": "/method",
+   "section": "Reading the atlas",
+   "sentence": "The metals legend: six node kinds, six metals.",
+   "figures": [
+    {
+     "source": "graph.node_kinds",
+     "as_word": true,
+     "shown": "six",
+     "binding": "written in web/build-atlas.mjs (the legend's caption)"
+    },
+    {
+     "source": "graph.node_kinds",
+     "as_word": true,
+     "shown": "six",
+     "binding": "written in web/build-atlas.mjs (the legend's caption)"
+    }
+   ]
+  },
+  {
+   "id": "atlas-search-example",
+   "page": "/method",
+   "section": "Reading the atlas",
+   "sentence": "Search finds a symbol, a relation, a family, quote text, or a citation such as CW 14 §1.",
+   "labels": [
+    {
+     "text": "14",
+     "why": "the volume of the example citation CW 14 §1; the fact checks it is cited"
+    }
+   ],
+   "facts": [
+    {
+     "source": "graph.cites_cw14_p1",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "atlas-ledger-three",
+   "page": "/method",
+   "section": "Reading the atlas",
+   "sentence": "The ledger lists all three.",
+   "labels": [
+    {
+     "text": "three",
+     "why": "the three statuses the sentence before names"
+    }
+   ],
+   "facts": [
+    {
+     "source": "ledger.human_chips",
+     "equals": 50
+    },
+    {
+     "source": "disputes.all_have_objection_and_outcome",
+     "equals": true
+    }
+   ],
+   "basis": "web/public/ledger.html: human chips (title 'Author gold-set validation'), the gate chips, and the dispute rows",
+   "note": "The human-chip count is pinned here at 50; the method-oversight-validated claim binds the same count live."
+  },
+  {
+   "id": "steps-propose",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "An Opus-family model reads a window of consecutive paragraphs and proposes claims, each with a verbatim citation.",
+   "facts": [
+    {
+     "source": "state.recorded_models_split",
+     "equals": true
+    },
+    {
+     "source": "graph.all_refs_quoted",
+     "equals": true
+    }
+   ],
+   "note": "See what-proposer-gate on the proposer record."
+  },
+  {
+   "id": "steps-check",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "A machine confirms the quote is letter-exact in its paragraph and at most 25 words long, counting runs of letters, and that the claim has the form of one relation between two nodes.",
+   "figures": [
+    {
+     "source": "rule.max_quote_words",
+     "value": 25,
+     "shown": "25",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ],
+   "labels": [
+    {
+     "text": "two",
+     "why": "part of a definition, not a measured count"
+    }
+   ],
+   "order": "fl",
+   "facts": [
+    {
+     "source": "rule.counts_letter_runs",
+     "equals": true
+    },
+    {
+     "source": "rule.edge_endpoints",
+     "equals": 2
+    }
+   ],
+   "note": "tests/test_graph.py: MAX_QUOTE_WORDS and words(), which counts runs of letters; the mining prechecks import the same rule."
+  },
+  {
+   "id": "steps-check-drops",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The pipeline drops claims that fail.",
+   "facts": [
+    {
+     "source": "ablation.precheck_drops",
+     "equals": true
+    }
+   ],
+   "note": "python3 tools/findings/ablation.py: overall.funnel_complete_windows, after_precheck below proposed."
+  },
+  {
+   "id": "steps-gate",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "A Fable-family model judges every claim against its full source paragraph.",
+   "facts": [
+    {
+     "source": "graph.all_refs_gated_by_fable",
+     "equals": true
+    },
+    {
+     "source": "contains",
+     "path": "pipeline/mining/PROMPTS.md",
+     "text": "judged against the FULL paragraph",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-gate-default",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "Its instructions make rejection the default: a claim survives only if the model finds that the paragraph supports it.",
+   "facts": [
+    {
+     "source": "contains",
+     "path": "pipeline/mining/PROMPTS.md",
+     "text": "## 2. The gate (Fable family",
+     "equals": true
+    },
+    {
+     "source": "contains",
+     "path": "pipeline/mining/PROMPTS.md",
+     "text": "hostile-by-default role statement",
+     "equals": true
+    }
+   ],
+   "basis": "pipeline/mining/PROMPTS.md, section 2 (the gate's prompt structure)"
+  },
+  {
+   "id": "steps-audit",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "A Gemini model re-reads each claim that survived the gate, as a rule before it enters the graph.",
+   "facts": [
+    {
+     "source": "audit.stamps_name_gemini",
+     "equals": true
+    },
+    {
+     "source": "audit.premerge_is_the_rule",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-audit-rule",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The step became the rule in mid-2026, during work on Aion.",
+   "facts": [
+    {
+     "source": "contains",
+     "path": "pipeline/README.md",
+     "text": "gated -> cross-checked -> merged",
+     "equals": true
+    },
+    {
+     "source": "audit.no_window_after_first_aion_audited_post_merge",
+     "equals": true
+    }
+   ],
+   "note": "The cross-checked rung entered pipeline/README.md in commit 40dee7f6 (2026-08-05), the b-cw9ii-1 repair. Twelve first-pass CW 12 and CW 13 windows already carry pre-merge stamps from 2026-07-30 to 08-01; the sentence says when the step became the rule, which those do not contradict."
+  },
+  {
+   "id": "steps-audit-first-aion",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The first Aion window entered the graph before its audit, which ran afterwards.",
+   "facts": [
+    {
+     "source": "audit.first_aion_window_audited_after_merge",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-audit-later",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "Later passes audited the older material, by whole volumes and by samples, and each citation's stamp says which.",
+   "facts": [
+    {
+     "source": "audit.volume_and_sample_passes",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-audit-stamped",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "6784 of 6887 citations carry a stamp.",
+   "figures": [
+    {
+     "source": "audit.stamped",
+     "shown": "6784",
+     "binding": "{{xv_stamped}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "graph.references",
+     "shown": "6887",
+     "binding": "{{refs}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "steps-audit-unstamped",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The other 103, in Aion and the volumes mined after it, have none yet, and the record does not say why.",
+   "figures": [
+    {
+     "source": "audit.unstamped",
+     "shown": "103",
+     "binding": "{{unstamped}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "audit.unstamped_in_aion_or_later",
+     "equals": true
+    }
+   ],
+   "basis": "'the record does not say why': BACKLOG v3.0.0 item 9 holds the 103 open"
+  },
+  {
+   "id": "steps-audit-adjudication",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "Every finding the auditor raises goes to adjudication.",
+   "facts": [
+    {
+     "source": "ablation.findings",
+     "equals": 404
+    }
+   ],
+   "basis": "pipeline/README.md (cross-checked rung); tools/findings/ABLATION.md for the windows whose records hold the adjudication",
+   "note": "Checked by the record for the windows that hold an adjudication; for the rest the records are silent, as the copy says."
+  },
+  {
+   "id": "steps-audit-windows",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "In the 87 of 134 windows whose records hold the adjudication, the auditor raised 404 findings.",
+   "figures": [
+    {
+     "source": "ablation.windows_with_adjudication_record",
+     "shown": "87",
+     "binding": "{{audit_adj_windows}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.windows",
+     "shown": "134",
+     "binding": "{{audit_windows}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.findings",
+     "shown": "404",
+     "binding": "{{audit_findings}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "open_finding": "As worded, the figure is the windows whose records hold the adjudication: ablation.py gives 92 (windows[].adjudication_record). The page's 87 counts the windows where adjudication settled at least one finding (windows[].adjudication_outcomes non-empty); five windows hold an adjudication with nothing to settle. Proposed to Damian: 'In the 92 of 134 windows ...', or keep 87 and say 'whose records show findings adjudicated'."
+  },
+  {
+   "id": "steps-audit-outcomes",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "Adjudication upheld 176 of them and dropped the claim, upheld 88 as a correction to the claim's type, confidence or relation, overruled 139 and kept the claim with the reason written on it, and deferred 1.",
+   "figures": [
+    {
+     "source": "ablation.dropped",
+     "shown": "176",
+     "binding": "{{audit_dropped}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.corrected",
+     "shown": "88",
+     "binding": "{{audit_corrected}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.overruled",
+     "shown": "139",
+     "binding": "{{audit_overruled}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.deferred",
+     "shown": "1",
+     "binding": "{{audit_deferred}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "note": "python3 tools/findings/ablation.py, overall.adjudication_outcomes: dropped-* (upheld, dropped), kept-*-corrected (upheld as a correction), kept-finding-overruled, deferred. Over-claim of 13 November 3 ('the auditor's verdict stands') is the kind this entry stops: the overruled count is sourced, and a sentence saying the auditor always prevails has no entry."
+  },
+  {
+   "id": "steps-audit-silent",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "For the other windows the records do not say how adjudication settled each finding.",
+   "facts": [
+    {
+     "source": "ablation.some_windows_lack_adjudication",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-merge",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The claim enters with its provenance stamped: dates, verdicts, corrections.",
+   "facts": [
+    {
+     "source": "graph.all_refs_stamped_with_date_and_verdict",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-invariant",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "At every step, the model that proposes a claim never signs it off.",
+   "facts": [
+    {
+     "source": "state.recorded_models_split",
+     "equals": true
+    },
+    {
+     "source": "graph.all_refs_gated_by_fable",
+     "equals": true
+    },
+    {
+     "source": "audit.stamps_name_gemini",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-families",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "Proposer and gate are different model families (Anthropic's Opus and Fable lines) and the auditor is a different vendor (Google's Gemini).",
+   "facts": [
+    {
+     "source": "state.recorded_models_split",
+     "equals": true
+    },
+    {
+     "source": "audit.stamps_name_gemini",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "steps-removed",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The checks remove real material: across the 93 windows whose records give both counts, 5968 proposed citations became 5582 merged ones.",
+   "figures": [
+    {
+     "source": "ablation.site_windows",
+     "shown": "93",
+     "binding": "{{windows_counted}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.site_proposed",
+     "shown": "5968",
+     "binding": "{{all_proposed}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ablation.site_merged",
+     "shown": "5582",
+     "binding": "{{all_merged}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "note": "python3 tools/findings/ablation.py, site_figure: the build's own rule (merged batches whose result prose gives both counts) recomputed from pipeline/state.json."
+  },
+  {
+   "id": "oversight-one-person",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "One person, the author, rules on disagreements, decides releases and answers for everything the site publishes.",
+   "facts": [
+    {
+     "source": "human.validations_by_one_person",
+     "equals": true
+    }
+   ],
+   "basis": "web/public/validations.json (every validation by 'author'); rulings and releases are Damian's by the project rules"
+  },
+  {
+   "id": "oversight-validated",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "50 claims carry a human-validated mark in the ledger: a person read the cited paragraph.",
+   "figures": [
+    {
+     "source": "human.validations",
+     "shown": "50",
+     "binding": "{{human_chips}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "ledger.human_chips",
+     "equals": 50
+    }
+   ]
+  },
+  {
+   "id": "oversight-arms",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "Two models sort each relation into one of 25 families, working blind: one Opus-family model and one Gemini, each given the definitions and the claim, neither able to see the other's answer.",
+   "figures": [
+    {
+     "source": "families.arms",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "families.count",
+     "shown": "25",
+     "binding": "{{families}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.classifiers_not_fable",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "oversight-definitions",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "A Fable-family model drafted the definitions; neither classifying model comes from that family.",
+   "facts": [
+    {
+     "source": "families.definitions_by_fable",
+     "equals": true
+    },
+    {
+     "source": "families.classifiers_not_fable",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "oversight-queue",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "890 relations wait for a person's ruling, most because the two models disagreed, a few because a later check disputed their agreement.",
+   "figures": [
+    {
+     "source": "human.queue",
+     "shown": "890",
+     "binding": "{{queue}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "families.arms",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.pending_equals_queue",
+     "equals": true
+    },
+    {
+     "source": "families.pending_mostly_disagreement",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "oversight-no-tiebreak",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "No model breaks a tie.",
+   "facts": [
+    {
+     "source": "families.by_values_known",
+     "equals": true
+    }
+   ],
+   "note": "Every relation_family.by is agreement, open disagreement, a person's ruling, a precedent from one, or a check's flag; a model ruling would need a new kind and fails this fact."
+  },
+  {
+   "id": "oversight-person-settles",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "Only a person settles one, and the ruling goes into the ledger.",
+   "facts": [
+    {
+     "source": "families.by_values_known",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "oversight-rulings",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "37 rulings are on record so far.",
+   "figures": [
+    {
+     "source": "human.rulings",
+     "shown": "37",
+     "binding": "{{human_rulings}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "oversight-ruleset",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "An assignment is recorded with the ruleset version it was agreed under, because a later version can retire the rule it rested on.",
+   "facts": [
+    {
+     "source": "families.assignments_carry_ruleset",
+     "equals": true
+    }
+   ],
+   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Proposed to Damian: a record fix that stamps those 50 with the ruleset in force on their date, or narrower wording."
+  },
+  {
+   "id": "oversight-two-unclassified",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "We count two kinds of unclassified relation separately.",
+   "figures": [
+    {
+     "source": "families.unclassified_kinds",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "oversight-disputes",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "18 challenges are on the record with their outcomes, in the dispute log.",
+   "figures": [
+    {
+     "source": "disputes.count",
+     "shown": "18",
+     "binding": "{{disputes}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "disputes.all_have_objection_and_outcome",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-quotes",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Every one of the 6887 quotes is mechanically verified against the corpus.",
+   "figures": [
+    {
+     "source": "graph.references",
+     "shown": "6887",
+     "binding": "{{refs}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "rule.test_graph_passes",
+     "equals": true
+    }
+   ],
+   "note": "python3 tests/test_graph.py checks every reference against the corpus; it needs the local corpus, so CI reports this fact unavailable."
+  },
+  {
+   "id": "tests-canaries",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The verification set seeds seven deliberately corrupted claims.",
+   "figures": [
+    {
+     "source": "rule.canaries",
+     "as_word": true,
+     "value": "seven",
+     "shown": "seven",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "tests-canaries-fail",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The test suite fails if any of the seven gets through, and it passes at this release.",
+   "figures": [
+    {
+     "source": "rule.canaries",
+     "as_word": true,
+     "value": "seven",
+     "shown": "seven",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "rule.canary_miss_fails",
+     "equals": true
+    },
+    {
+     "source": "rule.test_graph_passes",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-gate-first",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The gate makes it first.",
+   "facts": [
+    {
+     "source": "contains",
+     "path": "pipeline/README.md",
+     "text": "gated -> cross-checked -> merged",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-audit-blind",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The auditor then reads the claim as the gate left it, without the gate's verdict or reasons.",
+   "basis": "pipeline/crossvendor_run.py and the per-window audit input builders: the items carry the claim, quote and paragraph, not the gate's verdict or reasons. Checked by reading; no field records it.",
+   "note": "Checked by reading, not by the test."
+  },
+  {
+   "id": "tests-family-planted",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The family gate faces the same kind of test: we plant corrupted assignments among real ones.",
+   "facts": [
+    {
+     "source": "calib.pass_bar_is_all",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-family-runs",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "At ruleset v0.7.2 the test ran 4 times, each with a fresh sample and 19 fresh planted errors, and 3 of the runs missed one error and failed the pass bar of catching all of them.",
+   "figures": [
+    {
+     "source": "calib.runs",
+     "shown": "4",
+     "binding": "{{cal_runs}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.planted_per_run",
+     "shown": "19",
+     "binding": "{{cal_planted_per_run}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.failed",
+     "shown": "3",
+     "binding": "{{cal_failed}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.ruleset",
+     "equals": "v0.7.2",
+     "in_sentence": true
+    },
+    {
+     "source": "calib.failed_runs_missed_one",
+     "equals": true
+    },
+    {
+     "source": "calib.pass_bar_is_all",
+     "equals": true
+    }
+   ],
+   "note": "python3 tools/findings/planted_errors.py, studies.family_gate.pooled_by_version.v0.7.2 (runs, pass_runs); the per-run counts from pipeline/family_calibration/records/*v072*.json."
+  },
+  {
+   "id": "tests-family-pooled",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Pooled across the runs, the gate caught 73 of 76 planted errors (96.1%, 95% interval 89.0 to 98.6%) and left 159 of 164 clean assignments alone.",
+   "figures": [
+    {
+     "source": "calib.caught",
+     "shown": "73",
+     "binding": "{{cal_caught}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.planted",
+     "shown": "76",
+     "binding": "{{cal_planted}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.caught_pct",
+     "shown": "96.1",
+     "binding": "{{cal_caught_pct}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.interval_level",
+     "value": 95,
+     "shown": "95",
+     "binding": "written in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.caught_lo",
+     "shown": "89.0",
+     "binding": "{{cal_caught_lo}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.caught_hi",
+     "shown": "98.6",
+     "binding": "{{cal_caught_hi}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.clean",
+     "shown": "159",
+     "binding": "{{cal_clean}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "calib.clean_of",
+     "shown": "164",
+     "binding": "{{cal_clean_of}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "note": "python3 tools/findings/planted_errors.py, studies.family_gate.pooled_by_version.v0.7.2.sensitivity (k, n, pct, ci95) and .specificity (k, n). Over-claim of 13 November 1 (the best run shown for the pooled runs) is the kind this entry stops: a page showing 19 of 19 fails against k = 73, n = 76."
+  },
+  {
+   "id": "tests-family-not-xv",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The family gate is gemini-3.1-pro-preview, the same model as one of the two classifying models, so this check is not cross-vendor.",
+   "figures": [
+    {
+     "source": "families.arms",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "calib.gate_model",
+     "equals": "gemini-3.1-pro-preview",
+     "in_sentence": true
+    },
+    {
+     "source": "calib.gate_is_a_classifier",
+     "equals": true
+    },
+    {
+     "source": "calib.cross_vendor",
+     "equals": false
+    }
+   ],
+   "note": "The gate model from the v0.7.2 records' gate_model; the classifying arm's from MODEL in pipeline/family/classify_gemini_full.py. Over-claim of 13 November 2 (the family check called cross-vendor) is the kind this entry stops: a sentence calling it cross-vendor has no entry, and an entry asserting calib.cross_vendor = true fails against the records."
+  },
+  {
+   "id": "tests-family-label",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "A family label means two models, judging independently, put the relation in that family, or a person ruled where they disagreed.",
+   "figures": [
+    {
+     "source": "families.arms",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.labels_by_agreement_or_person",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-ev-works",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "We checked the classification vocabulary against 8 published works of Jung scholarship.",
+   "figures": [
+    {
+     "source": "ev.works",
+     "shown": "8",
+     "binding": "{{ev_works}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "tests-ev-outcomes",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Where the literature discusses a relation at all (16 cases), scholars' readings matched our family in 8, differed in 6 and were split in 2.",
+   "figures": [
+    {
+     "source": "ev.treated",
+     "shown": "16",
+     "binding": "{{ev_treated}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ev.agrees",
+     "shown": "8",
+     "binding": "{{ev_agrees}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ev.disagrees",
+     "shown": "6",
+     "binding": "{{ev_disagrees}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "ev.split",
+     "shown": "2",
+     "binding": "{{ev_split}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "tests-ev-design-page",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The design page lists the disagreements and the rule changes they produced.",
+   "facts": [
+    {
+     "source": "ev.design_page_lists_them",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "tests-arms-agreement",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The two classifying models agreed on 4204 of 5117 relations (82.2%): the relations whose record shows either their agreement or a disagreement for a person to settle.",
+   "figures": [
+    {
+     "source": "families.arms",
+     "as_word": true,
+     "shown": "two",
+     "binding": "written in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "families.arms_agreed",
+     "shown": "4204",
+     "binding": "{{arms_agreed}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "families.arms_compared",
+     "shown": "5117",
+     "binding": "{{arms_compared}} in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "families.arms_pct",
+     "shown": "82.2",
+     "binding": "{{arms_pct}} in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "tests-arms-other",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "The other 15 rest on a precedent or on a later check.",
+   "figures": [
+    {
+     "source": "families.arms_other",
+     "shown": "15",
+     "binding": "{{arms_other}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.other_rest_on_precedent_or_check",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "limits-one-reviewer",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "One human reviewer; no second annotator yet",
+   "facts": [
+    {
+     "source": "human.validations_by_one_person",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "limits-recall",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Nothing measures recall: every check tests what entered the map, and none estimates what Jung asserts that the map lacks",
+   "basis": "tools/findings/BASELINE.md and BACKLOG v3.0.0 item 5: the recall reading has no committed record yet. Checked by reading; an absence has no field.",
+   "note": "Will change when the recall record exists (BACKLOG v3.0.0 items 5 and 21)."
+  },
+  {
+   "id": "limits-identity-drift",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "A class of identity drift (two names for one thing entering as two things) is invisible to the current audit",
+   "labels": [
+    {
+     "text": "two",
+     "why": "part of a definition, not a measured count"
+    },
+    {
+     "text": "two",
+     "why": "part of a definition, not a measured count"
+    }
+   ],
+   "basis": "BACKLOG v3.0.0 item 14 (the identity finding); no check in pipeline/ compares node identities. Checked by reading."
+  },
+  {
+   "id": "limits-identity-no-instrument",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "No instrument yet",
+   "basis": "as limits-identity-drift. Checked by reading."
+  },
+  {
+   "id": "limits-english",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "English translation only (Hull)",
+   "facts": [
+    {
+     "source": "graph.all_refs_in_works",
+     "equals": true
+    }
+   ],
+   "basis": "works.json lists the English Collected Works volumes; the translator is a fact about the local corpus file"
+  },
+  {
+   "id": "limits-paragraph",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Claims are checked at paragraph granularity; fidelity to Jung's movement of thought across an essay or volume is not checked",
+   "facts": [
+    {
+     "source": "graph.all_refs_cite_a_paragraph",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "limits-qualifiers",
+   "page": "/method",
+   "section": "How we test the checks",
+   "sentence": "Partly offset: where Jung qualifies a claim, the map records the qualifying claim too.",
+   "basis": "the form rule (pipeline/mining/PROMPTS.md, docs/PROPOSAL_RELATION_TYPING.md): qualifiers go in their own claim or the object. Checked by reading."
+  },
+  {
+   "id": "paper-v130",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "The method was published with release v1.3.0: 248 symbols, 669 relations, 699 citations.",
+   "figures": [
+    {
+     "source": "v130.nodes",
+     "value": 248,
+     "shown": "248",
+     "binding": "written in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "v130.edges",
+     "value": 669,
+     "shown": "669",
+     "binding": "written in docs/METHOD_COPY.md"
+    },
+    {
+     "source": "v130.references",
+     "value": 699,
+     "shown": "699",
+     "binding": "written in docs/METHOD_COPY.md"
+    }
+   ]
+  },
+  {
+   "id": "paper-snapshot",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "That exact snapshot, atlas and ledger included, is preserved unchanged at /v1.3/.",
+   "facts": [
+    {
+     "source": "v130.snapshot_served",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "paper-grew",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "The checks grew too: the relation families and the form rule for relations came after v1.3.0.",
+   "facts": [
+    {
+     "source": "v130.had_no_families",
+     "equals": true
+    }
+   ],
+   "note": "The form rule's date is recorded in CLAUDE.md and docs/RULES.md (2026-08-05), after v1.3.0."
+  },
+  {
+   "id": "paper-cite-title",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works (dataset, pipeline, and paper)",
+   "facts": [
+    {
+     "source": "cite.title",
+     "equals": "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works (dataset, pipeline, and paper)",
+     "in_sentence": true
+    }
+   ]
+  },
+  {
+   "id": "paper-cite-creators",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "Spendel, Damian",
+   "facts": [
+    {
+     "source": "cite.creators",
+     "equals": "Spendel, Damian",
+     "in_sentence": true
+    }
+   ]
+  },
+  {
+   "id": "paper-cite-doi",
+   "page": "/method",
+   "section": "The paper",
+   "sentence": "DOI 10.5281/zenodo.21631523 · concept DOI, resolves to the latest release",
+   "facts": [
+    {
+     "source": "cite.concept_doi",
+     "equals": "10.5281/zenodo.21631523",
+     "in_sentence": true
+    }
+   ]
+  },
+  {
+   "id": "evidence-ledger",
+   "page": "/evidence",
+   "section": "How the checks work",
+   "sentence": "Every verified reference in the graph, with the batch that added it and its verification record.",
+   "facts": [
+    {
+     "source": "ledger.every_reference",
+     "equals": true
+    }
+   ],
+   "note": "A method claim: the ledger is complete. web/public/ledger.html carries one refrow per reference in seed.json."
+  },
+  {
+   "id": "evidence-disputes",
+   "page": "/evidence",
+   "section": "How the checks work",
+   "sentence": "Challenged claims, with the objection and the outcome of each.",
+   "facts": [
+    {
+     "source": "disputes.all_have_objection_and_outcome",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "evidence-rdf-licence",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "The graph as Turtle files, CC BY 4.0.",
+   "labels": [
+    {
+     "text": "4.0",
+     "why": "the licence version"
+    }
+   ],
+   "facts": [
+    {
+     "source": "export.licence",
+     "equals": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "id": "evidence-size-graph-ttl",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "symbolicworld-graph.ttl 10.7 MB",
+   "figures": [
+    {
+     "source": "export.graph_ttl",
+     "shown": "10.7",
+     "binding": "computed by web/build-atlas.mjs (fmtSize)"
+    }
+   ]
+  },
+  {
+   "id": "evidence-size-ontology-ttl",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "symbolicworld-ontology.ttl 25 kB",
+   "figures": [
+    {
+     "source": "export.ontology_ttl",
+     "shown": "25",
+     "binding": "computed by web/build-atlas.mjs (fmtSize)"
+    }
+   ]
+  },
+  {
+   "id": "evidence-size-void-ttl",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "symbolicworld-void.ttl 4 kB",
+   "figures": [
+    {
+     "source": "export.void_ttl",
+     "shown": "4",
+     "binding": "computed by web/build-atlas.mjs (fmtSize)"
+    }
+   ]
+  },
+  {
+   "id": "evidence-graph-json",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "The whole graph as one JSON file.",
+   "facts": [
+    {
+     "source": "export.graph_json_complete",
+     "equals": true
+    }
+   ]
+  },
+  {
+   "id": "evidence-size-graph-json",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "graph.json 5.0 MB",
+   "figures": [
+    {
+     "source": "export.graph_json",
+     "shown": "5.0",
+     "binding": "computed by web/build-atlas.mjs (fmtSize)"
+    }
+   ]
+  }
+ ],
+ "non_factual": [
+  {
+   "page": "/method",
+   "sentence": "Evidence",
+   "kind": "heading",
+   "why": "eyebrow: the menu group the page sits in"
+  },
+  {
+   "page": "/method",
+   "sentence": "The method",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "An explanation of how a citation enters the map.",
+   "kind": "navigation",
+   "why": "the page's subtitle: says what the page is for"
+  },
+  {
+   "page": "/method",
+   "sentence": "What this is",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "This is a map of assertions, not a Jungian reading.",
+   "kind": "scope",
+   "why": "states what kind of map this is; no record could show it false"
+  },
+  {
+   "page": "/method",
+   "sentence": "A relation joins two nodes.",
+   "kind": "definition",
+   "labels": [
+    {
+     "text": "two",
+     "why": "part of a definition, not a measured count"
+    }
+   ]
+  },
+  {
+   "page": "/method",
+   "sentence": "Each citation that supports it, a paragraph with its quote, is one claim, so a relation can rest on several.",
+   "kind": "definition",
+   "why": "defines a claim"
+  },
+  {
+   "page": "/method",
+   "sentence": "One claim visualized.",
+   "kind": "caption"
+  },
+  {
+   "page": "/method",
+   "sentence": "Clicking the claim in the atlas shows the quote.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "One corpus",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "That keeps the map close to Jung's own text, at the cost of breadth.",
+   "kind": "rationale"
+  },
+  {
+   "page": "/method",
+   "sentence": "The works bar from the foot of the atlas: one segment per volume, its width set by the volume's citations.",
+   "kind": "caption"
+  },
+  {
+   "page": "/method",
+   "sentence": "Click a segment and the atlas shows only that volume's claims.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "Reading the atlas",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "Concept gold",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Symbol silver",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Figure copper",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Operation iron",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Substance verdigris",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Motif lead",
+   "kind": "figure label",
+   "why": "the metals legend; the build refuses a swatch whose colour is not the atlas's colour for that kind"
+  },
+  {
+   "page": "/method",
+   "sentence": "Node colour shows the kind of node.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "The palette borrows alchemy's metals: gold for concepts, silver for symbols, copper for figures, iron for operations, verdigris for substances, lead for motifs.",
+   "kind": "interface",
+   "why": "the colour key; the build checks it against the atlas palette"
+  },
+  {
+   "page": "/method",
+   "sentence": "Alchemy assigned its metals to the planets.",
+   "kind": "background",
+   "why": "history of alchemy; no project record could settle it"
+  },
+  {
+   "page": "/method",
+   "sentence": "Assigning them to node kinds is our design choice and carries no alchemical meaning.",
+   "kind": "rationale"
+  },
+  {
+   "page": "/method",
+   "sentence": "Typing offers completions, and choosing a symbol or a family opens it.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "Click a node to read its connections; click a connection to open the citation itself: relation, quote, paragraph, verdicts.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "Copy link on any selection gives a URL that reopens it.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "The chips beside the search box are the active filters: volume, family, voice, layer.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "Remove one with its ×.",
+   "kind": "instruction"
+  },
+  {
+   "page": "/method",
+   "sentence": "Every citation shows a status dot: green, human-validated; amber, machine-verified default without human validation; red, disputed, on the record.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "How a claim gets in",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "Propose.",
+   "kind": "heading",
+   "why": "a step's name"
+  },
+  {
+   "page": "/method",
+   "sentence": "Check.",
+   "kind": "heading",
+   "why": "a step's name"
+  },
+  {
+   "page": "/method",
+   "sentence": "Gate.",
+   "kind": "heading",
+   "why": "a step's name"
+  },
+  {
+   "page": "/method",
+   "sentence": "Audit.",
+   "kind": "heading",
+   "why": "a step's name"
+  },
+  {
+   "page": "/method",
+   "sentence": "Merge.",
+   "kind": "heading",
+   "why": "a step's name"
+  },
+  {
+   "page": "/method",
+   "sentence": "Human oversight",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "Validated by a person.",
+   "kind": "heading",
+   "why": "a list item's label"
+  },
+  {
+   "page": "/method",
+   "sentence": "The rest carry the amber dot: machine-verified without human validation.",
+   "kind": "interface"
+  },
+  {
+   "page": "/method",
+   "sentence": "Adjudication.",
+   "kind": "heading",
+   "why": "a list item's label"
+  },
+  {
+   "page": "/method",
+   "sentence": "No family means none of our families fits.",
+   "kind": "definition"
+  },
+  {
+   "page": "/method",
+   "sentence": "Text undecided means Jung's sentence supports two readings.",
+   "kind": "definition",
+   "labels": [
+    {
+     "text": "two",
+     "why": "part of a definition, not a measured count"
+    }
+   ]
+  },
+  {
+   "page": "/method",
+   "sentence": "Counting them together would hide gaps in our vocabulary among real ambiguities in the text.",
+   "kind": "rationale"
+  },
+  {
+   "page": "/method",
+   "sentence": "Disputes.",
+   "kind": "heading",
+   "why": "a list item's label"
+  },
+  {
+   "page": "/method",
+   "sentence": "How we test the checks",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "Whether a paragraph supports its claim stays a model's judgment.",
+   "kind": "scope"
+  },
+  {
+   "page": "/method",
+   "sentence": "The check tests our sorting of relations into families.",
+   "kind": "scope"
+  },
+  {
+   "page": "/method",
+   "sentence": "It says nothing about whether a claim is true.",
+   "kind": "scope"
+  },
+  {
+   "page": "/method",
+   "sentence": "Agreement shows whether two readers apply the definitions the same way.",
+   "kind": "scope",
+   "labels": [
+    {
+     "text": "two",
+     "why": "generic: any two readers"
+    }
+   ]
+  },
+  {
+   "page": "/method",
+   "sentence": "It does not show that the definitions are right: neither model is authoritative.",
+   "kind": "scope"
+  },
+  {
+   "page": "/method",
+   "sentence": "What the instruments do not cover:",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "Known limit",
+   "kind": "heading",
+   "why": "table header"
+  },
+  {
+   "page": "/method",
+   "sentence": "What would close it, or what offsets it",
+   "kind": "heading",
+   "why": "table header"
+  },
+  {
+   "page": "/method",
+   "sentence": "Independent second annotation with agreement statistics",
+   "kind": "plan",
+   "why": "what would close the limit"
+  },
+  {
+   "page": "/method",
+   "sentence": "A sampled audit of recall, paragraph by paragraph",
+   "kind": "plan",
+   "why": "what would close the limit"
+  },
+  {
+   "page": "/method",
+   "sentence": "German cross-check against the Gesammelte Werke",
+   "kind": "plan",
+   "why": "what would close the limit"
+  },
+  {
+   "page": "/method",
+   "sentence": "A reading of the essay or volume is still needed",
+   "kind": "plan"
+  },
+  {
+   "page": "/method",
+   "sentence": "The paper",
+   "kind": "heading"
+  },
+  {
+   "page": "/method",
+   "sentence": "The live counts at the top of every page show how far the atlas has grown since.",
+   "kind": "interface"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Overview",
+   "kind": "heading",
+   "why": "eyebrow"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Evidence",
+   "kind": "heading"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The records behind the atlas and how they are checked.",
+   "kind": "navigation",
+   "why": "the page's subtitle"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "How the checks work",
+   "kind": "heading"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The method",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "How a claim gets into the graph, and what the checks do and do not cover.",
+   "kind": "navigation",
+   "why": "describes the linked page"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "method",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The ledger",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "ledger",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Releases",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "What each release added, with its versions and sources.",
+   "kind": "navigation",
+   "why": "describes the linked page"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "releases",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Disputes",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "disputes",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Design",
+   "kind": "heading"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The design",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Why the graph has two tiers, what its quality scan found, and how it compared with outside scholarship.",
+   "kind": "navigation",
+   "why": "describes the linked page",
+   "labels": [
+    {
+     "text": "two",
+     "why": "the design page's two tiers, named there; a description of that page"
+    }
+   ]
+  },
+  {
+   "page": "/evidence",
+   "sentence": "design",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Relation families",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Which relation strings fall in which family, how many are settled, and the definitions document.",
+   "kind": "navigation",
+   "why": "describes the linked page"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "families",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Vocabulary",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The terms of the RDF export: claims, references, the stages that check them, voice, commitment and the rungs of a warrant.",
+   "kind": "navigation",
+   "why": "describes the linked page"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "vocabulary",
+   "kind": "heading",
+   "why": "card link label"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Data",
+   "kind": "heading"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The RDF export",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The graph file",
+   "kind": "heading",
+   "why": "card title"
+  }
+ ]
+}
