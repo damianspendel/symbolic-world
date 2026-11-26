@@ -21,11 +21,43 @@ SAMPLE = json.load(open(SAMPLE_PATH, encoding="utf-8"))
 LINKS = os.path.join(ROOT, "tools", "linking", "wikidata_links.json")
 
 
+def sampled_links_raw():
+    """The links file as it stood when the sample was drawn: the working file if its
+    sha256 is the one the sample records, else the committed version that has it.
+    The file may grow after the draw (Damian's decisions of 2026-11-26, question
+    8a, added three links and a no_link list); the sample stays the draw it was."""
+    import hashlib
+    import subprocess
+    want = SAMPLE["source_sha256"]
+    with open(LINKS, "rb") as f:
+        raw = f.read()
+    if hashlib.sha256(raw).hexdigest() == want:
+        return raw
+    rel = os.path.relpath(LINKS, ROOT)
+    revs = subprocess.run(["git", "log", "--format=%H", "--", rel], cwd=ROOT,
+                          capture_output=True, text=True, check=True).stdout.split()
+    for rev in revs:
+        old = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
+        if hashlib.sha256(old).hexdigest() == want:
+            return old
+    raise AssertionError(f"no version of {rel} has the sample's sha256 {want}")
+
+
 class Sample(unittest.TestCase):
     @unittest.skipUnless(os.path.exists(LINKS), "tools/linking/wikidata_links.json is not on this branch")
     def test_reproduces_from_the_links_file(self):
         import draw_wikidata_check
-        self.assertEqual(draw_wikidata_check.build(), SAMPLE)
+        from draw_samples import load_tagged_seed
+        graph, _ = load_tagged_seed()
+        self.assertEqual(draw_wikidata_check.draw(sampled_links_raw(), graph), SAMPLE)
+
+    @unittest.skipUnless(os.path.exists(LINKS), "tools/linking/wikidata_links.json is not on this branch")
+    def test_later_edits_keep_every_link_the_sample_was_drawn_from(self):
+        then = json.loads(sampled_links_raw())["links"]
+        now = json.load(open(LINKS, encoding="utf-8"))["links"]
+        now_by_key = {(l["kind"], l["key"]): l for l in now}
+        for l in then:
+            self.assertEqual(now_by_key.get((l["kind"], l["key"])), l, l["key"])
 
     def test_design(self):
         items = SAMPLE["items"]
