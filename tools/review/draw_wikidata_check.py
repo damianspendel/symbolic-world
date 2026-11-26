@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import subprocess
 import json
 import os
 import random
@@ -84,23 +85,48 @@ def draw(raw: bytes, graph: dict) -> dict:
     }
 
 
-def build() -> dict:
+def build(raw: bytes | None = None) -> dict:
     graph, _ = load_tagged_seed()
+    if raw is None:
+        with open(LINKS, "rb") as f:
+            raw = f.read()
+    return draw(raw, graph)
+
+
+def links_as_drawn(want: str) -> bytes:
+    """The links file as it stood when the sample was drawn: the working file if its
+    sha256 is the one the sample records, else the committed version that has it.
+    The file grew after the draw (Damian's decisions of 2026-11-26
+    added three links and a no_link list); the sample stays the draw it was."""
+    rel = os.path.relpath(LINKS, ROOT)
+    if not os.path.exists(LINKS):
+        sys.exit(f"{rel} is not in this checkout")
     with open(LINKS, "rb") as f:
-        return draw(f.read(), graph)
+        raw = f.read()
+    if hashlib.sha256(raw).hexdigest() == want:
+        return raw
+    revs = subprocess.run(["git", "log", "--format=%H", "--", rel], cwd=ROOT,
+                          capture_output=True, text=True, check=True).stdout.split()
+    for rev in revs:
+        old = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
+        if hashlib.sha256(old).hexdigest() == want:
+            return old
+    sys.exit(f"no version of {rel} has the sample's sha256 {want}")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="redraw in memory and compare with the file on disk")
     args = ap.parse_args(argv)
-    sample = build()
     if args.check:
         on_disk = json.load(open(OUT, encoding="utf-8"))
+        # redraw from the links file as it stood at the draw, not as it stands now
+        sample = build(links_as_drawn(on_disk["source_sha256"]))
         if on_disk != sample:
             sys.exit(f"{os.path.relpath(OUT, ROOT)} differs from a fresh draw")
         print(f"{os.path.relpath(OUT, ROOT)}: reproduces ({sample['n']} items)")
         return
+    sample = build()
     if os.path.exists(OUT):
         sys.exit(f"{os.path.relpath(OUT, ROOT)} exists; it is drawn once. Use --check to compare.")
     with open(OUT, "w", encoding="utf-8") as f:
