@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this dataset or the atlas, please cite it as below. Quotations excluded; see NOTICE."
-title: "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works"
+title: "The Symbolic World: a knowledge graph of C. G. Jung's Collected Works"
 type: dataset
 authors:
   - family-names: Spendel
@@ -19,3 +19,13 @@ keywords:
   - knowledge graph
   - digital humanities
   - verification
+references:
+  - type: article
+    title: "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works"
+    authors:
+      - family-names: Spendel
+        given-names: Damian
+    year: 2026
+    doi: 10.5281/zenodo.21631523
+    url: "https://github.com/damianspendel/symbolic-world/blob/master/docs/PAPER.md"
+    notes: "The method paper. It is docs/PAPER.md in the repository and is archived with the dataset in the same Zenodo record."

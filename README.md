@@ -1,13 +1,13 @@
 # The Symbolic World
 
-An atlas of C. G. Jung's Collected Works. Each connection between two concepts carries a verbatim quote of at most 25 words, with its volume and paragraph, so a reader can check it against the book.
+An atlas and dataset of C. G. Jung's Collected Works. Each connection between two concepts carries a verbatim quote of at most 25 words, with its volume and paragraph, so a reader can check it against the book.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21631523.svg)](https://doi.org/10.5281/zenodo.21631523)
 [![integrity](https://github.com/damianspendel/symbolic-world/actions/workflows/tests.yml/badge.svg)](https://github.com/damianspendel/symbolic-world/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/damianspendel/symbolic-world)](https://github.com/damianspendel/symbolic-world/releases/latest)
 
-Live atlas: [symbolicworld.observer](https://symbolicworld.observer). Paper: [docs/PAPER.md](docs/PAPER.md). How to cite: see [CITATION.cff](CITATION.cff).
+Live atlas: [symbolicworld.observer](https://symbolicworld.observer). Method paper: [docs/PAPER.md](docs/PAPER.md). How to cite: see [CITATION.cff](CITATION.cff).
 
 ![The atlas, showing the graph and a selected concept](docs/img/atlas.png)
 
