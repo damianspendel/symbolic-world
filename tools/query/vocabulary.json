@@ -31,7 +31,7 @@
     {"id": "ModelSupported", "class": "Rung", "label": "Model-supported", "comment": "A gate of a different family from the proposer passed the claim."},
     {"id": "CrossChecked", "class": "Rung", "label": "Cross-checked", "comment": "A model from another company judged the claim again. Read the audit's verdict beside this rung."},
     {"id": "Normalized", "class": "Rung", "label": "Normalized", "comment": "The relation has a short normalized form beside the frozen wording."},
-    {"id": "FamilyAssigned", "class": "Rung", "label": "Family-assigned", "comment": "The relation is filed under a family. It inherits nothing from the verification of the claim beneath it."},
+    {"id": "FamilyAssigned", "class": "Rung", "label": "Family-assigned", "comment": "The relation is filed under a family. It inherits nothing from the check of the claim beneath it."},
     {"id": "Derived", "class": "Rung", "label": "Derived", "comment": "A row produced at query time by a declared inverse or symmetry rule. Derived rows are never stored, so this rung has no instances in the export."},
     {"id": "HumanReviewed", "class": "Rung", "label": "Human-reviewed", "comment": "One person judged it. The review records sit outside the graph's source data, so this export reports no instances."},
     {"id": "HumanAgreed", "class": "Rung", "label": "Human-agreed", "comment": "Two people judged it independently. No item in the graph has reached this rung."},

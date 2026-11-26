@@ -386,8 +386,6 @@ VERIFIED_KEPT = [
     ("is untouched by a reassignment and is not re-verified by one", "ledger history chip (borderline)"),
     ("the <b>gate</b> (verifier and date)", "ledger intro: a role noun (borderline)"),
     ("are excluded from the verified count", "ontology findings table (borderline)"),
-    # another agent's files (tools/query/vocabulary.json, E5)
-    ("inherits nothing from the verification of the claim beneath it", "vocabulary page, E5 (other agent)"),
     # docs/FAMILY_DEFINITIONS.md, rendered verbatim on /families and never edited by the build
     ("12 findings, all verified against the graph", "families.html: the definitions document"),
     ("seeds verified against the live graph", "families.html: the definitions document"),

@@ -687,7 +687,9 @@ def test_stages_state_only_what_the_seed_records(graph, parsed):
             gate = rdflib.URIRef(stage + "-gate")
             assert (gate, RDF.type, SW.GateCheck) in g
             agent = g.value(gate, PROV.wasAssociatedWith)
-            assert str(g.value(agent, RDFS.label)) == ref["verified_by"]
+            # the recorded id is the agent's IRI; its label names the family
+            assert agent == rdflib.URIRef(export_rdf.NS["swg"] + ref["verified_by"])
+            assert str(g.value(agent, RDFS.label)) == export_rdf.gate_family(ref["verified_by"])
             assert str(g.value(gate, DCTERMS.date)) == ref["verified_date"]
             audit = rdflib.URIRef(stage + "-audit")
             if ref.get("crossvendor_checked"):
@@ -804,6 +806,20 @@ def test_ontology_is_claims_and_warrants_only(graph, export, parsed):
             for subject in store.subjects(predicate):
                 assert str(subject).startswith(export_rdf.NS["sw"]), subject
     assert not list(g.subjects(RDFS.subClassOf))
+
+
+def test_gate_agent_is_labelled_by_family_and_keeps_its_iri(graph, parsed):
+    """Damian, 2026-11-26: the gate is named by family, as on the
+    site, and the record's id is kept in the IRI."""
+    g = parsed[export_rdf.GRAPH_FILE]
+    gates = {r["verified_by"] for e in graph.edges for r in e.get("references") or [] if r.get("verified_by")}
+    assert gates
+    for gate in gates:
+        agent = rdflib.URIRef(export_rdf.NS["swg"] + gate)
+        assert (agent, RDF.type, PROV.SoftwareAgent) in g
+        assert str(g.value(agent, RDFS.label)) == export_rdf.gate_family(gate) == "Claude Fable 5"
+        assert "names the model family only" in str(g.value(agent, RDFS.comment))
+    assert not list(g.subjects(RDFS.label, rdflib.Literal("claude-fable-5")))
 
 
 def test_namespace_lives_in_one_place():

@@ -351,7 +351,7 @@ def build(graph, declarations, links=None, sources=None):
     for family in sorted(families):
         out.append(f"{term('swf', PREFIXES[4][1], family)} a owl:ObjectProperty ;")
         out.append(f"    rdfs:label {literal(family)} ;")
-        out.append(f"    rdfs:comment {literal(f'Relation family {family}, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact.')} .")
+        out.append(f"    rdfs:comment {literal(f'Relation family {family}, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact.')} .")
         out.append("")
 
     out.append("# ---- leaf properties " + "-" * 54)
@@ -516,11 +516,33 @@ def assigned_by(value):
     return value
 
 
+def gate_family(agent):
+    """'claude-fable-5' -> 'Claude Fable 5', as web/src/checker.js names it on the
+    site (Damian, 2026-11-26). None for an id of another shape."""
+    m = re.match(r"claude-([a-z]+)-(\d+)\b", agent)
+    return f"Claude {m.group(1).capitalize()} {m.group(2)}" if m else None
+
+
+def agent_pairs(agent, gates):
+    """A gate agent keeps its IRI, takes its family as its label, and says that the
+    record names the family only. Other agents keep the id as recorded."""
+    family = gate_family(agent) if agent in gates else None
+    if not family:
+        return [("a", "prov:SoftwareAgent"), ("rdfs:label", literal(agent))]
+    return [("a", "prov:SoftwareAgent"), ("rdfs:label", literal(family)),
+            ("rdfs:comment", literal(f"The records identify this gate as {agent}, an id that names the "
+                                     f"model family only, not a model version."))]
+
+
 def build_claims(graph, sources=None):
     """Relation records, claims, references and stages. Reads only seed.json fields.
     Notes and normalization qualifiers stay out: they can carry quoted words."""
     sources = source_entities(graph) if sources is None else sources
     out, agents, proposals = [], set(), {}
+    gates = {ref["verified_by"] for edge in graph.edges for ref in edge.get("references") or []
+             if ref.get("verified_by")}
+    gates |= {edge["relation_normalized"]["verified_by"] for edge in graph.edges
+              if isinstance(edge.get("relation_normalized"), dict) and edge["relation_normalized"].get("verified_by")}
 
     for edge in graph.edges:
         eid = edge_id(edge)
@@ -643,7 +665,7 @@ def build_claims(graph, sources=None):
         head.append(f"@prefix {prefix}: <{iri}> .")
     head.append("")
     for agent in sorted(agents):
-        head.append(statement(named("swg", agent), [("a", "prov:SoftwareAgent"), ("rdfs:label", literal(agent))]))
+        head.append(statement(named("swg", agent), agent_pairs(agent, gates)))
     head += ["", "# ---- source authors and texts " + "-" * 45,
              "# One IRI per source_author or source_text string as seed.json records it,",
              "# labelled with that string. Two strings for one work are not merged. A",
@@ -776,7 +798,7 @@ def build_ontology(graph):
         out.append(statement(named("swf", family), [
             ("a", "owl:ObjectProperty"),
             ("rdfs:label", literal(family)),
-            ("rdfs:comment", literal(f"Relation family {family}, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact.")),
+            ("rdfs:comment", literal(f"Relation family {family}, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact.")),
             ("rdfs:isDefinedBy", ontology)]))
     return "\n".join(out) + "\n"
 
