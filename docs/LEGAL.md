@@ -53,7 +53,11 @@ Any single 25-word quotation is plainly within quotation norms. A dataset of 6,8
 
 ## 5. Takedown and contact
 
-We intend to act in good faith toward the rights holders. If any rights holder, including Princeton University Press, Routledge, or the Jung estate, believes any quotation in this dataset exceeds what the quotation exceptions permit, we will review the concern promptly and, where warranted, shorten or remove the contested quotations. Rights holders can raise a concern on the repository's issue tracker or at the project's published contact address.
+We intend to act in good faith toward the rights holders. If any rights holder, including Princeton University Press, Routledge, or the Jung estate, believes any quotation in this dataset exceeds what the quotation exceptions permit, they can raise the concern on the repository's issue tracker or write to damian.spendel@gmail.com.
+
+We acknowledge a request within five business days and decide it within 30 days of receiving it. While the request is open, we remove the contested quotation from the website's pages. Its citation (volume and paragraph) stays, so a reader can still find the passage in the printed edition. The repository and the downloads keep the quotation until we decide. When we decide, we restore the quotation, shorten it, or remove it permanently, and we tell the requester which and why.
+
+We cannot change a version already released on Zenodo. Its files stay as published, with the quotation in them. A decision to shorten or remove a quotation takes effect on the website, in the repository and its downloads, and in later releases. Zenodo runs its own takedown process, which we do not control.
 
 ## 6. Licensing of the project's original content
 
