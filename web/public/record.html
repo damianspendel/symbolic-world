@@ -81,7 +81,11 @@ else {
   const [idx, g] = await Promise.all([fetch('/record-index.json').then(r => r.json()), fetch('/graph.json').then(r => r.json())])
   const ei = idx.edges[m[1]]
   const e = ei === undefined ? null : g.edges[ei]
-  if (!e) fail('The graph has no record with this id.')
+  const gone = (idx.retired || {})[id]
+  const retiredNote = r => { const next = r.now ? ' It is now <a href="/record?' + (kind === 'reference' ? 'reference' : r.now.kind) + '=' + esc(r.now.id) + '">' + esc(r.now.id) + '</a>.' : ' Nothing replaced it.'
+    out.innerHTML = '<p>This record was retired on ' + esc(r.date) + ', after ' + esc(r.why) + '.' + next + '</p>' + more }
+  if (gone) retiredNote(gone)
+  else if (!e) fail('The graph has no record with this id.')
   else {
     let refs = e.references || []
     if (kind !== 'edge') {

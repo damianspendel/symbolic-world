@@ -11177,7 +11177,9 @@
      "verified": true,
      "claim_type": "jung-asserts",
      "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
+     "verified_date": "2026-07-25",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "audit_note": "cross-vendor finding overruled by the maintainer (2026-11-26): punctuation only; the quote passes the graph's letter-token test, as ruled in the xv-trilogy-july audit."
     },
     {
      "volume": "9ii",
@@ -14446,16 +14448,6 @@
      "verified_by": "claude-fable-5",
      "verified_date": "2026-07-25",
      "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, PASS, 2026-11-26)"
-    },
-    {
-     "volume": "5",
-     "paragraph": 577,
-     "quote": "the cavern of death and rebirth ... related to the subterranean mother of death",
-     "confidence": "medium",
-     "verified": true,
-     "claim_type": "jung-asserts",
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
     }
    ],
    "relation_family": {
@@ -14464,6 +14456,32 @@
     "by": "opus+gemini-agreed",
     "date": "2026-08-07",
     "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
+   }
+  },
+  {
+   "subject": "great-mother",
+   "relation": "relates-to",
+   "object": "rebirth",
+   "references": [
+    {
+     "volume": "5",
+     "paragraph": 577,
+     "quote": "the cavern of death and rebirth ... related to the subterranean mother of death",
+     "confidence": "medium",
+     "verified": true,
+     "claim_type": "jung-asserts",
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-07-25",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "correction_note": "maintainer ruling on a cross-vendor finding (2026-11-26, xv-unstamped-103): relation presides-over -> relates-to; the paragraph relates the place of rebirth to the mother figure. The edge's other reference keeps presides-over."
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-26",
+    "note": "split from great-mother presides-over rebirth (dependence) when the maintainer corrected this reference's relation; no family arm has judged relates-to on this edge"
    }
   },
   {
@@ -14686,7 +14704,7 @@
   {
    "subject": "trickster",
    "relation": "forerunner-of",
-   "object": "christ",
+   "object": "god-man",
    "references": [
     {
      "volume": "9i",
@@ -14696,7 +14714,9 @@
      "verified": true,
      "claim_type": "jung-asserts",
      "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
+     "verified_date": "2026-07-25",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "correction_note": "maintainer ruling on a cross-vendor finding (2026-11-26, xv-unstamped-103): object christ -> god-man; the paragraph makes the trickster a forerunner of a saviour in general, not of Christ."
     }
    ],
    "relation_family": {
@@ -14705,7 +14725,8 @@
     "by": "human-adjudication",
     "date": "2026-08-10",
     "ruleset": "v0.5",
-    "ruleset_stamp": "added 2026-11-26 from the ruleset history, not recorded at assignment time: ruled in the 2026-08-10 sitting (commit d7b82639); FAMILY_DEFINITIONS.md stood at v0.5 (c70f9d9d, 2026-08-06) until v0.6 (10236426, 2026-08-12)"
+    "ruleset_stamp": "added 2026-11-26 from the ruleset history, not recorded at assignment time: ruled in the 2026-08-10 sitting (commit d7b82639); FAMILY_DEFINITIONS.md stood at v0.5 (c70f9d9d, 2026-08-06) until v0.6 (10236426, 2026-08-12)",
+    "carried": "from trickster forerunner-of christ after the maintainer's object correction of 2026-11-26; the relation is unchanged"
    }
   },
   {
@@ -14886,13 +14907,15 @@
     {
      "volume": "9i",
      "paragraph": 93,
-     "quote": "It is an idea that underlies all rebirth mysteries ... Christ himself is ... twiceborn",
+     "quote": "It is an idea that underlies all rebirth mysteries ... Christ himself is “twiceborn”",
      "confidence": "high",
      "verified": true,
      "claim_type": "jung-reports-parallel",
      "verified_by": "claude-fable-5",
      "verified_date": "2026-07-25",
-     "source": "Christian rebirth mysteries"
+     "source": "Christian rebirth mysteries",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "quote_repaired": "2026-11-26: quotation marks around the last word in place of an ellipsis, on the maintainer's ruling of a cross-vendor finding (xv-unstamped-103); the letter tokens are unchanged"
     },
     {
      "volume": "9i",
@@ -15252,58 +15275,6 @@
     "by": "opus+gemini-agreed",
     "date": "2026-08-07",
     "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
-   }
-  },
-  {
-   "subject": "coniunctio",
-   "relation": "amplified-by",
-   "object": "sol",
-   "layer": "amplification",
-   "kind": "image",
-   "references": [
-    {
-     "volume": "16",
-     "paragraph": 451,
-     "quote": "Sol says, O Luna, let me be thy husband",
-     "confidence": "high",
-     "verified": true,
-     "claim_type": "jung-quotes-source",
-     "source": "Rosarium philosophorum",
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
-    }
-   ],
-   "relation_family": {
-    "value": null,
-    "state": "pending-adjudication",
-    "by": "arms-disagree",
-    "date": "2026-08-12"
-   }
-  },
-  {
-   "subject": "coniunctio",
-   "relation": "amplified-by",
-   "object": "luna",
-   "layer": "amplification",
-   "kind": "image",
-   "references": [
-    {
-     "volume": "16",
-     "paragraph": 451,
-     "quote": "Sol says, O Luna, let me be thy husband",
-     "confidence": "high",
-     "verified": true,
-     "claim_type": "jung-quotes-source",
-     "source": "Rosarium philosophorum",
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
-    }
-   ],
-   "relation_family": {
-    "value": null,
-    "state": "pending-adjudication",
-    "by": "arms-disagree",
-    "date": "2026-08-12"
    }
   },
   {
@@ -15744,7 +15715,7 @@
   },
   {
    "subject": "the-hero",
-   "relation": "delivered-from",
+   "relation": "separates-from",
    "object": "great-mother",
    "references": [
     {
@@ -15755,15 +15726,17 @@
      "verified": true,
      "claim_type": "jung-asserts",
      "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
+     "verified_date": "2026-07-25",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "correction_note": "maintainer ruling on a cross-vendor finding (2026-11-26, xv-unstamped-103): relation delivered-from -> separates-from; in the paragraph the son frees himself."
     }
    ],
    "relation_family": {
-    "value": "separation",
-    "state": "assigned",
-    "by": "opus+gemini-agreed",
-    "date": "2026-08-07",
-    "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-26",
+    "note": "the maintainer corrected the relation delivered-from to separates-from; the assignment to delivered-from was separation (opus+gemini-agreed, 2026-08-07); no family arm has judged separates-from on this edge"
    }
   },
   {
@@ -15905,7 +15878,9 @@
      "verified": true,
      "claim_type": "jung-asserts",
      "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25"
+     "verified_date": "2026-07-25",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "audit_note": "cross-vendor finding overruled by the maintainer (2026-11-26): \"The implication is that the sacrifice is next.\""
     },
     {
      "volume": "5",
@@ -16738,10 +16713,12 @@
      "quote": "As a psychopomp she leads the way to God",
      "confidence": "high",
      "verified": true,
-     "claim_type": "jung-quotes-source",
+     "claim_type": "jung-asserts",
      "verified_by": "claude-fable-5",
      "verified_date": "2026-07-25",
-     "source": "Wisdom of Solomon"
+     "source": "Wisdom of Solomon",
+     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, FINDING-adjudicated, 2026-11-26)",
+     "correction_note": "maintainer ruling on a cross-vendor finding (2026-11-26, xv-unstamped-103): claim type jung-quotes-source -> jung-asserts; the words are Jung's own summary, not the source's."
     }
    ],
    "relation_family": {
