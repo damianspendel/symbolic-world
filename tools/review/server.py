@@ -69,9 +69,11 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -204,13 +206,29 @@ def resolve_studyb(items, root=ROOT):
     return out
 
 
+def audit_seed(root=ROOT):
+    """The graph tab R's sample was drawn from (its seed_sha256): the working
+    seed.json while it is unchanged, otherwise seed.json at the sample's audit
+    commit. Once the rulings were applied (2026-11-26) the working seed no longer
+    holds five of the nine references as they were ruled on. Refuses when neither
+    copy has the recorded hash."""
+    sample = json.load(open(os.path.join(root, "pipeline", "review", CHECK_SAMPLES["audit_rulings"]), encoding="utf-8"))
+    raw = open(os.path.join(root, "seed.json"), "rb").read()
+    if hashlib.sha256(raw).hexdigest() != sample["seed_sha256"]:
+        raw = subprocess.run(["git", "show", f"{sample['audit_commit']}:seed.json"], cwd=root,
+                             capture_output=True).stdout
+        if hashlib.sha256(raw).hexdigest() != sample["seed_sha256"]:
+            raise SystemExit(f"audit rulings: no seed.json with the sample's hash (working copy or {sample['audit_commit']})")
+    return json.loads(raw)
+
+
 def resolve_audit_quotes(items, root=ROOT):
-    """Tab R item -> the quote stored in seed.json for the reference it names. The
-    reference is found at its edge and reference index, or, if the graph has moved
-    since the sample was built, by its claim id; refuses when neither holds."""
+    """Tab R item -> the quote stored for the reference it names, in the graph the
+    sample was drawn from (audit_seed). The reference is found at its edge and
+    reference index, or by its claim id; refuses when neither holds."""
     sys.path.insert(0, os.path.join(root, "tools", "query"))
     from export_rdf import claim_ids  # the RDF's own claim ids
-    seed = json.load(open(os.path.join(root, "seed.json"), encoding="utf-8"))
+    seed = audit_seed(root)
     edges = seed["edges"]
 
     def ref_at(e, ri, it):

@@ -556,10 +556,17 @@ class AuditRulings(unittest.TestCase):
             self.assertEqual("precedent" in it, it["finding_kind"] == "quote-punctuation", it["item"])
             self.assertTrue(it["claim_id"].endswith(f"-{it['volume']}-{it['paragraph']}"))
 
+    def seed(self):
+        """The graph the sample was drawn from: the rulings, applied on 2026-11-26,
+        changed or dropped five of the nine references in the working seed."""
+        sys.path.insert(0, os.path.join(ROOT, "tools", "review"))
+        import server
+        return server.audit_seed(ROOT)
+
     def test_sample_matches_seed(self):
         sys.path.insert(0, os.path.join(ROOT, "tools", "query"))
         from export_rdf import claim_ids
-        seed = json.load(open(SEED, encoding="utf-8"))
+        seed = self.seed()
         for it in self.sample["items"]:
             e = seed["edges"][it["edge_index"]]
             ref, cid = claim_ids(e)[it["ref_index"]]
@@ -572,7 +579,7 @@ class AuditRulings(unittest.TestCase):
         raw = open(os.path.join(REVIEW, AUDIT), encoding="utf-8").read()
         for bad in ('"quote"', '"text"', '"paragraph_text"', '"reason"'):
             self.assertNotIn(bad, raw)
-        seed = json.load(open(SEED, encoding="utf-8"))
+        seed = self.seed()
         tok = lambda x: re.findall(r"[a-z]+", x.lower())  # noqa: E731
         grams = lambda t: {tuple(t[i:i + 5]) for i in range(len(t) - 4)}  # noqa: E731
         def strings(x):  # every string the sample holds for an item, the suggested fixes included
@@ -607,7 +614,7 @@ class AuditRulings(unittest.TestCase):
     def test_punctuation_quotes_pass_the_graph_quote_test(self):
         sys.path.insert(0, os.path.join(ROOT, "tests"))
         from test_graph import quote_matches, words
-        seed = json.load(open(SEED, encoding="utf-8"))
+        seed = self.seed()
         need = {(it["volume"], it["paragraph"]) for it in self.sample["items"]}
         corpus = {}
         for line in open(CORPUS, encoding="utf-8"):
