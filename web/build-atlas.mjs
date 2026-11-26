@@ -3454,15 +3454,14 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <li>Concept DOI, all versions: <a href="https://doi.org/${CONCEPT_DOI}">${CONCEPT_DOI}</a></li>
 <li>Version DOI, ${LATEST_RELEASE.version}: <a href="https://doi.org/${LATEST_RELEASE.doi}">${LATEST_RELEASE.doi}</a></li>
 </ul>
-<p class="about-homage">With homage to the Buddha. May whatever good this work does benefit all sentient beings.</p>`
-    // the closing dedication (Damian, 2026-11-13: "at the end of the About, in
-    // a nice font"): the site's display serif, no new web font
+<p class="about-homage">Homage to the Buddha.<br>May this work benefit all sentient beings.</p>`
+    // the closing dedication (2026-11-26): both lines at the end of the
+    // page, small, in the faint ink of the meta lines
     const aboutStyle = `
 .about-cite { padding-left: 1.2rem; margin: .4rem 0 1rem; }
 .about-cite li { margin: .3rem 0; }
 .about-cite a { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
-.about-homage { margin: 4.5rem 0 1rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--ink); text-wrap: balance; }
-@media (max-width: 720px) { .about-homage { margin-top: 3.5rem; font-size: 1.18rem; } }
+.about-homage { margin: 4rem 0 1rem; font-size: .88rem; line-height: 1.7; color: var(--ink-faint); }
 `
     registerPage({
       slug: 'about', title: 'About', where: 'about', nav: 'about',
