@@ -98,7 +98,8 @@ alchemical meaning.
    two nodes. The pipeline drops claims that fail.
 3. **Gate.** A Fable-family model judges every claim against its full source
    paragraph. Its instructions make rejection the default: a claim survives
-   only if the model finds that the paragraph supports it.
+   only if the model finds that the paragraph supports it. The gate's model
+   version changed during mining so the family is named for each claim's record.
 4. **Audit.** A Gemini model re-reads each claim that survived the gate, as a
    rule before it enters the graph. The step became the rule in mid-2026, during
    work on *Aion*. The first *Aion* window entered the graph before its audit,

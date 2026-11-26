@@ -347,6 +347,36 @@ def volumes_from(batch):
     return out
 
 
+def _merged(b):
+    """A merged batch. Status strings are freeform prose (CLAUDE.md trap 6), so
+    the word is matched at the start only, never as a substring."""
+    return re.match(r"merged(?: \(|$)", str(b.get("status", ""))) is not None
+
+
+# the gate model as the batch result of its day names it, before
+# batches[].models existed: "gated by Fable 5" (b-cw9ii-1, 2026-08-05),
+# "Fable 5.1" or the id claude-fable-5-1 (from b-cw11-4, 2026-10-19)
+_GATE_IN_PROSE = re.compile(r"\b(?:gated by|gate ran (?:in-session )?on|Fable gate ran in-session \([^)]*?)"
+                            r"\s*(?:Fable (\d+(?:\.\d+)?)|claude-fable-(\d+(?:-\d+)?))\b")
+
+
+def gate_versions():
+    """Every gate model version recorded for a merged batch, as a model id:
+    batches[].models.gate where recorded (since 2026-11-06), else the version
+    the batch's result names in a gate phrase."""
+    out = set()
+    for b in _json("pipeline/state.json")["batches"]:
+        if not _merged(b):
+            continue
+        g = (b.get("models") or {}).get("gate")
+        if g:
+            out.add(str(g))
+            continue
+        for m in _GATE_IN_PROSE.finditer(str(b.get("result", ""))):
+            out.add("claude-fable-" + (m.group(1) or m.group(2)).replace(".", "-"))
+    return sorted(out)
+
+
 FAMILY_BY = ("opus+gemini-agreed", "arms-disagree", "human-adjudication", "precedent (human-adjudication",
              "calibration-flag", "gate-disputes-agreed")
 
@@ -423,6 +453,13 @@ SOURCES = {
         str(b["models"]["proposer"]).startswith("claude-opus") and str(b["models"]["gate"]).startswith("claude-fable")
         and str(b["models"]["auditor"]).startswith("gemini")
         for b in _json("pipeline/state.json")["batches"] if (b.get("models") or {}).get("proposer")),
+    # the gate's model version across merged batches (gate_versions above), and
+    # the per-claim record, which names the family id only (claude-fable-5, no
+    # version suffix): Damian's version sentence, 2026-11-26
+    "state.gate_versions": gate_versions,
+    "state.gate_version_changed": lambda: len(gate_versions()) > 1,
+    "graph.verified_by_names_family_only": lambda: all(
+        re.fullmatch(r"claude-[a-z]+-\d+", str(r.get("verified_by", ""))) for r in refs()),
     # the quote rule and its canaries, tests/test_graph.py
     "rule.max_quote_words": lambda: test_graph_constant("MAX_QUOTE_WORDS"),
     "rule.counts_letter_runs": lambda: 'return re.findall(r"[a-z]+", s.lower())' in _read("tests/test_graph.py"),

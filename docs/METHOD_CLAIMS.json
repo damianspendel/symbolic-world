@@ -12,7 +12,7 @@
   "works.*": "works.json: the Collected Works volumes and their paragraph ranges",
   "audit.*": "seed.json: references[].crossvendor_checked (the audit stamp); pipeline/state.json for batch order",
   "ablation.*": "python3 tools/findings/ablation.py (release v2.4.0): overall.windows, overall.adjudication_outcomes, overall.funnel_complete_windows, windows[].adjudication_record and .adjudication_outcomes, site_figure",
-  "state.*": "pipeline/state.json: batches[].models (proposer, gate, auditor ids, recorded since 2026-11-06)",
+  "state.*": "pipeline/state.json: batches[].models (proposer, gate, auditor ids, recorded since 2026-11-06); for merged batches before then, the gate model a batch's result names ('gated by Fable 5', 'Fable 5.1', claude-fable-5-1)",
   "rule.*": "tests/test_graph.py: MAX_QUOTE_WORDS, words(), canaries() and its cases; running it needs the local corpus",
   "human.*": "web/public/validations.json; seed.json relation_family.by starting 'human-adjudication'; web/src/pending.json items",
   "ledger.*": "web/public/ledger.html: class=\"refrow\" rows and the human chips",
@@ -402,6 +402,23 @@
     }
    ],
    "basis": "pipeline/mining/PROMPTS.md, section 2 (the gate's prompt structure)"
+  },
+  {
+   "id": "steps-gate-version",
+   "page": "/method",
+   "section": "How a claim gets in",
+   "sentence": "The gate's model version changed during mining so the family is named for each claim's record.",
+   "facts": [
+    {
+     "source": "state.gate_version_changed",
+     "equals": true
+    },
+    {
+     "source": "graph.verified_by_names_family_only",
+     "equals": true
+    }
+   ],
+   "note": "Damian's sentence, 2026-11-26. The gate versions come from pipeline/state.json for merged batches: batches[].models.gate where recorded (since 2026-11-06, one id, claude-fable-5-1, on 40 batches), else the version the batch result names in a gate phrase: 'gated by Fable 5' on b-cw9ii-1 (2026-08-05), 'Fable 5.1' or claude-fable-5-1 from b-cw11-4 (2026-10-19). Every reference's verified_by is the family id claude-fable-5, with no version suffix."
   },
   {
    "id": "steps-audit",
