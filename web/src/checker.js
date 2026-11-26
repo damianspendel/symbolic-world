@@ -1,7 +1,7 @@
 // Backlog item 26, Damian 2026-11-26: a claim names the
 // model that checked it by FAMILY, never by the recorded id. The records carry
 // verified_by = "claude-fable-5" for every reference, while the gate's model
-// version moved from Fable 5 to Fable 5.2 over the months of mining; the id
+// version changed during mining (Fable 5, then Fable 5.1 in pipeline/state.json); the id
 // names the family only, so the page says so: "a Claude Fable 5 model".
 // Shared by web/build-atlas.mjs (the static pages) and web/src/main.js (the app).
 export function checkerFamily(id) {
