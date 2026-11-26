@@ -50,6 +50,17 @@ def esc(s):
     return html.escape(str(s))
 
 
+def checker_family(model_id):
+    """The checker named by family, as web/src/checker.js names it (backlog
+    item 26, Damian 2026-11-26): "claude-fable-5" is "Claude Fable 5". The
+    recorded id is never printed as the checker; an id with no family name
+    stops the build."""
+    m = re.match(r"^claude-([a-z]+)-(\d+)\b", str(model_id or ""))
+    if not m:
+        raise SystemExit(f"no family name for checker id {model_id!r}: ledger build refused")
+    return f"Claude {m.group(1).capitalize()} {m.group(2)}"
+
+
 # V2-R10 — the site menu, in one place for Python. web/build-atlas.mjs holds the
 # same list for the pages node writes, and a test compares the two rendered
 # menus link for link, so a route added to one and forgotten in the other fails
@@ -413,6 +424,10 @@ def build():
     seed = json.load(open(ROOT / "seed.json"))
     labels = {n["id"]: n.get("label", n["id"]) for n in seed["nodes"]}
     refs_total = sum(len(e["references"]) for e in seed["edges"])
+    gated = [r for e in seed["edges"] for r in e["references"] if r.get("verified")]
+    gate_models = " and ".join(f"a {f} model" for f in sorted({checker_family(r.get("verified_by")) for r in gated}))
+    gate_line = (f"every reference checked by the gate ({gate_models})" if len(gated) == refs_total
+                 else f"{len(gated)} references checked by the gate ({gate_models})")
 
     val = json.load(open(ROOT / "web" / "public" / "validations.json"))
     HUMAN = {}
@@ -442,7 +457,7 @@ def build():
         rows = []
         for r in e["references"]:
             chips = ['<span class="chip c-ok" title="Deterministic letter-normalized quote check; collage and over-elision rejected; canary-guarded">quote ✓</span>']
-            chips.append(f'<span class="chip c-ok" title="Independent full-paragraph review by a different model family">gate ✓ {esc(r.get("verified_by", "?"))} · {esc(r.get("verified_date", ""))}</span>')
+            chips.append(f'<span class="chip c-ok" title="Independent full-paragraph review by a different model family">gate ✓ {esc(checker_family(r.get("verified_by")))} · {esc(r.get("verified_date", ""))}</span>')
             if r.get("modality_swept"):
                 chips.append('<span class="chip c-ok" title="Narrow voice/hedge audit (E3 sweep or stage-2 specialist)">voice ✓</span>')
             if r.get("crossvendor_checked"):
@@ -577,7 +592,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://symbolicworld.observer/ledger">
-{ROBOTS_NOINDEX}<meta name="description" content="The build ledger of The Symbolic World, a verified knowledge graph of Jung&#39;s Collected Works: every verified reference in the graph, with the batch that added it and its verification record.">
+{ROBOTS_NOINDEX}<meta name="description" content="The build ledger of The Symbolic World, a knowledge graph of Jung&#39;s Collected Works: every reference in the graph, with the batch that added it and its record.">
 <title>Ledger · The Symbolic World</title>
 <link rel="stylesheet" href="./chrome.css">
 {THEME_SNIPPET}
@@ -693,7 +708,7 @@ def build():
     </div>
     <div class="kind k-fam">
       <h3>Family assignment</h3>
-      <p>A classification of a relation that is <em>already</em> verified: which kind of relation it
+      <p>A classification of a relation that a model has <em>already</em> checked: which kind of relation it
       is, drawn from a fixed vocabulary. Two models classify it independently, and a person rules
       where they differ; the <a href="/families">families page</a> sets out the procedure. It adds no
       claim about the text and does not change the result of the check above.</p>
@@ -705,7 +720,7 @@ def build():
   <b>human</b> validation. Disputed records link to the
   <a href="/disputes">dispute log</a>.</p>
   <div class="meta">{len(seed["nodes"])} nodes · {len(seed["edges"])} edges · {refs_total} references ·
-    100% gate-verified · {xv_n} cross-vendor checked · {human_n} human-validated ·
+    {gate_line} · {xv_n} cross-vendor checked · {human_n} human-validated ·
     {len(disp.get("disputes", []))} disputes on record ·
     {fam_counts.get("assigned", 0)} family-assigned · {fam_counts.get("pending-adjudication", 0)} awaiting a ruling ·
     {fam_counts.get("no-family", 0) + fam_counts.get("text-undecided", 0)} unclassified ·

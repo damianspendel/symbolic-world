@@ -87,7 +87,7 @@ alchemical meaning.
   selection gives a URL that reopens it.
 - **The chips** beside the search box are the active filters: volume, family,
   voice, layer. Remove one with its ×.
-- Every citation shows a status dot: green, human-validated; amber, machine-verified default without human validation; red, disputed, on the record. The ledger lists all three.
+- Every citation shows a status dot: green, human-validated; amber, checked by a model, no human validation; red, disputed, on the record. The ledger lists all three.
 
 ## How a claim gets in
 
@@ -130,7 +130,7 @@ for everything the site publishes.
 
 - **Validated by a person.** {{human_chips}} claims carry a *human-validated* mark in the
   [ledger](/ledger): a person read the cited paragraph. The rest carry the
-  amber dot: machine-verified without human validation.
+  amber dot: checked by a model, without human validation.
 - **Adjudication.** Two models sort each relation into one of {{families}}
   families, working blind: one Opus-family model and one Gemini, each given the
   definitions and the claim, neither able to see the other's answer. A
@@ -150,7 +150,7 @@ for everything the site publishes.
 ## How we test the checks
 
 - Every one of the {{refs}} quotes is mechanically verified against the
-  corpus. The verification set seeds seven deliberately corrupted claims. The
+  corpus. The check set seeds seven deliberately corrupted claims. The
   test suite fails if any of the seven gets through, and it passes at this
   release. Whether a paragraph supports its claim stays a model's judgment. The
   gate makes it first. The auditor then reads the claim as the gate left it,

@@ -25,7 +25,7 @@ Mining of the Collected Works has finished CW 5, 7, 8, 9i, 9ii, 11, 12, 13, 14 a
 
 ## Dispute an edge
 
-Every citation in the atlas expands to its verification record and a **dispute
+Every citation in the atlas expands to its check record and a **dispute
 button** that copies a prefilled report. Submit it as a
 [GitHub issue](https://github.com/damianspendel/symbolic-world/issues) — disputed
 edges are re-reviewed with your objection attached, and outcomes (upheld /
@@ -36,7 +36,7 @@ its edge, that finding falsifies the edge, publicly.
 
 | Path | Contents |
 |---|---|
-| `seed.json` | The graph: nodes, edges, references with full verification provenance |
+| `seed.json` | The graph: nodes, edges, references with the full check record |
 | `docs/PAPER.md` | Research paper (methods, experiments E0–E10, results) |
 | `docs/experiments/` | Every experiment: designs, keys, verdicts, adjudications |
 | `docs/ASSUMPTIONS.md` | 16-item assumptions register + community-verification protocol |
@@ -59,6 +59,6 @@ commitment, is in [docs/LEGAL.md](docs/LEGAL.md).
 ## Authorship
 
 Damian Spendel, with AI collaborators: Claude Opus 4.8 and Opus 5 (proposal),
-Claude Fable 5 (verification, and the drafting of the paper), Gemini 3.1 Pro
+Claude Fable 5 (claim checking, and the drafting of the paper), Gemini 3.1 Pro
 (cross-vendor audit, and the checking of the paper's claims), Claude Code
 (orchestration). See the AI-use disclosure on the paper's title page.

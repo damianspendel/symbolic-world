@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://symbolicworld.observer/">
-<meta name="description" content="A verified knowledge graph of C. G. Jung's Collected Works. Every symbolic relation, from the stone to the anima, cites its exact volume and paragraph with Jung's verbatim words. Method, dispute log and dataset all public.">
+<meta name="description" content="A knowledge graph of C. G. Jung's Collected Works. Every symbolic relation, from the stone to the anima, cites its exact volume and paragraph with Jung's verbatim words. Method, dispute log and dataset all public.">
 <meta property="og:image" content="https://symbolicworld.observer/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -124,21 +124,21 @@ q.addEventListener('focus',load,{once:true});q.addEventListener('input',run);
 q.addEventListener('keydown',function(e){var links=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!links.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:links.length-1))%links.length;links.forEach(function(a,i){a.classList.toggle('on',i===on)})}
 else if(e.key==='Enter'){var a=links[on<0?0:on];if(a){e.preventDefault();location.href=a.getAttribute('href')}}
 else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()</script>
-<meta property="og:title" content="The Symbolic World — a verified atlas of Jung's Collected Works">
+<meta property="og:title" content="The Symbolic World — an atlas of Jung's Collected Works">
 <meta property="og:description" content="Every claim cites its exact CW volume and paragraph, with Jung's verbatim words. Explore the graph, the Concordance, and the public dispute log.">
 <meta property="og:url" content="https://symbolicworld.observer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Symbolic World">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://symbolicworld.observer/social-preview.png">
-<meta name="twitter:title" content="The Symbolic World — a verified atlas of Jung's Collected Works">
+<meta name="twitter:title" content="The Symbolic World — an atlas of Jung's Collected Works">
 <meta name="twitter:description" content="Every claim cites its exact CW volume and paragraph, with Jung's verbatim words.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "The Symbolic World — a verified knowledge graph of C. G. Jung's Collected Works",
-  "description": "A knowledge graph of symbolic relations in Jung's Collected Works. Each relation carries a citation with CW volume, paragraph number, and a brief verbatim quotation, plus the verification provenance of a multi-model gating pipeline with a public dispute log. Mining of the eleven volumes the graph covers finished in November 2026.",
+  "name": "The Symbolic World — a knowledge graph of C. G. Jung's Collected Works",
+  "description": "A knowledge graph of symbolic relations in Jung's Collected Works. Each relation carries a citation with CW volume, paragraph number, and a brief verbatim quotation, plus the provenance of a multi-model gating pipeline with a public dispute log. Mining of the eleven volumes the graph covers finished in November 2026.",
   "url": "https://symbolicworld.observer/",
   "sameAs": "https://doi.org/10.5281/zenodo.21631523",
   "identifier": "https://doi.org/10.5281/zenodo.21631523",
@@ -146,7 +146,7 @@ else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()</script>
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": { "@type": "Person", "name": "Damian Spendel" },
-  "keywords": ["Carl Jung", "Collected Works", "knowledge graph", "alchemy", "archetypes", "depth psychology", "verified citations", "digital humanities"],
+  "keywords": ["Carl Jung", "Collected Works", "knowledge graph", "alchemy", "archetypes", "depth psychology", "citations", "digital humanities"],
   "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://symbolicworld.observer/graph.json" }
 }
 </script></head>
@@ -176,7 +176,7 @@ else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()</script>
 <p class="land-claim ev"><a href="/concept-lapis">Lapis philosophorum</a> <em>is-projection-of</em> <a href="/concept-the-self">The Self</a></p>
 <p class="land-note">The atlas holds 6887 such links. Every one names its source paragraph, says whether Jung asserts the claim or reports it, and records who checked it.</p>
 </div>
-<blockquote class="land-quote ev"><p>&ldquo;we would say that the stone is a projection of the unified self&rdquo;</p><p class="meta">CW 9ii &sect;264 &middot; jung asserts &middot; verified by claude-fable-5</p></blockquote>
+<blockquote class="land-quote ev"><p>&ldquo;we would say that the stone is a projection of the unified self&rdquo;</p><p class="meta">CW 9ii &sect;264 &middot; jung asserts &middot; checked by a Claude Fable 5 model on 2026-08-05</p></blockquote>
 </section>
 <section class="land-atlas">
 <a class="land-atlas-fig" href="/atlas"><img class="land-img-night" src="/atlas-preview-night.jpg" alt="The atlas: every concept drawn as a point on one map, coloured by its kind, with the links between them" width="747" height="720"><img class="land-img-day" src="/atlas-preview-day.jpg" alt="" width="747" height="720"></a>
@@ -189,7 +189,7 @@ else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()</script>
 </section>
 <footer class="land-foot">
 <span>1244 concepts &middot; 5132 relations &middot; 6887 citations</span>
-<span>updated 2026-11-24</span>
+<span>updated 2026-11-26</span>
 <span>open data, CC BY</span>
 </footer>
 </main></body></html>

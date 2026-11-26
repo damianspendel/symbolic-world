@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://symbolicworld.observer/routes">
-<meta name="description" content="Trace the chains of verified, cited claims connecting any two concepts in Jung’s Collected Works, shortest first, every leg quoted, in The Symbolic World’s verified graph.">
+<meta name="description" content="Trace the chains of cited claims connecting any two concepts in Jung’s Collected Works, shortest first, every leg quoted, in The Symbolic World’s graph.">
 <meta property="og:image" content="https://symbolicworld.observer/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -118,7 +118,7 @@ function runRoutes () {
   if (from === to) { out.innerHTML = '<p class="dim">Pick two different concepts.</p>'; return }
   foundRoutes = routesBetween(graph, from, to, HOPS, ROUTE_CAP); routeFrom = from
   if (!foundRoutes.length) {
-    out.innerHTML = '<p class="dim">No verified claim surveyed between these within ' + HOPS + ' hops. Extraction is per sentence; absence is not evidence.</p>'
+    out.innerHTML = '<p class="dim">No cited claim surveyed between these within ' + HOPS + ' hops. Extraction is per sentence; absence is not evidence.</p>'
     return
   }
   let html = drawRoute(foundRoutes[0], from, 0)
@@ -156,7 +156,7 @@ fetch('/graph.json').then(r => r.json()).then(g => {
 <main class="page-main records">
 <div class="titleband"><p class="eyebrow">Explore</p>
 <h1>Routes</h1>
-<p class="sub">The chains of verified claims between any two concepts.</p></div>
+<p class="sub">The chains of cited claims between any two concepts.</p></div>
 <p>Pick two concepts and see the chains of claims that connect them.</p>
 <div class="filters">
   <div class="fld"><label for="r-from">from</label><select id="r-from"></select><span class="hint">any concept in the graph</span></div>
@@ -165,5 +165,5 @@ fetch('/graph.json').then(r => r.json()).then(g => {
 </div>
 <p class="examples"><span data-nosnippet>examples: <a href="/routes?from=persona&amp;to=mandala">The persona to Mandala</a> · <a href="/routes?from=trickster&amp;to=the-self">Trickster to The Self</a> · <a href="/routes?from=lapis&amp;to=the-self">Lapis philosophorum to The Self</a></span></p>
 <div class="routes" id="routes"><p class="dim" id="status">Reading the dataset…</p></div>
-<p class="meta">Every leg is one verified claim with its paragraph and quote. The <a href="/query">query panel</a> carries the full filter set.</p>
+<p class="meta">Every leg is one claim with its paragraph and quote. The <a href="/query">query panel</a> carries the full filter set.</p>
 </main></body></html>

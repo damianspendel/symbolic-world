@@ -15,6 +15,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs'
 import { familyMap, byKind } from './family-map.mjs'
 import { byVolume, select as querySelect, routesBetween } from './query-semantics.mjs'
 import { readQuoteShare, quoteShareTokens } from './quote-share.mjs'
+import { checkerName as _checkerName } from './src/checker.js'
+// a claim's checker by family (backlog item 26); an id the helper cannot name stops the build
+const checkerName = (id) => _checkerName(id) || (() => { console.error(`no family name for checker id ${id}: build refused`); process.exit(1) })()
 
 // The off switch for the per-concept static pages (spec-concept-pages-v1).
 // When false: no concept page is registered, no sitemap entry is written, and
@@ -234,9 +237,9 @@ const PHASE = { black: '#1c1c1c', white: '#e8e2d0', red: '#b23a2e' }
 import { readFileSync as _rf, writeFileSync as _wf } from 'node:fs'
 function emitPublicDataset(seed, meta) {
   const out = {
-    _about: 'The Symbolic World — a verified knowledge graph of C. G. Jung\'s Collected Works. ' +
+    _about: 'The Symbolic World — a knowledge graph of C. G. Jung\'s Collected Works. ' +
       'Every edge cites its CW volume and paragraph with a verbatim quote (max 25 words) and the ' +
-      'verification provenance of a three-model chain (proposer, gate, cross-vendor auditor). ' +
+      'provenance of a three-model chain (proposer, gate, cross-vendor auditor). ' +
       'Method: https://symbolicworld.observer/atlas#/method',
     _license: 'The original structure, relations, claim typing and metadata are CC BY 4.0, while the verbatim quotations from the Collected Works are excluded from that licence, remain with their rights holders and appear under quotation and fair-use exceptions (see NOTICE in the repository).',
     _version: meta.version,
@@ -625,7 +628,7 @@ for (const id of bridges) {
   for (const n of [e.source, e.target]) bridgeDegree[n] = (bridgeDegree[n] || 0) + 1
 }
 const journeys = [
-  { id: 'psyche', title: 'From the psyche', lead: 'Follow the narrative on the front page: each stop is the clause it came from, with its verified edge.', dir: 'psyche-first' },
+  { id: 'psyche', title: 'From the psyche', lead: 'Follow the narrative on the front page: each stop is the clause it came from, with its cited edge.', dir: 'psyche-first' },
   { id: 'laboratory', title: 'From the laboratory', lead: 'The way a historical reader travelled: start at the substances, arrive at the psychology.', dir: 'laboratory-first' }
 ]
 const CORE_N = 30
@@ -1115,7 +1118,7 @@ function familiesPageCopy(map, version) {
 <h1>Families</h1>
 <p class="sub">Which relation strings fall in which family, and the document that defines the families.</p></div>
 
-<p>A family is a classification assigned to a relation that has already been verified. The <a href="/ontology">design page</a> explains why the layer exists, and the <a href="/method">method page</a> covers the checks.</p>
+<p>A family is a classification assigned to a relation whose quote and paragraph a model has already checked. The <a href="/ontology">design page</a> explains why the layer exists, and the <a href="/method">method page</a> covers the checks.</p>
 <p>Two models classify each relation blind, each reading the definitions document and neither seeing the other's answer. Where they name the same family, the assignment stands, and a person rules where the two differ. ${num(gateAudited)} of the assignments also carry a supporting audit by the calibrated family gate.</p>
 
 <h2>Where the layer stands</h2>
@@ -1159,7 +1162,7 @@ function renderDoc(md, frontCopy) {
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://symbolicworld.observer/families">
-<meta name="description" content="The relation families of The Symbolic World, a verified knowledge graph of Jung&#39;s Collected Works: the definitions document in full, the map of relation strings to families, and how each settled record was arrived at.">
+<meta name="description" content="The relation families of The Symbolic World, a knowledge graph of Jung&#39;s Collected Works: the definitions document in full, the map of relation strings to families, and how each settled record was arrived at.">
 <title>Relation families ${esc(version)} · The Symbolic World</title>
 <link rel="stylesheet" href="./chrome.css">
 ${THEME_SNIPPET}
@@ -1833,7 +1836,7 @@ external-validity figures from <code>docs/experiments/external_validity_2026-08/
   registerPage({
     slug: 'releases', title: 'Releases', where: 'releases', nav: 'releases',
     changefreq: 'monthly', priority: '0.5',
-    description: 'Release notes for The Symbolic World, a verified knowledge graph of Jung’s Collected Works: what each release added, with its versions and sources.',
+    description: 'Release notes for The Symbolic World, a knowledge graph of Jung’s Collected Works: what each release added, with its versions and sources.',
     style: relStyle, body: relBody
   })
   V2_COPY.push(['public/releases.html (generated from docs/RELEASES.md)', stripEvidence(relBody)])
@@ -1919,7 +1922,7 @@ ${pend.length > 6 ? `<p class="meta">${pend.length - 6} more. These are edges wh
 <details class="disclose">
 <summary>${evHeadline}<span class="more">the whole table</span></summary>
 ${evTable(fam.id)}
-<p class="meta">A row this small is the items themselves; no rate over a handful of items carries precision worth reporting. The check asked which kind of relation a reader of the literature would say Jung asserts, not whether Jung's claim is true, which the verification chain had already asked of the paragraph. The table lists disagreements beside agreements. Full worksheets: <code>docs/experiments/external_validity_2026-08/</code>.</p>
+<p class="meta">A row this small is the items themselves; no rate over a handful of items carries precision worth reporting. The check asked which kind of relation a reader of the literature would say Jung asserts, not whether Jung's claim is true, which the gate and the audit had already asked of the paragraph. The table lists disagreements beside agreements. Full worksheets: <code>docs/experiments/external_validity_2026-08/</code>.</p>
 </details>
 <p class="meta">Agreement is not endorsement: no scholar reviewed this vocabulary, and the sample is small enough to name in a sentence.</p>` : ''
 
@@ -2227,7 +2230,7 @@ if (EMIT_CONCEPT_PAGES) {
       const self = `<span class="ev">${esc(node.label)}</span>`
       const cites = e.refs.map(r =>
         `<li class="ev">CW ${esc(r.volume)} §${esc(r.paragraph)} — “${esc(r.quote)}”` +
-        `${NS ? ' ' : ''}<span class="cmeta"${NS}>${esc(r.claim_type)} · verified by ${esc(r.verified_by)}, ${esc(r.verified_date)}` +
+        `${NS ? ' ' : ''}<span class="cmeta"${NS}>${esc(r.claim_type)} · checked by ${esc(checkerName(r.verified_by))} on ${esc(r.verified_date)}` +
         `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}</span></li>`).join('\n')
       return `<div class="crow">
 <div class="triple">${out ? self : other} <span class="rel ev">${esc(rel)}</span> ${out ? other : self} <span class="prov"${NS}>${esc(provLabel(e.family))}</span></div>
@@ -2249,7 +2252,7 @@ ${e.refs.length ? `<ul class="cites">\n${cites}\n</ul>` : ''}
     // rule, the same rank the index prints.
     const provLine = `${ordinal(derived(conceptRankOf.get(node.id)))} most connected of ` +
       `${derived(atlasNodes.length)} concepts · ${edges.length} relation${edges.length === 1 ? '' : 's'}, ` +
-      `${refTotal} verified citation${refTotal === 1 ? '' : 's'}` +
+      `${refTotal} citation${refTotal === 1 ? '' : 's'}, each checked against its paragraph` +
       `${vols.length ? ` across CW ${vols.join(', ')}` : ''}.`
 
     // I2 — the evidence-mix strip: this node's citations by volume, bars
@@ -2341,7 +2344,7 @@ ${neighbours.map(nb => `<li><a class="ev" href="/concept-${nb.id}">${esc(labelOf
         }
         return [...same.values()].map(rs => {
           const voices = [...new Set(rs.map(voiceOf))].join(' / ')
-          const records = rs.map(r => `<span class="cmeta"${NS}>${esc(r.claim_type)} · verified by ${esc(r.verified_by)}, ${esc(r.verified_date)}` +
+          const records = rs.map(r => `<span class="cmeta"${NS}>${esc(r.claim_type)} · checked by ${esc(checkerName(r.verified_by))} on ${esc(r.verified_date)}` +
             `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}</span>`).join('')
           return `<li class="ev">${quoteHead(rs[0], voices)} <details class="chk"><summary>${ns('checked')}</summary>${records}</details></li>`
         }).join('\n')
@@ -2425,7 +2428,7 @@ ${groupBlocks}
     if (!titleFull) { titleLabel = labelSteps[labelSteps.length - 1]; titleFull = `${titleLabel} in Jung’s Collected Works`; headOverflow.titles.push(node.id) }
     const descOf = (v, withVols) => passages
       ? `${v} in C. G. Jung’s Collected Works: ${count(passages, 'passage')} quoted with volume and paragraph${withVols ? volList : ''}, ${passages === 1 ? '' : 'each '}machine-checked against the source text.`
-      : `${v} in C. G. Jung’s Collected Works: ${count(edges.length, 'relation')} in a verified knowledge graph of the Collected Works.`
+      : `${v} in C. G. Jung’s Collected Works: ${count(edges.length, 'relation')} in a knowledge graph of the Collected Works.`
     const descSteps = [...(withEnglish ? [[withEnglish, true], [withEnglish, false]] : []),
       [node.label, true], [node.label, false], ...labelSteps.slice(withEnglish ? 2 : 1).map(v => [v, false])]
     let description = null, descLabel = node.label
@@ -2458,7 +2461,7 @@ ${groupBlocks}
       where: `concepts · ${node.label}`,
       nav: null, changefreq: 'weekly', priority: '0.3',
       description: CONCEPT_SEARCH_HEAD ? description
-        : `${node.label} in Jung’s Collected Works: relations and verbatim, paragraph-referenced citations, machine-checked against the source text. Part of The Symbolic World, a verified knowledge graph of the Collected Works.`,
+        : `${node.label} in Jung’s Collected Works: relations and verbatim, paragraph-referenced citations, machine-checked against the source text. Part of The Symbolic World, a knowledge graph of the Collected Works.`,
       style: styleConcept, body
     })
     // the label is evidence (one is the number 1330), so the copy contract reads
@@ -2522,8 +2525,8 @@ if (EMIT_CONCEPTS_INDEX) {
 
   const conceptsBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>Concepts</h1>
-<p class="sub">Every concept in the graph ranked by its verified evidence.</p></div>
-<p>${derived(atlasNodes.length)} concepts, ${derived(atlasEdges.length)} verified relations, ${derived(meta.counts.references)} citations.
+<p class="sub">Every concept in the graph ranked by its cited evidence.</p></div>
+<p>${derived(atlasNodes.length)} concepts, ${derived(atlasEdges.length)} relations, ${derived(meta.counts.references)} citations.
 Each row links to that concept's own page: its relations grouped by family, with
 the verbatim, paragraph-referenced quotations behind each one.</p>
 <p class="csearch"><input id="cq" class="std-search facet-filter" type="search" placeholder="find a concept: anima, lapis, mandala…" aria-label="find a concept by name" autocomplete="off" spellcheck="false"></p>
@@ -2574,7 +2577,7 @@ ${rows}
   registerPage({
     slug: 'concepts', title: 'Concepts', where: 'concepts', nav: 'concepts', kind: 'records',
     changefreq: 'weekly', priority: '0.7',
-    description: 'Every concept in The Symbolic World’s verified graph of Jung’s Collected Works, ranked by verified relations and citations, with a link to each concept’s page.',
+    description: 'Every concept in The Symbolic World’s graph of Jung’s Collected Works, ranked by relations and citations, with a link to each concept’s page.',
     style: styleConceptsIndex, body: conceptsBody
   })
   V2_COPY.push(['public/concepts.html (generated)', stripEvidence(conceptsBody)])
@@ -2626,7 +2629,7 @@ if (ROUTES_IN_UI) {
   }
   const routesBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>Routes</h1>
-<p class="sub">The chains of verified claims between any two concepts.</p></div>
+<p class="sub">The chains of cited claims between any two concepts.</p></div>
 <p>Pick two concepts and see the chains of claims that connect them.</p>
 <div class="filters">
   <div class="fld"><label for="r-from">from</label><select id="r-from"></select><span class="hint">any concept in the graph</span></div>
@@ -2634,7 +2637,7 @@ if (ROUTES_IN_UI) {
   <div class="fld"><label aria-hidden="true">&nbsp;</label><button class="runbtn" type="button" id="runroutes" style="margin:0">find routes</button></div>
 </div>
 ${ROUTE_EXAMPLES_HTML}<div class="routes" id="routes"><p class="dim" id="status">Reading the dataset…</p></div>
-<p class="meta">Every leg is one verified claim with its paragraph and quote. The <a href="/query">query panel</a> carries the full filter set.</p>`
+<p class="meta">Every leg is one claim with its paragraph and quote. The <a href="/query">query panel</a> carries the full filter set.</p>`
 
   const routesHead = `<script type="module">
 import { routesBetween, labelIndex } from '/query.js'
@@ -2675,7 +2678,7 @@ function runRoutes () {
   if (from === to) { out.innerHTML = '<p class="dim">Pick two different concepts.</p>'; return }
   foundRoutes = routesBetween(graph, from, to, HOPS, ROUTE_CAP); routeFrom = from
   if (!foundRoutes.length) {
-    out.innerHTML = '<p class="dim">No verified claim surveyed between these within ' + HOPS + ' hops. Extraction is per sentence; absence is not evidence.</p>'
+    out.innerHTML = '<p class="dim">No cited claim surveyed between these within ' + HOPS + ' hops. Extraction is per sentence; absence is not evidence.</p>'
     return
   }
   let html = drawRoute(foundRoutes[0], from, 0)
@@ -2710,7 +2713,7 @@ fetch('/graph.json').then(r => r.json()).then(g => {
   registerPage({
     slug: 'routes', title: 'Routes', where: 'routes', nav: 'routes', kind: 'records',
     changefreq: 'weekly', priority: '0.6',
-    description: 'Trace the chains of verified, cited claims connecting any two concepts in Jung’s Collected Works, shortest first, every leg quoted, in The Symbolic World’s verified graph.',
+    description: 'Trace the chains of cited claims connecting any two concepts in Jung’s Collected Works, shortest first, every leg quoted, in The Symbolic World’s graph.',
     style: routesStyle, body: routesBody, head: routesHead
   })
   V2_COPY.push(['public/routes.html (generated)', stripEvidence(routesBody)])
@@ -2801,7 +2804,7 @@ if (DECL) {
   derived(...QUERY_PROVENANCE.map(([, n]) => n))
   const queryBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>Query the graph</h1>
-<p class="sub">Filter the verified claims by volume, family, voice and the words in their quotes.</p></div>
+<p class="sub">Filter the claims by volume, family, voice and the words in their quotes.</p></div>
 ${QUERY_EXAMPLES_HTML}
 <div class="filters" id="filters">
   <div class="fld"><label for="f-family">family</label><select id="f-family"></select><span class="hint" id="h-family"></span></div>
@@ -3223,7 +3226,7 @@ if (QA && DECL) {
   <span class="ofig-arm">&rarr;</span>
   <span class="chip f-ok ev">${esc(tierFamily.family)} <span class="n">${tierFamily.edges}</span></span>
 </div>
-<figcaption>The second tier: different relation strings, each verified in its own paragraph, assigned to one family.</figcaption>
+<figcaption>The second tier: different relation strings, each checked in its own paragraph, assigned to one family.</figcaption>
 </figure>`
 
   const ontBody = `<div class="titleband"><p class="eyebrow">Evidence</p>
@@ -3235,7 +3238,7 @@ if (QA && DECL) {
 <h2>Two tiers</h2>
 <p>Jung's relations come in many wordings, so the graph has two tiers.</p>
 <p>The first tier is the relation in Jung's own wording.</p>
-<p>The second tier is the family: a classification <em>over</em> the verified relation. Two models read the family definitions and classify each relation without seeing the other's answer. Where they name the same family, the assignment stands. Where they differ, a person rules. The <a href="/families">families page</a> sets out the whole procedure.</p>
+<p>The second tier is the family: a classification <em>over</em> the relation a model has already checked. Two models read the family definitions and classify each relation without seeing the other's answer. Where they name the same family, the assignment stands. Where they differ, a person rules. The <a href="/families">families page</a> sets out the whole procedure.</p>
 <p>The families are this project's sorting of the relations Jung wrote. The field has not agreed on them and the graph does not claim they are his structure.</p>
 ${figAnatomy}
 <p>Where a relation was a whole clause, a normalization layer records a cleaned verb phrase beside the frozen original. ${meta.normalized} relations carry that layer. The family layer classifies the normalized form where it exists.</p>
@@ -3493,7 +3496,7 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
     const EVIDENCE_GROUPS = [
       ['How the checks work', [
         ['/method', 'The method', 'How a claim gets into the graph, and what the checks do and do not cover.', 'method'],
-        ['/ledger', 'The ledger', 'Every verified reference in the graph, with the batch that added it and its verification record.', 'ledger'],
+        ['/ledger', 'The ledger', 'Every reference in the graph, with the batch that added it and the record of who checked it and when.', 'ledger'],
         ['/releases', 'Releases', 'What each release added, with its versions and sources.', 'releases'],
         ['/disputes', 'Disputes', 'Challenged claims, with the objection and the outcome of each.', 'disputes']
       ]],
@@ -3527,7 +3530,7 @@ ${cards.map(([href, t, d, k, links]) => links
     registerPage({
       slug: 'evidence', title: 'Evidence', where: 'evidence', nav: 'evidence', kind: 'prose landing',
       changefreq: 'monthly', priority: '0.5',
-      description: 'The records behind The Symbolic World, a verified knowledge graph of Jung’s Collected Works: the method, ledger, releases, disputes, design, relation families and the data.',
+      description: 'The records behind The Symbolic World, a knowledge graph of Jung’s Collected Works: the method, ledger, releases, disputes, design, relation families and the data.',
       style: LANDING_CSS, body: evidenceBody
     })
     V2_COPY.push(['public/evidence.html (generated)', stripEvidence(evidenceBody)])
@@ -3586,7 +3589,7 @@ ${EMIT_OPUS_PAGE ? `<a class="land-card" href="/opus"><span class="land-card-t">
 <p class="land-claim ev"><a href="/concept-${esc(landingEdge.source)}">${esc(nodeLabel(landingEdge.source))}</a> <em>${esc(landingEdge.relation)}</em> <a href="/concept-${esc(landingEdge.target)}">${esc(nodeLabel(landingEdge.target))}</a></p>
 <p class="land-note">The atlas holds ${lc.refs} such links. Every one names its source paragraph, says whether Jung asserts the claim or reports it, and records who checked it.</p>
 </div>
-<blockquote class="land-quote ev"><p>&ldquo;${esc(landingRef.quote)}&rdquo;</p><p class="meta">CW ${esc(landingRef.volume)} &sect;${esc(landingRef.paragraph)}${voice ? ' &middot; ' + esc(voice) : ''}${landingRef.verified_by ? ' &middot; verified by ' + esc(landingRef.verified_by) : ''}</p></blockquote>
+<blockquote class="land-quote ev"><p>&ldquo;${esc(landingRef.quote)}&rdquo;</p><p class="meta">CW ${esc(landingRef.volume)} &sect;${esc(landingRef.paragraph)}${voice ? ' &middot; ' + esc(voice) : ''}${landingRef.verified_by ? ' &middot; checked by ' + esc(checkerName(landingRef.verified_by)) + ' on ' + esc(landingRef.verified_date) : ''}</p></blockquote>
 </section>
 <section class="land-atlas">
 <a class="land-atlas-fig" href="/atlas"><img class="land-img-night" src="/atlas-preview-night.jpg" alt="The atlas: every concept drawn as a point on one map, coloured by its kind, with the links between them" width="747" height="720"><img class="land-img-day" src="/atlas-preview-day.jpg" alt="" width="747" height="720"></a>
@@ -3639,20 +3642,20 @@ ${LANDING_CSS}${HOME_SEARCH ? `.land-search { position: relative; z-index: 1; di
     // Forward a hash route to the app: on load, and on a hash change too, since a
     // click on an old /#/... link from this page changes the hash without a load.
     const landingHead = `<script>(function(){var f=function(){if(/^#\\//.test(location.hash))location.replace('/atlas'+location.hash)};f();addEventListener('hashchange',f)})()</script>
-${HOME_SEARCH ? `<script>${LANDING_SEARCH_JS}</script>\n` : ''}<meta property="og:title" content="The Symbolic World — a verified atlas of Jung's Collected Works">
+${HOME_SEARCH ? `<script>${LANDING_SEARCH_JS}</script>\n` : ''}<meta property="og:title" content="The Symbolic World — an atlas of Jung's Collected Works">
 <meta property="og:description" content="Every claim cites its exact CW volume and paragraph, with Jung's verbatim words. Explore the graph, the Concordance, and the public dispute log.">
 <meta property="og:url" content="https://symbolicworld.observer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Symbolic World">
 <meta name="twitter:card" content="${EMIT_OG_IMAGE ? 'summary_large_image' : 'summary'}">
-${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.observer/social-preview.png">\n' : ''}<meta name="twitter:title" content="The Symbolic World — a verified atlas of Jung's Collected Works">
+${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.observer/social-preview.png">\n' : ''}<meta name="twitter:title" content="The Symbolic World — an atlas of Jung's Collected Works">
 <meta name="twitter:description" content="Every claim cites its exact CW volume and paragraph, with Jung's verbatim words.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "The Symbolic World — a verified knowledge graph of C. G. Jung's Collected Works",
-  "description": "A knowledge graph of symbolic relations in Jung's Collected Works. Each relation carries a citation with CW volume, paragraph number, and a brief verbatim quotation, plus the verification provenance of a multi-model gating pipeline with a public dispute log. Mining of the eleven volumes the graph covers finished in November 2026.",
+  "name": "The Symbolic World — a knowledge graph of C. G. Jung's Collected Works",
+  "description": "A knowledge graph of symbolic relations in Jung's Collected Works. Each relation carries a citation with CW volume, paragraph number, and a brief verbatim quotation, plus the provenance of a multi-model gating pipeline with a public dispute log. Mining of the eleven volumes the graph covers finished in November 2026.",
   "url": "https://symbolicworld.observer/",
   "sameAs": "https://doi.org/10.5281/zenodo.21631523",${DATASET_LD_IDENTIFIER ? `
   "identifier": "https://doi.org/10.5281/zenodo.21631523",
@@ -3660,7 +3663,7 @@ ${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.obs
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": { "@type": "Person", "name": "Damian Spendel" },
-  "keywords": ["Carl Jung", "Collected Works", "knowledge graph", "alchemy", "archetypes", "depth psychology", "verified citations", "digital humanities"],
+  "keywords": ["Carl Jung", "Collected Works", "knowledge graph", "alchemy", "archetypes", "depth psychology", "citations", "digital humanities"],
   "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://symbolicworld.observer/graph.json" }
 }
 </script>`
@@ -3672,7 +3675,7 @@ ${EMIT_OG_IMAGE ? '<meta name="twitter:image" content="https://symbolicworld.obs
     }
     writeFileSync(here('./public/index.html'), renderPage({
       slug: '', title: "An atlas of Jung's Collected Works", where: 'home', kind: 'prose landing',
-      description: "A verified knowledge graph of C. G. Jung's Collected Works. Every symbolic relation, from the stone to the anima, cites its exact volume and paragraph with Jung's verbatim words. Method, dispute log and dataset all public.",
+      description: "A knowledge graph of C. G. Jung's Collected Works. Every symbolic relation, from the stone to the anima, cites its exact volume and paragraph with Jung's verbatim words. Method, dispute log and dataset all public.",
       head: landingHead, style: landingStyle, body: landingBody
     }))
     V2_COPY.push(['public/index.html (generated)', stripEvidence(landingBody)])
@@ -4072,7 +4075,7 @@ addEventListener('scroll',tick,{passive:true});document.addEventListener('sw-the
     // alt text the page gives it
     const SITE = 'https://symbolicworld.observer'
     const opusName = 'Jung and the Rosarium philosophorum: the ten woodcuts'
-    const opusDescription = 'The ten woodcuts of the Rosarium philosophorum from Jung’s own copy, each with verified, quoted claims from his reading in CW 16 and the colour stages he names.'
+    const opusDescription = 'The ten woodcuts of the Rosarium philosophorum from Jung’s own copy, each with quoted claims from his reading in CW 16 and the colour stages he names.'
     const woodcutLd = OPUS_PICTURES.filter(([n]) => woodcutSize(n)).map(([n, title]) => {
       const [w, h] = woodcutSize(n)
       return {
@@ -4147,17 +4150,17 @@ ${rows.map(claimRow).join('\n')}
     derived(claimTotal, ...counts.map(c => c[1]))
     const claimsBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>The Rosarium pictures: every claim</h1>
-<p class="sub">Every verified claim on the figures of the ten pictures, across CW 12, 13, 14 and 16.</p></div>
+<p class="sub">Every checked claim on the figures of the ten pictures, across CW 12, 13, 14 and 16.</p></div>
 <p>Each section below gathers the claims cited in one picture's paragraphs of "The Psychology of the Transference" (CW 16) as well as claims on the same figures anywhere in CW 12, 13, 14 and 16. A claim can appear in more than one section. The pictures themselves, with up to three claims each, are on <a href="/opus">the opus page</a>.</p>
 <p class="c-jump"><a href="#how-grouped">How the claims are grouped &darr;</a></p>
 <div class="c-filter" role="group" aria-label="Show volumes">${CLAIM_VOLS.map(v => `<button type="button" class="chip c-chip on" data-v="${v}" aria-pressed="true">CW ${v}</button>`).join('')}</div>
 ${sectionsHtml}
-<p class="meta">Every row is one verified reference in the graph, with the quote as stored. Sorted CW 16, 14, 12, 13, then by paragraph.</p>
+<p class="meta">Every row is one reference in the graph, with the quote as stored. Sorted CW 16, 14, 12, 13, then by paragraph.</p>
 <section class="c-how" id="how-grouped">
 <h2>How the opus claims page groups its claims</h2>
 <p>The opus claims page gathers, for each of the ten Rosarium pictures, the relevant claims from the graph.</p>
 <p>By place. In "The Psychology of the Transference" (CW 16), Jung discusses the pictures one at a time. Each picture takes the paragraphs of its own section, from paragraphs ${OPUS_PICTURES[0][2]} to ${OPUS_PICTURES[0][3]} for the first to paragraphs ${OPUS_PICTURES[9][2]} to ${OPUS_PICTURES[9][3]} for the tenth. Every citation in that range sits under the picture. These rows are Jung's reading of the woodcut.</p>
-<p>By figure. Each picture also has a set of the figures and operations it shows. The second picture's set is the king, the queen, the sun and the moon. The sixth picture's is the nigredo, mortificatio, putrefactio, the black sun and death. Every verified claim in CW 12, 13, 14 or 16 whose subject or object is in the set sits under the picture, wherever Jung makes it. These rows show what Jung says of the same figure elsewhere. They are not his comment on the woodcut.</p>
+<p>By figure. Each picture also has a set of the figures and operations it shows. The second picture's set is the king, the queen, the sun and the moon. The sixth picture's is the nigredo, mortificatio, putrefactio, the black sun and death. Every checked claim in CW 12, 13, 14 or 16 whose subject or object is in the set sits under the picture, wherever Jung makes it. These rows show what Jung says of the same figure elsewhere. They are not his comment on the woodcut.</p>
 <p>A claim can sit under more than one picture. Mercurius stays out of the first picture's set, because his claims would fill the section. <a href="/concept-mercurius">His concept page</a> holds them.</p>
 </section>`
     const claimsStyle = `
@@ -4198,7 +4201,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribut
     registerPage({
       slug: 'opus-claims', title: 'The Rosarium pictures: every claim', where: 'opus',
       changefreq: 'weekly', priority: '0.5',
-      description: 'Every verified claim on the figures of the ten woodcuts of the Rosarium philosophorum, across CW 12, 13, 14 and 16, with the quote and citation for each.',
+      description: 'Every claim on the figures of the ten woodcuts of the Rosarium philosophorum, across CW 12, 13, 14 and 16, with the quote and citation for each.',
       style: claimsStyle, body: claimsBody + `\n<script>${CLAIMS_JS}</script>`
     })
     V2_COPY.push(['public/opus-claims.html (generated)', stripEvidence(claimsBody)])
@@ -4263,7 +4266,7 @@ ${rows.map(row).join('\n')}
     const concBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>The concordance</h1>
 <p class="sub">Jung's psychological concepts beside the alchemical terms he reads them through.</p></div>
-<p class="land-lead">Each pair joins an alchemical term to a concept of Jung's psychology through a verified relation of symbolization, correspondence or projection. The page groups the pairs by alchemical term. Each row quotes one passage, and the concept pages hold every citation.</p>
+<p class="land-lead">Each pair joins an alchemical term to a concept of Jung's psychology through a relation of symbolization, correspondence or projection that a model has checked against its paragraph. The page groups the pairs by alchemical term. Each row quotes one passage, and the concept pages hold every citation.</p>
 <p class="conc-count">${pairTotal} pairs · ${termTotal} alchemical terms</p>
 <p class="conc-aside"><a href="/atlas#/concordance">The same pairs on a board, with two guided walks, in the atlas &rarr;</a></p>
 <nav class="conc-index" aria-label="Alchemical terms">${index}</nav>
@@ -4298,7 +4301,7 @@ ${cards}
       slug: 'concordance', title: 'The concordance', where: 'concordance', kind: 'prose landing',
       titleFull: 'The concordance: Jung’s concepts beside the alchemical terms · The Symbolic World',
       changefreq: 'weekly', priority: '0.6',
-      description: 'Jung’s psychological concepts beside the alchemical terms he reads them through, grouped by term: each pair with its relation, CW paragraph and a verified quote.',
+      description: 'Jung’s psychological concepts beside the alchemical terms he reads them through, grouped by term: each pair with its relation, CW paragraph and a quote.',
       style: concStyle, body: concBody
     })
     V2_COPY.push(['public/concordance.html (generated)', stripEvidence(concBody)])
@@ -4316,7 +4319,7 @@ ${cards}
     const supportBody = `<div class="titleband"><p class="eyebrow">About</p>
 <h1>Support</h1>
 <p class="sub">How to help keep the atlas running.</p></div>
-<p>Maintaining and evolving this project costs money: the domain, the model spend for checks, corrections and answers to disputes. A verified citation costs approximately ${'$'}0.09 to ${'$'}0.16 presently. A tip of any size helps. Thank you!</p>
+<p>Maintaining and evolving this project costs money: the domain, the model spend for checks, corrections and answers to disputes. A citation with its checks costs approximately ${'$'}0.09 to ${'$'}0.16 presently. A tip of any size helps. Thank you!</p>
 <div class="kofi-panel">
 <iframe id="kofiframe" src="${SUPPORT_URL}/?hidefeed=true&widget=true&embed=true&preview=true" style="border:none;width:100%;" height="620" title="Support The Symbolic World on Ko-fi"></iframe>
 </div>
@@ -4328,7 +4331,7 @@ ${cards}
     registerPage({
       slug: 'support', title: 'Support', where: 'support', nav: 'support',
       changefreq: 'monthly', priority: '0.4',
-      description: 'Support The Symbolic World: a tip helps pay for the domain and the model checks behind the verified Jung atlas.',
+      description: 'Support The Symbolic World: a tip helps pay for the domain and the model checks behind the Jung atlas.',
       style: supportStyle, body: supportBody
     })
     V2_COPY.push(['public/support.html (generated)', stripEvidence(supportBody)])
@@ -4452,7 +4455,7 @@ function emitPages() {
     const site = 'https://symbolicworld.observer'
     writeFileSync(here('./public/llms.txt'), `# The Symbolic World
 
-> A verified knowledge graph of C. G. Jung's Collected Works. Each relation between two concepts cites a volume and paragraph of the Collected Works with a short verbatim quote, and records the checks the claim passed.
+> A knowledge graph of C. G. Jung's Collected Works. Each relation between two concepts cites a volume and paragraph of the Collected Works with a short verbatim quote, and records the checks the claim passed.
 
 ## Pages
 
@@ -4519,6 +4522,7 @@ emitPages()
 <p class="sub">A relation, claim or reference in the graph, as the RDF export names it.</p></div>
 <div id="rec"><p>Looking up the record…</p></div>
 <script type="module">
+const CHECKER = ${JSON.stringify(Object.fromEntries([...new Set(seed.edges.flatMap(e => (e.references || []).map(r => r.verified_by)))].map(id => [id, checkerName(id)])))}
 const VOICE = { 'jung-asserts': 'Jung asserts it', 'jung-reports-parallel': 'Jung reports what others hold', 'jung-quotes-source': 'Jung quotes a named source' }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const out = document.getElementById('rec')
@@ -4553,7 +4557,7 @@ else {
       const item = r => '<li><blockquote class="ev">' + esc(r.quote) + '</blockquote>' +
         '<p class="meta">CW ' + esc(r.volume) + ', paragraph ' + esc(r.paragraph) + ' · ' + esc(VOICE[r.claim_type] || r.claim_type) +
         ' · confidence ' + esc(r.confidence) + '</p>' +
-        '<p class="meta">Gate: ' + esc(r.verified_by) + ', ' + esc(r.verified_date) + '. Audit: ' +
+        '<p class="meta">Gate: checked by ' + esc(CHECKER[r.verified_by] || 'the gate model') + ' on ' + esc(r.verified_date) + '. Audit: ' +
         (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p></li>'
       out.innerHTML = '<p class="triple ev"><a href="/concept-' + esc(e.subject) + '">' + esc(e.subject) + '</a> <em>' + esc(e.relation) +
         '</em> <a href="/concept-' + esc(e.object) + '">' + esc(e.object) + '</a></p>' +
@@ -4622,6 +4626,7 @@ const copySources = [
   ['src/main.js', readFileSync(here('./src/main.js'), 'utf8')],
   ['src/concordance.js', readFileSync(here('./src/concordance.js'), 'utf8')],
   ['src/assembly.js', readFileSync(here('./src/assembly.js'), 'utf8')],
+  ['src/checker.js', readFileSync(here('./src/checker.js'), 'utf8')],
   // V2-R6 — a new page joins this scan in the commit that creates it. The
   // evidence it carries (quotes, relation strings, citations) is stripped
   // first, for the reason recorded above `stripEvidence`.

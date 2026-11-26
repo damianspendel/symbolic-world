@@ -863,7 +863,7 @@
    "id": "tests-canaries",
    "page": "/method",
    "section": "How we test the checks",
-   "sentence": "The verification set seeds seven deliberately corrupted claims.",
+   "sentence": "The check set seeds seven deliberately corrupted claims.",
    "figures": [
     {
      "source": "rule.canaries",
@@ -1343,7 +1343,7 @@
    "id": "evidence-ledger",
    "page": "/evidence",
    "section": "How the checks work",
-   "sentence": "Every verified reference in the graph, with the batch that added it and its verification record.",
+   "sentence": "Every reference in the graph, with the batch that added it and the record of who checked it and when.",
    "facts": [
     {
      "source": "ledger.every_reference",
@@ -1613,7 +1613,7 @@
   },
   {
    "page": "/method",
-   "sentence": "Every citation shows a status dot: green, human-validated; amber, machine-verified default without human validation; red, disputed, on the record.",
+   "sentence": "Every citation shows a status dot: green, human-validated; amber, checked by a model, no human validation; red, disputed, on the record.",
    "kind": "interface"
   },
   {
@@ -1664,7 +1664,7 @@
   },
   {
    "page": "/method",
-   "sentence": "The rest carry the amber dot: machine-verified without human validation.",
+   "sentence": "The rest carry the amber dot: checked by a model, without human validation.",
    "kind": "interface"
   },
   {

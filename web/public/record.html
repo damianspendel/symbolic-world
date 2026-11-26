@@ -63,6 +63,7 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p class="sub">A relation, claim or reference in the graph, as the RDF export names it.</p></div>
 <div id="rec"><p>Looking up the record…</p></div>
 <script type="module">
+const CHECKER = {"claude-fable-5":"a Claude Fable 5 model"}
 const VOICE = { 'jung-asserts': 'Jung asserts it', 'jung-reports-parallel': 'Jung reports what others hold', 'jung-quotes-source': 'Jung quotes a named source' }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const out = document.getElementById('rec')
@@ -97,7 +98,7 @@ else {
       const item = r => '<li><blockquote class="ev">' + esc(r.quote) + '</blockquote>' +
         '<p class="meta">CW ' + esc(r.volume) + ', paragraph ' + esc(r.paragraph) + ' · ' + esc(VOICE[r.claim_type] || r.claim_type) +
         ' · confidence ' + esc(r.confidence) + '</p>' +
-        '<p class="meta">Gate: ' + esc(r.verified_by) + ', ' + esc(r.verified_date) + '. Audit: ' +
+        '<p class="meta">Gate: checked by ' + esc(CHECKER[r.verified_by] || 'the gate model') + ' on ' + esc(r.verified_date) + '. Audit: ' +
         (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p></li>'
       out.innerHTML = '<p class="triple ev"><a href="/concept-' + esc(e.subject) + '">' + esc(e.subject) + '</a> <em>' + esc(e.relation) +
         '</em> <a href="/concept-' + esc(e.object) + '">' + esc(e.object) + '</a></p>' +

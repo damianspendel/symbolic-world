@@ -371,6 +371,86 @@ def test_no_family_page_calls_a_family_verified():
         assert not banned.search(read(path)), os.path.basename(path)
 
 
+# Backlog item 26 (Damian, 2026-11-26): "verified" comes out wherever it stands
+# for a model's verdict. Each claim names its checker by family ("checked by a
+# Claude Fable 5 model on <date>"), and the site-level text drops the word. What
+# may still carry the word is listed here, each with the reason it stays; a new
+# use fails until it is either reworded or added with its reason.
+VERIFIED_KEPT = [
+    # Damian kept these (the mechanical-check sentence and the family-layer sentences)
+    ("mechanically verified against the", "method.html: a script compares strings; no model gives a verdict"),
+    ("assigned, not verified", "family pages: the family-layer chip, kept by ruling"),
+    # left as they are and listed for Damian: they could fall on either side
+    ("<em>Verified</em> is the other layer", "family pages: the contrast to 'assigned' (borderline)"),
+    ("a classification, not a re-verification of the text", "ledger family chips (borderline)"),
+    ("is untouched by a reassignment and is not re-verified by one", "ledger history chip (borderline)"),
+    ("the <b>gate</b> (verifier and date)", "ledger intro: a role noun (borderline)"),
+    ("are excluded from the verified count", "ontology findings table (borderline)"),
+    # another agent's files (tools/query/vocabulary.json, E5)
+    ("inherits nothing from the verification of the claim beneath it", "vocabulary page, E5 (other agent)"),
+    # docs/FAMILY_DEFINITIONS.md, rendered verbatim on /families and never edited by the build
+    ("12 findings, all verified against the graph", "families.html: the definitions document"),
+    ("seeds verified against the live graph", "families.html: the definitions document"),
+]
+# pages the rule does not reach: the 141 batch records quote the pipeline's log
+# text of their day (Damian, 2026-11-26); /james is the James replication page,
+# left as it is and listed for Damian
+VERIFIED_EXEMPT_PAGES = re.compile(r"^(batch-.*|james)\.html$")
+
+
+def _verified_words(text):
+    """The uses of verif* in a page, outside data field names and code
+    identifiers (verified_by, r.verified, "verified": true, latestVerified)."""
+    out = []
+    for m in re.finditer(r"verif(?:ied|ication|ier|y|ying)\b", text, re.I):
+        before, word = text[max(0, m.start() - 1):m.start()], m.group(0)
+        if before in "._" and before or word.lower().startswith("verified_") or before.isalpha():
+            continue
+        if re.match(r'verified"\s*:', text[m.start():m.start() + 14]) or text[max(0, m.start() - 4):m.start()] == "sum-":
+            continue
+        out.append(m.start())
+    return out
+
+
+def test_verified_does_not_name_a_model_verdict():
+    kept = [k for k, _ in VERIFIED_KEPT]
+    targets = [p for p in generated_pages() if not VERIFIED_EXEMPT_PAGES.match(os.path.basename(p))]
+    targets += [os.path.join(PUBLIC, "llms.txt"), os.path.join(PUBLIC, "disputes.html"),
+                os.path.join(ROOT, "web", "atlas.html")]
+    found = []
+    for path in sorted(set(targets)):
+        # Jung's quotations are evidence, not copy: they leave the scan
+        text = re.sub(r"“[^”]*”|&ldquo;.*?&rdquo;", "“”", re.sub(r"\s+", " ", read(path)))
+        for i in _verified_words(text):
+            window = text[max(0, i - 80):i + 80]
+            if not any(k in window for k in kept):
+                found.append(f"{os.path.basename(path)}: …{window}…")
+    # the app's own strings (bundled into /atlas), comments and identifiers aside
+    js = read(os.path.join(ROOT, "web", "src", "main.js"))
+    strings = " ".join(re.findall(r"`[^`]*`|'[^'\n]*'|\"[^\"\n]*\"", re.sub(r"^\s*//.*$", "", js, flags=re.M)))
+    for i in _verified_words(strings):
+        window = strings[max(0, i - 80):i + 80]
+        # the placeholder summary shows only before summary.json is generated
+        if "PLACEHOLDER SUMMARY" not in window:
+            found.append(f"src/main.js: …{window}…")
+    assert not found, "\n".join(found[:20]) + (f"\n… and {len(found) - 20} more" if len(found) > 20 else "")
+
+
+def test_no_page_prints_the_checker_id():
+    """The checker is named by family (Damian, 2026-11-26). The recorded id may
+    appear in data (graph.json, embedded JSON) but never in a page's text."""
+    for path in generated_pages():
+        name = os.path.basename(path)
+        if VERIFIED_EXEMPT_PAGES.match(name):
+            continue
+        visible = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", read(path))
+        assert "claude-fable-5" not in visible, name
+    idx = read(os.path.join(PUBLIC, "index.html"))
+    assert "checked by a Claude Fable 5 model on 20" in idx
+    concept = read(os.path.join(PUBLIC, "concept-anima.html"))
+    assert re.search(r"· checked by a Claude Fable 5 model on \d{4}-\d{2}-\d{2}", concept)
+
+
 # -------------------------------------------------------- the releases ---
 
 def live_entry(html):
@@ -1297,7 +1377,7 @@ def test_the_dot_legend_matches_its_tooltips_and_appears_once():
     assert [p[0] for p in phrases] == ["rag-green", "rag-amber", "rag-red"], phrases
     assert [p[1] for p in phrases] == [
         "Human-validated",
-        "Machine-verified default without human validation",
+        "Checked by a model, no human validation",
         "Disputed, on the record"], phrases
     # the tooltip reads the same table rather than restating it
     assert "RAG_LEGEND.find(([cls]) => cls === ragClass)[1]" in js
@@ -1320,9 +1400,9 @@ def test_the_dot_legend_matches_its_tooltips_and_appears_once():
 
 def test_the_method_page_uses_the_legend_vocabulary():
     method = read(os.path.join(ROOT, "docs", "METHOD_COPY.md"))
-    assert ("green, human-validated; amber, machine-verified default without human "
+    assert ("green, human-validated; amber, checked by a model, no human "
             "validation; red, disputed, on the record.") in method
-    assert "machine-verified without human validation." in method
+    assert "checked by a model, without human validation." in method
     assert "the honest default, not a defect" not in method
 
 

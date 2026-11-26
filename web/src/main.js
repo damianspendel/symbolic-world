@@ -7,6 +7,7 @@ import pending from './pending.json'
 import method from './method.json'
 import { assemble } from './assembly.js'
 import { renderConcordance } from './concordance.js'
+import { checkerName } from './checker.js'
 import './style.css'
 
 // ---------------------------------------------------------------- constants ---
@@ -437,7 +438,7 @@ function familyIndexHTML() {
 // its strip.
 const RAG_LEGEND = [
   ['rag-green', 'Human-validated'],
-  ['rag-amber', 'Machine-verified default without human validation'],
+  ['rag-amber', 'Checked by a model, no human validation'],
   ['rag-red', 'Disputed, on the record']
 ]
 const ragLegend = () => `<div class="rag-legend">${RAG_LEGEND
@@ -449,7 +450,7 @@ function refBlock(e, r, key) {
   const ragClass = (dHist.length || (hv && hv.support !== 'supported')) ? 'rag-red' : (hv ? 'rag-green' : 'rag-amber')
   const ragTitle = RAG_LEGEND.find(([cls]) => cls === ragClass)[1]
   const pg = page(r.volume, r.paragraph)
-  const cite = `<span class="cite-toggle" title="Show verification record">CW ${esc(r.volume)} §${esc(r.paragraph)}${r.verified ? ' <span class="vcheck">✓</span>' : ''}${dHist.length ? ' <span class="dmark" title="This edge has public dispute history">⚖</span>' : ''} <span class="rag ${ragClass}" title="${ragTitle}">●</span></span>`
+  const cite = `<span class="cite-toggle" title="Show check record">CW ${esc(r.volume)} §${esc(r.paragraph)}${r.verified ? ' <span class="vcheck">✓</span>' : ''}${dHist.length ? ' <span class="dmark" title="This edge has public dispute history">⚖</span>' : ''} <span class="rag ${ragClass}" title="${ragTitle}">●</span></span>`
   const report = (extra) => encodeURIComponent(JSON.stringify(Object.assign({
     edge: `${e.source} —${e.relation}→ ${e.target}`,
     citation: `CW ${r.volume} §${r.paragraph}` + (pg ? ` (Bollingen p.${pg})` : ''),
@@ -467,7 +468,7 @@ function refBlock(e, r, key) {
       <div><b>Claim type:</b> ${esc(r.claim_type || '—')} — ${esc(CT_DESC[r.claim_type] || '')}</div>
       ${r.source ? `<div><b>Source:</b> ${esc(r.source)}</div>` : ''}
       <div><b>Confidence:</b> ${esc(r.confidence || '—')}</div>
-      <div><b>Verification:</b> ${r.verified ? `passed independent review (${esc(r.verified_by || 'gate')}, ${esc(r.verified_date || '')}) — the full paragraph was checked for support, direction, quote fidelity, and attribution` : 'not yet independently reviewed'}</div>
+      <div>${r.verified ? `<b>Checked by</b> ${esc(checkerName(r.verified_by) || 'the gate model')} on ${esc(r.verified_date || '')}: the full paragraph was read for support, direction, quote fidelity and attribution` : '<b>Check:</b> not yet independently reviewed'}</div>
       ${r.crossvendor_checked ? `<div><b>Cross-vendor audit:</b> ${esc(r.crossvendor_checked)}</div>` : ''}
       ${r.correction_note ? `<div><b>Correction:</b> ${esc(r.correction_note)}</div>` : ''}
       ${r.vocabulary_note ? `<div><b>Vocabulary note:</b> ${esc(r.vocabulary_note)}</div>` : ''}
@@ -476,7 +477,7 @@ function refBlock(e, r, key) {
       ${dHist.map(x => `<div class="dhist"><b>Disputed</b> (${esc(x.date)}, ${esc(x.outcome)}): ${esc(x.objection)} <span class="dhist-res">→ ${esc(x.resolution)}</span> <a href="/disputes" class="dhist-link">full log</a></div>`).join('')}
       ${cHist.length ? `<div class="chist"><b>Reader-confirmed ×${cHist.length}</b> — a human checked the cited paragraph${cHist.length > 1 ? 's' : ''} (${cHist.map(x => esc(x.date)).join(', ')}) <a href="/disputes" class="dhist-link">log</a></div>` : ''}
       <button class="confirm-btn" data-report="${report({})}">Confirm this edge — I checked the book</button>
-      <button class="dispute-btn" data-report="${report({ verified_by: r.verified_by || '', verified_date: r.verified_date || '' })}">Dispute this edge — copy report</button>
+      <button class="dispute-btn" data-report="${report({ checked_by: checkerName(r.verified_by) || 'the gate model', verified_date: r.verified_date || '' })}">Dispute this edge — copy report</button>
     </div>
   </div>`
 }
@@ -562,7 +563,7 @@ function wirePanel(p) {
       'I checked the cited paragraph in the Collected Works and confirm the edge.',
       'Edition checked: [fill in]', 'Notes (optional): [anything the record should say]', '',
       'Submit at: https://github.com/damianspendel/symbolic-world/issues/new?template=confirm.yml',
-      'Confirmations become part of the edge’s public verification record.'
+      'Confirmations become part of the edge’s public check record.'
     ], 'Report copied ✓ — submit via the confirm template', 'Confirm this edge — I checked the book')
   }))
   p.querySelectorAll('.dispute-btn').forEach(el => el.addEventListener('click', ev => {
@@ -571,7 +572,7 @@ function wirePanel(p) {
     copyReport(el, [
       'DISPUTE REPORT — The Symbolic World',
       `Edge: ${d.edge}`, `Citation: ${d.citation}`, `Quote: "${d.quote}"`, `Claim type: ${d.claim_type}`,
-      `Verified by: ${d.verified_by} (${d.verified_date})`, '',
+      `Checked by: ${d.checked_by} on ${d.verified_date}`, '',
       'My objection (what the cited paragraph actually says):', '  [describe here — please quote the paragraph]', '',
       'Submit at: https://github.com/damianspendel/symbolic-world/issues/new?template=dispute.yml',
       '(use the dispute template). Disputed edges are re-reviewed with this objection',
