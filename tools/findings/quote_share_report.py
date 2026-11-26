@@ -19,8 +19,8 @@ The gate fails when
   - any volume's share exceeds CAP_PCT, the per-volume cap in
     pipeline/mining/quote_share.py (9.0, Damian 2026-11-11), the same constant
     the trilogy prechecks apply at mining time;
-  - the aggregate exceeds AGGREGATE_CAP_PCT, once Damian sets it. While it is
-    None the aggregate is reported and never fails;
+  - the aggregate exceeds AGGREGATE_CAP_PCT (9.0, Damian 2026-11-26, the
+    same figure as the per-volume cap);
   - the graph cites a volume the counts file does not cover.
 It runs from tests/test_quote_share.py, tools/pages/preflight.py and CI.
 
@@ -47,10 +47,10 @@ from test_graph import words  # noqa: E402
 from quote_share import CAP_PCT  # noqa: E402
 from corpus_token_counts import volume_key, OUT as COUNTS_PATH  # noqa: E402
 
-# The ceiling on the aggregate share, in percent of the mined volumes.
-# Damian's to set (BACKLOG item 17); not set yet. While None the gate reports
-# the aggregate and does not fail on it.
-AGGREGATE_CAP_PCT = None
+# The ceiling on the aggregate share, in percent of the mined volumes
+# (BACKLOG item 17). Damian's decision of 26 Nov 2026:
+# 9.0, the same figure as the per-volume cap.
+AGGREGATE_CAP_PCT = 9.0
 
 
 def load_seed(ref=None):

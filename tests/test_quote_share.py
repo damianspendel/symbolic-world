@@ -66,8 +66,9 @@ class Synthetic(unittest.TestCase):
 
     def test_over_cap_volume_fails(self):
         r = qsr.compute(graph(("1", " ".join(["w"] * 10))), self.COUNTS)
-        self.assertEqual(qsr.evaluate(r, cap_pct=10.0), [])
-        fails = qsr.evaluate(r, cap_pct=9.0)
+        # the per-volume cap alone: the aggregate cap is set aside here
+        self.assertEqual(qsr.evaluate(r, cap_pct=10.0, aggregate_cap_pct=None), [])
+        fails = qsr.evaluate(r, cap_pct=9.0, aggregate_cap_pct=None)
         self.assertEqual(len(fails), 1)
         self.assertIn("CW 1", fails[0])
 
@@ -77,8 +78,11 @@ class Synthetic(unittest.TestCase):
         self.assertTrue(fails and "missing from corpus_token_counts.json" in fails[0])
 
     def test_aggregate_cap_constant_is_damians(self):
-        # unset until Damian sets it; when set it must be a percentage
-        self.assertTrue(qsr.AGGREGATE_CAP_PCT is None or 0 < qsr.AGGREGATE_CAP_PCT < 100)
+        # Damian set it on 26 Nov 2026: 9.0, the per-volume cap's figure
+        self.assertEqual(qsr.AGGREGATE_CAP_PCT, 9.0)
+        r = qsr.compute(graph(("1", " ".join(["w"] * 10))), self.COUNTS)
+        # 10% in aggregate passes a 50% per-volume cap and breaches the default 9.0
+        self.assertEqual(qsr.evaluate(r, cap_pct=50.0), ["aggregate: 10.00% exceeds the aggregate cap of 9.0%"])
 
 
 NODE = shutil.which("node")
