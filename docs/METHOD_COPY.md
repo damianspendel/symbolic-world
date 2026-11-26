@@ -138,8 +138,8 @@ for everything the site publishes.
   from that family. {{queue}} relations wait for a person's ruling, most because
   the two models disagreed, a few because a later check disputed their
   agreement. No model breaks a tie. Only a person settles one, and the ruling
-  goes into the ledger. {{human_rulings}} rulings are on record so far. An assignment is recorded with the ruleset version it
-  was agreed under, because a later version can retire the rule it rested on.
+  goes into the ledger. {{human_rulings}} rulings are on record so far. An assignment is recorded with the ruleset version that
+  applied at the time, because rule versions evolve.
 - **We count two kinds of unclassified relation separately.** *No family* means
   none of our families fits. *Text undecided* means Jung's sentence supports two
   readings. Counting them together would hide gaps in our vocabulary among real

@@ -794,14 +794,14 @@
    "id": "oversight-ruleset",
    "page": "/method",
    "section": "Human oversight",
-   "sentence": "An assignment is recorded with the ruleset version it was agreed under, because a later version can retire the rule it rested on.",
+   "sentence": "An assignment is recorded with the ruleset version that applied at the time, because rule versions evolve.",
    "facts": [
     {
      "source": "families.assignments_carry_ruleset",
      "equals": true
     }
    ],
-   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Proposed to Damian: a record fix that stamps those 50 with the ruleset in force on their date, or narrower wording.",
+   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Damian ruled on 26 Nov: the 50 are stamped with the ruleset in force on their date, each stamp marked as added afterwards. The stamping runs on mining-away; this finding clears when that seed.json reaches interim-v1. Records whose ruleset cannot be told stay unstamped, and the page then needs a sentence saying so.",
    "open_finding_tolerates": [
     "oversight-ruleset: asserts families.assignments_carry_ruleset = True, the record gives False"
    ]
