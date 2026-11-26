@@ -518,10 +518,10 @@
    "id": "steps-audit-windows",
    "page": "/method",
    "section": "How a claim gets in",
-   "sentence": "In the 87 of 134 windows whose records hold the adjudication, the auditor raised 404 findings.",
+   "sentence": "In the 87 of 134 windows whose records show findings adjudicated, the auditor raised 404 findings.",
    "figures": [
     {
-     "source": "ablation.windows_with_adjudication_record",
+     "source": "ablation.windows_with_adjudicated_findings",
      "shown": "87",
      "binding": "{{audit_adj_windows}} in docs/METHOD_COPY.md"
     },
@@ -535,10 +535,6 @@
      "shown": "404",
      "binding": "{{audit_findings}} in docs/METHOD_COPY.md"
     }
-   ],
-   "open_finding": "As worded, the figure is the windows whose records hold the adjudication: ablation.py gives 92 (windows[].adjudication_record). The page's 87 counts the windows where adjudication settled at least one finding (windows[].adjudication_outcomes non-empty); five windows hold an adjudication with nothing to settle. Proposed to Damian: 'In the 92 of 134 windows ...', or keep 87 and say 'whose records show findings adjudicated'.",
-   "open_finding_tolerates": [
-    "steps-audit-windows: the page shows 87, ablation.windows_with_adjudication_record gives 92"
    ]
   },
   {

@@ -107,7 +107,7 @@ alchemical meaning.
    {{refs}} citations carry a stamp. The other {{unstamped}}, in *Aion* and the
    volumes mined after it, have none yet, and the record does not say why. Every
    finding the auditor raises goes to adjudication. In the {{audit_adj_windows}} of {{audit_windows}} windows
-   whose records hold the adjudication, the auditor raised {{audit_findings}} findings.
+   whose records show findings adjudicated, the auditor raised {{audit_findings}} findings.
    Adjudication upheld {{audit_dropped}} of them and dropped the claim, upheld {{audit_corrected}} as a
    correction to the claim's type, confidence or relation, overruled {{audit_overruled}} and
    kept the claim with the reason written on it, and deferred {{audit_deferred}}. For the other

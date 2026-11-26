@@ -116,15 +116,38 @@ class CheckCatches(unittest.TestCase):
         problems = check_altered(old, entry["sentence"], reg)
         self.assertTrue(any("non-factual sentence carries a number (2)" in p for p in problems), problems)
 
+    @staticmethod
+    def register_with_open_finding():
+        # The register carries no open finding on steps-audit-windows since
+        # Damian's 26 Nov ruling (the sentence now names what 87 counts). These
+        # tests put that finding back on a copy: the figure's source moved to the
+        # windows whose records hold an adjudication at all (92), with the
+        # mismatch against the page's 87 tolerated.
+        reg = copy.deepcopy(mc.load_register())
+        c = next(c for c in reg["claims"] if c["id"] == "steps-audit-windows")
+        c["figures"][0]["source"] = "ablation.windows_with_adjudication_record"
+        want = mc.source_value("ablation.windows_with_adjudication_record")[1]
+        c["open_finding"] = "test: the figure counts a different set of windows"
+        c["open_finding_tolerates"] = [
+            f"steps-audit-windows: the page shows 87, ablation.windows_with_adjudication_record gives {want}"]
+        return reg, want
+
+    def test_open_finding_excuses_its_mismatch(self):
+        reg, _ = self.register_with_open_finding()
+        problems, open_findings, _ = mc.check(reg)
+        self.assertEqual(problems, [], problems)
+        self.assertTrue(any(o.startswith("steps-audit-windows:") for o in open_findings), open_findings)
+
     def test_open_finding_is_strict(self):
         # once the page and the record agree, the open finding must be cleared
-        problems = check_altered("In the 87 of 134 windows", "In the 92 of 134 windows")
+        reg, want = self.register_with_open_finding()
+        problems = check_altered("In the 87 of 134 windows", f"In the {want} of 134 windows", reg)
         self.assertTrue(any("steps-audit-windows" in p and "no longer reproduces" in p for p in problems), problems)
-
 
     def test_open_finding_excuses_only_its_own_mismatch(self):
         # another figure in the same sentence going wrong fails, open finding or not
-        problems = check_altered("In the 87 of 134 windows", "In the 87 of 135 windows")
+        reg, _ = self.register_with_open_finding()
+        problems = check_altered("In the 87 of 134 windows", "In the 87 of 135 windows", reg)
         self.assertTrue(any("steps-audit-windows" in p and "135" in p for p in problems), problems)
 
 
