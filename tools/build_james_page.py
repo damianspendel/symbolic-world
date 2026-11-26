@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Generate web/public/james.html (self-contained visual graph) from james/james_seed.json."""
-import json, math, pathlib
+import json, math, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 seed = json.load(open(ROOT / 'james' / 'james_seed.json'))
 nodes, edges = seed['nodes'], seed['edges']
+# the page names each claim's checker by family, as web/src/checker.js does
+# ("claude-fable-5" is "a Claude Fable 5 model"); an id it cannot name stops the build
+for e in edges:
+    for r in e['references']:
+        if not re.match(r"^claude-([a-z]+)-(\d+)\b", str(r.get('verified_by') or '')):
+            raise SystemExit(f"no family name for checker id {r.get('verified_by')!r}: james build refused")
 TYPE_COLOR = {"Concept":"#8fb7c9","Process":"#cf9a6a","State":"#b48ad0","Figure":"#d0685a","Motif":"#9ec9c3"}
 types = sorted({n['type'] for n in nodes})
 centers = {}

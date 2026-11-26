@@ -380,19 +380,18 @@ VERIFIED_KEPT = [
     # Damian kept these (the mechanical-check sentence and the family-layer sentences)
     ("mechanically verified against the", "method.html: a script compares strings; no model gives a verdict"),
     ("assigned, not verified", "family pages: the family-layer chip, kept by ruling"),
-    # left as they are and listed for Damian: they could fall on either side
-    ("<em>Verified</em> is the other layer", "family pages: the contrast to 'assigned' (borderline)"),
-    ("a classification, not a re-verification of the text", "ledger family chips (borderline)"),
-    ("is untouched by a reassignment and is not re-verified by one", "ledger history chip (borderline)"),
-    ("the <b>gate</b> (verifier and date)", "ledger intro: a role noun (borderline)"),
-    ("are excluded from the verified count", "ontology findings table (borderline)"),
-    # docs/FAMILY_DEFINITIONS.md, rendered verbatim on /families and never edited by the build
-    ("12 findings, all verified against the graph", "families.html: the definitions document"),
-    ("seeds verified against the live graph", "families.html: the definitions document"),
+    # kept by Damian's ruling (2026-11-26): the borderline strings that are not a model's verdict
+    ("are excluded from the verified count",
+     "ontology findings table: shown only when an evidence-gap finding exists; a count, not a verdict"),
+    # docs/FAMILY_DEFINITIONS.md, rendered verbatim on /families and never edited by the build:
+    # a script checked the findings and seeds against the graph
+    ("12 findings, all verified against the graph", "families.html: the definitions document, a script check"),
+    ("seeds verified against the live graph", "families.html: the definitions document, a script check"),
 ]
 # pages the rule does not reach: the 141 batch records quote the pipeline's log
 # text of their day (Damian, 2026-11-26); /james is the James replication page,
-# left as it is and listed for Damian
+# outside the URL convention, whose per-claim line reads "checked by a <family>
+# model on <date>" since Damian's ruling of 2026-11-26
 VERIFIED_EXEMPT_PAGES = re.compile(r"^(batch-.*|james)\.html$")
 
 
@@ -429,6 +428,7 @@ def test_verified_does_not_name_a_model_verdict():
     for i in _verified_words(strings):
         window = strings[max(0, i - 80):i + 80]
         # the placeholder summary shows only before summary.json is generated
+        # (kept by Damian's ruling, 2026-11-26)
         if "PLACEHOLDER SUMMARY" not in window:
             found.append(f"src/main.js: …{window}…")
     assert not found, "\n".join(found[:20]) + (f"\n… and {len(found) - 20} more" if len(found) > 20 else "")

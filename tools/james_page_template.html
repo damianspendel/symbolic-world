@@ -33,11 +33,17 @@ blockquote::before{content:"\201C"} blockquote::after{content:"\201D"}
 <header id="top"><div><span class="eyebrow">A second corpus · same method</span>
 <h1>William James — The Varieties of Religious Experience</h1></div>
 <a href="/">← Jung atlas</a></header>
-<div id="note"><b>The replication graph.</b> 52 concepts, 38 relations from Lectures IX (Conversion) and XVI–XVII (Mysticism), built by the identical pipeline: verbatim quotes, two-stage gate, cross-vendor check (38/38 supported). Corpus public domain — the full reproduction package ships with the repository. Click a node.</div>
+<div id="note"><b>The replication graph.</b> 52 concepts, 38 relations from Lectures IX (Conversion) and XVI–XVII (Mysticism), built by the identical pipeline: verbatim quotes, two-stage gate, cross-vendor check (38/38 supported). Corpus public domain. The full reproduction package ships with the repository. Click a node.</div>
 <svg id="g" viewBox="0 0 1200 860"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0L7,3.5L0,7z" fill="#5a636e"/></marker></defs></svg>
 <aside id="panel"></aside>
 <script>
 const D = __DATA__;
+// the checker named by family, as web/src/checker.js names it: "claude-fable-5"
+// is "a Claude Fable 5 model"; tools/build_james_page.py refuses an id with no family name
+function checkerName(id) {
+  const m = /^claude-([a-z]+)-(\d+)\b/.exec(String(id || ''));
+  return m ? `a Claude ${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]} model` : null;
+}
 const svg = document.getElementById('g');
 const P = {}; D.nodes.forEach(n => P[n.id] = n);
 let el = '';
@@ -62,7 +68,7 @@ svg.addEventListener('click', ev => {
     const r = e.ref;
     return `<div class="conn"><div>${dir} <span class="cite">Lect. ${r.lecture} ¶${r.paragraph} ✓</span></div>` +
       `<blockquote>${r.quote}</blockquote>` +
-      `<div class="prov">${r.claim_type}${r.source? ' · '+r.source : ''} · verified ${r.verified_by} · cross-checked ${r.crossvendor_checked}</div></div>`;
+      `<div class="prov">${r.claim_type}${r.source? ' · '+r.source : ''} · checked by ${checkerName(r.verified_by)} on ${r.verified_date} · cross-checked ${r.crossvendor_checked}</div></div>`;
   }).join('');
   panel.classList.add('show');
 });

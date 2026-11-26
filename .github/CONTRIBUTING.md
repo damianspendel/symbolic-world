@@ -1,7 +1,7 @@
 # Contributing
 
-This repository publishes a verified knowledge graph. The graph grows only
-through its verification pipeline (a proposing model, a gating model from a
+This repository publishes a knowledge graph. The graph grows only
+through its checking pipeline (a proposing model, a gating model from a
 different family, a cross-vendor audit, a human decision), so data changes
 do not arrive by pull request. What the project wants from readers is
 challenges and confirmations.
@@ -23,7 +23,7 @@ engage the paragraph are closed as incomplete.
 
 Check the cited paragraph in any edition, press confirm on the citation in
 the atlas, and file the prefilled report with the "Confirm an edge" issue
-form. Confirmations enter the edge's public verification record.
+form. Confirmations enter the edge's public check record.
 
 ## Code
 

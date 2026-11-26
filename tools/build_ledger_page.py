@@ -155,7 +155,7 @@ def fam_note(fstate, by):
         return "Human review: a person ruled this classification after the model arms disagreed"
     if "disputes" in b:
         return "the arms agreed but the check disputed the agreement — treat as contested"
-    return "two model arms, judging independently, assigned the same family; a classification, not a re-verification of the text"
+    return "two model arms, judging independently, assigned the same family; a classification, not a re-check of the text"
 
 
 # ---------- V2-R3: facets, permalinks, assignment history ----------
@@ -283,7 +283,7 @@ def history_chip(fam):
     earlier = f' · {len(hist) - 1} earlier' if len(hist) > 1 else ""
     return (f'<span class="chip f-hist" title="Every reassignment appends a '
             f'{{value, ruleset version, date, by}} entry. The text relation is '
-            f'untouched by a reassignment and is not re-verified by one.">'
+            f'untouched by a reassignment and is not re-checked by one.">'
             f'history: {esc(previous)} → {esc(current)}{esc(earlier)}</span>')
 
 
@@ -736,7 +736,7 @@ def build():
     </div>
   </div>
   <p class="intro">Each reference also shows the dates and verdicts of its checks: the
-  <b>quote</b> check, the <b>gate</b> (verifier and date), the <b>voice</b> audit (whose voice the
+  <b>quote</b> check, the <b>gate</b> (model and date), the <b>voice</b> audit (whose voice the
   claim is in), the <b>cross-vendor</b> check and, where a person has read the paragraph, the
   <b>human</b> validation. Disputed records link to the
   <a href="/disputes">dispute log</a>.</p>
