@@ -694,9 +694,11 @@ AUDIT_FILE = "v3_audit_rulings_sample.json"
 AUDIT_CHANGES = ("drop-reference", "correct-claim-type", "correct-relation-or-object", "correct-quote")
 
 
-def audit_answered(rec):
+def audit_answered(rec, item=None):
+    # Keep (overrule) needs a reason, except on an item whose sample holds no default
+    # reason for Keep: the server's rule (tools/review/server.py), which saved item 8 so.
     if rec.get("ruling") == "overrule":
-        return bool(str(rec.get("reason") or "").strip())
+        return bool(str(rec.get("reason") or "").strip()) or (item is not None and not item.get("keep_default", True))
     if rec.get("ruling") == "uphold" and rec.get("change") in AUDIT_CHANGES:
         return rec["change"] == "drop-reference" or bool(str(rec.get("detail") or "").strip())
     return False
@@ -705,8 +707,9 @@ def audit_answered(rec):
 def audit_incomplete(sample, readers):
     """reader -> the items without a full ruling. Empty when every reader is done."""
     out = {}
+    items = {it["item"]: it for it in sample["items"]}
     for name, recs in readers.items():
-        missing = [i for i in range(1, sample["n"] + 1) if i not in recs or not audit_answered(recs[i])]
+        missing = [i for i in range(1, sample["n"] + 1) if i not in recs or not audit_answered(recs[i], items.get(i))]
         if missing:
             out[name] = missing
     return out

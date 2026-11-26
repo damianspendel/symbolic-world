@@ -554,6 +554,19 @@ class AuditRulings(unittest.TestCase):
         self.assertIn("nothing", r["applied"])
         self.assertEqual(a["by_kind"]["quote-punctuation"], {"overrule": 4})
 
+    def test_keep_without_a_reason_only_where_the_item_has_no_default(self):
+        """The server saves Keep with no reason on an item whose keep_default is empty
+        (items 3 and 8); the analysis accepts exactly that, and refuses it elsewhere."""
+        recs = self.records()
+        empty = [it["item"] for it in self.SAMPLE["items"] if not it.get("keep_default")]
+        self.assertTrue(empty)
+        for i in empty:
+            recs[i] = {"item": i, "ruling": "overrule", "reason": ""}
+        self.assertEqual(analyze.audit_incomplete(self.SAMPLE, {"author": recs}), {})
+        full = next(it["item"] for it in self.SAMPLE["items"] if it.get("keep_default"))
+        recs[full] = {"item": full, "ruling": "overrule", "reason": ""}
+        self.assertEqual(analyze.audit_incomplete(self.SAMPLE, {"author": recs}), {"author": [full]})
+
     def test_refuses_until_all_nine_have_a_full_ruling(self):
         recs = self.records()
         del recs[9]
