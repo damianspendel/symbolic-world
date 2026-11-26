@@ -2041,6 +2041,24 @@ def test_ledger_history_chip_renders_only_for_an_edge_that_carries_history():
     assert "b (v2) → c (v3)" in longer and "1 earlier" in longer
 
 
+def test_ledger_marks_a_ruleset_stamped_afterwards_as_added_afterwards():
+    """Damian, 2026-11-26: a ruleset version stamped later
+    from the ruleset history is shown as added afterwards, never as recorded when
+    the assignment was made."""
+    stamp = "added 2026-11-26 from the ruleset history, not recorded at assignment time"
+    meta = ledger_gen.ruleset_meta({"value": "union", "ruleset": "v0.5", "ruleset_stamp": stamp})
+    assert "ruleset v0.5, added afterwards on 2026-11-26" in meta
+    assert ledger_gen.ruleset_meta({"by": "opus+gemini-agreed (v0.7.2)", "ruleset": "v0.7.2"}) == ""
+    assert ledger_gen.ruleset_meta({"by": "human-adjudication"}) == ""
+    chip = ledger_gen.history_chip({"value": "union", "ruleset": "v0.5", "ruleset_stamp": stamp,
+                                    "history": [{"value": "kinship", "ruleset": "v0.4"}]})
+    assert "union (v0.5, added afterwards)" in chip
+    seed = json.loads(read(SEED))
+    stamped = [e for e in seed["edges"] if (e.get("relation_family") or {}).get("ruleset_stamp")]
+    html = read(os.path.join(PUBLIC, "ledger.html"))
+    assert html.count("added afterwards on ") == len(stamped)
+
+
 def test_ledger_history_chip_is_absent_from_the_page_while_no_edge_carries_history():
     seed = json.loads(read(SEED))
     carried = [e for e in seed["edges"] if (e.get("relation_family") or {}).get("history")]

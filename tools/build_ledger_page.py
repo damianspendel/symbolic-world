@@ -239,6 +239,24 @@ def provenance_facets(fam):
     return keys
 
 
+def ruleset_meta(fam):
+    """The ruleset version, shown only when it sits in its own `ruleset` field
+    (an edge whose version is part of its `by` string already shows it there).
+    A version stamped later from the ruleset history (`ruleset_stamp`, Damian
+    2026-11-26) says so on its face: it was not recorded
+    when the assignment was made, and the page must not read as if it was."""
+    version = fam.get("ruleset") or ""
+    if not version or version in (fam.get("by") or ""):
+        return ""
+    stamp = fam.get("ruleset_stamp") or ""
+    if not stamp:
+        return f" · ruleset {esc(version)}"
+    added = re.search(r"added (\d{4}-\d{2}-\d{2})", stamp)
+    when = f" on {added.group(1)}" if added else ""
+    return (f' · <span title="{esc(stamp)}">ruleset {esc(version)}, '
+            f'added afterwards{esc(when)}</span>')
+
+
 def history_chip(fam):
     """The assignment-history chip, rendered ONLY when the edge carries
     `relation_family.history`. Writing that field is the mining pipeline's job;
@@ -257,8 +275,11 @@ def history_chip(fam):
         return f"{value} ({version})" if version else str(value)
 
     previous = label(hist[-1])
+    current_version = fam.get("ruleset") or fam.get("version") or ""
+    if current_version and fam.get("ruleset_stamp"):
+        current_version += ", added afterwards"
     current = label({"value": fam.get("value") or fam.get("state"),
-                     "version": fam.get("ruleset") or fam.get("version") or ""})
+                     "version": current_version})
     earlier = f' · {len(hist) - 1} earlier' if len(hist) > 1 else ""
     return (f'<span class="chip f-hist" title="Every reassignment appends a '
             f'{{value, ruleset version, date, by}} entry. The text relation is '
@@ -493,7 +514,7 @@ def build():
                       f'<span class="flabel">family</span>'
                       f'<span class="chip {cls}">{esc(fval)}</span>'
                       f'{history_chip(fam)}'
-                      f'<span class="fmeta">{esc(by)}{" · " + esc(date) if date else ""}</span></div>')
+                      f'<span class="fmeta">{esc(by)}{" · " + esc(date) if date else ""}{ruleset_meta(fam)}</span></div>')
             famsearch = f' family:{fval} {fstate}'
 
         # facet values, all read off fields the card already displays

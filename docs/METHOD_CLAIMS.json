@@ -801,7 +801,7 @@
      "equals": true
     }
    ],
-   "open_finding": "50 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: 29 arm agreements dated 2026-08-07, 20 human rulings dated 2026-08-07 and 2026-08-10, and one precedent. The sentence holds for the other 4192. Damian ruled on 26 Nov: the 50 are stamped with the ruleset in force on their date, each stamp marked as added afterwards. The stamping runs on mining-away; this finding clears when that seed.json reaches interim-v1. Records whose ruleset cannot be told stay unstamped, and the page then needs a sentence saying so.",
+   "open_finding": "10 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: the human rulings dated 2026-08-07 (9 assigned, 1 no-family). Damian ruled on 26 Nov: the other 40 of the original 50 now carry a ruleset stamp marked as added afterwards (seed.json from mining-away 825ef6fb). These 10 were ruled on 2026-08-06 in an interface carrying the v0.4 text and written on 2026-08-07 under v0.5, so the ruleset in force cannot be told; they stay unstamped and the page needs a sentence saying so.",
    "open_finding_tolerates": [
     "oversight-ruleset: asserts families.assignments_carry_ruleset = True, the record gives False"
    ]
