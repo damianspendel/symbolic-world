@@ -2118,11 +2118,16 @@ if (EMIT_OPUS_PAGE) for (const [k, ids] of Object.entries(CLAIMS_SETS)) {
 // tools/query/export_rdf.py applies for skos:closeMatch. Nothing goes into
 // atlas.json or the app.
 const WIKIDATA_OF = new Map()
+// The link line (2026-11-26) names the entry, "Wikidata: Lilith (Q180627)", from
+// the label recorded in wikidata_links.json; an entry with no English label shows the number.
+const WIKIDATA_LABEL = new Map()
 for (const l of JSON.parse(readFileSync(here('../tools/linking/wikidata_links.json'), 'utf8')).links) {
   // a maintainer's decision, where there is one, counts over the check (export_rdf.link_accepted)
   if (l.kind !== 'figure' || !(l.decision ? l.decision.verdict === 'accept' && l.decision.decided_by : l.check === 'accept')) continue
   if (!/^Q[1-9][0-9]*$/.test(l.qid)) throw new Error(`wikidata_links.json: ${l.key} has a malformed QID ${l.qid}`)
   WIKIDATA_OF.set(l.key, l.qid)
+  const label = (l.decision && l.decision.wikidata_label) || l.wikidata_label
+  if (label && String(label).trim()) WIKIDATA_LABEL.set(l.key, String(label).trim())
 }
 // Concordance links (2026-11-13): a concept page whose node
 // has a card on /concordance links to that card. The alchemical (laboratory)
@@ -2330,7 +2335,8 @@ ${neighbours.map(nb => `<li><a class="ev" href="/concept-${nb.id}">${esc(labelOf
     const opusLink = pics.length ? `<p>${ns(`<a href="/opus#picture-${pics[0]}">Shown in picture${pics.length > 1 ? 's' : ''} ${pics.map(n => derived(n)).join(' and ')} of the Rosarium →</a>`)}</p>\n` : ''
     const concLink = CONCORDANCE_TERMS.has(node.id) ? `<p>${ns(`<a href="/concordance#${node.id}">In the concordance →</a>`)}</p>\n` : ''
     const qid = WIKIDATA_OF.get(node.id)
-    const wikidataLink = qid ? `<p class="meta">${ns(`Wikidata: <a href="https://www.wikidata.org/wiki/${qid}">${qid}</a>`)}</p>\n` : ''
+    const wdLabel = WIKIDATA_LABEL.get(node.id)
+    const wikidataLink = qid ? `<p class="meta">${ns(`Wikidata: <a href="https://www.wikidata.org/wiki/${qid}">${wdLabel ? `<span class="ev">${esc(wdLabel)}</span> (${qid})` : qid}</a>`)}</p>\n` : ''
 
     // spec-reader-v1, A1 and A7
     let readerBody = null
