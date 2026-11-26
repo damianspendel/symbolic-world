@@ -50,6 +50,9 @@ docs/PLAN_V3.md
 docs/V3_RESEARCH.md
 docs/V3_RESEARCH_GEMINI.md
 docs/DESIGN_READONLY_SERVICE.md
+# the dated adoption records stay local (Damian, 26 Nov 2026).
+# tools/findings/adoption.py stays tracked.
+docs/adoption/
 
 # the RDF export, regenerable with tools/query/export_rdf.py --out-dir exports/rdf;
 # it moves with every merged window, so it is committed only at a release freeze
