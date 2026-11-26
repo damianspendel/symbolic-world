@@ -48,6 +48,31 @@ class RecordIndex(unittest.TestCase):
                 n += 1
         self.assertEqual(n, sum(len(e["references"]) for e in self.graph))
 
+    def test_every_published_id_resolves_or_is_retired(self):
+        """Every edge and claim id of the v2.4.0 graph (the data v2.4.1 and v2.5.0
+        carry) is in the graph or in web/retired-ids.json, and every listed id is
+        gone from the graph with its replacement present."""
+        import subprocess
+        raw = subprocess.run(["git", "show", "v2.4.0:seed.json"], cwd=ROOT, capture_output=True, text=True).stdout
+        if not raw:
+            self.skipTest("tag v2.4.0 not in this clone")
+        def ids(edges):
+            e_ids, c_ids = set(), set()
+            for e in edges:
+                e_ids.add(edge_id(e))
+                c_ids.update(local for _, local in claim_ids(e))
+            return e_ids, c_ids
+        old_e, old_c = ids(json.loads(raw)["edges"])
+        now_e, now_c = ids(self.graph)
+        retired = json.load(open(INDEX))["retired"]
+        listed = json.load(open(os.path.join(ROOT, "web", "retired-ids.json")))["retired"]
+        self.assertEqual(set(retired), {r["id"] for r in listed})
+        self.assertEqual((old_e - now_e) | (old_c - now_c), set(retired))
+        for rid, r in retired.items():
+            self.assertNotIn(rid, now_e | now_c)
+            if "now" in r:
+                self.assertIn(r["now"]["id"], now_e | now_c, rid)
+
     def test_page_uses_the_same_id_pattern(self):
         page = open(PAGE).read()
         self.assertIn(ID.pattern.replace("^", "").replace("$", ""), page)

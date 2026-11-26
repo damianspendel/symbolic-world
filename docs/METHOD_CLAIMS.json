@@ -70,33 +70,41 @@
    "note": "Every reference's verified_by names claude-fable. The proposer's exact model id is recorded per batch only since 2026-11-06 (pipeline/mining/record_models.py, 40 batches); every recorded proposer is claude-opus. For earlier batches the proposer family rests on the runbook (pipeline/README.md, pipeline/mining/PROMPTS.md)."
   },
   {
-   "id": "what-audit-stamps",
+   "id": "what-audit-reread",
    "page": "/method",
    "section": "What this is",
-   "sentence": "An auditor from another vendor (Google's Gemini) then re-read the result: 99% of the 6887 citations carry an audit stamp, and all but 14 of the stamps name the audit and its date.",
-   "figures": [
-    {
-     "source": "audit.stamped_pct",
-     "shown": "99",
-     "binding": "{{xv_pct}} in docs/METHOD_COPY.md"
-    },
-    {
-     "source": "graph.references",
-     "shown": "6887",
-     "binding": "{{refs}} in docs/METHOD_COPY.md"
-    },
-    {
-     "source": "audit.stamps_bare",
-     "shown": "14",
-     "binding": "{{stamps_bare}} in docs/METHOD_COPY.md"
-    }
-   ],
+   "sentence": "An auditor from another vendor (Google's Gemini) then re-read the result.",
    "facts": [
     {
      "source": "audit.stamps_name_gemini",
      "equals": true
     }
-   ]
+   ],
+   "basis": "pipeline/README.md (cross-checked rung)"
+  },
+  {
+   "id": "what-audit-stamps",
+   "page": "/method",
+   "section": "What this is",
+   "sentence": "Every one of the 6885 citations carries an audit stamp that names the audit and its date.",
+   "figures": [
+    {
+     "source": "graph.references",
+     "shown": "6885",
+     "binding": "{{refs}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "facts": [
+    {
+     "source": "audit.unstamped",
+     "equals": 0
+    },
+    {
+     "source": "audit.stamps_bare",
+     "equals": 0
+    }
+   ],
+   "note": "Damian, 2026-11-26: replaces '...% of the citations carry an audit stamp, and all but N of the stamps name the audit and its date' once the tab R rulings left no reference unstamped."
   },
   {
    "id": "what-ledger-entry",
@@ -292,7 +300,7 @@
    "facts": [
     {
      "source": "ledger.human_chips",
-     "equals": 50
+     "equals": 49
     },
     {
      "source": "disputes.all_have_objection_and_outcome",
@@ -483,39 +491,20 @@
    "id": "steps-audit-stamped",
    "page": "/method",
    "section": "How a claim gets in",
-   "sentence": "6784 of 6887 citations carry a stamp.",
+   "sentence": "All 6885 citations carry a stamp.",
    "figures": [
-    {
-     "source": "audit.stamped",
-     "shown": "6784",
-     "binding": "{{xv_stamped}} in docs/METHOD_COPY.md"
-    },
     {
      "source": "graph.references",
-     "shown": "6887",
+     "shown": "6885",
      "binding": "{{refs}} in docs/METHOD_COPY.md"
-    }
-   ]
-  },
-  {
-   "id": "steps-audit-unstamped",
-   "page": "/method",
-   "section": "How a claim gets in",
-   "sentence": "The other 103, in Aion and the volumes mined after it, have none yet, and the record does not say why.",
-   "figures": [
-    {
-     "source": "audit.unstamped",
-     "shown": "103",
-     "binding": "{{unstamped}} in docs/METHOD_COPY.md"
     }
    ],
    "facts": [
     {
-     "source": "audit.unstamped_in_aion_or_later",
-     "equals": true
+     "source": "audit.unstamped",
+     "equals": 0
     }
-   ],
-   "basis": "'the record does not say why': BACKLOG v3.0.0 item 9 holds the 103 open"
+   ]
   },
   {
    "id": "steps-audit-adjudication",
@@ -684,18 +673,18 @@
    "id": "oversight-validated",
    "page": "/method",
    "section": "Human oversight",
-   "sentence": "50 claims carry a human-validated mark in the ledger: a person read the cited paragraph.",
+   "sentence": "49 claims carry a human-validated mark in the ledger: a person read the cited paragraph.",
    "figures": [
     {
      "source": "human.validations",
-     "shown": "50",
+     "shown": "49",
      "binding": "{{human_chips}} in docs/METHOD_COPY.md"
     }
    ],
    "facts": [
     {
      "source": "ledger.human_chips",
-     "equals": 50
+     "equals": 49
     }
    ]
   },
@@ -744,7 +733,7 @@
    "id": "oversight-queue",
    "page": "/method",
    "section": "Human oversight",
-   "sentence": "890 relations wait for a person's ruling, most because the two models disagreed, a few because a later check disputed their agreement.",
+   "sentence": "890 relations wait for a person's ruling, most because the two models disagreed, a few because a later check disputed their agreement or a person corrected the relation.",
    "figures": [
     {
      "source": "human.queue",
@@ -1204,7 +1193,7 @@
    "id": "tests-arms-other",
    "page": "/method",
    "section": "How we test the checks",
-   "sentence": "The other 15 rest on a precedent or on a later check.",
+   "sentence": "The other 15 rest on a precedent, on a later check, or on a person's correction of the relation.",
    "figures": [
     {
      "source": "families.arms_other",

@@ -1365,7 +1365,8 @@ if (existsSync(methodPath)) {
     xv_stamped: xvStamped,
     xv_pct: Math.round(100 * xvStamped / meta.counts.references),
     all_proposed: allProposed, all_merged: allMerged, windows_counted: counted.length,
-    human_chips: validations.length,
+    // a validation counts while its claim is in the graph (one was dropped by a later ruling, 2026-11-26)
+    human_chips: validations.filter(v => seed.edges.some(e => `${e.subject}|${e.relation}|${e.object}` === v.key && (e.references || []).some(r => String(r.volume) === String(v.volume) && String(r.paragraph) === String(v.paragraph)))).length,
     // item 34 — the dispute count is derived from the same file the disputes
     // page reads, so the two surfaces cannot disagree again
     disputes: JSON.parse(readFileSync(here('./public/disputes.json'), 'utf8')).disputes.length,
@@ -4542,10 +4543,20 @@ emitPages()
   seed.edges.forEach((e, i) => {
     recordIndex[createHash('sha256').update(`${e.subject}|${e.relation}|${e.object}`, 'utf8').digest('hex').slice(0, 16)] = i
   })
+  // ids a release published that the graph no longer holds (web/retired-ids.json,
+  // Damian 2026-11-26): /record says what became of each, with its replacement
+  const RETIRED = JSON.parse(readFileSync(here('./retired-ids.json'), 'utf8')).retired
+  const retired = {}
+  for (const r of RETIRED) {
+    if (r.kind === 'edge' && recordIndex[r.id] !== undefined) { console.error(`retired-ids.json: edge ${r.id} is still in the graph`); process.exit(1) }
+    if (r.now && recordIndex[r.now.id.slice(0, 16)] === undefined) { console.error(`retired-ids.json: ${r.id} names ${r.now.id}, which is not in the graph`); process.exit(1) }
+    retired[r.id] = { date: r.date, why: r.why, ...(r.now ? { now: r.now } : {}) }
+  }
   writeFileSync(here('./public/record-index.json'), JSON.stringify({
-    _about: 'Edge id (as in the RDF export) to the edge\'s position in /graph.json. Read by /record.',
+    _about: 'Edge id (as in the RDF export) to the edge\'s position in /graph.json, and the retired ids a release published. Read by /record.',
     _seed_sha256: seedDigest,
     edges: recordIndex,
+    retired,
   }) + '\n')
   const recordBody = `<div class="titleband"><p class="eyebrow">record</p><h1 id="rec-title">Record</h1>
 <p class="sub">A relation, claim or reference in the graph, as the RDF export names it.</p></div>
@@ -4569,7 +4580,11 @@ else {
   const [idx, g] = await Promise.all([fetch('/record-index.json').then(r => r.json()), fetch('/graph.json').then(r => r.json())])
   const ei = idx.edges[m[1]]
   const e = ei === undefined ? null : g.edges[ei]
-  if (!e) fail('The graph has no record with this id.')
+  const gone = (idx.retired || {})[id]
+  const retiredNote = r => { const next = r.now ? ' It is now <a href="/record?' + (kind === 'reference' ? 'reference' : r.now.kind) + '=' + esc(r.now.id) + '">' + esc(r.now.id) + '</a>.' : ' Nothing replaced it.'
+    out.innerHTML = '<p>This record was retired on ' + esc(r.date) + ', after ' + esc(r.why) + '.' + next + '</p>' + more }
+  if (gone) retiredNote(gone)
+  else if (!e) fail('The graph has no record with this id.')
   else {
     let refs = e.references || []
     if (kind !== 'edge') {

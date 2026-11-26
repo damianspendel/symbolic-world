@@ -40,9 +40,8 @@ symbols, figures and concepts, joined by {{edges}} relations, resting on
 {{refs}} citations to his *Collected Works* (CW). An AI model from the Opus family
 proposed each claim from a window of paragraphs, and a model of a different
 family (Fable) judged it against its source paragraph. An auditor from another
-vendor (Google's Gemini) then re-read the result: {{xv_pct}}% of the {{refs}}
-citations carry an audit stamp, and all but {{stamps_bare}} of the stamps name the
-audit and its date. Each claim is
+vendor (Google's Gemini) then re-read the result. Every one of the {{refs}}
+citations carries an audit stamp that names the audit and its date. Each claim is
 a ledger entry: the exact paragraph, a verbatim quote, and a record of which
 model, or which person, checked what. This is a map of assertions, not a
 Jungian reading.
@@ -104,9 +103,8 @@ alchemical meaning.
    rule before it enters the graph. The step became the rule in mid-2026, during
    work on *Aion*. The first *Aion* window entered the graph before its audit,
    which ran afterwards. Later passes audited the older material, by whole volumes
-   and by samples, and each citation's stamp says which. {{xv_stamped}} of
-   {{refs}} citations carry a stamp. The other {{unstamped}}, in *Aion* and the
-   volumes mined after it, have none yet, and the record does not say why. Every
+   and by samples, and each citation's stamp says which. All
+   {{refs}} citations carry a stamp. Every
    finding the auditor raises goes to adjudication. In the {{audit_adj_windows}} of {{audit_windows}} windows
    whose records show findings adjudicated, the auditor raised {{audit_findings}} findings.
    Adjudication upheld {{audit_dropped}} of them and dropped the claim, upheld {{audit_corrected}} as a
@@ -138,7 +136,7 @@ for everything the site publishes.
   Fable-family model drafted the definitions; neither classifying model comes
   from that family. {{queue}} relations wait for a person's ruling, most because
   the two models disagreed, a few because a later check disputed their
-  agreement. No model breaks a tie. Only a person settles one, and the ruling
+  agreement or a person corrected the relation. No model breaks a tie. Only a person settles one, and the ruling
   goes into the ledger. {{human_rulings}} rulings are on record so far. An assignment is recorded with the ruleset version that
   applied at the time, because rule versions evolve. {{unversioned}} assignments
   made in August 2026 carry no ruleset version, because the record does not show
@@ -180,7 +178,7 @@ for everything the site publishes.
 - The two classifying models agreed on {{arms_agreed}} of {{arms_compared}}
   relations ({{arms_pct}}%): the relations whose record shows either their
   agreement or a disagreement for a person to settle. The other {{arms_other}}
-  rest on a precedent or on a later check. Agreement shows whether two readers
+  rest on a precedent, on a later check, or on a person's correction of the relation. Agreement shows whether two readers
   apply the definitions the same way. It does not show that the definitions
   are right: neither model is authoritative.
 

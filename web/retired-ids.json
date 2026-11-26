@@ -1,0 +1,79 @@
+{
+ "_about": "Ids published in a release (v2.4.0 to v2.5.0) that the graph no longer holds, each with the id that replaced it or none. /record reads them through record-index.json, so a published IRI still says what became of its record. A claim entry covers the reference IRI with the same id. tests/test_record_index.py checks that every edge and claim id of v2.4.0 missing from seed.json is listed here, and that every replacement exists (Damian, 2026-11-26, apply plan point 5).",
+ "retired": [
+  {
+   "kind": "claim",
+   "id": "fb8daef6b74027d8-5-577",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 2): the relation presides-over became relates-to, so this reference moved to a relation of its own",
+   "now": {
+    "kind": "claim",
+    "id": "e19cb5dc926a857e-5-577"
+   }
+  },
+  {
+   "kind": "edge",
+   "id": "924295e4fbc6afb5",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 3): the object christ became god-man",
+   "now": {
+    "kind": "edge",
+    "id": "c137df1913d235f7"
+   }
+  },
+  {
+   "kind": "claim",
+   "id": "924295e4fbc6afb5-9i-472",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 3): the object christ became god-man",
+   "now": {
+    "kind": "claim",
+    "id": "c137df1913d235f7-9i-472"
+   }
+  },
+  {
+   "kind": "edge",
+   "id": "b0ca1f449eadca74",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 5): the claim was dropped; the maintainer found it nowhere in the paragraph"
+  },
+  {
+   "kind": "claim",
+   "id": "b0ca1f449eadca74-16-451",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 5): the claim was dropped; the maintainer found it nowhere in the paragraph"
+  },
+  {
+   "kind": "edge",
+   "id": "0790b3f68e2ef4c9",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 6): the claim was dropped; the maintainer found it nowhere in the paragraph"
+  },
+  {
+   "kind": "claim",
+   "id": "0790b3f68e2ef4c9-16-451",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 6): the claim was dropped; the maintainer found it nowhere in the paragraph"
+  },
+  {
+   "kind": "edge",
+   "id": "3ee243f3658793ee",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 7): the relation delivered-from became separates-from",
+   "now": {
+    "kind": "edge",
+    "id": "e52b09bf9af5a880"
+   }
+  },
+  {
+   "kind": "claim",
+   "id": "3ee243f3658793ee-5-553",
+   "date": "2026-11-26",
+   "why": "the maintainer's ruling of 2026-11-26 on a cross-vendor audit finding (xv-unstamped-103, item 7): the relation delivered-from became separates-from",
+   "now": {
+    "kind": "claim",
+    "id": "e52b09bf9af5a880-5-553"
+   }
+  }
+ ]
+}

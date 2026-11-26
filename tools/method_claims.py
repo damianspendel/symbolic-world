@@ -378,7 +378,7 @@ def gate_versions():
 
 
 FAMILY_BY = ("opus+gemini-agreed", "arms-disagree", "human-adjudication", "precedent (human-adjudication",
-             "calibration-flag", "gate-disputes-agreed")
+             "calibration-flag", "gate-disputes-agreed", "relation-corrected")
 
 
 def ledger():
@@ -469,7 +469,10 @@ SOURCES = {
     "rule.canary_miss_fails": lambda: "[canary] validators failed to catch" in _read("tests/test_graph.py"),
     "rule.test_graph_passes": test_graph_passes,
     # people, rulings and disputes
-    "human.validations": lambda: len(_json("web/public/validations.json")["validations"]),
+    "human.validations": lambda: sum(1 for v in _json("web/public/validations.json")["validations"]
+                                     if any(f"{e['subject']}|{e['relation']}|{e['object']}" == v["key"]
+                                            and any(str(r["volume"]) == str(v["volume"]) and str(r["paragraph"]) == str(v["paragraph"])
+                                                    for r in e["references"]) for e in seed()["edges"])),
     "human.validations_by_one_person": lambda: {v["by"] for v in _json("web/public/validations.json")["validations"]}
                                                == {"author"},
     "ledger.human_chips": lambda: ledger().count('title="Author gold-set validation'),
@@ -511,7 +514,7 @@ SOURCES = {
     "families.arms_pct": lambda: "%.1f" % (100 * SOURCES["families.arms_agreed"]() / SOURCES["families.arms_compared"]()),
     "families.arms_other": lambda: len(seed()["edges"]) - SOURCES["families.arms_compared"](),
     "families.other_rest_on_precedent_or_check": lambda: all(
-        b.startswith(("precedent", "calibration-flag", "gate-disputes-agreed")) for b in by_values()
+        b.startswith(("precedent", "calibration-flag", "gate-disputes-agreed", "relation-corrected")) for b in by_values()
         if not b.startswith(("opus+gemini-agreed", "arms-disagree", "human-adjudication"))),
     "families.definitions_by_fable": lambda: "drafted 2026-08-06 by the Fable-family" in _read(
         "docs/FAMILY_DEFINITIONS.md"),
