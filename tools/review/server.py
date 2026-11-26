@@ -12,14 +12,26 @@ then open http://127.0.0.1:8792. The page has a tab for each reading:
   C  stage decisions and Study B controls   pipeline/review/v3_stages_sample.json
   D  re-read: the first 25 items of A, saved under <reader>-reread
 
-and, when its sample file is present, a fifth tab that is no reading:
+and, each when its sample file is present, two tabs that are no reading:
 
   W  Wikidata links          pipeline/review/v3_wikidata_check_sample.json
+  R  Audit findings          pipeline/review/v3_audit_rulings_sample.json
 
 W is a spot check of 38 links from graph nodes to Wikidata, outside the
 registration note. It asks one question, Right or Wrong, with a note required on
 Wrong, and writes v3_wikidata_<reader>.json beside the other records. It shows
 labels, Q-ids and Wikidata descriptions only, no corpus text.
+
+R is Damian's ruling on the nine findings of the Gemini audit xv-unstamped-103
+(2026-11-26), outside the registration note too. Each item shows the claim, the
+stored quote, the paragraph with the quote marked, the pipeline's claim type and
+confidence, and the auditor's objection in plain words. The ruling is Uphold,
+with what changes (drop the reference, or correct the claim type, the relation or
+object, or the quote) and the corrected value, or Overrule, with a reason for the
+audit note. It writes v3_audit_rulings_<reader>.json and applies nothing to
+seed.json. The sample holds locators only; the quote and the paragraph come from
+seed.json and data/paragraphs.jsonl at start-up, or from the installed copy's
+bundle.
 
 The reader name is chosen in the page, default `author`. Records go to
 v3_<mode>_<reader>.json (mode refs, recall or stages; reading D writes
@@ -31,9 +43,9 @@ docs/READING_PROTOCOL_v3.md, the registration note fixes the questions of A to D
 Text. The server binds 127.0.0.1 only. From the repo it reads paragraph text from
 data/paragraphs.jsonl, reading C's proposals from the local pipeline/work
 records and the Study B controls from pipeline/work/study_b/items.json, all at
-start-up and into memory. The installed copy reads the same from one file,
-reading_text.json, which `--export-bundle` writes with only what the samples
-need. /api/state returns ids and progress, never text. /api/item/<reading>/<n>
+start-up and into memory, and tab R's quotes from seed.json. The installed copy
+reads the same from one file, reading_text.json, which `--export-bundle` writes
+with only what the samples need. /api/state returns ids and progress, never text. /api/item/<reading>/<n>
 returns one item's text when the reader opens it.
 
 Routes. GET / (the page), GET /api/state, GET /api/item/<tab>/<n>, POST
@@ -72,11 +84,19 @@ READINGS = {
 }
 # Checks that are no reading of the registration note: a tab each, served only when
 # the sample file is in the data dir. tab -> (mode, title, record-name suffix, fixed scope)
-CHECK_SAMPLES = {"wikidata": "v3_wikidata_check_sample.json"}
+CHECK_SAMPLES = {"wikidata": "v3_wikidata_check_sample.json", "audit_rulings": "v3_audit_rulings_sample.json"}
 CHECKS = {
     "W": ("wikidata", "W. Wikidata links (a separate check, not a registered reading)", "", None),
+    "R": ("audit_rulings", "R. Audit findings (a ruling, not a registered reading)", "", None),
 }
 VERDICT = ("right", "wrong")
+RULING = ("uphold", "overrule")
+AUDIT_CHANGES = ("drop-reference", "correct-claim-type", "correct-relation-or-object", "correct-quote")
+# tab R shows the labels: here the reader judges the record itself, the labels included
+AUDIT_SHOWN = ("item", "claim_id", "subject", "relation", "object", "volume", "paragraph", "claim_type",
+               "confidence", "finding_kind", "finding_label", "objection", "quote_test", "precedent")
+AUDIT_IDS = ("item", "audit_n", "edge_index", "ref_index", "claim_id", "subject", "relation", "object", "volume",
+             "paragraph", "finding_kind")
 WIKIDATA_SHOWN = ("item", "key", "label", "qid", "wikidata_label", "wikidata_description", "wikidata_url",
                   "concept_url")
 # "source" is hidden too: the pipeline names a source mostly on claims it labels reports or quotes,
@@ -178,12 +198,48 @@ def resolve_studyb(items, root=ROOT):
     return out
 
 
+def resolve_audit_quotes(items, root=ROOT):
+    """Tab R item -> the quote stored in seed.json for the reference it names. The
+    reference is found at its edge and reference index, or, if the graph has moved
+    since the sample was built, by its claim id; refuses when neither holds."""
+    sys.path.insert(0, os.path.join(root, "tools", "query"))
+    from export_rdf import claim_ids  # the RDF's own claim ids
+    seed = json.load(open(os.path.join(root, "seed.json"), encoding="utf-8"))
+    edges = seed["edges"]
+
+    def ref_at(e, ri, it):
+        refs = e.get("references") or []
+        if ri >= len(refs):
+            return None
+        r = refs[ri]
+        same = ((e["subject"], e["relation"], e["object"], str(r["volume"]), int(r["paragraph"]))
+                == (it["subject"], it["relation"], it["object"], str(it["volume"]), int(it["paragraph"])))
+        return r if same and claim_ids(e)[ri][1] == it["claim_id"] else None
+
+    out, bad = {}, []
+    for it in items:
+        ei = it["edge_index"]
+        r = ref_at(edges[ei], it["ref_index"], it) if ei < len(edges) else None
+        if r is None:
+            r = next((ref for e in edges if (e["subject"], e["relation"], e["object"])
+                      == (it["subject"], it["relation"], it["object"])
+                      for ref, cid in claim_ids(e) if cid == it["claim_id"]), None)
+        if r is None:
+            bad.append(it["item"])
+            continue
+        out[str(it["item"])] = {"quote": r.get("quote", "")}
+    if bad:
+        raise SystemExit(f"audit rulings: items {bad} name no reference in seed.json")
+    return out
+
+
 def build_bundle(samples, root=ROOT):
-    """Everything the four readings show that is not in the sample files: the
-    paragraph text of every sampled item and reading C's claims. Nothing else."""
+    """Everything the readings and tab R show that is not in the sample files: the
+    paragraph text of every sampled item, reading C's claims and tab R's quotes.
+    Nothing else."""
     need = set()
-    for mode in ("refs", "recall", "stages"):
-        for it in samples[mode]["items"]:
+    for mode in ("refs", "recall", "stages", "audit_rulings"):
+        for it in samples.get(mode, {}).get("items", []):
             need.add(pkey(it["volume"], it["paragraph"]))
     paragraphs = {}
     for line in open(os.path.join(root, "data", "paragraphs.jsonl"), encoding="utf-8"):
@@ -198,9 +254,12 @@ def build_bundle(samples, root=ROOT):
     claims = resolve_proposals([it for it in st if not it["id"].startswith("studyb-")], root)
     claims.update(resolve_studyb([it for it in st if it["id"].startswith("studyb-")], root))
     keep = ("proposal", "correction", "quote")  # labels and the named source stay out: the browser never needs them
-    return {"made_by": "tools/review/server.py --export-bundle", "local_only": True,
-            "paragraphs": paragraphs,
-            "stage_claims": {i: {k: v for k, v in c.items() if k in keep} for i, c in claims.items()}}
+    out = {"made_by": "tools/review/server.py --export-bundle", "local_only": True,
+           "paragraphs": paragraphs,
+           "stage_claims": {i: {k: v for k, v in c.items() if k in keep} for i, c in claims.items()}}
+    if "audit_rulings" in samples:
+        out["audit_quotes"] = resolve_audit_quotes(samples["audit_rulings"]["items"], root)
+    return out
 
 
 # ---------- reading time ----------
@@ -238,6 +297,11 @@ def public_item(mode, item, bundle):
     if mode == "wikidata":  # no corpus text; the part (thin accept or sampled) stays out of view
         return {**{k: item[k] for k in WIKIDATA_SHOWN if k in item}, "node_kind": item["kind"]}
     p = bundle["paragraphs"].get(pkey(item["volume"], item["paragraph"]), {"text": "(paragraph not found)"})
+    if mode == "audit_rulings":  # a ruling on the record itself: labels and the objection are on screen
+        q = (bundle.get("audit_quotes") or {}).get(str(item["item"]), {"quote": "(quote not in the bundle)"})
+        return {**{k: item[k] for k in AUDIT_SHOWN if k in item}, "page": p.get("page"),
+                "paragraph_text": p["text"], "quote": q["quote"],
+                "claims": [{"label": None, **{k: item[k] for k in ("subject", "relation", "object")}}]}
     if mode == "stages":
         c = bundle["stage_claims"][item["id"]]
         out = {"item": item["item"], "volume": item["volume"], "paragraph": item["paragraph"],
@@ -266,12 +330,15 @@ ANSWER_KEYS = {
     "recall": ("no_relation", "blind_list", "listed", "graph_judgements", "graph_claim_ids",
                "revealed_at_seconds", "notes", "seconds"),
     "wikidata": ("verdict", "notes", "seconds"),
+    "audit": ("ruling", "change", "detail", "reason", "seconds"),
 }
 
 
 def kind_of(mode, item):
     if mode in ("recall", "wikidata"):
         return mode
+    if mode == "audit_rulings":
+        return "audit"
     return "ab" if item.get("ab_order") else "single"
 
 
@@ -303,6 +370,17 @@ def check_answers(rec, kind):
             return "Right or Wrong is unanswered"
         if rec["verdict"] == "wrong" and not notes:
             return "Wrong needs a note"
+    elif kind == "audit":
+        r = rec.get("ruling")
+        if r not in RULING:
+            return "Uphold or Overrule is unanswered"
+        if r == "uphold":
+            if rec.get("change") not in AUDIT_CHANGES:
+                return "Uphold needs what changes"
+            if rec["change"] != "drop-reference" and not str(rec.get("detail") or "").strip():
+                return "a correction needs the corrected value or detail"
+        elif not str(rec.get("reason") or "").strip():
+            return "Overrule needs a reason for the audit note"
     elif kind == "ab":
         if rec.get("support_A") not in SUPPORT or rec.get("support_B") not in SUPPORT:
             return "question 1 is unanswered for A or B"
@@ -375,7 +453,7 @@ class App:
                 readings[r]["check"] = True
         s = self.samples[mode]
         return {"reading": reading, "mode": mode, "reader": reader,
-                "release": s.get("graph_release") or s.get("stage_items_release"),
+                "release": s.get("graph_release") or s.get("stage_items_release") or s.get("audit"),
                 "readings": readings,
                 "items": [{"item": i, "saved": i in done} for i in ids]}
 
@@ -402,8 +480,12 @@ class App:
             rec.pop("hedge", None)
         if kind == "single" and rec.get("support") not in FAULT_ASKED:
             rec.pop("fault", None)
-        if isinstance(rec.get("notes"), str):
-            rec["notes"] = rec["notes"].strip()
+        for k in ("notes", "detail", "reason"):
+            if isinstance(rec.get(k), str):
+                rec[k] = rec[k].strip()
+        if kind == "audit":  # keep only the fields the ruling asks for
+            for k in (("change", "detail") if rec.get("ruling") == "overrule" else ("reason",)):
+                rec.pop(k, None)
         why = check_answers(rec, kind)
         if why:
             return 400, {"ok": False, "error": why}
@@ -414,6 +496,13 @@ class App:
             rec.update({"annotator": reader + suffix, "check": "wikidata", "device": device,
                         "saved": datetime.datetime.now().isoformat(timespec="seconds"),
                         "source_sha256": s["source_sha256"], "seed": s["seed"]})
+            return self._write(reading, reader, rec)
+        if mode == "audit_rulings":
+            # Ids come from the sample file, never from the browser; the tab is a ruling, not a reading.
+            rec.update({k: src[k] for k in AUDIT_IDS})
+            rec.update({"annotator": reader + suffix, "check": "audit-rulings", "device": device,
+                        "saved": datetime.datetime.now().isoformat(timespec="seconds"),
+                        "audit": s["audit"], "audit_commit": s["audit_commit"], "audit_sha256": s["audit_sha256"]})
             return self._write(reading, reader, rec)
         # Ids come from the sample file, never from the browser.
         rec.update({"item": src["item"], "volume": src["volume"], "paragraph": src["paragraph"],
@@ -455,7 +544,7 @@ def valid_reader(name):
             and name != "sample")
 
 
-ITEM_PATH = re.compile(r"/api/item/([A-DW])/([1-9][0-9]{0,3})")
+ITEM_PATH = re.compile(r"/api/item/([A-DWR])/([1-9][0-9]{0,3})")
 
 
 def make_handler(app: App, default_reader="author"):
@@ -574,6 +663,8 @@ nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .wd a,.meta a{color:var(--gold)} .wd .desc{color:var(--hi);margin:.2rem 0 .4rem}
 .btns.big{display:grid;grid-template-columns:1fr 1fr}
 .btns.big button{min-height:64px;font-size:1.15rem}
+.obj{background:#1b1712;border:1px solid #4a3d1e;border-radius:8px;padding:.6rem .8rem;color:var(--hi);margin:.4rem 0}
+.obj .prec{color:var(--ok);font-size:.85rem;margin-top:.4rem}
 @media (max-width:640px){
   body{padding:.5rem .7rem 6rem}
   .para{max-height:none;font-size:1rem}
@@ -644,12 +735,12 @@ function questions(){
 async function api(url,opt){const r=await fetch(url,opt); const d=await r.json(); if(!r.ok) throw new Error(d.error||r.status); return d;}
 function tabs(){
   document.getElementById('tabs').innerHTML=Object.entries(S.readings).map(([k,v])=>
-    `${v.check?'<span class="sep">check</span>':''}<button class="${k===reading?'on':''}" title="${esc(v.title)}" onclick="setReading('${k}')">${k} <span class="key">${v.saved}/${v.n}</span></button>`).join('');
+    `${v.check?`<span class="sep">${k==='R'?'ruling':'check'}</span>`:''}<button class="${k===reading?'on':''}" title="${esc(v.title)}" onclick="setReading('${k}')">${k} <span class="key">${v.saved}/${v.n}</span></button>`).join('');
 }
 async function load(keepIdx){
   try{ S=await api(`/api/state?reading=${reading}&reader=${encodeURIComponent(reader)}`); }
   catch(e){
-    if(reading==='W'){ reading='A'; localStorage.setItem('sw-reading','A'); return load(false); }  // no check served here
+    if(reading==='W'||reading==='R'){ reading='A'; localStorage.setItem('sw-reading','A'); return load(false); }  // no check served here
     document.getElementById('app').innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
   list=S.items; tabs();
   if(!keepIdx){ idx=list.findIndex(x=>!x.saved); if(idx<0) idx=0; }
@@ -682,7 +773,7 @@ async function open_(){
   IT=null; document.getElementById('app').innerHTML='loading…';
   const got=await api(`/api/item/${reading}/${list[at].item}?reader=${encodeURIComponent(reader)}`);
   if(mine!==opening) return;  // a later click opened another item: drop this answer
-  IT=got; idx=at; t0=Date.now(); nav(); (IT.kind==='recall'?renderRecall:IT.kind==='wikidata'?renderWikidata:renderClaim)(); window.scrollTo(0,0);
+  IT=got; idx=at; t0=Date.now(); nav(); (IT.kind==='recall'?renderRecall:IT.kind==='wikidata'?renderWikidata:IT.kind==='audit'?renderAudit:renderClaim)(); window.scrollTo(0,0);
 }
 async function post(rec){
   rec.seconds=Math.round((Date.now()-t0)/1000);
@@ -822,6 +913,54 @@ function saveWikidata(){
   post({verdict:wd,notes});
 }
 
+/* ---------- tab R: ruling on the audit findings (no reading of the registration note) ---------- */
+let au={};
+const CHANGES=[['drop-reference','Drop the reference'],['correct-claim-type','Correct the claim type'],
+  ['correct-relation-or-object','Correct the relation or object'],['correct-quote','Correct the quote']];
+function renderAudit(){
+  const it=IT, prev=it.record||{};
+  au={ruling:prev.ruling||null,change:prev.change||null,detail:prev.detail||'',reason:prev.reason||''};
+  document.getElementById('app').innerHTML=`
+  <div class="check">A ruling on the findings of the Gemini audit of 26 November 2026 (xv-unstamped-103). It is not part of the registered readings A to D, and nothing is applied to the graph until Damian gives the go.</div>
+  ${it.claims.map(claimLine).join('')}
+  <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''} · claim type ${esc(it.claim_type)} · confidence ${esc(it.confidence)} · ${esc(it.claim_id)}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
+  <blockquote id="quote">${esc(it.quote)}</blockquote>
+  <div class="para" id="para">${hl(it.paragraph_text,it.quote)}</div>
+  <div class="q">The auditor's objection <span class="hint">${esc(it.finding_label)}</span></div>
+  <div class="obj">${esc(it.objection)}${it.finding_kind==='quote-punctuation'&&it.quote_test==='pass'&&it.precedent?`<div class="prec">${esc(it.precedent)}</div>`:''}</div>
+  <div class="q">Your ruling <span class="key">u o</span></div>
+  <div class="btns big" id="aubtns"></div>
+  <div id="aumore"></div>`;
+  drawAu();
+  document.getElementById('save').onclick=saveAudit;
+}
+function drawAu(){
+  document.getElementById('aubtns').innerHTML=[['uphold','Uphold','u'],['overrule','Overrule','o']].map(([v,l,k])=>
+    `<button class="${au.ruling===v?'sel':''}" onclick="pickAu('${v}')"><span class="key">${k}</span> ${l}</button>`).join('');
+  const m=document.getElementById('aumore');
+  if(au.ruling==='uphold') m.innerHTML=`
+    <div class="q">What changes? <span class="hint">One answer, and the corrected value or detail. It is applied later, on Damian's go.</span></div>
+    <div class="btns stack">${CHANGES.map(([v,l])=>`<button class="${au.change===v?'sel':''}" onclick="au.change='${v}';drawAu()">${esc(l)}</button>`).join('')}</div>
+    <div class="q">Corrected value or detail <span class="hint">${au.change==='drop-reference'?'optional for a dropped reference':'required'}</span></div>
+    <textarea id="audetail" rows="3" placeholder="The new claim type, relation, object or quote, or what to change. For a quote, say which words to add or cut rather than copying paragraph text: this record is committed." oninput="au.detail=this.value">${esc(au.detail)}</textarea>`;
+  else if(au.ruling==='overrule') m.innerHTML=`
+    <div class="q">Reason <span class="hint">required; it becomes the audit note</span></div>
+    <textarea id="aureason" rows="3" placeholder="Why the finding does not hold. No text copied from the paragraph: this record is committed." oninput="au.reason=this.value">${esc(au.reason)}</textarea>`;
+  else m.innerHTML='';
+}
+function pickAu(v){ au.ruling=v; drawAu(); }
+function saveAudit(){
+  if(!au.ruling){alert('Uphold or Overrule.');return;}
+  if(au.ruling==='uphold'){
+    if(!au.change){alert('Uphold needs what changes.');return;}
+    if(au.change!=='drop-reference'&&!au.detail.trim()){alert('A correction needs the corrected value or detail.');document.getElementById('audetail').focus();return;}
+    post({ruling:'uphold',change:au.change,detail:au.detail.trim()});
+  } else {
+    if(!au.reason.trim()){alert('Overrule needs a reason for the audit note.');document.getElementById('aureason').focus();return;}
+    post({ruling:'overrule',reason:au.reason.trim()});
+  }
+}
+
 /* ---------- keys, desktop ---------- */
 document.addEventListener('keydown',e=>{
   if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||!IT) return;
@@ -830,6 +969,11 @@ document.addEventListener('keydown',e=>{
   if(IT.kind==='wikidata'){
     if(e.key==='r') pickWd('right'); else if(e.key==='x') pickWd('wrong');
     else if(e.key==='Enter'){e.preventDefault(); saveWikidata();}
+    return;
+  }
+  if(IT.kind==='audit'){
+    if(e.key==='u') pickAu('uphold'); else if(e.key==='o') pickAu('overrule');
+    else if(e.key==='Enter'){e.preventDefault(); saveAudit();}
     return;
   }
   for(const q of questions()) for(const [v,,k] of q.options) if(k&&e.key===k){pick(q.key,v);return;}
@@ -885,7 +1029,7 @@ def main(argv=None):
         os.chmod(tmp, 0o600)
         os.replace(tmp, args.export_bundle)
         print(f"wrote {args.export_bundle}: {len(bundle['paragraphs'])} paragraphs, "
-              f"{len(bundle['stage_claims'])} reading C claims")
+              f"{len(bundle['stage_claims'])} reading C claims, {len(bundle.get('audit_quotes', {}))} tab R quotes")
         return
     app = App(samples, bundle, records_dir, first=args.first)
     try:

@@ -6,6 +6,7 @@
   python3 tools/review/analyze.py stages              # reading C
   python3 tools/review/analyze.py refs --time-only    # reading time alone, on a reading not yet complete
   python3 tools/review/analyze.py wikidata            # the separate Wikidata check (tab W), not a reading
+  python3 tools/review/analyze.py audit-rulings       # the rulings on the nine audit findings (tab R), not a reading
 
 The analysis refuses to run unless every item in a reader's scope has a full
 answer (note, part 10). The scope is the whole sample, or the first N items in
@@ -49,6 +50,16 @@ sample (b, the links accepted on thin evidence; c, the seeded sample) and lists
 every Wrong with its note. Like the readings, it refuses to run until every one
 of the 38 items has an answer, a Wrong with a note.
 
+Tab R is no reading either. `audit-rulings` lists, once all nine items have a
+full ruling, each item's locator, the finding's kind and the ruling: Uphold with
+what changes and the corrected value, or Overrule with the reason for the audit
+note. It applies nothing to seed.json; that is a later step, on Damian's go.
+
+Reading time. A time over 300 seconds leaves the time measure, on every item of
+readings A, C and D and of tab W; reading B's cut is 1,200 seconds; reading A
+item 33 is invalid for timing (addenda 4 and 5). The report gives the count left
+out by reason, and the mean, the median and the total of the times kept.
+
 Reader files named smoke-* are skipped. The functions take records as
 arguments, so tests/test_review_analyze.py runs them on synthetic records.
 """
@@ -60,6 +71,7 @@ import json
 import math
 import os
 import random
+import statistics
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -182,40 +194,43 @@ def hedge_matches(hedge, conf):
     return (hedge == "yes") == (confidence_class(conf) in ("medium", "low"))
 
 
-# Reading-time rule, addendum 4 (Damian, 2026-11-26: "any timings over 5 minutes should be
-# rejected, i'll be doing other stuff"). A time over TIME_CUT_SECONDS leaves the time measure
-# only; the answer stays in every other measure and the record keeps the seconds as saved.
-# Applied, as far as his words settle it, to items saved on or after TIME_RULE_FROM in the
-# modes below. Reading B (recall) and the items of reading A saved before that day wait for
-# his ruling (open questions in the addendum). INVALID_TIMES lists single times found invalid
-# whatever their length: reading A item 33, whose page stood open while he answered other
-# questions (2,391 s, saved 2026-11-26 08:40:34).
+# Reading-time rule, addenda 4 and 5. Damian, 2026-11-26: a reading time over five minutes is
+# rejected, since the page may stand open meanwhile; then, after 33 items of reading A, reading B gets its own
+# cut of 20 minutes and the 5-minute rule holds for every item of readings A, C and D and of tab
+# W, whatever the save date (items 1 to 32 of reading A included). A time over its mode's cut
+# leaves the time measure only; the answer stays in every other measure and the record keeps the
+# seconds as saved. INVALID_TIMES lists single times found invalid whatever their length: reading
+# A item 33, whose page stood open while he answered other questions (2,391 s, saved 2026-11-26
+# 08:40:34). The report gives the count left out by reason, and the mean, the median and the total
+# of the times kept ("in stats, give average and median, then").
 TIME_CUT_SECONDS = 300
-TIME_RULE_FROM = "2026-11-26"
-TIME_RULE_MODES = {"refs", "stages", "wikidata"}
+RECALL_CUT_SECONDS = 1200
+TIME_CUTS = {"refs": TIME_CUT_SECONDS, "stages": TIME_CUT_SECONDS, "wikidata": TIME_CUT_SECONDS,
+             "recall": RECALL_CUT_SECONDS}
 INVALID_TIMES = {("refs", "author", 33)}
 
 
 def reading_time(recs, mode=None, reader=None):
-    kept, rejected = [], collections.Counter()
+    kept, left_out = [], collections.Counter()
+    cut = TIME_CUTS.get(mode)
     for item, x in recs.items():
         sec = x.get("seconds")
         if not sec:
             continue
         if (mode, reader, item) in INVALID_TIMES:
-            rejected["invalid (addendum 4)"] += 1
-        elif (mode in TIME_RULE_MODES and sec > TIME_CUT_SECONDS
-              and str(x.get("saved", "")) >= TIME_RULE_FROM):
-            rejected[f"over {TIME_CUT_SECONDS} s (addendum 4)"] += 1
+            left_out["invalid (addendum 4)"] += 1
+        elif cut is not None and sec > cut:
+            left_out[f"over {cut} s"] += 1
         else:
             kept.append(sec)
-    if not kept and not rejected:
+    if not kept and not left_out:
         return None
-    kept.sort()
-    out = {"items_timed": len(kept), "median_seconds": kept[len(kept) // 2] if kept else None,
-           "total_hours": round(sum(kept) / 3600, 2)}
-    if rejected:
-        out["times_rejected"] = dict(rejected)
+    out = {"items_timed": len(kept),
+           "mean_seconds": round(statistics.mean(kept), 1) if kept else None,
+           "median_seconds": statistics.median(kept) if kept else None,
+           "total_seconds": sum(kept), "total_hours": round(sum(kept) / 3600, 2),
+           "cut_seconds": cut,
+           "times_left_out": {"count": sum(left_out.values()), "by_reason": dict(left_out)}}
     return out
 
 
@@ -673,12 +688,79 @@ def wikidata_main(time_only=False):
     print(json.dumps(wikidata_report(sample, readers), indent=1, ensure_ascii=False))
 
 
+# ---------- the audit rulings (tab R): outside the registered measures, applied to nothing ----------
+
+AUDIT_FILE = "v3_audit_rulings_sample.json"
+AUDIT_CHANGES = ("drop-reference", "correct-claim-type", "correct-relation-or-object", "correct-quote")
+
+
+def audit_answered(rec):
+    if rec.get("ruling") == "overrule":
+        return bool(str(rec.get("reason") or "").strip())
+    if rec.get("ruling") == "uphold" and rec.get("change") in AUDIT_CHANGES:
+        return rec["change"] == "drop-reference" or bool(str(rec.get("detail") or "").strip())
+    return False
+
+
+def audit_incomplete(sample, readers):
+    """reader -> the items without a full ruling. Empty when every reader is done."""
+    out = {}
+    for name, recs in readers.items():
+        missing = [i for i in range(1, sample["n"] + 1) if i not in recs or not audit_answered(recs[i])]
+        if missing:
+            out[name] = missing
+    return out
+
+
+def audit_report(sample, readers):
+    items = {it["item"]: it for it in sample["items"]}
+    out = {"check": "audit_rulings", "registered": False, "audit": sample["audit"],
+           "audit_commit": sample["audit_commit"], "audit_sha256": sample["audit_sha256"],
+           "applied": "nothing: the rulings go to seed.json in a later step, on Damian's go",
+           "readers": {}}
+    for name, recs in readers.items():
+        rows = []
+        for i in sorted(items):
+            it, rec = items[i], recs[i]
+            row = {k: it[k] for k in ("item", "audit_n", "claim_id", "edge_index", "ref_index", "subject",
+                                      "relation", "object", "volume", "paragraph", "claim_type", "confidence",
+                                      "finding_kind")}
+            row["ruling"] = rec["ruling"]
+            if rec["ruling"] == "uphold":
+                row.update({"change": rec["change"], "detail": rec.get("detail", "")})
+            else:
+                row["reason"] = rec["reason"]
+            rows.append(row)
+        out["readers"][name] = {
+            "upheld": sum(r["ruling"] == "uphold" for r in rows),
+            "overruled": sum(r["ruling"] == "overrule" for r in rows),
+            "by_kind": {k: dict(collections.Counter(r["ruling"] for r in rows if r["finding_kind"] == k))
+                        for k in sorted({r["finding_kind"] for r in rows})},
+            "changes": dict(collections.Counter(r["change"] for r in rows if r["ruling"] == "uphold")),
+            "rulings": rows}
+    return out
+
+
+def audit_main():
+    sample = json.load(open(os.path.join(REVIEW, AUDIT_FILE), encoding="utf-8"))
+    readers = load_readers("audit_rulings")
+    if not readers:
+        sys.exit("no rulings on the audit findings yet")
+    gaps = audit_incomplete(sample, readers)
+    if gaps:
+        sys.exit("Refusing: the audit rulings are not complete. Items without a full ruling: "
+                 + "; ".join(f"{k}: {len(v)} ({', '.join(map(str, v))})" for k, v in gaps.items()))
+    print(json.dumps(audit_report(sample, readers), indent=1, ensure_ascii=False))
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     time_only = "--time-only" in argv
     argv = [a for a in argv if a != "--time-only"]
     if argv and argv[0] == "wikidata":
         return wikidata_main(time_only)
+    if argv and argv[0] == "audit-rulings":
+        return audit_main()
     mode = argv[0] if argv and argv[0] in FILES else "refs"
     sample = json.load(open(os.path.join(REVIEW, FILES[mode])))
     readers = load_readers(mode)

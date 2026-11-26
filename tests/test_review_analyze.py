@@ -479,27 +479,105 @@ class StudyBControls(unittest.TestCase):
         self.assertEqual(r["faulty_by_part"], {"voice": 1, "hedge": 1})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ReadingTimeRule(unittest.TestCase):
-    """Addendum 4: a time over 300 s saved from 2026-11-26 on leaves the time measure;
-    reading A item 33 is invalid whatever its length; reading B and earlier saves wait."""
+    """Addenda 4 and 5: a time over 300 s leaves the time measure on every item of readings
+    A, C and D and of tab W, whatever the save date; reading B's cut is 1,200 s; reading A
+    item 33 is invalid whatever its length. Mean, median and total of the kept times, and
+    the count left out by reason."""
 
     def test_rule(self):
         recs = {33: {"seconds": 120, "saved": "2026-11-26T08:40:34"},
                 34: {"seconds": 400, "saved": "2026-11-26T09:30:00"},
                 35: {"seconds": 200, "saved": "2026-11-26T09:35:00"},
-                29: {"seconds": 486, "saved": "2026-11-14T15:00:00"}}
+                29: {"seconds": 486, "saved": "2026-11-14T15:00:00"},
+                7: {"seconds": 100, "saved": "2026-11-13T19:00:00"}}
         t = analyze.reading_time(recs, "refs", "author")
-        self.assertEqual(t["items_timed"], 2)  # 35 and 29
-        self.assertEqual(t["times_rejected"], {"invalid (addendum 4)": 1, "over 300 s (addendum 4)": 1})
+        self.assertEqual(t["items_timed"], 2)  # 35 and 7: 29 is over the cut although saved before 26 Nov
+        self.assertEqual(t["times_left_out"], {"count": 3, "by_reason": {"invalid (addendum 4)": 1,
+                                                                          "over 300 s": 2}})
+        self.assertEqual((t["mean_seconds"], t["median_seconds"], t["total_seconds"]), (150, 150, 300))
+        self.assertEqual(t["cut_seconds"], 300)
         # another reader's item 33 is not the invalid one
-        self.assertEqual(analyze.reading_time(recs, "refs", "author-reread")["items_timed"], 3)  # 33, 35, 29
+        t = analyze.reading_time(recs, "refs", "author-reread")
+        self.assertEqual(t["items_timed"], 3)  # 33, 35, 7
+        self.assertEqual((t["mean_seconds"], t["median_seconds"]), (140, 120))
 
-    def test_recall_waits_for_a_ruling(self):
-        recs = {1: {"seconds": 700, "saved": "2026-11-26T10:00:00"}}
+    def test_cut_is_300_for_c_and_w(self):
+        recs = {1: {"seconds": 301}, 2: {"seconds": 300}}
+        for mode in ("stages", "wikidata"):
+            t = analyze.reading_time(recs, mode, "author")
+            self.assertEqual((t["items_timed"], t["times_left_out"]["count"]), (1, 1), mode)
+
+    def test_recall_cut_is_1200(self):
+        recs = {1: {"seconds": 700, "saved": "2026-11-26T10:00:00"},
+                2: {"seconds": 1200, "saved": "2026-11-14T10:00:00"},
+                3: {"seconds": 1201, "saved": "2026-11-14T10:00:00"},
+                4: {"seconds": 900}}
         t = analyze.reading_time(recs, "recall", "author")
-        self.assertEqual(t["items_timed"], 1)
-        self.assertNotIn("times_rejected", t)
+        self.assertEqual(t["items_timed"], 3)
+        self.assertEqual(t["times_left_out"], {"count": 1, "by_reason": {"over 1200 s": 1}})
+        self.assertEqual((t["mean_seconds"], t["median_seconds"], t["total_seconds"]), (933.3, 900, 2800))
+        self.assertEqual(t["cut_seconds"], 1200)
+
+    def test_none_left_out_still_reports_the_count(self):
+        t = analyze.reading_time({1: {"seconds": 60}, 2: {"seconds": 90}}, "refs", "author")
+        self.assertEqual(t["times_left_out"], {"count": 0, "by_reason": {}})
+        self.assertEqual(t["median_seconds"], 75)
+
+
+class AuditRulings(unittest.TestCase):
+    """analyze.py audit-rulings: lists the nine rulings once all are in, applies nothing."""
+
+    SAMPLE = json.load(open(os.path.join(ROOT, "pipeline", "review", "v3_audit_rulings_sample.json")))
+
+    def records(self):
+        out = {}
+        for it in self.SAMPLE["items"]:
+            if it["finding_kind"] == "quote-punctuation":
+                out[it["item"]] = {"item": it["item"], "ruling": "overrule", "reason": "letter tokens match"}
+            elif it["finding_kind"] == "claim-type":
+                out[it["item"]] = {"item": it["item"], "ruling": "uphold", "change": "correct-claim-type",
+                                   "detail": "jung-reports-parallel"}
+            else:
+                out[it["item"]] = {"item": it["item"], "ruling": "uphold", "change": "drop-reference"}
+        return out
+
+    def test_complete_and_listed(self):
+        recs = self.records()
+        self.assertEqual(analyze.audit_incomplete(self.SAMPLE, {"author": recs}), {})
+        r = analyze.audit_report(self.SAMPLE, {"author": recs})
+        a = r["readers"]["author"]
+        self.assertEqual((a["upheld"], a["overruled"]), (5, 4))
+        self.assertEqual(a["changes"], {"drop-reference": 4, "correct-claim-type": 1})
+        self.assertEqual([x["item"] for x in a["rulings"]], list(range(1, 10)))
+        self.assertIn("nothing", r["applied"])
+        self.assertEqual(a["by_kind"]["quote-punctuation"], {"overrule": 4})
+
+    def test_refuses_until_all_nine_have_a_full_ruling(self):
+        recs = self.records()
+        del recs[9]
+        recs[1] = {"item": 1, "ruling": "overrule", "reason": "  "}
+        recs[2] = {"item": 2, "ruling": "uphold", "change": "correct-relation-or-object"}
+        self.assertEqual(analyze.audit_incomplete(self.SAMPLE, {"author": recs}), {"author": [1, 2, 9]})
+        with tempfile.TemporaryDirectory() as d:
+            json.dump(list(recs.values()), open(os.path.join(d, "v3_audit_rulings_author.json"), "w"))
+            old = analyze.REVIEW
+            try:
+                analyze.REVIEW = d
+                import shutil
+                shutil.copy(os.path.join(ROOT, "pipeline", "review", "v3_audit_rulings_sample.json"), d)
+                with self.assertRaises(SystemExit) as cm:
+                    analyze.main(["audit-rulings"])
+                self.assertIn("not complete", str(cm.exception))
+                json.dump(list(self.records().values()), open(os.path.join(d, "v3_audit_rulings_author.json"), "w"))
+                buf = StringIO()
+                with redirect_stdout(buf):
+                    analyze.main(["audit-rulings"])
+                self.assertEqual(len(json.loads(buf.getvalue())["readers"]["author"]["rulings"]), 9)
+            finally:
+                analyze.REVIEW = old
+
+
+if __name__ == "__main__":
+    unittest.main()

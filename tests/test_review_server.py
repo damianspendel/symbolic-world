@@ -8,6 +8,7 @@ field, the answer rules of the note's part 2, and save and resume.
 """
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -486,6 +487,257 @@ class WikidataCheck(unittest.TestCase):
                 self.assertEqual(srv.req(f"/api/state?reading=W&reader={READER}")[0], 400)
                 self.assertEqual(srv.req(f"/api/item/W/1?reader={READER}")[0], 404)
                 self.assertEqual(self.save({"item": 1, "verdict": "right"}, srv=srv)[0], 400)
+            finally:
+                srv.stop()
+        finally:
+            shutil.rmtree(tmp)
+
+
+
+# ---- tab R: the rulings on the nine audit findings, outside the registered readings ----
+
+AUDIT = "v3_audit_rulings_sample.json"
+SEED = os.path.join(ROOT, "seed.json")
+CORPUS = os.path.join(ROOT, "data", "paragraphs.jsonl")
+AUDIT_RAW = os.path.join(ROOT, "pipeline", "work", "xv-unstamped-103", "xv-unstamped-103_crossvendor.json")
+
+
+def add_audit(d):
+    """Copy tab R's sample in and give the synthetic bundle its paragraphs and quotes."""
+    shutil.copy(os.path.join(REVIEW, AUDIT), d)
+    sample = json.load(open(os.path.join(d, AUDIT)))
+    path = os.path.join(d, "reading_text.json")
+    bundle = json.load(open(path))
+    for it in sample["items"]:
+        k = f"{it['volume']}|{int(it['paragraph'])}"
+        bundle["paragraphs"].setdefault(k, {"text": f"{MARK} {k}. Second sentence here.", "page": 1})
+    bundle["audit_quotes"] = {str(it["item"]): {"quote": f"{QMARK} {it['item']}"} for it in sample["items"]}
+    json.dump(bundle, open(path, "w"))
+    return sample
+
+
+class AuditRulings(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        make_data_dir(cls.tmp)
+        cls.sample = add_audit(cls.tmp)
+        cls.srv = Server(cls.tmp)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.stop()
+        shutil.rmtree(cls.tmp)
+
+    def get_json(self, path):
+        code, _, body = self.srv.req(path)
+        self.assertEqual(code, 200, body)
+        return json.loads(body)
+
+    def save(self, body, headers=None, srv=None):
+        code, _, out = (srv or self.srv).req("/api/save", "POST", {"reader": READER, "reading": "R", **body},
+                                             headers)
+        return code, json.loads(out)
+
+    def records(self):
+        p = os.path.join(self.tmp, f"v3_audit_rulings_{READER}.json")
+        return {r["item"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
+
+    def test_sample_holds_nine_findings(self):
+        s = self.sample
+        self.assertEqual((s["n"], len(s["items"]), s["audit"], s["audit_commit"]), (9, 9, "xv-unstamped-103",
+                                                                                    "51563a46"))
+        self.assertFalse(s["registered"])
+        kinds = [it["finding_kind"] for it in s["items"]]
+        self.assertEqual((kinds.count("quote-punctuation"), kinds.count("relation-or-referent"),
+                          kinds.count("claim-type")), (4, 4, 1))
+        for it in s["items"]:
+            self.assertEqual(it["quote_test"], "pass", it["item"])
+            self.assertEqual("precedent" in it, it["finding_kind"] == "quote-punctuation", it["item"])
+            self.assertTrue(it["claim_id"].endswith(f"-{it['volume']}-{it['paragraph']}"))
+
+    def test_sample_matches_seed(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools", "query"))
+        from export_rdf import claim_ids
+        seed = json.load(open(SEED, encoding="utf-8"))
+        for it in self.sample["items"]:
+            e = seed["edges"][it["edge_index"]]
+            ref, cid = claim_ids(e)[it["ref_index"]]
+            self.assertEqual((e["subject"], e["relation"], e["object"], str(ref["volume"]), int(ref["paragraph"])),
+                             (it["subject"], it["relation"], it["object"], it["volume"], it["paragraph"]))
+            self.assertEqual((cid, ref["claim_type"], ref["confidence"]),
+                             (it["claim_id"], it["claim_type"], it["confidence"]))
+
+    def test_no_corpus_text_in_the_sample_file(self):
+        raw = open(os.path.join(REVIEW, AUDIT), encoding="utf-8").read()
+        for bad in ('"quote"', '"text"', '"paragraph_text"', '"reason"'):
+            self.assertNotIn(bad, raw)
+        seed = json.load(open(SEED, encoding="utf-8"))
+        tok = lambda x: re.findall(r"[a-z]+", x.lower())  # noqa: E731
+        grams = lambda t: {tuple(t[i:i + 5]) for i in range(len(t) - 4)}  # noqa: E731
+        mine = grams(tok(" ".join(str(it.get(k, "")) for it in self.sample["items"]
+                                  for k in ("objection", "precedent"))))
+        sources = [seed["edges"][it["edge_index"]]["references"][it["ref_index"]]["quote"]
+                   for it in self.sample["items"]]
+        if os.path.exists(CORPUS):
+            need = {(it["volume"], it["paragraph"]) for it in self.sample["items"]}
+            for line in open(CORPUS, encoding="utf-8"):
+                p = json.loads(line)
+                if (str(p["volume"]), int(p["paragraph"])) in need:
+                    sources.append(p["text"])
+            self.assertGreaterEqual(len(sources), 9 + 8)  # eight paragraphs: two references share CW 16 §451
+        if os.path.exists(AUDIT_RAW):
+            sources += [v["reason"] for v in json.load(open(AUDIT_RAW))["results"] if v.get("reason")]
+        for src in sources:
+            self.assertFalse(mine & grams(tok(src)), mine & grams(tok(src)))
+
+    @unittest.skipUnless(os.path.exists(CORPUS), "the corpus is local only")
+    def test_punctuation_quotes_pass_the_graph_quote_test(self):
+        sys.path.insert(0, os.path.join(ROOT, "tests"))
+        from test_graph import quote_matches, words
+        seed = json.load(open(SEED, encoding="utf-8"))
+        need = {(it["volume"], it["paragraph"]) for it in self.sample["items"]}
+        corpus = {}
+        for line in open(CORPUS, encoding="utf-8"):
+            p = json.loads(line)
+            if (str(p["volume"]), int(p["paragraph"])) in need:
+                corpus[str(p["volume"]), int(p["paragraph"])] = words(p["text"])
+        for it in self.sample["items"]:
+            q = seed["edges"][it["edge_index"]]["references"][it["ref_index"]]["quote"]
+            frags = [words(f) for f in re.split(r"\.\.\.|…", q) if words(f)]
+            self.assertIsNone(quote_matches(frags, corpus[it["volume"], it["paragraph"]]), it["item"])
+
+    def test_bundle_quotes_come_from_seed(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools", "review"))
+        import server
+        out = server.resolve_audit_quotes(self.sample["items"])
+        self.assertEqual(sorted(out, key=int), [str(i) for i in range(1, 10)])
+        moved = [{**it, "edge_index": it["edge_index"] + 1} for it in self.sample["items"]]
+        self.assertEqual(server.resolve_audit_quotes(moved), out)  # found by claim id when the index moves
+        with self.assertRaises(SystemExit):
+            server.resolve_audit_quotes([{**self.sample["items"][0], "claim_id": "0000-9i-278"}])
+
+    def test_serves_nine_items_one_at_a_time(self):
+        code, h, body = self.srv.req(f"/api/state?reading=R&reader={READER}")
+        self.assertEqual(code, 200)
+        self.assertEqual((h["Cache-Control"], h["X-Robots-Tag"]), ("no-store", "noindex, nofollow"))
+        st = json.loads(body)
+        self.assertEqual([x["item"] for x in st["items"]], list(range(1, 10)))
+        self.assertEqual(set(st["items"][0]), {"item", "saved"})
+        self.assertTrue(st["readings"]["R"]["check"])
+        self.assertIn("not a registered reading", st["readings"]["R"]["title"])
+        self.assertEqual(st["readings"]["R"]["records"], f"v3_audit_rulings_{READER}.json")
+        for bad in (MARK, QMARK, "objection", "claim_type", "the-self", "coniunctio"):
+            self.assertNotIn(bad, body.decode(), bad)
+        for it in self.sample["items"]:
+            got = self.get_json(f"/api/item/R/{it['item']}?reader={READER}")
+            self.assertEqual(got["kind"], "audit")
+            self.assertEqual(got["quote"], f"{QMARK} {it['item']}")
+            self.assertIn(MARK, got["paragraph_text"])
+            self.assertEqual((got["claim_type"], got["confidence"], got["objection"], got["finding_kind"]),
+                             (it["claim_type"], it["confidence"], it["objection"], it["finding_kind"]))
+            self.assertEqual(got["claims"], [{"label": None, "subject": it["subject"], "relation": it["relation"],
+                                              "object": it["object"]}])
+            self.assertEqual("precedent" in got, it["finding_kind"] == "quote-punctuation")
+            for k in ("audit_n", "edge_index", "ref_index"):
+                self.assertNotIn(k, got)
+        for path in ("/api/item/R/0", "/api/item/R/10", "/api/item/r/1", "/" + AUDIT):
+            self.assertEqual(self.srv.req(f"{path}?reader={READER}")[0], 404, path)
+
+    def test_page_has_tab_r_controls(self):
+        _, _, body = self.srv.req("/")
+        for want in (b"Uphold", b"Overrule", b"Drop the reference", b"Correct the claim type",
+                     b"Correct the relation or object", b"Correct the quote", b"Overrule needs a reason",
+                     b"not part of the registered readings A to D"):
+            self.assertIn(want, body)
+
+    def test_required_fields(self):
+        for body in ({"item": 3}, {"item": 3, "ruling": "maybe"}, {"item": 3, "ruling": "uphold"},
+                     {"item": 3, "ruling": "uphold", "change": "rewrite"},
+                     {"item": 3, "ruling": "uphold", "change": "correct-relation-or-object"},
+                     {"item": 3, "ruling": "uphold", "change": "correct-quote", "detail": "   "},
+                     {"item": 3, "ruling": "overrule"}, {"item": 3, "ruling": "overrule", "reason": " "},
+                     {"item": 3, "ruling": "overrule", "change": "drop-reference", "detail": "x"},
+                     {"item": 10, "ruling": "overrule", "reason": "x"}):
+            self.assertEqual(self.save(body)[0], 400, body)
+        self.assertNotIn(3, self.records())
+        code, out = self.save({"item": 3, "ruling": "uphold", "change": "drop-reference"})
+        self.assertEqual(code, 200, out)  # a dropped reference needs no detail
+        code, out = self.save({"item": 4, "ruling": "uphold", "change": "correct-claim-type",
+                               "detail": " jung-reports-parallel ", "reason": "stray"})
+        self.assertEqual(code, 200, out)
+        r = self.records()[4]
+        self.assertEqual((r["change"], r["detail"]), ("correct-claim-type", "jung-reports-parallel"))
+        self.assertNotIn("reason", r)
+        code, out = self.save({"item": 5, "ruling": "overrule", "reason": " letter tokens match ",
+                               "change": "drop-reference", "detail": "stray"})
+        self.assertEqual(code, 200, out)
+        r = self.records()[5]
+        self.assertEqual(r["reason"], "letter tokens match")
+        self.assertFalse({"change", "detail"} & set(r))
+
+    def test_save_and_resume(self):
+        src = self.sample["items"][0]
+        code, out = self.save({"item": 1, "ruling": "uphold", "change": "correct-quote", "detail": "drop the ellipsis",
+                               "seconds": 40, "subject": "forged", "claim_id": "forged", "visits": 9},
+                              {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148",
+                               "Cf-Ray": "abc"})
+        self.assertEqual(code, 200, out)
+        r = self.records()[1]
+        for k in ("audit_n", "edge_index", "ref_index", "claim_id", "subject", "relation", "object", "volume",
+                  "paragraph", "finding_kind"):
+            self.assertEqual(r[k], src[k], k)  # ids from the sample, never from the browser
+        self.assertEqual((r["device"], r["annotator"], r["check"], r["audit"], r["audit_commit"]),
+                         ("mobile-tunnel", READER, "audit-rulings", "xv-unstamped-103", "51563a46"))
+        self.assertEqual((r["seconds"], r["seconds_first"], r["visits"]), (40, 40, 1))
+        self.assertIn("saved", r)
+        self.assertNotIn("reading", r)
+        self.assertNotIn(QMARK, json.dumps(r))
+        self.assertNotIn(MARK, json.dumps(r))
+        # a second visit changes the ruling and adds its time
+        self.save({"item": 1, "ruling": "overrule", "reason": "the letter tokens match", "seconds": 5})
+        r = self.records()[1]
+        self.assertEqual((r["ruling"], r["reason"], r["seconds"], r["visits"]), ("overrule",
+                                                                                  "the letter tokens match", 45, 2))
+        self.assertFalse({"change", "detail"} & set(r))
+        self.assertTrue(self.get_json(f"/api/state?reading=R&reader={READER}")["items"][0]["saved"])
+        other = Server(self.tmp)
+        try:
+            code, _, body = other.req(f"/api/item/R/1?reader={READER}")
+            rec = json.loads(body)["record"]
+            self.assertEqual(set(rec), {"ruling", "reason", "seconds", "saved"})
+            self.assertEqual(rec["reason"], "the letter tokens match")
+        finally:
+            other.stop()
+
+    def test_readings_a_to_d_untouched(self):
+        self.save({"item": 2, "ruling": "overrule", "reason": "x"})
+        for reading, n in (("A", 100), ("B", 40), ("C", 185), ("D", 25)):
+            st = self.get_json(f"/api/state?reading={reading}&reader={READER}")
+            self.assertEqual(len(st["items"]), n)
+            self.assertFalse(any(x["saved"] for x in st["items"]))
+            self.assertEqual(st["readings"][reading]["n"], n)
+            self.assertNotIn("check", st["readings"][reading])
+        self.assertEqual(list(st["readings"]), ["A", "B", "C", "D", "R"])
+        # an R answer is no answer for A, and an A answer is no answer for R
+        self.assertEqual(self.save({"item": 2, "reading": "A", "ruling": "overrule", "reason": "x"})[0], 400)
+        self.assertEqual(self.save({"item": 2, "support": "supported", "voice": "jung-asserts", "hedge": "no"})[0],
+                         400)
+        made = sorted(f for f in os.listdir(self.tmp) if f.startswith("v3_") and not f.endswith("_sample.json"))
+        self.assertEqual(made, [f"v3_audit_rulings_{READER}.json"])
+        # the item of reading A shows what it showed before tab R existed
+        it = self.get_json(f"/api/item/A/3?reader={READER}")
+        self.assertFalse({"objection", "claim_type", "confidence", "finding_kind"} & set(it))
+
+    def test_no_tab_r_without_its_sample(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            make_data_dir(tmp)
+            srv = Server(tmp)
+            try:
+                self.assertEqual(srv.req(f"/api/state?reading=R&reader={READER}")[0], 400)
+                self.assertEqual(srv.req(f"/api/item/R/1?reader={READER}")[0], 404)
+                self.assertEqual(self.save({"item": 1, "ruling": "overrule", "reason": "x"}, srv=srv)[0], 400)
             finally:
                 srv.stop()
         finally:
