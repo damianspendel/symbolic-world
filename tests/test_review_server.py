@@ -575,8 +575,20 @@ class AuditRulings(unittest.TestCase):
         seed = json.load(open(SEED, encoding="utf-8"))
         tok = lambda x: re.findall(r"[a-z]+", x.lower())  # noqa: E731
         grams = lambda t: {tuple(t[i:i + 5]) for i in range(len(t) - 4)}  # noqa: E731
-        mine = grams(tok(" ".join(str(it.get(k, "")) for it in self.sample["items"]
-                                  for k in ("objection", "precedent"))))
+        def strings(x):  # every string the sample holds for an item, the suggested fixes included
+            if isinstance(x, str):
+                yield x
+            elif isinstance(x, dict):
+                for v in x.values():
+                    yield from strings(v)
+            elif isinstance(x, list):
+                for v in x:
+                    yield from strings(v)
+        texts = [t for it in self.sample["items"] for k in ("objection", "precedent", "objection_line",
+                                                             "keep_default", "fix") for t in strings(it.get(k))]
+        texts += [t for k in ("choices", "no_fix", "question") for t in strings(self.sample[k])]
+        self.assertGreater(len(texts), 40)
+        mine = set().union(*(grams(tok(t)) for t in texts))
         sources = [seed["edges"][it["edge_index"]]["references"][it["ref_index"]]["quote"]
                    for it in self.sample["items"]]
         if os.path.exists(CORPUS):
@@ -646,21 +658,158 @@ class AuditRulings(unittest.TestCase):
 
     def test_page_has_tab_r_controls(self):
         _, _, body = self.srv.req("/")
-        for want in (b"Uphold", b"Overrule", b"Drop the reference", b"Correct the claim type",
-                     b"Correct the relation or object", b"Correct the quote", b"Overrule needs a reason",
-                     b"not part of the registered readings A to D"):
+        for want in (b"Is the claim right as it stands?", b"Keep the claim", b"Drop the claim", b"Fix the claim",
+                     b"Nothing changes in the graph; the reference gets the audit note.",
+                     b"The reference is removed from the claim.", b"The ${f.field} changes from ${f.from} to ${o.to}.",
+                     b"Nothing is applied until you give the go.", b"The auditor suggests no specific fix.",
+                     b"Keep needs a reason for the audit note", b"not part of the registered readings A to D"):
             self.assertIn(want, body)
+        # the auditor's point of view stays off the screen: no Uphold or Overrule button or heading
+        for gone in (b"Uphold", b"Overrule", b"Your ruling", b"The auditor's objection"):
+            self.assertNotIn(gone, body)
+
+    def test_three_buttons_map_to_the_record_values(self):
+        _, _, body = self.srv.req("/")
+        page = body.decode()
+        # what each button posts: Keep = overrule with a reason, Drop = uphold + drop-reference,
+        # Fix = uphold + the correction and its detail
+        self.assertIn("['keep','Keep the claim','k'],['drop','Drop the claim','d'],['fix','Fix the claim','f']", page)
+        self.assertIn("if(au.choice==='keep'){", page)
+        self.assertIn("post({ruling:'overrule',reason:r});", page)
+        self.assertIn("post({ruling:'uphold',change:'drop-reference',detail:au.note.trim()});", page)
+        self.assertIn("post({ruling:'uphold',change:au.change,detail:au.detail.trim()});", page)
+        # and a saved record opens on the button it came from
+        self.assertIn("p.ruling==='overrule'?'keep':p.ruling==='uphold'?(p.change==='drop-reference'?'drop':'fix')",
+                      page)
+        items = {it["item"]: it for it in self.sample["items"]}
+        # Keep on item 6 with its default reason
+        code, out = self.save({"item": 6, "ruling": "overrule", "reason": items[6]["keep_default"]})
+        self.assertEqual(code, 200, out)
+        # Drop on item 8
+        code, out = self.save({"item": 8, "ruling": "uphold", "change": "drop-reference", "detail": ""})
+        self.assertEqual(code, 200, out)
+        # Fix on item 9, the suggestion accepted as it stands
+        fix = items[9]["fix"]
+        code, out = self.save({"item": 9, "ruling": "uphold", "change": fix["change"],
+                               "detail": fix["options"][0]["detail"]})
+        self.assertEqual(code, 200, out)
+        recs = self.records()
+        self.assertEqual((recs[6]["ruling"], recs[6]["reason"]), ("overrule", items[6]["keep_default"]))
+        self.assertFalse({"change", "detail"} & set(recs[6]))
+        self.assertEqual((recs[8]["ruling"], recs[8]["change"], recs[8]["detail"]), ("uphold", "drop-reference", ""))
+        self.assertNotIn("reason", recs[8])
+        self.assertEqual((recs[9]["ruling"], recs[9]["change"], recs[9]["detail"]),
+                         ("uphold", "correct-claim-type", "claim type: jung-quotes-source → jung-asserts"))
+        for n in (6, 8, 9):
+            got = self.get_json(f"/api/item/R/{n}?reader={READER}")["record"]
+            self.assertEqual({k: v for k, v in got.items() if k not in ("seconds", "saved")},
+                             {k: recs[n][k] for k in ("ruling", "change", "detail", "reason") if k in recs[n]})
+
+    def test_defaults_and_suggested_fixes(self):
+        s = self.sample
+        self.assertEqual(s["question"], "Is the claim right as it stands?")
+        self.assertEqual(s["no_fix"], "The auditor suggests no specific fix.")
+        self.assertEqual({k: v["record"]["ruling"] for k, v in s["choices"].items()},
+                         {"keep": "overrule", "drop": "uphold", "fix": "uphold"})
+        self.assertEqual(s["choices"]["drop"]["record"]["change"], "drop-reference")
+        punct = ("Punctuation only: the quote passes the graph's letter-token test, as ruled in the "
+                 "xv-trilogy-july audit.")
+        items = {it["item"]: it for it in s["items"]}
+        for n, it in items.items():
+            self.assertTrue(it["objection_line"].startswith("The auditor says "), n)
+            self.assertIsInstance(it["keep_default"], str)
+            self.assertGreaterEqual(it["edge_references"], 1)
+            if it["finding_kind"] == "quote-punctuation":
+                self.assertEqual(it["keep_default"], punct, n)
+                self.assertEqual(it["fix"]["change"], "correct-quote", n)
+            f = it["fix"]
+            if f is not None:
+                self.assertIn(f["change"], ("correct-claim-type", "correct-relation-or-object", "correct-quote"))
+                self.assertTrue(f["options"])
+                for o in f["options"]:
+                    self.assertEqual(o["detail"], f"{f['field']}: {f['from']} → {o['to']}")
+        self.assertEqual([n for n, it in items.items() if not it["keep_default"]], [3, 8])
+        self.assertEqual([n for n, it in items.items() if it["fix"] is None], [8])
+        self.assertEqual((items[9]["fix"]["field"], items[9]["fix"]["from"],
+                          [o["to"] for o in items[9]["fix"]["options"]]),
+                         ("claim type", "jung-quotes-source", ["jung-asserts", "jung-reports-parallel"]))
+        self.assertEqual((items[2]["fix"]["field"], items[2]["fix"]["from"]), ("relation", "presides-over"))
+        self.assertEqual((items[3]["fix"]["field"], items[3]["fix"]["from"]), ("object", "christ"))
+        self.assertEqual((items[7]["fix"]["field"], items[7]["fix"]["from"]), ("relation", "delivered-from"))
+        seed = json.load(open(SEED, encoding="utf-8"))
+        nodes = {nd["id"] for nd in seed["nodes"]}
+        self.assertTrue({o["to"] for o in items[3]["fix"]["options"]} <= nodes)
+        # the server hands the defaults and the fix to the page
+        for n, it in items.items():
+            got = self.get_json(f"/api/item/R/{n}?reader={READER}")
+            for k in ("objection_line", "keep_default", "fix", "edge_references"):
+                self.assertEqual(got[k], it[k], (n, k))
+
+    def test_keep_reason_optional_only_without_a_default(self):
+        # item 8 holds no default reason: Keep may go without one; item 2 holds one: Keep needs a reason
+        code, out = self.save({"item": 8, "ruling": "overrule", "reason": "  "})
+        self.assertEqual(code, 200, out)
+        self.assertEqual(self.records()[8]["reason"], "")
+        code, out = self.save({"item": 2, "ruling": "overrule", "reason": ""})
+        self.assertEqual((code, out["error"]), (400, "Keep needs a reason for the audit note"))
+        code, out = self.save({"item": 2, "ruling": "overrule"})
+        self.assertEqual(code, 400, out)
+
+    def test_records_saved_before_the_redesign_still_parse(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            make_data_dir(tmp)
+            sample = add_audit(tmp)
+            src = {it["item"]: it for it in sample["items"]}
+            old = []
+            for n, answers in ((1, {"ruling": "overrule", "reason": "the letter tokens match"}),
+                               (2, {"ruling": "uphold", "change": "correct-relation-or-object",
+                                    "detail": "relation: relates-to"}),
+                               (4, {"ruling": "uphold", "change": "drop-reference", "detail": ""})):
+                rec = {**answers, "seconds": 12, **{k: src[n][k] for k in ("item", "audit_n", "edge_index",
+                                                                         "ref_index", "claim_id", "subject",
+                                                                         "relation", "object", "volume",
+                                                                         "paragraph", "finding_kind")},
+                       "annotator": READER, "check": "audit-rulings", "device": "mobile-tunnel",
+                       "saved": "2026-11-26T16:20:00", "audit": "xv-unstamped-103", "audit_commit": "51563a46",
+                       "audit_sha256": sample["audit_sha256"], "seconds_last_visit": 12, "seconds_first": 12,
+                       "visits": 1, "first_saved": "2026-11-26T16:20:00"}
+                old.append(rec)
+            path = os.path.join(tmp, f"v3_audit_rulings_{READER}.json")
+            json.dump(old, open(path, "w"), indent=1)
+            srv = Server(tmp)
+            try:
+                code, _, body = srv.req(f"/api/state?reading=R&reader={READER}")
+                st = json.loads(body)
+                self.assertEqual([x["item"] for x in st["items"] if x["saved"]], [1, 2, 4])
+                for rec in old:
+                    _, _, body = srv.req(f"/api/item/R/{rec['item']}?reader={READER}")
+                    got = json.loads(body)["record"]
+                    self.assertEqual({k: v for k, v in got.items() if k != "saved"},
+                                     {k: rec[k] for k in ("ruling", "change", "detail", "reason", "seconds")
+                                      if k in rec})
+                # a second visit in the new page adds to the old record
+                code, out = self.save({"item": 1, "ruling": "overrule", "reason": "the letter tokens match",
+                                       "seconds": 3}, srv=srv)
+                self.assertEqual(code, 200, out)
+                r = {x["item"]: x for x in json.load(open(path))}[1]
+                self.assertEqual((r["seconds"], r["visits"], r["first_saved"]), (15, 2, "2026-11-26T16:20:00"))
+                self.assertEqual(r["audit_commit"], "51563a46")
+            finally:
+                srv.stop()
+        finally:
+            shutil.rmtree(tmp)
 
     def test_required_fields(self):
         for body in ({"item": 3}, {"item": 3, "ruling": "maybe"}, {"item": 3, "ruling": "uphold"},
                      {"item": 3, "ruling": "uphold", "change": "rewrite"},
                      {"item": 3, "ruling": "uphold", "change": "correct-relation-or-object"},
                      {"item": 3, "ruling": "uphold", "change": "correct-quote", "detail": "   "},
-                     {"item": 3, "ruling": "overrule"}, {"item": 3, "ruling": "overrule", "reason": " "},
-                     {"item": 3, "ruling": "overrule", "change": "drop-reference", "detail": "x"},
+                     {"item": 7, "ruling": "overrule"}, {"item": 7, "ruling": "overrule", "reason": " "},
+                     {"item": 7, "ruling": "overrule", "change": "drop-reference", "detail": "x"},
                      {"item": 10, "ruling": "overrule", "reason": "x"}):
             self.assertEqual(self.save(body)[0], 400, body)
-        self.assertNotIn(3, self.records())
+        self.assertFalse({3, 7} & set(self.records()))
         code, out = self.save({"item": 3, "ruling": "uphold", "change": "drop-reference"})
         self.assertEqual(code, 200, out)  # a dropped reference needs no detail
         code, out = self.save({"item": 4, "ruling": "uphold", "change": "correct-claim-type",

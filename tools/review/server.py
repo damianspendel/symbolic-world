@@ -25,11 +25,16 @@ labels, Q-ids and Wikidata descriptions only, no corpus text.
 R is Damian's ruling on the nine findings of the Gemini audit xv-unstamped-103
 (2026-11-26), outside the registration note too. Each item shows the claim, the
 stored quote, the paragraph with the quote marked, the pipeline's claim type and
-confidence, and the auditor's objection in plain words. The ruling is Uphold,
-with what changes (drop the reference, or correct the claim type, the relation or
-object, or the quote) and the corrected value, or Overrule, with a reason for the
-audit note. It writes v3_audit_rulings_<reader>.json and applies nothing to
-seed.json. The sample holds locators only; the quote and the paragraph come from
+confidence, and the auditor's objection, in one sentence that starts from the
+claim and in fuller plain words. It asks from Damian's side: is the claim right
+as it stands? Three buttons answer, and the record keeps the ruling format it had:
+Keep the claim is ruling overrule, with a reason for the audit note (filled in
+from the sample where it holds a default, optional where it holds none); Drop the
+claim is ruling uphold, change drop-reference; Fix the claim is ruling uphold,
+with the correction (claim type, relation or object, or quote) and its detail,
+filled in from the fix the sample suggests. Above the buttons the page says what
+each choice would do to the graph. It writes v3_audit_rulings_<reader>.json and
+applies nothing to seed.json. The sample holds locators only; the quote and the paragraph come from
 seed.json and data/paragraphs.jsonl at start-up, or from the installed copy's
 bundle.
 
@@ -94,7 +99,8 @@ RULING = ("uphold", "overrule")
 AUDIT_CHANGES = ("drop-reference", "correct-claim-type", "correct-relation-or-object", "correct-quote")
 # tab R shows the labels: here the reader judges the record itself, the labels included
 AUDIT_SHOWN = ("item", "claim_id", "subject", "relation", "object", "volume", "paragraph", "claim_type",
-               "confidence", "finding_kind", "finding_label", "objection", "quote_test", "precedent")
+               "confidence", "finding_kind", "finding_label", "objection", "quote_test", "precedent",
+               "edge_references", "objection_line", "keep_default", "fix")
 AUDIT_IDS = ("item", "audit_n", "edge_index", "ref_index", "claim_id", "subject", "relation", "object", "volume",
              "paragraph", "finding_kind")
 WIKIDATA_SHOWN = ("item", "key", "label", "qid", "wikidata_label", "wikidata_description", "wikidata_url",
@@ -346,7 +352,7 @@ def answers_only(rec, kind):
     return {k: rec[k] for k in ANSWER_KEYS[kind] if k in rec}
 
 
-def check_answers(rec, kind):
+def check_answers(rec, kind, item=None):
     """None if the record answers every question its item asks, else the reason."""
     notes = str(rec.get("notes") or "").strip()
     if kind == "single":
@@ -371,16 +377,18 @@ def check_answers(rec, kind):
         if rec["verdict"] == "wrong" and not notes:
             return "Wrong needs a note"
     elif kind == "audit":
+        # Keep the claim = overrule, Drop the claim = uphold + drop-reference, Fix the claim = uphold + a correction
         r = rec.get("ruling")
         if r not in RULING:
-            return "Uphold or Overrule is unanswered"
+            return "Keep, Drop or Fix is unanswered"
         if r == "uphold":
             if rec.get("change") not in AUDIT_CHANGES:
-                return "Uphold needs what changes"
+                return "Drop or Fix needs what changes"
             if rec["change"] != "drop-reference" and not str(rec.get("detail") or "").strip():
-                return "a correction needs the corrected value or detail"
-        elif not str(rec.get("reason") or "").strip():
-            return "Overrule needs a reason for the audit note"
+                return "a fix needs the corrected value or detail"
+        elif not str(rec.get("reason") or "").strip() and (item is None or item.get("keep_default", True)):
+            # the reason is optional only on an item whose sample holds no default reason for Keep
+            return "Keep needs a reason for the audit note"
     elif kind == "ab":
         if rec.get("support_A") not in SUPPORT or rec.get("support_B") not in SUPPORT:
             return "question 1 is unanswered for A or B"
@@ -486,7 +494,9 @@ class App:
         if kind == "audit":  # keep only the fields the ruling asks for
             for k in (("change", "detail") if rec.get("ruling") == "overrule" else ("reason",)):
                 rec.pop(k, None)
-        why = check_answers(rec, kind)
+            if rec.get("ruling") == "overrule":
+                rec["reason"] = rec.get("reason") if isinstance(rec.get("reason"), str) else ""
+        why = check_answers(rec, kind, src)
         if why:
             return 400, {"ok": False, "error": why}
         s = self.samples[mode]
@@ -665,12 +675,21 @@ nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .btns.big button{min-height:64px;font-size:1.15rem}
 .obj{background:#1b1712;border:1px solid #4a3d1e;border-radius:8px;padding:.6rem .8rem;color:var(--hi);margin:.4rem 0}
 .obj .prec{color:var(--ok);font-size:.85rem;margin-top:.4rem}
+.obj .more{color:var(--dim);font-size:.85rem;margin-top:.35rem}
+.btns.three{display:grid;grid-template-columns:repeat(3,1fr)}
+.btns.three button{min-height:64px;font-size:1.15rem;font-weight:bold}
+.eff{margin:.3rem 0 .2rem;padding-left:1.1rem;font-size:.92rem} .eff li{margin:.2rem 0} .eff b{color:var(--hi)}
+.eff li.on{color:var(--ok)} .eff li.on b{color:var(--ok)}
+.fine{color:var(--dim);font-size:.75rem;margin:.2rem 0}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
 @media (max-width:640px){
   body{padding:.5rem .7rem 6rem}
   .para{max-height:none;font-size:1rem}
   .btns.grid3{display:grid;grid-template-columns:repeat(3,1fr)} .btns.grid2{display:grid;grid-template-columns:repeat(2,1fr)}
   .btns.grid4{display:grid;grid-template-columns:repeat(2,1fr)}
   .btns.stack{display:grid;grid-template-columns:1fr}
+  .btns.three{grid-template-columns:1fr} .btns.three button{min-height:60px;font-size:1.15rem}
+  .opts button{min-height:48px;flex:1}
   .btns button{min-height:52px;font-size:1rem;padding:.4rem .3rem}
   .btns.stack button{text-align:left;padding:.5rem .8rem}
   .key{display:none}
@@ -913,51 +932,101 @@ function saveWikidata(){
   post({verdict:wd,notes});
 }
 
-/* ---------- tab R: ruling on the audit findings (no reading of the registration note) ---------- */
+/* ---------- tab R: is the claim right as it stands? (no reading of the registration note) ---------- */
+/* Keep the claim = ruling overrule (with a reason for the audit note); Drop the claim = ruling uphold,
+   change drop-reference; Fix the claim = ruling uphold, with the correction and its detail. */
 let au={};
-const CHANGES=[['drop-reference','Drop the reference'],['correct-claim-type','Correct the claim type'],
-  ['correct-relation-or-object','Correct the relation or object'],['correct-quote','Correct the quote']];
+const AU_KINDS=[['correct-claim-type','Claim type'],['correct-relation-or-object','Relation or object'],['correct-quote','Quote']];
+const AU_CHOICES=[['keep','Keep the claim','k'],['drop','Drop the claim','d'],['fix','Fix the claim','f']];
+const NO_FIX='The auditor suggests no specific fix.';
 function renderAudit(){
-  const it=IT, prev=it.record||{};
-  au={ruling:prev.ruling||null,change:prev.change||null,detail:prev.detail||'',reason:prev.reason||''};
+  const it=IT, p=it.record||{};
+  const choice=p.ruling==='overrule'?'keep':p.ruling==='uphold'?(p.change==='drop-reference'?'drop':'fix'):null;
+  const sug=it.fix?it.fix.options[0].detail:'';
+  au={choice,
+      reason:choice==='keep'?(p.reason||''):(it.keep_default||''),
+      note:choice==='drop'?(p.detail||''):'',
+      change:choice==='fix'?p.change:(it.fix?it.fix.change:null),
+      detail:choice==='fix'?(p.detail||''):sug};
   document.getElementById('app').innerHTML=`
   <div class="check">A ruling on the findings of the Gemini audit of 26 November 2026 (xv-unstamped-103). It is not part of the registered readings A to D, and nothing is applied to the graph until Damian gives the go.</div>
   ${it.claims.map(claimLine).join('')}
-  <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''} · claim type ${esc(it.claim_type)} · confidence ${esc(it.confidence)} · ${esc(it.claim_id)}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
+  <div class="meta">item ${it.item} · CW ${esc(it.volume)} §${it.paragraph}${it.page?` · Bollingen p.${it.page}`:''} · claim type ${esc(it.claim_type)} · confidence ${esc(it.confidence)} · ${esc(it.claim_id)}${p.saved?` · saved ${esc(p.saved)}`:''}</div>
+  <div class="obj">${esc(it.objection_line||it.objection)}
+    <div class="more">${esc(it.finding_label)}: ${esc(it.objection)}</div>${it.finding_kind==='quote-punctuation'&&it.quote_test==='pass'&&it.precedent?`<div class="prec">${esc(it.precedent)}</div>`:''}</div>
   <blockquote id="quote">${esc(it.quote)}</blockquote>
   <div class="para" id="para">${hl(it.paragraph_text,it.quote)}</div>
-  <div class="q">The auditor's objection <span class="hint">${esc(it.finding_label)}</span></div>
-  <div class="obj">${esc(it.objection)}${it.finding_kind==='quote-punctuation'&&it.quote_test==='pass'&&it.precedent?`<div class="prec">${esc(it.precedent)}</div>`:''}</div>
-  <div class="q">Your ruling <span class="key">u o</span></div>
-  <div class="btns big" id="aubtns"></div>
+  <div class="q">Is the claim right as it stands? <span class="key">k d f</span></div>
+  <ul class="eff" id="aueff"></ul>
+  <div class="fine">Nothing is applied until you give the go.</div>
+  <div class="btns three" id="aubtns"></div>
+  <div class="fine">For the record: Keep overrules the auditor's finding; Drop and Fix uphold it.</div>
   <div id="aumore"></div>`;
   drawAu();
   document.getElementById('save').onclick=saveAudit;
 }
-function drawAu(){
-  document.getElementById('aubtns').innerHTML=[['uphold','Uphold','u'],['overrule','Overrule','o']].map(([v,l,k])=>
-    `<button class="${au.ruling===v?'sel':''}" onclick="pickAu('${v}')"><span class="key">${k}</span> ${l}</button>`).join('');
-  const m=document.getElementById('aumore');
-  if(au.ruling==='uphold') m.innerHTML=`
-    <div class="q">What changes? <span class="hint">One answer, and the corrected value or detail. It is applied later, on Damian's go.</span></div>
-    <div class="btns stack">${CHANGES.map(([v,l])=>`<button class="${au.change===v?'sel':''}" onclick="au.change='${v}';drawAu()">${esc(l)}</button>`).join('')}</div>
-    <div class="q">Corrected value or detail <span class="hint">${au.change==='drop-reference'?'optional for a dropped reference':'required'}</span></div>
-    <textarea id="audetail" rows="3" placeholder="The new claim type, relation, object or quote, or what to change. For a quote, say which words to add or cut rather than copying paragraph text: this record is committed." oninput="au.detail=this.value">${esc(au.detail)}</textarea>`;
-  else if(au.ruling==='overrule') m.innerHTML=`
-    <div class="q">Reason <span class="hint">required; it becomes the audit note</span></div>
-    <textarea id="aureason" rows="3" placeholder="Why the finding does not hold. No text copied from the paragraph: this record is committed." oninput="au.reason=this.value">${esc(au.reason)}</textarea>`;
-  else m.innerHTML='';
+function fixLine(){
+  const it=IT, f=it.fix;
+  if(!f) return au.detail.trim()?'The change is what you write below.':`${NO_FIX} You say what changes.`;
+  const o=f.options.find(x=>x.detail===au.detail.trim());
+  if(!o) return 'The change is what you write below.';
+  let line=`The ${f.field} changes from ${f.from} to ${o.to}.`;
+  if((f.field==='relation'||f.field==='object')&&it.edge_references>1){
+    const c=it.claims[0], rel=f.field==='relation'?o.to:c.relation, obj=f.field==='object'?o.to:c.object, k=it.edge_references-1;
+    line+=` The reference moves to the claim ${c.subject} ${rel} ${obj}; ${k>1?`the other ${k} references stay`:'the other reference stays'} here.`;
+  }
+  return line;
 }
-function pickAu(v){ au.ruling=v; drawAu(); }
+function dropLine(){
+  const k=IT.edge_references-1;
+  return 'The reference is removed from the claim.'+(k>1?` The claim keeps its other ${k} references.`:k===1?' The claim keeps its other reference.':' It is the claim\'s only reference, so the claim would be left with none.');
+}
+function drawAuEffects(){
+  const rows=[['keep','Keep','Nothing changes in the graph; the reference gets the audit note.'],['drop','Drop',dropLine()],['fix','Fix',fixLine()]];
+  document.getElementById('aueff').innerHTML=rows.map(([v,l,t])=>`<li class="${au.choice===v?'on':''}"><b>${l}:</b> ${esc(t)}</li>`).join('');
+}
+function drawAu(){
+  const it=IT;
+  document.getElementById('aubtns').innerHTML=AU_CHOICES.map(([v,l,k])=>
+    `<button class="${au.choice===v?'sel':''}" onclick="pickAu('${v}')"><span class="key">${k}</span> ${l}</button>`).join('');
+  drawAuEffects();
+  const m=document.getElementById('aumore');
+  if(au.choice==='keep') m.innerHTML=`
+    <div class="q">Reason for the audit note <span class="hint">${it.keep_default?'filled in; change it if you like':'optional'}</span></div>
+    <textarea id="aureason" rows="3" placeholder="Why the claim stands. No text copied from the paragraph: this record is committed." oninput="au.reason=this.value">${esc(au.reason)}</textarea>`;
+  else if(au.choice==='drop') m.innerHTML=`
+    <div class="q">Note <span class="hint">optional</span></div>
+    <textarea id="aunote" rows="2" placeholder="No text copied from the paragraph: this record is committed." oninput="au.note=this.value">${esc(au.note)}</textarea>`;
+  else if(au.choice==='fix'){
+    const f=it.fix;
+    m.innerHTML=`
+    <div class="q">The fix <span class="hint">${f?'the auditor\'s suggestion, ready to accept':''}</span></div>
+    ${f?`<div class="opts">${f.options.map((o,i)=>`<button class="${au.detail.trim()===o.detail?'sel':''}" data-d="${i}" onclick="pickFix(${i})">${esc(o.to)}</button>`).join('')}</div>
+         ${f.note?`<div class="fine">${esc(f.note)}</div>`:''}`:`<div class="obj">${NO_FIX}</div>`}
+    <div class="q">What the fix corrects</div>
+    <div class="btns grid3">${AU_KINDS.map(([v,l])=>`<button class="${au.change===v?'sel':''}" onclick="au.change='${v}';drawAu()">${esc(l)}</button>`).join('')}</div>
+    <div class="q">Corrected value or detail <span class="hint">${f?'type only if you want something else':'required'}</span></div>
+    <textarea id="audetail" rows="2" placeholder="The new claim type, relation or object, or what to change in the quote. Say which words to add or cut rather than copying paragraph text: this record is committed." oninput="au.detail=this.value;fixTyped()">${esc(au.detail)}</textarea>`;
+  } else m.innerHTML='';
+}
+function pickAu(v){ au.choice=v; drawAu(); }
+function pickFix(i){ const f=IT.fix; au.detail=f.options[i].detail; au.change=f.change; drawAu(); }
+function fixTyped(){
+  drawAuEffects();
+  document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('sel',IT.fix.options[+b.dataset.d].detail===au.detail.trim()));
+}
 function saveAudit(){
-  if(!au.ruling){alert('Uphold or Overrule.');return;}
-  if(au.ruling==='uphold'){
-    if(!au.change){alert('Uphold needs what changes.');return;}
-    if(au.change!=='drop-reference'&&!au.detail.trim()){alert('A correction needs the corrected value or detail.');document.getElementById('audetail').focus();return;}
-    post({ruling:'uphold',change:au.change,detail:au.detail.trim()});
+  if(!au.choice){alert('Keep, Drop or Fix the claim.');return;}
+  if(au.choice==='keep'){
+    const r=au.reason.trim();
+    if(!r&&IT.keep_default){alert('Keep needs a reason for the audit note.');document.getElementById('aureason').focus();return;}
+    post({ruling:'overrule',reason:r});
+  } else if(au.choice==='drop'){
+    post({ruling:'uphold',change:'drop-reference',detail:au.note.trim()});
   } else {
-    if(!au.reason.trim()){alert('Overrule needs a reason for the audit note.');document.getElementById('aureason').focus();return;}
-    post({ruling:'overrule',reason:au.reason.trim()});
+    if(!au.change){alert('Say what the fix corrects.');return;}
+    if(!au.detail.trim()){alert('A fix needs the corrected value or detail.');document.getElementById('audetail').focus();return;}
+    post({ruling:'uphold',change:au.change,detail:au.detail.trim()});
   }
 }
 
@@ -972,7 +1041,7 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(IT.kind==='audit'){
-    if(e.key==='u') pickAu('uphold'); else if(e.key==='o') pickAu('overrule');
+    if(e.key==='k') pickAu('keep'); else if(e.key==='d') pickAu('drop'); else if(e.key==='f') pickAu('fix');
     else if(e.key==='Enter'){e.preventDefault(); saveAudit();}
     return;
   }

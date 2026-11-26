@@ -1,5 +1,5 @@
 {
- "_about": "Tab R of tools/review/server.py: Damian's ruling on the nine findings of the Gemini audit xv-unstamped-103 (2026-11-26). A ruling, outside the registration note for the v3.0.0 readings: no question, sample or measure of readings A to D depends on it. Built by tools/review/draw_audit_rulings.py. No quote and no paragraph text: the server reads both from seed.json and data/paragraphs.jsonl, or from the installed copy's bundle.",
+ "_about": "Tab R of tools/review/server.py: Damian's ruling on the nine findings of the Gemini audit xv-unstamped-103 (2026-11-26). A ruling, outside the registration note for the v3.0.0 readings: no question, sample or measure of readings A to D depends on it. Built by tools/review/draw_audit_rulings.py. No quote and no paragraph text: the server reads both from seed.json and data/paragraphs.jsonl, or from the installed copy's bundle. Per item it also holds the objection in one sentence, the default reason for Keep and the fix the auditor's reason implies, named in node ids, relations, claim types and punctuation only.",
  "check": "audit_rulings",
  "registered": false,
  "audit": "xv-unstamped-103",
@@ -14,7 +14,33 @@
  "audit_sha256": "f8678a460b57585d3093988284dd83f25089c8daf024e958a654189820a4dfc6",
  "seed_sha256": "16b2a05e012517948f865a7bc337dafb2de20737bb027a9a34d6e16c439efcdd",
  "quote_test": "tests/test_graph.py: words() and quote_matches(), as the graph's integrity test runs them",
- "question": "Uphold the finding, and say what changes, or overrule it, with a reason for the audit note.",
+ "question": "Is the claim right as it stands?",
+ "choices": {
+  "keep": {
+   "label": "Keep the claim",
+   "record": {
+    "ruling": "overrule"
+   },
+   "effect": "Nothing changes in the graph; the reference gets the audit note."
+  },
+  "drop": {
+   "label": "Drop the claim",
+   "record": {
+    "ruling": "uphold",
+    "change": "drop-reference"
+   },
+   "effect": "The reference is removed from the claim."
+  },
+  "fix": {
+   "label": "Fix the claim",
+   "record": {
+    "ruling": "uphold",
+    "change": "the fix's correct-* change"
+   },
+   "effect": "<field> changes from <X> to <Y>."
+  }
+ },
+ "no_fix": "The auditor suggests no specific fix.",
  "changes": {
   "drop-reference": "Drop the reference",
   "correct-claim-type": "Correct the claim type",
@@ -41,7 +67,21 @@
    "finding_label": "Quote punctuation",
    "objection": "An ellipsis stands where the paragraph has a quotation mark before one word.",
    "quote_test": "pass",
-   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian overruled findings of this kind with an audit note."
+   "edge_references": 3,
+   "objection_line": "The auditor says the quote for 'the self is wholeness' is not verbatim: an ellipsis stands in for a quotation mark.",
+   "keep_default": "Punctuation only: the quote passes the graph's letter-token test, as ruled in the xv-trilogy-july audit.",
+   "fix": {
+    "change": "correct-quote",
+    "field": "quote punctuation",
+    "from": "an ellipsis in place of the quotation mark before the last word",
+    "options": [
+     {
+      "to": "quotation marks around the last word, no ellipsis",
+      "detail": "quote punctuation: an ellipsis in place of the quotation mark before the last word → quotation marks around the last word, no ellipsis"
+     }
+    ]
+   },
+   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian kept the claims on findings of this kind, with an audit note."
   },
   {
    "item": 2,
@@ -59,7 +99,25 @@
    "finding_kind": "relation-or-referent",
    "finding_label": "Relation or referent",
    "objection": "The paragraph only relates the place of rebirth to the mother figure. It does not say she presides over it.",
-   "quote_test": "pass"
+   "quote_test": "pass",
+   "edge_references": 2,
+   "objection_line": "The auditor says the paragraph does not support 'presides over': it only relates the place of rebirth to the mother figure.",
+   "keep_default": "The paragraph goes on to make the mother of death the keeper of the underworld's gate, and the claim's medium confidence already marks the step up to presides-over.",
+   "fix": {
+    "change": "correct-relation-or-object",
+    "field": "relation",
+    "from": "presides-over",
+    "options": [
+     {
+      "to": "relates-to",
+      "detail": "relation: presides-over → relates-to"
+     },
+     {
+      "to": "associated-with",
+      "detail": "relation: presides-over → associated-with"
+     }
+    ]
+   }
   },
   {
    "item": 3,
@@ -77,7 +135,26 @@
    "finding_kind": "relation-or-referent",
    "finding_label": "Relation or referent",
    "objection": "The paragraph names a saviour figure in general. Naming Christ in particular claims more than the text does.",
-   "quote_test": "pass"
+   "quote_test": "pass",
+   "edge_references": 1,
+   "objection_line": "The auditor says the paragraph makes the trickster a forerunner of a saviour in general, not of Christ.",
+   "keep_default": "",
+   "fix": {
+    "change": "correct-relation-or-object",
+    "field": "object",
+    "from": "christ",
+    "options": [
+     {
+      "to": "god-man",
+      "detail": "object: christ → god-man"
+     },
+     {
+      "to": "messiah",
+      "detail": "object: christ → messiah"
+     }
+    ],
+    "note": "The graph has no node for the saviour; god-man and messiah are the nearest nodes it has."
+   }
   },
   {
    "item": 4,
@@ -96,7 +173,21 @@
    "finding_label": "Quote punctuation",
    "objection": "The quote drops the quotation marks around one word.",
    "quote_test": "pass",
-   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian overruled findings of this kind with an audit note."
+   "edge_references": 2,
+   "objection_line": "The auditor says the quote for 'Christ undergoes rebirth' is not verbatim: it leaves out the quotation marks around one word.",
+   "keep_default": "Punctuation only: the quote passes the graph's letter-token test, as ruled in the xv-trilogy-july audit.",
+   "fix": {
+    "change": "correct-quote",
+    "field": "quote punctuation",
+    "from": "an ellipsis in place of the quotation mark before the last word",
+    "options": [
+     {
+      "to": "quotation marks around the last word, no second ellipsis",
+      "detail": "quote punctuation: an ellipsis in place of the quotation mark before the last word → quotation marks around the last word, no second ellipsis"
+     }
+    ]
+   },
+   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian kept the claims on findings of this kind, with an audit note."
   },
   {
    "item": 5,
@@ -115,7 +206,21 @@
    "finding_label": "Quote punctuation",
    "objection": "The quote drops quotation marks and a footnote number without an ellipsis.",
    "quote_test": "pass",
-   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian overruled findings of this kind with an audit note."
+   "edge_references": 1,
+   "objection_line": "The auditor says the quote for 'coniunctio amplified by sol' is not verbatim: it leaves out quotation marks and a footnote number without an ellipsis.",
+   "keep_default": "Punctuation only: the quote passes the graph's letter-token test, as ruled in the xv-trilogy-july audit.",
+   "fix": {
+    "change": "correct-quote",
+    "field": "quote punctuation",
+    "from": "no quotation marks and no ellipsis for the dropped footnote number",
+    "options": [
+     {
+      "to": "quotation marks around the spoken words and an ellipsis for the footnote number",
+      "detail": "quote punctuation: no quotation marks and no ellipsis for the dropped footnote number → quotation marks around the spoken words and an ellipsis for the footnote number"
+     }
+    ]
+   },
+   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian kept the claims on findings of this kind, with an audit note."
   },
   {
    "item": 6,
@@ -134,7 +239,21 @@
    "finding_label": "Quote punctuation",
    "objection": "The quote drops quotation marks and a footnote number without an ellipsis: the same objection as on the sol reference, on the same paragraph.",
    "quote_test": "pass",
-   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian overruled findings of this kind with an audit note."
+   "edge_references": 1,
+   "objection_line": "The auditor says the quote for 'coniunctio amplified by luna' is not verbatim: it leaves out quotation marks and a footnote number without an ellipsis.",
+   "keep_default": "Punctuation only: the quote passes the graph's letter-token test, as ruled in the xv-trilogy-july audit.",
+   "fix": {
+    "change": "correct-quote",
+    "field": "quote punctuation",
+    "from": "no quotation marks and no ellipsis for the dropped footnote number",
+    "options": [
+     {
+      "to": "quotation marks around the spoken words and an ellipsis for the footnote number",
+      "detail": "quote punctuation: no quotation marks and no ellipsis for the dropped footnote number → quotation marks around the spoken words and an ellipsis for the footnote number"
+     }
+    ]
+   },
+   "precedent": "The quote passes the graph's letter-token quote test (tests/test_graph.py), which ignores quote marks and footnote digits. In the xv-trilogy-july audit Damian kept the claims on findings of this kind, with an audit note."
   },
   {
    "item": 7,
@@ -152,7 +271,25 @@
    "finding_kind": "relation-or-referent",
    "finding_label": "Relation or referent",
    "objection": "The paragraph has the son freeing himself by his own act, while the relation has something else freeing him.",
-   "quote_test": "pass"
+   "quote_test": "pass",
+   "edge_references": 1,
+   "objection_line": "The auditor says the paragraph does not support 'delivered from': there the son frees himself.",
+   "keep_default": "The paragraph also calls his struggle a deliverance from the night of the Mothers, so delivered-from holds even though he frees himself.",
+   "fix": {
+    "change": "correct-relation-or-object",
+    "field": "relation",
+    "from": "delivered-from",
+    "options": [
+     {
+      "to": "separates-from",
+      "detail": "relation: delivered-from → separates-from"
+     },
+     {
+      "to": "escapes",
+      "detail": "relation: delivered-from → escapes"
+     }
+    ]
+   }
   },
   {
    "item": 8,
@@ -170,7 +307,11 @@
    "finding_kind": "relation-or-referent",
    "finding_label": "Relation or referent",
    "objection": "The paragraph describes the sacrifice as left undone, the hero being unprepared for it. That contradicts the claim.",
-   "quote_test": "pass"
+   "quote_test": "pass",
+   "edge_references": 4,
+   "objection_line": "The auditor says the paragraph contradicts 'undergoes the sacrifice': there the sacrifice has not happened yet.",
+   "keep_default": "",
+   "fix": null
   },
   {
    "item": 9,
@@ -188,7 +329,26 @@
    "finding_kind": "claim-type",
    "finding_label": "Claim type",
    "objection": "The quoted words are Jung's own summary and his own term, not the source's words. On that reading the claim type would be jung-asserts. The xv-trilogy-july corrections of this kind went to jung-reports-parallel with the source kept, so check which of the two fits.",
-   "quote_test": "pass"
+   "quote_test": "pass",
+   "edge_references": 1,
+   "objection_line": "The auditor says the claim type jung-quotes-source is wrong here: the words are Jung's own summary, not the source's.",
+   "keep_default": "The sentence closes a run of quotations from the Wisdom of Solomon and carries its own footnote number, so it is a close paraphrase of that named source, which jung-quotes-source covers.",
+   "fix": {
+    "change": "correct-claim-type",
+    "field": "claim type",
+    "from": "jung-quotes-source",
+    "options": [
+     {
+      "to": "jung-asserts",
+      "detail": "claim type: jung-quotes-source → jung-asserts"
+     },
+     {
+      "to": "jung-reports-parallel",
+      "detail": "claim type: jung-quotes-source → jung-reports-parallel"
+     }
+    ],
+    "note": "The xv-trilogy-july corrections of this kind went to jung-reports-parallel with the source kept."
+   }
   }
  ]
 }
