@@ -797,14 +797,43 @@
    "sentence": "An assignment is recorded with the ruleset version that applied at the time, because rule versions evolve.",
    "facts": [
     {
-     "source": "families.assignments_carry_ruleset",
+     "source": "families.later_stamps_marked",
+     "equals": true
+    },
+    {
+     "source": "families.unversioned_only_august_2026",
      "equals": true
     }
    ],
-   "open_finding": "10 of the 4242 settled relation_family records (state assigned, no-family or text-undecided) name no ruleset version in any field: the human rulings dated 2026-08-07 (9 assigned, 1 no-family). Damian ruled on 26 Nov: the other 40 of the original 50 now carry a ruleset stamp marked as added afterwards (seed.json from mining-away 825ef6fb). These 10 were ruled on 2026-08-06 in an interface carrying the v0.4 text and written on 2026-08-07 under v0.5, so the ruleset in force cannot be told; they stay unstamped and the page needs a sentence saying so.",
-   "open_finding_tolerates": [
-    "oversight-ruleset: asserts families.assignments_carry_ruleset = True, the record gives False"
-   ]
+   "basis": "Every settled relation_family record names its ruleset version, in its 'by' string or a 'ruleset' field, except the records the next sentence counts. A version stamped later from the ruleset history (Damian, 2026-11-26) carries a 'ruleset_stamp' saying it was added afterwards, and the ledger shows it that way."
+  },
+  {
+   "id": "oversight-unversioned",
+   "page": "/method",
+   "section": "Human oversight",
+   "sentence": "Ten assignments made in August 2026 carry no ruleset version, because the record does not show which version applied when they were made.",
+   "order": "fl",
+   "figures": [
+    {
+     "source": "families.unversioned",
+     "as_word": true,
+     "shown": "ten",
+     "binding": "{{unversioned}} in docs/METHOD_COPY.md"
+    }
+   ],
+   "labels": [
+    {
+     "text": "2026",
+     "why": "the year of the month the records were made; the fact below checks it"
+    }
+   ],
+   "facts": [
+    {
+     "source": "families.unversioned_only_august_2026",
+     "equals": true
+    }
+   ],
+   "basis": "The ten are the human rulings dated 2026-08-07: ruled on 2026-08-06 in an interface carrying the v0.4 text and written into seed.json on 2026-08-07 under v0.5 (as the commit that added the ruleset stamps on 2026-11-26 records it). Damian, 2026-11-26: leave the record, report the count, and say so on the page."
   },
   {
    "id": "oversight-two-unclassified",

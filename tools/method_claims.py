@@ -164,6 +164,13 @@ def refs():
     return [r for e in seed()["edges"] for r in e.get("references", [])]
 
 
+def _unversioned():
+    """Settled family records that name no ruleset version in any field."""
+    return [fam(e) for e in seed()["edges"]
+            if fam(e).get("state") in ("assigned", "no-family", "text-undecided")
+            and not re.search(r"\bv\d+\.\d", json.dumps(fam(e)))]
+
+
 def fam(e):
     return e.get("relation_family") or {}
 
@@ -453,6 +460,12 @@ SOURCES = {
     "families.assignments_carry_ruleset": lambda: all(
         re.search(r"\bv\d+\.\d", json.dumps(fam(e))) for e in seed()["edges"]
         if fam(e).get("state") in ("assigned", "no-family", "text-undecided")),
+    "families.unversioned": lambda: len(_unversioned()),
+    "families.unversioned_only_august_2026": lambda: bool(_unversioned()) and all(
+        str(f.get("date", "")).startswith("2026-08") for f in _unversioned()),
+    "families.later_stamps_marked": lambda: all(
+        fam(e).get("ruleset_stamp", "").startswith("added ") for e in seed()["edges"]
+        if fam(e).get("ruleset") and fam(e)["ruleset"] not in str(fam(e).get("by"))),
     "families.unclassified_kinds": lambda: len({fam(e).get("state") for e in seed()["edges"]}
                                                - {"assigned", "pending-adjudication", None}),
     "families.arms_agreed": lambda: sum(1 for b in by_values() if b.startswith("opus+gemini-agreed")),

@@ -1406,6 +1406,23 @@ if (existsSync(methodPath)) {
     // edges a person settled (v2.4.1, method correction D3): relation_family.by
     // starting "human-adjudication"; a precedent drawn from a ruling is not counted
     human_rulings: seed.edges.filter(e => String((e.relation_family || {}).by || '').startsWith('human-adjudication')).length,
+    // settled family records that name no ruleset version in any field (Damian,
+    // 2026-11-26): the ruleset in force on their day cannot
+    // be told, so they stay unstamped and the page counts them. The sentence
+    // says "made in August 2026"; the build refuses a record outside that month.
+    ...(() => {
+      const settled = ['assigned', 'no-family', 'text-undecided']
+      const gaps = seed.edges.map(e => e.relation_family || {})
+        .filter(f => settled.includes(f.state) && !/\bv\d+\.\d/.test(JSON.stringify(f)))
+      const late = gaps.filter(f => !String(f.date || '').startsWith('2026-08'))
+      if (!gaps.length || late.length) {
+        console.error(`METHOD PAGE: ${gaps.length} settled family record(s) name no ruleset version, ` +
+          `${late.length} dated outside August 2026; the /method sentence on them no longer holds as worded.`)
+        process.exit(1)
+      }
+      const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+      return { unversioned: words[gaps.length] || String(gaps.length) }
+    })(),
     // step 4's audit findings (method correction C), from the ablation output
     ...auditAdj
   }

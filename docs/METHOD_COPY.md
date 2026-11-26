@@ -139,7 +139,9 @@ for everything the site publishes.
   the two models disagreed, a few because a later check disputed their
   agreement. No model breaks a tie. Only a person settles one, and the ruling
   goes into the ledger. {{human_rulings}} rulings are on record so far. An assignment is recorded with the ruleset version that
-  applied at the time, because rule versions evolve.
+  applied at the time, because rule versions evolve. {{unversioned}} assignments
+  made in August 2026 carry no ruleset version, because the record does not show
+  which version applied when they were made.
 - **We count two kinds of unclassified relation separately.** *No family* means
   none of our families fits. *Text undecided* means Jung's sentence supports two
   readings. Counting them together would hide gaps in our vocabulary among real
