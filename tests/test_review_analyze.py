@@ -481,3 +481,25 @@ class StudyBControls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingTimeRule(unittest.TestCase):
+    """Addendum 4: a time over 300 s saved from 2026-11-26 on leaves the time measure;
+    reading A item 33 is invalid whatever its length; reading B and earlier saves wait."""
+
+    def test_rule(self):
+        recs = {33: {"seconds": 120, "saved": "2026-11-26T08:40:34"},
+                34: {"seconds": 400, "saved": "2026-11-26T09:30:00"},
+                35: {"seconds": 200, "saved": "2026-11-26T09:35:00"},
+                29: {"seconds": 486, "saved": "2026-11-14T15:00:00"}}
+        t = analyze.reading_time(recs, "refs", "author")
+        self.assertEqual(t["items_timed"], 2)  # 35 and 29
+        self.assertEqual(t["times_rejected"], {"invalid (addendum 4)": 1, "over 300 s (addendum 4)": 1})
+        # another reader's item 33 is not the invalid one
+        self.assertEqual(analyze.reading_time(recs, "refs", "author-reread")["items_timed"], 3)  # 33, 35, 29
+
+    def test_recall_waits_for_a_ruling(self):
+        recs = {1: {"seconds": 700, "saved": "2026-11-26T10:00:00"}}
+        t = analyze.reading_time(recs, "recall", "author")
+        self.assertEqual(t["items_timed"], 1)
+        self.assertNotIn("times_rejected", t)

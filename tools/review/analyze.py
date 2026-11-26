@@ -182,12 +182,41 @@ def hedge_matches(hedge, conf):
     return (hedge == "yes") == (confidence_class(conf) in ("medium", "low"))
 
 
-def reading_time(recs):
-    secs = sorted(x.get("seconds", 0) for x in recs.values() if x.get("seconds"))
-    if not secs:
+# Reading-time rule, addendum 4 (Damian, 2026-11-26: "any timings over 5 minutes should be
+# rejected, i'll be doing other stuff"). A time over TIME_CUT_SECONDS leaves the time measure
+# only; the answer stays in every other measure and the record keeps the seconds as saved.
+# Applied, as far as his words settle it, to items saved on or after TIME_RULE_FROM in the
+# modes below. Reading B (recall) and the items of reading A saved before that day wait for
+# his ruling (open questions in the addendum). INVALID_TIMES lists single times found invalid
+# whatever their length: reading A item 33, whose page stood open while he answered other
+# questions (2,391 s, saved 2026-11-26 08:40:34).
+TIME_CUT_SECONDS = 300
+TIME_RULE_FROM = "2026-11-26"
+TIME_RULE_MODES = {"refs", "stages", "wikidata"}
+INVALID_TIMES = {("refs", "author", 33)}
+
+
+def reading_time(recs, mode=None, reader=None):
+    kept, rejected = [], collections.Counter()
+    for item, x in recs.items():
+        sec = x.get("seconds")
+        if not sec:
+            continue
+        if (mode, reader, item) in INVALID_TIMES:
+            rejected["invalid (addendum 4)"] += 1
+        elif (mode in TIME_RULE_MODES and sec > TIME_CUT_SECONDS
+              and str(x.get("saved", "")) >= TIME_RULE_FROM):
+            rejected[f"over {TIME_CUT_SECONDS} s (addendum 4)"] += 1
+        else:
+            kept.append(sec)
+    if not kept and not rejected:
         return None
-    return {"items_timed": len(secs), "median_seconds": secs[len(secs) // 2],
-            "total_hours": round(sum(secs) / 3600, 2)}
+    kept.sort()
+    out = {"items_timed": len(kept), "median_seconds": kept[len(kept) // 2] if kept else None,
+           "total_hours": round(sum(kept) / 3600, 2)}
+    if rejected:
+        out["times_rejected"] = dict(rejected)
+    return out
 
 
 def fault_table(recs_iter):
@@ -306,7 +335,7 @@ def refs_report(sample, readers, boot=BOOT):
                                          c: {h: sum(1 for hh, cc in hedged if confidence_class(cc) == c and hh == h)
                                              for h in ("yes", "no")} for c in ("high", "medium", "low")}}
         r["fault_kinds"] = fault_table(recs.values())
-        t = reading_time(recs)
+        t = reading_time(recs, "refs", name)
         if t:
             r["reading_time"] = t
         out["readers"][name] = r
@@ -374,7 +403,7 @@ def recall_report(sample, readers, boot=BOOT):
         r["graph_claims_judged"] = dict(collections.Counter(v for x in recs.values()
                                                             for v in x["graph_judgements"].values()))
         r["paragraphs_with_no_relation"] = sum(bool(x.get("no_relation")) for x in recs.values())
-        t = reading_time(recs)
+        t = reading_time(recs, "recall", name)
         if t:
             r["reading_time"] = t
         out["readers"][name] = r
@@ -556,7 +585,7 @@ def stages_report(sample, readers):
                                      for g in STAGE_GROUPS}
         if any(items[i]["group"] == STUDYB for i in recs):
             r["studyb_controls"] = studyb_report(sample, items, recs)
-        t = reading_time(recs)
+        t = reading_time(recs, "stages", name)
         if t:
             r["reading_time"] = t
         out["readers"][name] = r
@@ -622,7 +651,7 @@ def wikidata_report(sample, readers):
         out["readers"][name] = {"parts": parts,
                                 "total": {"n": len(items), "right": sum(v["right"] for v in parts.values()),
                                           "wrong": len(wrong)},
-                                "wrong": wrong, "reading_time": reading_time(recs)}
+                                "wrong": wrong, "reading_time": reading_time(recs, "wikidata", name)}
     return out
 
 
@@ -632,7 +661,7 @@ def wikidata_main(time_only=False):
     if not readers:
         sys.exit("no records for the Wikidata check yet")
     if time_only:
-        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs)}
+        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs, "wikidata", name)}
                           for name, recs in readers.items()}, indent=1))
         return
     gaps = wikidata_incomplete(sample, readers)
@@ -656,7 +685,7 @@ def main(argv=None):
     if not readers:
         sys.exit("no reader records yet")
     if time_only:
-        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs)}
+        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs, mode, name)}
                           for name, recs in readers.items()}, indent=1))
         return
     gaps = incomplete(mode, sample, readers)
