@@ -3578,7 +3578,8 @@ var q=document.getElementById('land-q'),box=document.getElementById('land-hits')
 function run(){var v=fold(q.value).trim();if(!v){show(box,[],'');return}
 load().then(function(all){var hits=[];all.forEach(function(n,i){var r=rank(n,v);if(r<9)hits.push([r,i,n])});hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});show(box,hits.slice(0,8).map(function(h){return h[2]}),v)})}
 q.addEventListener('focus',load,{once:true});q.addEventListener('input',run);
-q.addEventListener('keydown',function(e){var links=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!links.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:links.length-1))%links.length;links.forEach(function(a,i){a.classList.toggle('on',i===on)})}
+q.addEventListener('focus',function(){box.hidden=false});q.addEventListener('input',function(){box.hidden=false});document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('.land-search'))box.hidden=true});
+q.addEventListener('keydown',function(e){var links=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!links.length)return;e.preventDefault();on=(on+(e.key==='ArrowDown'?1:links.length-1))%links.length;links.forEach(function(a,i){a.classList.toggle('on',i===on)});if(links[on].scrollIntoView)links[on].scrollIntoView({block:'nearest'})}
 else if(e.key==='Enter'){var a=links[on<0?0:on];if(a){e.preventDefault();location.href=a.getAttribute('href')}}
 else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()`
   {
@@ -3630,10 +3631,11 @@ ${EMIT_OPUS_PAGE ? `<a class="land-card" href="/opus"><span class="land-card-t">
 <span>open data, CC BY</span>
 </footer>`
     const landingStyle = `
-${LANDING_CSS}${HOME_SEARCH ? `.land-search { position: relative; z-index: 1; display: block; }
+${LANDING_CSS}${HOME_SEARCH ? `.land-search { position: relative; z-index: 3; display: block; }
 .land-search .std-search { width: 100%; box-sizing: border-box; }
-.land-hits { display: flex; flex-direction: column; margin-top: .3rem; }
-.land-hits:empty { display: none; }
+/* the hits float over the page, so the four cards keep their height */
+.land-hits { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; margin-top: .3rem; padding: .3rem; max-height: min(22rem, 60vh); overflow-y: auto; overscroll-behavior: contain; background: var(--panel); border: 1px solid var(--gold-dim); border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+.land-hits:empty, .land-hits[hidden] { display: none; }
 .land-hits a { padding: .35rem .5rem; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: .92rem; }
 .land-hits a:hover, .land-hits a:focus-visible, .land-hits a.on { background: var(--well); color: var(--gold); }
 .land-hits .latin { font-style: italic; color: var(--ink-faint); margin-left: .4rem; }
@@ -3986,6 +3988,9 @@ ${[...(yellow ? [yellow] : []), ...OPUS_PICKS.close.map(x => findPick(x))].map((
 .opus-pinned .opus-pin { position: sticky; top: var(--opus-top, 0px); height: calc(100vh - var(--opus-top, 0px)); overflow: hidden; }
 .opus-pinned .opus-seg { position: absolute; inset: 0; min-height: 0; padding: 1.5rem 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; overflow-y: auto; }
 .opus-pinned .opus-seg.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+/* no crossfade while the script sets or changes the mode: otherwise every panel fades out over
+   the first one on opening, and a later heading shows for a moment */
+.opus-hold .opus-seg { transition: none !important; }
 .opus-pinned .opus-pic { align-items: center; }
 .opus-pinned .opus-close { display: flex; flex-direction: column; justify-content: center; }
 .opus-frame { aspect-ratio: 3 / 4; border: 1px dashed currentColor; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .4rem; text-align: center; padding: 1rem; opacity: .75; font: .7rem var(--mono); letter-spacing: .08em; }
@@ -4071,8 +4076,9 @@ function colours(on,t){var gn=0,po=0,u=0;if(on){gn=ramp(t,.1,.42)*(1-ramp(t,.62,
 if(gr)gr.style.opacity=gn.toFixed(3);if(pk){pk.style.opacity=(po*.6).toFixed(3);pk.style.transform='translateX('+(-90+180*u).toFixed(1)+'%)'}if(pl)pl.style.opacity=po.toFixed(3)}
 function wantPinned(){var coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;return innerWidth>=768&&!(coarse&&innerHeight<900)}
 var io=null,imgs=[].slice.call(track.querySelectorAll('.opus-cut img'));
-function overflows(){var p=de.classList.contains('opus-pinned'),f=de.classList.contains('opus-flow'),o;top();de.classList.add('opus-pinned');de.classList.remove('opus-flow');o=segs.some(function(s){return s.scrollHeight>s.clientHeight+1});de.classList.toggle('opus-pinned',p);de.classList.toggle('opus-flow',f);return o}
-function setMode(){var w=wantPinned()&&!overflows()?'pinned':'flow';if(w===mode)return;mode=w;
+function hold(){de.classList.add('opus-hold');if(hold.p)return;hold.p=1;requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.remove('opus-hold');hold.p=0})})}
+function overflows(){hold();var p=de.classList.contains('opus-pinned'),f=de.classList.contains('opus-flow'),o;top();de.classList.add('opus-pinned');de.classList.remove('opus-flow');o=segs.some(function(s){return s.scrollHeight>s.clientHeight+1});de.classList.toggle('opus-pinned',p);de.classList.toggle('opus-flow',f);return o}
+function setMode(){var w=wantPinned()&&!overflows()?'pinned':'flow';if(w===mode)return;mode=w;hold();
 de.classList.toggle('opus-pinned',w==='pinned');de.classList.toggle('opus-flow',w==='flow');
 segs.forEach(function(s){s.classList.remove('is-active')});cur=-1;
 if(w==='flow'){if('IntersectionObserver' in window){io=io||new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});imgs.forEach(function(im){if(!im.classList.contains('in'))io.observe(im)})}else imgs.forEach(function(im){im.classList.add('in')})}}
