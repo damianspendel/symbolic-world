@@ -352,5 +352,145 @@ class FirstN(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+# ---- tab W: the Wikidata spot check, a separate check outside the registered readings ----
+
+WIKIDATA = "v3_wikidata_check_sample.json"
+
+
+class WikidataCheck(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        make_data_dir(cls.tmp)
+        shutil.copy(os.path.join(REVIEW, WIKIDATA), cls.tmp)
+        cls.sample = json.load(open(os.path.join(cls.tmp, WIKIDATA)))
+        cls.srv = Server(cls.tmp)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.stop()
+        shutil.rmtree(cls.tmp)
+
+    def get_json(self, path):
+        code, _, body = self.srv.req(path)
+        self.assertEqual(code, 200, body)
+        return json.loads(body)
+
+    def save(self, body, headers=None, srv=None):
+        code, _, out = (srv or self.srv).req("/api/save", "POST", {"reader": READER, "reading": "W", **body},
+                                             headers)
+        return code, json.loads(out)
+
+    def records(self):
+        p = os.path.join(self.tmp, f"v3_wikidata_{READER}.json")
+        return {r["item"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
+
+    def test_serves_38_items_one_at_a_time(self):
+        code, h, body = self.srv.req(f"/api/state?reading=W&reader={READER}")
+        self.assertEqual(code, 200)
+        self.assertEqual((h["Cache-Control"], h["X-Robots-Tag"]), ("no-store", "noindex, nofollow"))
+        st = json.loads(body)
+        self.assertEqual([x["item"] for x in st["items"]], list(range(1, 39)))
+        self.assertEqual(set(st["items"][0]), {"item", "saved"})
+        self.assertTrue(st["readings"]["W"]["check"])
+        self.assertIn("not a registered reading", st["readings"]["W"]["title"])
+        self.assertEqual(st["readings"]["W"]["records"], f"v3_wikidata_{READER}.json")
+        for bad in ("Q302", "qid", "wikidata_label", "christ", "part", "concept"):
+            self.assertNotIn(bad, body.decode(), bad)  # the list is ids and progress only
+        by_n = {it["item"]: it for it in self.sample["items"]}
+        for n in range(1, 39):
+            it = self.get_json(f"/api/item/W/{n}?reader={READER}")
+            src = by_n[n]
+            want = {"item", "key", "label", "qid", "wikidata_label", "wikidata_description", "wikidata_url",
+                    "node_kind", "kind", "record"} | ({"concept_url"} if src["kind"] == "figure" else set())
+            self.assertEqual(set(it), want, n)
+            self.assertEqual((it["key"], it["qid"], it["node_kind"], it["kind"]),
+                             (src["key"], src["qid"], src["kind"], "wikidata"))
+            self.assertEqual(it["wikidata_url"], f"https://www.wikidata.org/wiki/{src['qid']}")
+            self.assertNotIn("part", it)
+        for path in ("/api/item/W/0", "/api/item/W/39", "/api/item/W/1/", "/api/item/X/1", "/" + WIKIDATA,
+                     "/api/item/w/1"):
+            code, h, _ = self.srv.req(f"{path}?reader={READER}")
+            self.assertEqual(code, 404, path)
+            self.assertEqual((h["Cache-Control"], h["X-Robots-Tag"]), ("no-store", "noindex, nofollow"))
+
+    def test_page_has_tab_w_controls(self):
+        _, _, body = self.srv.req("/")
+        for want in (b'target="_blank" rel="noopener"', b"Right", b"Wrong", b"Wrong needs a note",
+                     b"not part of the registered readings"):
+            self.assertIn(want, body)
+
+    def test_wrong_needs_a_note(self):
+        self.assertEqual(self.save({"item": 3, "verdict": "wrong"})[0], 400)
+        self.assertEqual(self.save({"item": 3, "verdict": "wrong", "notes": "   "})[0], 400)
+        self.assertEqual(self.save({"item": 3, "verdict": "maybe", "notes": "x"})[0], 400)
+        self.assertEqual(self.save({"item": 3})[0], 400)
+        self.assertEqual(self.save({"item": 39, "verdict": "right"})[0], 400)
+        self.assertNotIn(3, self.records())
+        code, out = self.save({"item": 3, "verdict": "wrong", "notes": " the god, not the time-deity "})
+        self.assertEqual(code, 200, out)
+        self.assertEqual(self.records()[3]["notes"], "the god, not the time-deity")
+
+    def test_save_and_resume(self):
+        code, out = self.save({"item": 1, "verdict": "right", "seconds": 20, "key": "forged", "qid": "Q1",
+                               "part": "z", "visits": 9},
+                              {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148",
+                               "Cf-Ray": "abc"})
+        self.assertEqual(code, 200, out)
+        r = self.records()[1]
+        src = self.sample["items"][0]
+        self.assertEqual((r["key"], r["qid"], r["part"], r["kind"]), (src["key"], src["qid"], src["part"], src["kind"]))
+        self.assertEqual((r["device"], r["annotator"], r["check"]), ("mobile-tunnel", READER, "wikidata"))
+        self.assertEqual((r["seconds"], r["seconds_first"], r["visits"]), (20, 20, 1))
+        self.assertEqual((r["source_sha256"], r["seed"]), (self.sample["source_sha256"], self.sample["seed"]))
+        self.assertNotIn("reading", r)
+        # a second visit adds its time, as in readings A to D
+        self.save({"item": 1, "verdict": "wrong", "notes": "changed my mind", "seconds": 5})
+        r = self.records()[1]
+        self.assertEqual((r["verdict"], r["seconds"], r["seconds_last_visit"], r["visits"]), ("wrong", 25, 5, 2))
+        st = self.get_json(f"/api/state?reading=W&reader={READER}")
+        self.assertTrue(st["items"][0]["saved"])
+        other = Server(self.tmp)
+        try:
+            code, _, body = other.req(f"/api/item/W/1?reader={READER}")
+            rec = json.loads(body)["record"]
+            self.assertEqual(set(rec), {"verdict", "notes", "seconds", "saved"})
+            self.assertEqual((rec["verdict"], rec["notes"]), ("wrong", "changed my mind"))
+        finally:
+            other.stop()
+
+    def test_readings_a_to_d_untouched(self):
+        self.save({"item": 2, "verdict": "right"})
+        for reading, n in (("A", 100), ("B", 40), ("C", 185), ("D", 25)):
+            st = self.get_json(f"/api/state?reading={reading}&reader={READER}")
+            self.assertEqual(len(st["items"]), n)
+            self.assertFalse(any(x["saved"] for x in st["items"]))
+            self.assertEqual(st["readings"][reading]["n"], n)
+            self.assertNotIn("check", st["readings"][reading])
+        self.assertEqual(list(st["readings"]), ["A", "B", "C", "D", "W"])
+        # a W answer is no answer for A, and an A answer is no answer for W
+        self.assertEqual(self.save({"item": 2, "reading": "A", "verdict": "right"})[0], 400)
+        self.assertEqual(self.save({"item": 2, "support": "supported", "voice": "jung-asserts", "hedge": "no"})[0],
+                         400)
+        made = sorted(f for f in os.listdir(self.tmp) if f.startswith("v3_") and not f.endswith("_sample.json"))
+        self.assertEqual(made, [f"v3_wikidata_{READER}.json"])
+
+    def test_no_tab_w_without_its_sample(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            make_data_dir(tmp)
+            srv = Server(tmp)
+            try:
+                code, _, body = srv.req(f"/api/state?reading=A&reader={READER}")
+                self.assertEqual(list(json.loads(body)["readings"]), ["A", "B", "C", "D"])
+                self.assertEqual(srv.req(f"/api/state?reading=W&reader={READER}")[0], 400)
+                self.assertEqual(srv.req(f"/api/item/W/1?reader={READER}")[0], 404)
+                self.assertEqual(self.save({"item": 1, "verdict": "right"}, srv=srv)[0], 400)
+            finally:
+                srv.stop()
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()

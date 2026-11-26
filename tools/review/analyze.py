@@ -5,6 +5,7 @@
   python3 tools/review/analyze.py recall              # reading B
   python3 tools/review/analyze.py stages              # reading C
   python3 tools/review/analyze.py refs --time-only    # reading time alone, on a reading not yet complete
+  python3 tools/review/analyze.py wikidata            # the separate Wikidata check (tab W), not a reading
 
 The analysis refuses to run unless every item in a reader's scope has a full
 answer (note, part 10). The scope is the whole sample, or the first N items in
@@ -41,6 +42,12 @@ number faulty with a Wilson interval; the share faulty among the unflagged
 sample; corrected specificity and catch rate for each gate, with the unflagged
 sample scaled up to its population and a range from the Wilson interval on that
 sample; faulty controls by the number of gates that flagged them.
+
+The Wikidata check (tab W) is no reading of the registration note and none of
+the measures above. `wikidata` counts Right and Wrong for each part of its
+sample (b, the links accepted on thin evidence; c, the seeded sample) and lists
+every Wrong with its note. Like the readings, it refuses to run until every one
+of the 38 items has an answer, a Wrong with a note.
 
 Reader files named smoke-* are skipped. The functions take records as
 arguments, so tests/test_review_analyze.py runs them on synthetic records.
@@ -566,10 +573,83 @@ def load_readers(mode, review=None):
     return out
 
 
+# ---------- the Wikidata check (tab W): outside the registered measures ----------
+
+WIKIDATA_FILE = "v3_wikidata_check_sample.json"
+WIKIDATA_PARTS = {"b": "accepted on thin evidence", "c": "seeded sample"}
+
+
+def load_wikidata_readers(review=None):
+    out = {}
+    for path in sorted(glob.glob(os.path.join(review or REVIEW, "v3_wikidata_*.json"))):
+        name = os.path.basename(path)[len("v3_wikidata_"):-5]
+        if not name.endswith("_sample") and not name.startswith("smoke"):
+            out[name] = {r["item"]: r for r in json.load(open(path))}
+    return out
+
+
+def wikidata_answered(rec):
+    return rec.get("verdict") == "right" or (rec.get("verdict") == "wrong"
+                                             and bool(str(rec.get("notes") or "").strip()))
+
+
+def wikidata_incomplete(sample, readers):
+    """reader -> the items without a full answer. Empty when every reader is done."""
+    out = {}
+    for name, recs in readers.items():
+        missing = [i for i in range(1, sample["n"] + 1) if i not in recs or not wikidata_answered(recs[i])]
+        if missing:
+            out[name] = missing
+    return out
+
+
+def wikidata_report(sample, readers):
+    items = {it["item"]: it for it in sample["items"]}
+    out = {"check": "wikidata", "registered": False,
+           "note": "A separate check of tools/linking/wikidata_links.json, outside the registration note.",
+           "source_sha256": sample["source_sha256"], "seed": sample["seed"], "readers": {}}
+    for name, recs in readers.items():
+        parts = {}
+        for p, title in WIKIDATA_PARTS.items():
+            ids = [i for i, it in items.items() if it["part"] == p]
+            parts[p] = {"title": title, "n": len(ids),
+                        "right": sum(1 for i in ids if recs[i]["verdict"] == "right"),
+                        "wrong": sum(1 for i in ids if recs[i]["verdict"] == "wrong")}
+        wrong = [{"item": i, "part": items[i]["part"], "kind": items[i]["kind"], "key": items[i]["key"],
+                  "label": items[i]["label"], "qid": items[i]["qid"], "wikidata_label": items[i]["wikidata_label"],
+                  "notes": recs[i].get("notes", "")}
+                 for i in sorted(items) if recs[i]["verdict"] == "wrong"]
+        out["readers"][name] = {"parts": parts,
+                                "total": {"n": len(items), "right": sum(v["right"] for v in parts.values()),
+                                          "wrong": len(wrong)},
+                                "wrong": wrong, "reading_time": reading_time(recs)}
+    return out
+
+
+def wikidata_main(time_only=False):
+    sample = json.load(open(os.path.join(REVIEW, WIKIDATA_FILE), encoding="utf-8"))
+    readers = load_wikidata_readers()
+    if not readers:
+        sys.exit("no records for the Wikidata check yet")
+    if time_only:
+        print(json.dumps({name: {"items_saved": len(recs), "reading_time": reading_time(recs)}
+                          for name, recs in readers.items()}, indent=1))
+        return
+    gaps = wikidata_incomplete(sample, readers)
+    if gaps:
+        sys.exit("Refusing: the Wikidata check is not complete. Items without a full answer: "
+                 + "; ".join(f"{k}: {len(v)} ({', '.join(map(str, v[:12]))}{', ...' if len(v) > 12 else ''})"
+                             for k, v in gaps.items())
+                 + ". Use --time-only for reading time.")
+    print(json.dumps(wikidata_report(sample, readers), indent=1, ensure_ascii=False))
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     time_only = "--time-only" in argv
     argv = [a for a in argv if a != "--time-only"]
+    if argv and argv[0] == "wikidata":
+        return wikidata_main(time_only)
     mode = argv[0] if argv and argv[0] in FILES else "refs"
     sample = json.load(open(os.path.join(REVIEW, FILES[mode])))
     readers = load_readers(mode)

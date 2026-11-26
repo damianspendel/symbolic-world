@@ -186,3 +186,13 @@ These are estimates. The app records actual times, and the first ten items will 
 - Reading B: the 40 paragraphs come to 10,755 words. One of them runs to 1,604 words. At eight to twelve minutes a paragraph, the reading takes 5.5 to 8 hours.
 - Reading C: the 110 stage paragraphs come to 27,747 words and the 75 Study B paragraphs to 17,558, 245 on average across the 185. At three to four minutes an item, the reading takes about eleven hours.
 - Reading D: the 25 items take about an hour and a half.
+
+## A separate check: the Wikidata links (tab W)
+
+The app has a fifth tab, W, for a spot check of the graph's links to Wikidata. The check is outside the registration note. It is none of readings A to D, and no registered measure uses it.
+
+The sample is 38 links from `tools/linking/wikidata_links.json`: first the 8 links the checker accepted on thin evidence, in file order, then 30 of the other links drawn with the seed 20261113. `tools/review/draw_wikidata_check.py` writes it to `pipeline/review/v3_wikidata_check_sample.json` with the links file's sha256 and the seed, and `--check` redraws it and compares.
+
+Each item shows the graph node: its label, its kind (figure, author or text) and, for a figure, a link to its concept page. Below it are the Wikidata item's label and description and a link that opens the entry on Wikidata in a new tab. The question is whether the link is right, that is, whether the Wikidata item names the same thing as the node. The answer is Right or Wrong, keys r and x at the desktop, and a Wrong needs a note. The screen does not say which of the two parts an item comes from, and it shows no corpus text.
+
+The records go to `v3_wikidata_<reader>.json`, in the same folder as the reading records, with the device field and the reading time kept as in the other tabs. The installer copies the check's sample into the installed copy, and the tab appears there once the installer has run and the agent has restarted. `python3 tools/review/analyze.py wikidata` counts Right and Wrong in each part and lists every Wrong with its note. It refuses to run until all 38 items have an answer.

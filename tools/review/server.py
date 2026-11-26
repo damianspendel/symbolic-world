@@ -12,12 +12,21 @@ then open http://127.0.0.1:8792. The page has a tab for each reading:
   C  stage decisions and Study B controls   pipeline/review/v3_stages_sample.json
   D  re-read: the first 25 items of A, saved under <reader>-reread
 
+and, when its sample file is present, a fifth tab that is no reading:
+
+  W  Wikidata links          pipeline/review/v3_wikidata_check_sample.json
+
+W is a spot check of 38 links from graph nodes to Wikidata, outside the
+registration note. It asks one question, Right or Wrong, with a note required on
+Wrong, and writes v3_wikidata_<reader>.json beside the other records. It shows
+labels, Q-ids and Wikidata descriptions only, no corpus text.
+
 The reader name is chosen in the page, default `author`. Records go to
 v3_<mode>_<reader>.json (mode refs, recall or stages; reading D writes
 v3_refs_<reader>-reread.json) in pipeline/review/, or in the data dir for the
 installed copy. They hold answers, ids, sentence numbers, notes, seconds and a
 `device` field set by the server, and no paragraph text. The protocol is
-docs/READING_PROTOCOL_v3.md, the registration note fixes the questions.
+docs/READING_PROTOCOL_v3.md, the registration note fixes the questions of A to D.
 
 Text. The server binds 127.0.0.1 only. From the repo it reads paragraph text from
 data/paragraphs.jsonl, reading C's proposals from the local pipeline/work
@@ -27,7 +36,7 @@ reading_text.json, which `--export-bundle` writes with only what the samples
 need. /api/state returns ids and progress, never text. /api/item/<reading>/<n>
 returns one item's text when the reader opens it.
 
-Routes. GET / (the page), GET /api/state, GET /api/item/<reading>/<n>, POST
+Routes. GET / (the page), GET /api/state, GET /api/item/<tab>/<n>, POST
 /api/save. Everything else is 404, and nothing else is served from disk. Every
 response carries Cache-Control: no-store and X-Robots-Tag: noindex, nofollow.
 
@@ -61,6 +70,15 @@ READINGS = {
     "C": ("stages", "C. Stage decisions and study controls", "", None),
     "D": ("refs", "D. Re-read", "-reread", 25),
 }
+# Checks that are no reading of the registration note: a tab each, served only when
+# the sample file is in the data dir. tab -> (mode, title, record-name suffix, fixed scope)
+CHECK_SAMPLES = {"wikidata": "v3_wikidata_check_sample.json"}
+CHECKS = {
+    "W": ("wikidata", "W. Wikidata links (a separate check, not a registered reading)", "", None),
+}
+VERDICT = ("right", "wrong")
+WIKIDATA_SHOWN = ("item", "key", "label", "qid", "wikidata_label", "wikidata_description", "wikidata_url",
+                  "concept_url")
 # "source" is hidden too: the pipeline names a source mostly on claims it labels reports or quotes,
 # so showing it would give away the voice label (registration note, part 2).
 HIDDEN = {"pipeline_claim_type", "pipeline_confidence", "stratum", "weight", "in_july_sample", "source"}
@@ -217,6 +235,8 @@ def add_visit_time(rec, prev):
 # ---------- what the browser may see ----------
 
 def public_item(mode, item, bundle):
+    if mode == "wikidata":  # no corpus text; the part (thin accept or sampled) stays out of view
+        return {**{k: item[k] for k in WIKIDATA_SHOWN if k in item}, "node_kind": item["kind"]}
     p = bundle["paragraphs"].get(pkey(item["volume"], item["paragraph"]), {"text": "(paragraph not found)"})
     if mode == "stages":
         c = bundle["stage_claims"][item["id"]]
@@ -245,12 +265,13 @@ ANSWER_KEYS = {
     "ab": ("support_A", "support_B", "voice", "prefer", "notes", "seconds"),
     "recall": ("no_relation", "blind_list", "listed", "graph_judgements", "graph_claim_ids",
                "revealed_at_seconds", "notes", "seconds"),
+    "wikidata": ("verdict", "notes", "seconds"),
 }
 
 
 def kind_of(mode, item):
-    if mode == "recall":
-        return "recall"
+    if mode in ("recall", "wikidata"):
+        return mode
     return "ab" if item.get("ab_order") else "single"
 
 
@@ -277,6 +298,11 @@ def check_answers(rec, kind):
             return "question 4 is not asked after Supported"
         if rec.get("fault") == "other" and not notes:
             return "Other needs a note"
+    elif kind == "wikidata":
+        if rec.get("verdict") not in VERDICT:
+            return "Right or Wrong is unanswered"
+        if rec["verdict"] == "wrong" and not notes:
+            return "Wrong needs a note"
     elif kind == "ab":
         if rec.get("support_A") not in SUPPORT or rec.get("support_B") not in SUPPORT:
             return "question 1 is unanswered for A or B"
@@ -307,6 +333,8 @@ class App:
     def __init__(self, samples, bundle, records_dir, first=None):
         self.samples, self.bundle, self.records_dir = samples, bundle, records_dir
         self.items = {m: {it["item"]: it for it in s["items"]} for m, s in samples.items()}
+        # the four readings, then each check whose sample is present
+        self.readings = {**READINGS, **{t: v for t, v in CHECKS.items() if v[0] in samples}}
         n_a = samples["refs"]["n"]
         self.first = first
         self.scope = {}
@@ -317,9 +345,12 @@ class App:
             if fixed:
                 n = min(fixed, n_a)
             self.scope[r] = n
+        for t, (mode, _, _, _) in self.readings.items():
+            if t not in READINGS:
+                self.scope[t] = samples[mode]["n"]
 
     def record_path(self, reading, reader):
-        mode, _, suffix, _ = READINGS[reading]
+        mode, _, suffix, _ = self.readings[reading]
         return os.path.join(self.records_dir, f"v3_{mode}_{reader}{suffix}.json")
 
     def read_records(self, reading, reader):
@@ -327,18 +358,21 @@ class App:
         return {r["item"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
 
     def in_scope(self, reading, n):
-        return isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= self.scope[reading]
+        return (reading in self.scope and isinstance(n, int) and not isinstance(n, bool)
+                and 1 <= n <= self.scope[reading])
 
     def state(self, reading, reader):
-        mode = READINGS[reading][0]
+        mode = self.readings[reading][0]
         done = self.read_records(reading, reader)
         ids = [i for i in sorted(self.items[mode]) if self.in_scope(reading, i)]
         readings = {}
-        for r, (m, title, suffix, _) in READINGS.items():
+        for r, (m, title, suffix, _) in self.readings.items():
             d = self.read_records(r, reader)
             readings[r] = {"title": title, "n": self.scope[r],
                            "saved": sum(1 for i in d if self.in_scope(r, i)),
                            "records": f"v3_{m}_{reader}{suffix}.json"}
+            if r not in READINGS:
+                readings[r]["check"] = True
         s = self.samples[mode]
         return {"reading": reading, "mode": mode, "reader": reader,
                 "release": s.get("graph_release") or s.get("stage_items_release"),
@@ -346,7 +380,7 @@ class App:
                 "items": [{"item": i, "saved": i in done} for i in ids]}
 
     def item(self, reading, reader, n):
-        mode = READINGS[reading][0]
+        mode = self.readings[reading][0]
         src = self.items[mode][n]
         prev = self.read_records(reading, reader).get(n)
         out = public_item(mode, src, self.bundle)
@@ -356,11 +390,11 @@ class App:
 
     def save(self, body, device):  # noqa: C901 (one place that decides what a record holds)
         reading, reader, n = body.get("reading"), body.get("reader"), body.get("item")
-        if reading not in READINGS or not valid_reader(reader):
+        if reading not in self.readings or not valid_reader(reader):
             return 400, {"ok": False, "error": "unknown reading or reader"}
         if not self.in_scope(reading, n):
             return 400, {"ok": False, "error": "unknown item"}
-        mode, _, suffix, _ = READINGS[reading]
+        mode, _, suffix, _ = self.readings[reading]
         src = self.items[mode][n]
         kind = kind_of(mode, src)
         rec = answers_only(body, kind)
@@ -374,6 +408,13 @@ class App:
         if why:
             return 400, {"ok": False, "error": why}
         s = self.samples[mode]
+        if mode == "wikidata":
+            # Ids come from the sample file, never from the browser; the tab is a check, not a reading.
+            rec.update({k: src[k] for k in ("item", "part", "kind", "key", "qid")})
+            rec.update({"annotator": reader + suffix, "check": "wikidata", "device": device,
+                        "saved": datetime.datetime.now().isoformat(timespec="seconds"),
+                        "source_sha256": s["source_sha256"], "seed": s["seed"]})
+            return self._write(reading, reader, rec)
         # Ids come from the sample file, never from the browser.
         rec.update({"item": src["item"], "volume": src["volume"], "paragraph": src["paragraph"],
                     "annotator": reader + suffix, "reading": reading, "device": device,
@@ -393,6 +434,9 @@ class App:
             rec.update({k: src[k] for k in ("claim_id", "edge_index", "ref_index", "subject", "relation", "object")})
         elif mode == "recall":
             rec["sentence_splitter"] = SPLITTER
+        return self._write(reading, reader, rec)
+
+    def _write(self, reading, reader, rec):
         path = self.record_path(reading, reader)
         done = self.read_records(reading, reader)
         add_visit_time(rec, done.get(rec["item"]))
@@ -411,7 +455,7 @@ def valid_reader(name):
             and name != "sample")
 
 
-ITEM_PATH = re.compile(r"/api/item/([A-D])/([1-9][0-9]{0,3})")
+ITEM_PATH = re.compile(r"/api/item/([A-DW])/([1-9][0-9]{0,3})")
 
 
 def make_handler(app: App, default_reader="author"):
@@ -453,7 +497,7 @@ def make_handler(app: App, default_reader="author"):
                 return self._send(page, "text/html; charset=utf-8")
             if path == "/api/state":
                 reading, reader = self._query()
-                if reading not in READINGS or not valid_reader(reader):
+                if reading not in app.readings or not valid_reader(reader):
                     return self._json({"ok": False, "error": "unknown reading or reader"}, 400)
                 return self._json(app.state(reading, reader))
             m = ITEM_PATH.fullmatch(path)
@@ -525,6 +569,11 @@ nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .bar button{min-height:48px;min-width:7rem;font-size:1rem}
 .err{color:#d98f5f;font-size:.85rem;min-height:1.2em}
 #reader{width:9rem}
+.tabs .sep{color:var(--dim);font-family:monospace;font-size:.72rem;align-self:center;margin-left:.3rem}
+.check{color:var(--dim);font-size:.8rem;border:1px dashed var(--line);border-radius:7px;padding:.35rem .6rem;margin:.5rem 0}
+.wd a,.meta a{color:var(--gold)} .wd .desc{color:var(--hi);margin:.2rem 0 .4rem}
+.btns.big{display:grid;grid-template-columns:1fr 1fr}
+.btns.big button{min-height:64px;font-size:1.15rem}
 @media (max-width:640px){
   body{padding:.5rem .7rem 6rem}
   .para{max-height:none;font-size:1rem}
@@ -595,11 +644,13 @@ function questions(){
 async function api(url,opt){const r=await fetch(url,opt); const d=await r.json(); if(!r.ok) throw new Error(d.error||r.status); return d;}
 function tabs(){
   document.getElementById('tabs').innerHTML=Object.entries(S.readings).map(([k,v])=>
-    `<button class="${k===reading?'on':''}" title="${esc(v.title)}" onclick="setReading('${k}')">${k} <span class="key">${v.saved}/${v.n}</span></button>`).join('');
+    `${v.check?'<span class="sep">check</span>':''}<button class="${k===reading?'on':''}" title="${esc(v.title)}" onclick="setReading('${k}')">${k} <span class="key">${v.saved}/${v.n}</span></button>`).join('');
 }
 async function load(keepIdx){
   try{ S=await api(`/api/state?reading=${reading}&reader=${encodeURIComponent(reader)}`); }
-  catch(e){ document.getElementById('app').innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
+  catch(e){
+    if(reading==='W'){ reading='A'; localStorage.setItem('sw-reading','A'); return load(false); }  // no check served here
+    document.getElementById('app').innerHTML=`<p class="err">${esc(e.message)}</p>`; return; }
   list=S.items; tabs();
   if(!keepIdx){ idx=list.findIndex(x=>!x.saved); if(idx<0) idx=0; }
   await open_();
@@ -631,7 +682,7 @@ async function open_(){
   IT=null; document.getElementById('app').innerHTML='loading…';
   const got=await api(`/api/item/${reading}/${list[at].item}?reader=${encodeURIComponent(reader)}`);
   if(mine!==opening) return;  // a later click opened another item: drop this answer
-  IT=got; idx=at; t0=Date.now(); nav(); (IT.kind==='recall'?renderRecall:renderClaim)(); window.scrollTo(0,0);
+  IT=got; idx=at; t0=Date.now(); nav(); (IT.kind==='recall'?renderRecall:IT.kind==='wikidata'?renderWikidata:renderClaim)(); window.scrollTo(0,0);
 }
 async function post(rec){
   rec.seconds=Math.round((Date.now()-t0)/1000);
@@ -738,11 +789,49 @@ function saveRecall(){
         graph_claim_ids:IT.graph_claims.map(g=>g.claim_id),revealed_at_seconds:revealAt,notes:recNotes.trim()});
 }
 
+/* ---------- tab W: the Wikidata spot check (no reading of the registration note) ---------- */
+let wd=null;
+function renderWikidata(){
+  const it=IT, prev=it.record||{};
+  wd=prev.verdict||null;
+  const node=it.concept_url?`<a href="${esc(it.concept_url)}" target="_blank" rel="noopener">concept page ↗</a>`:'no concept page';
+  document.getElementById('app').innerHTML=`
+  <div class="check">A separate check of the graph's links to Wikidata. It is not part of the registered readings A to D.</div>
+  <div class="q">Graph node</div>
+  <div class="edge">${esc(it.label)}</div>
+  <div class="meta">item ${it.item} · ${esc(it.node_kind)} · ${esc(it.key)} · ${node}${prev.saved?` · saved ${esc(prev.saved)}`:''}</div>
+  <div class="q">Wikidata item</div>
+  <div class="gc wd"><span class="t">${esc(it.wikidata_label||'(no English label)')}</span> <span class="key" style="display:inline">${esc(it.qid)}</span>
+    <div class="desc">${esc(it.wikidata_description||'(no description)')}</div>
+    <a href="${esc(it.wikidata_url)}" target="_blank" rel="noopener">Open ${esc(it.qid)} on Wikidata ↗</a></div>
+  <div class="q">Is the link right? <span class="hint">Right when the Wikidata item names the same thing as the graph node. A note is required for Wrong.</span> <span class="key">r x</span></div>
+  <div class="btns big" id="wdbtns"></div>
+  <div class="q">Notes</div><textarea id="notes" rows="2" placeholder="Why it is wrong, or the right Q-id if you know it.">${esc(prev.notes||'')}</textarea>`;
+  drawWd();
+  document.getElementById('save').onclick=saveWikidata;
+}
+function drawWd(){
+  document.getElementById('wdbtns').innerHTML=[['right','Right','r'],['wrong','Wrong','x']].map(([v,l,k])=>
+    `<button class="${wd===v?'sel':''}" onclick="pickWd('${v}')"><span class="key">${k}</span> ${l}</button>`).join('');
+}
+function pickWd(v){ wd=v; drawWd(); }
+function saveWikidata(){
+  if(!wd){alert('Answer Right or Wrong.');return;}
+  const notes=document.getElementById('notes').value.trim();
+  if(wd==='wrong'&&!notes){alert('Wrong needs a note.');document.getElementById('notes').focus();return;}
+  post({verdict:wd,notes});
+}
+
 /* ---------- keys, desktop ---------- */
 document.addEventListener('keydown',e=>{
   if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||!IT) return;
   if(e.key==='b'){go(-1);return;}
   if(IT.kind==='recall') return;
+  if(IT.kind==='wikidata'){
+    if(e.key==='r') pickWd('right'); else if(e.key==='x') pickWd('wrong');
+    else if(e.key==='Enter'){e.preventDefault(); saveWikidata();}
+    return;
+  }
   for(const q of questions()) for(const [v,,k] of q.options) if(k&&e.key===k){pick(q.key,v);return;}
   if(e.key==='Enter'){e.preventDefault(); saveClaim();}
   if(e.key==='c'){const b=document.getElementById('cpq'); if(b) b.click();}
@@ -759,7 +848,11 @@ class ReusableServer(ThreadingHTTPServer):
 
 
 def load_samples(d):
-    return {m: json.load(open(os.path.join(d, f))) for m, f in SAMPLES.items()}
+    out = {m: json.load(open(os.path.join(d, f))) for m, f in SAMPLES.items()}
+    for m, f in CHECK_SAMPLES.items():  # a check's tab appears only when its sample is there
+        if os.path.exists(os.path.join(d, f)):
+            out[m] = json.load(open(os.path.join(d, f), encoding="utf-8"))
+    return out
 
 
 def main(argv=None):
@@ -799,7 +892,8 @@ def main(argv=None):
         srv = ReusableServer(("127.0.0.1", args.port), make_handler(app, args.reader))
     except OSError:
         raise SystemExit(f"Port {args.port} is busy. Pass --port, or free it: lsof -ti :{args.port} | xargs kill")
-    print(f"readings A {app.scope['A']}, B {app.scope['B']}, C {app.scope['C']}, D {app.scope['D']} items "
+    checks = "".join(f", check {t} {app.scope[t]}" for t in app.readings if t not in READINGS)
+    print(f"readings A {app.scope['A']}, B {app.scope['B']}, C {app.scope['C']}, D {app.scope['D']} items{checks} "
           f"-> http://127.0.0.1:{args.port}  (records: {records_dir}; local only)", flush=True)
     srv.serve_forever()
 
