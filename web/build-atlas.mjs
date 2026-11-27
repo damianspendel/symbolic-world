@@ -3937,9 +3937,9 @@ ${st ? `<p class="opus-stage">${esc(st.note)}${st.para && !st.inline ? ` CW 16 ย
 <ul class="opus-claims">
 ${claimsHtml}
 </ul>
-${shimmer}
 ${OPUS_SHOW_TILES ? tileHtml(n) : ''}
 </div>
+${shimmer}
 </section>`
     }).join('\n')
     derived(1550)   // the Rosarium's first printing, a fact of the book, not a count
@@ -4002,6 +4002,16 @@ ${[...(yellow ? [yellow] : []), ...OPUS_PICKS.close.map(x => findPick(x))].map((
 .opus-hold .opus-seg { transition: none !important; }
 .opus-pinned .opus-pic { align-items: center; }
 .opus-pinned .opus-close { display: flex; flex-direction: column; justify-content: center; }
+/* picture 7 has the most text: three claims and the ยง480 quote. Pinned, the quote
+   sits under the woodcut, the woodcut column is narrower and the claims closer, so
+   the panel needs no taller a window than picture 2 (2026-11-27). On a phone the
+   quote follows the claims as before */
+.opus-pinned #picture-7 { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: center; }
+.opus-pinned #picture-7 > .opus-cut { grid-column: 1; grid-row: 1; }
+.opus-pinned #picture-7 > .opus-text { grid-column: 2; grid-row: 1 / span 2; }
+.opus-pinned #picture-7 > .opus-outside { grid-column: 1; grid-row: 2; }
+.opus-pinned #picture-7 .opus-claims { margin: .7rem 0; }
+.opus-pinned #picture-7 .opus-claim { margin-bottom: .9rem; }
 .opus-frame { aspect-ratio: 3 / 4; border: 1px dashed currentColor; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .4rem; text-align: center; padding: 1rem; opacity: .75; font: .7rem var(--mono); letter-spacing: .08em; }
 .opus-frame-t { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0; }
 .opus-text h2 { margin: .2rem 0 .8rem; }

@@ -88,6 +88,16 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 .opus-hold .opus-seg { transition: none !important; }
 .opus-pinned .opus-pic { align-items: center; }
 .opus-pinned .opus-close { display: flex; flex-direction: column; justify-content: center; }
+/* picture 7 has the most text: three claims and the §480 quote. Pinned, the quote
+   sits under the woodcut, the woodcut column is narrower and the claims closer, so
+   the panel needs no taller a window than picture 2 (2026-11-27). On a phone the
+   quote follows the claims as before */
+.opus-pinned #picture-7 { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: center; }
+.opus-pinned #picture-7 > .opus-cut { grid-column: 1; grid-row: 1; }
+.opus-pinned #picture-7 > .opus-text { grid-column: 2; grid-row: 1 / span 2; }
+.opus-pinned #picture-7 > .opus-outside { grid-column: 1; grid-row: 2; }
+.opus-pinned #picture-7 .opus-claims { margin: .7rem 0; }
+.opus-pinned #picture-7 .opus-claim { margin-bottom: .9rem; }
 .opus-frame { aspect-ratio: 3 / 4; border: 1px dashed currentColor; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .4rem; text-align: center; padding: 1rem; opacity: .75; font: .7rem var(--mono); letter-spacing: .08em; }
 .opus-frame-t { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0; }
 .opus-text h2 { margin: .2rem 0 .8rem; }
@@ -173,8 +183,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;he is a trinity, triunus or trinus, the chthonic, lower, or even infernal counterpart of the Heavenly Trinity&rdquo;</blockquote><p class="opus-cite">CW 16 §403 · Jung reports a parallel</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-2" data-stage="none">
 <figure class="opus-cut"><img src="/opus-rosarium-02.jpg" width="792" height="1100" alt="Woodcut 2 of the Rosarium philosophorum (1550): King and Queen" loading="eager"></figure>
@@ -192,8 +202,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;the desired coniunctio was not a legitimate union but was always—one could almost say, on principle—incestuous&rdquo;</blockquote><p class="opus-cite">CW 16 §415 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-3" data-stage="none">
 <figure class="opus-cut"><img src="/opus-rosarium-03.jpg" width="893" height="1100" alt="Woodcut 3 of the Rosarium philosophorum (1550): The Naked Truth" loading="lazy"></figure>
@@ -209,8 +219,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;Repression leads to a one-sided development if not to stagnation, and eventually to neurotic dissociation.&rdquo;</blockquote><p class="opus-cite">CW 16 §452 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-4" data-stage="none">
 <figure class="opus-cut"><img src="/opus-rosarium-04.jpg" width="1022" height="1005" alt="Woodcut 4 of the Rosarium philosophorum (1550): Immersion in the Bath" loading="lazy"></figure>
@@ -227,8 +237,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;The unrelated human being lacks wholeness, for he can achieve wholeness only through the soul&rdquo;</blockquote><p class="opus-cite">CW 16 §454 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-5" data-stage="none">
 <figure class="opus-cut"><img src="/opus-rosarium-05.jpg" width="1109" height="892" alt="Woodcut 5 of the Rosarium philosophorum (1550): The Conjunction" loading="lazy"></figure>
@@ -243,8 +253,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;the coitus is taking place in the water, the mare tenebrositatis, i.e., the unconscious&rdquo;</blockquote><p class="opus-cite">CW 16 §459 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-6" data-stage="black">
 <figure class="opus-cut"><img src="/opus-rosarium-06.jpg" width="1120" height="779" alt="Woodcut 6 of the Rosarium philosophorum (1550): Death" loading="lazy"></figure>
@@ -259,8 +269,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;The coniunctio was incestuous and therefore sinful, leaving pollution behind it. The nigredo always appears in conjunction with tenebrositas&rdquo;</blockquote><p class="opus-cite">CW 16 §468 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-7" data-stage="black">
 <figure class="opus-cut"><img src="/opus-rosarium-07.jpg" width="982" height="1100" alt="Woodcut 7 of the Rosarium philosophorum (1550): The Ascent of the Soul" loading="lazy"></figure>
@@ -276,9 +286,9 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <li class="opus-claim"><p class="opus-rel"><a href="/concept-nigredo">Nigredo</a> <em title="parallels">parallels</em> <a href="/concept-dark-night-of-the-soul">Dark night of the soul</a></p>
 <blockquote class="ev">&ldquo;allows us to adduce as a parallel to the nigredo the writings of St. John of the Cross concerning the “dark night.”&rdquo;</blockquote><p class="opus-cite">CW 16 §479 · Jung asserts</p></li>
 </ul>
-<blockquote class="opus-outside">&ldquo;The appearance of the colours in the alchemical vessel, the so-called cauda pavonis, denotes the spring, the renewal of life&rdquo;<span class="opus-cite">CW 16 §480 · Jung asserts · a quote outside the graph, checked against its paragraph</span></blockquote>
 
 </div>
+<blockquote class="opus-outside">&ldquo;The appearance of the colours in the alchemical vessel, the so-called cauda pavonis, denotes the spring, the renewal of life&rdquo;<span class="opus-cite">CW 16 §480 · Jung asserts · a quote outside the graph, checked against its paragraph</span></blockquote>
 </section>
 <section class="opus-pic opus-seg" id="picture-8" data-stage="fade">
 <figure class="opus-cut"><img src="/opus-rosarium-08.jpg" width="1088" height="1100" alt="Woodcut 8 of the Rosarium philosophorum (1550): Purification" loading="lazy"></figure>
@@ -293,8 +303,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;the nigredo gives way to the albedo&rdquo;</blockquote><p class="opus-cite">CW 16 §493 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-9" data-stage="white">
 <figure class="opus-cut"><img src="/opus-rosarium-09.jpg" width="993" height="1100" alt="Woodcut 9 of the Rosarium philosophorum (1550): The Return of the Soul" loading="lazy"></figure>
@@ -309,8 +319,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;They call it their resurrection, because the white rises up out of the black&rdquo;</blockquote><p class="opus-cite">CW 16 §515 · Jung quotes a source</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-pic opus-seg" id="picture-10" data-stage="white">
 <figure class="opus-cut"><img src="/opus-rosarium-10.jpg" width="924" height="1100" alt="Woodcut 10 of the Rosarium philosophorum (1550): The New Birth" loading="lazy"></figure>
@@ -325,8 +335,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <blockquote class="ev">&ldquo;Hence the real meaning of the denarius is the Son of God.&rdquo;</blockquote><p class="opus-cite">CW 16 §525 · Jung asserts</p></li>
 </ul>
 
-
 </div>
+
 </section>
 <section class="opus-close opus-seg" id="the-red" data-stage="red">
 <div class="opus-text">
