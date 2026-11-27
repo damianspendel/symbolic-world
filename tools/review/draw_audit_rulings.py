@@ -44,6 +44,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -315,17 +316,34 @@ def read_inputs():
     return audit_raw, seed_raw
 
 
+def seed_as_drawn(want: str) -> bytes:
+    """seed.json as the sample was drawn from it: the working file while its sha256
+    is the one the sample records, otherwise seed.json at the audit commit. The
+    rulings of 2026-11-26 changed the working seed (an edge split, two removed),
+    so the edge and reference indices the audit recorded hold only in that copy."""
+    _, raw = read_inputs()
+    if hashlib.sha256(raw).hexdigest() == want:
+        return raw
+    raw = subprocess.run(["git", "show", f"{AUDIT_COMMIT}:seed.json"], cwd=ROOT,
+                         capture_output=True, check=True).stdout
+    if hashlib.sha256(raw).hexdigest() != want:
+        sys.exit(f"no seed.json with the sample's sha256 {want} (working copy or {AUDIT_COMMIT})")
+    return raw
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the file on disk")
     args = ap.parse_args(argv)
-    sample = build(*read_inputs())
     if args.check:
         on_disk = json.load(open(OUT, encoding="utf-8"))
+        # rebuild from the graph the sample was drawn from, not the graph as it stands now
+        sample = build(read_inputs()[0], seed_as_drawn(on_disk["seed_sha256"]))
         if on_disk != sample:
             sys.exit(f"{os.path.relpath(OUT, ROOT)} differs from a fresh build")
         print(f"{os.path.relpath(OUT, ROOT)}: reproduces ({sample['n']} items)")
         return
+    sample = build(*read_inputs())
     if os.path.exists(OUT):
         sys.exit(f"{os.path.relpath(OUT, ROOT)} exists; it is built once. Use --check to compare.")
     with open(OUT, "w", encoding="utf-8") as f:

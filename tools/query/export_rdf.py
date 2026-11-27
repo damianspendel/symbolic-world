@@ -411,8 +411,10 @@ def build(graph, declarations, links=None, sources=None):
         out.append("")
 
     out.append("# ---- edges " + "-" * 64)
-    out.append("# One triple per stored edge, on the EFFECTIVE relation. No derived,")
-    out.append("# inferred or closure row appears here.")
+    out.append("# One triple line per stored edge, on the EFFECTIVE relation. Edges that")
+    out.append("# share subject, relation and object give the same triple; the sw:Relation")
+    out.append("# records below keep them apart. No derived, inferred or closure row")
+    out.append("# appears here.")
     out.append("")
     for edge in graph.edges:
         out.append(

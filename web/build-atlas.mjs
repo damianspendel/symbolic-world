@@ -2824,9 +2824,18 @@ if (DECL) {
   // part of the record, so a kind can also catch a record that mentions it)
   const provKinds = new Set(seed.edges.map(e => String((e.relation_family || {}).by || '').split(' (')[0]).filter(Boolean))
   const pubForProv = JSON.parse(readFileSync(here('./public/graph.json'), 'utf8'))
-  const QUERY_PROVENANCE = [...provKinds].map(k => [k, querySelect(pubForProv, DECL, { closure: false, provenance: k }).length])
-    .sort((a, b) => b[1] - a[1])
-  derived(...QUERY_PROVENANCE.map(([, n]) => n))
+  // Each label gives the records of its own kind first, the count /method and
+  // /families give; where the filter also catches records that only mention the
+  // kind (human-adjudication catches the precedent drawn from a ruling), the
+  // label says how many, so the list it returns still matches the label.
+  const kindOf = (e) => String((e.relation_family || {}).by || '').split(' (')[0]
+  const QUERY_PROVENANCE = [...provKinds].map(k => {
+    const n = querySelect(pubForProv, DECL, { closure: false, provenance: k }).length
+    const own = seed.edges.filter(e => kindOf(e) === k).length
+    return [k, n, own]
+  }).sort((a, b) => b[1] - a[1])
+  derived(...QUERY_PROVENANCE.flatMap(([, n, own]) => [n, own, n - own]))
+  const provLabel = ([k, n, own]) => n === own ? `${k} (${n})` : `${k} (${own}, and ${n - own} that mention${n - own === 1 ? 's' : ''} it)`
   const queryBody = `<div class="titleband"><p class="eyebrow">Explore</p>
 <h1>Query the graph</h1>
 <p class="sub">Filter the claims by volume, family, voice and the words in their quotes.</p></div>
@@ -2838,7 +2847,7 @@ ${QUERY_EXAMPLES_HTML}
   <div class="fld"><label for="f-object">object</label><input id="f-object" placeholder="any" list="concept-list" autocomplete="off"><span class="hint">same matching rule as subject</span></div>
   <div class="fld"><label for="f-volume">volume</label><select id="f-volume"></select><span class="hint">a reference cites this CW volume</span></div>
   <div class="fld"><label for="f-claim_type">claim type</label><select id="f-claim_type"></select><span class="hint">${QUERY_EXAMPLES ? 'whose voice the quote is in' : 'read off the reference, not the edge'}</span></div>
-  <div class="fld"><label for="f-provenance">provenance</label><select id="f-provenance"><option value="">any</option>${QUERY_PROVENANCE.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('')}</select><span class="hint">${QUERY_EXAMPLES ? 'part of the record of the family’s assignment' : 'substring of relation_family.by'}</span></div>
+  <div class="fld"><label for="f-provenance">provenance</label><select id="f-provenance"><option value="">any</option>${QUERY_PROVENANCE.map((p) => `<option value="${esc(p[0])}">${esc(provLabel(p))}</option>`).join('')}</select><span class="hint">${QUERY_EXAMPLES ? 'part of the record of the family’s assignment' : 'substring of relation_family.by'}</span></div>
   <div class="fld"><label for="f-relation">relation</label><input id="f-relation" placeholder="verbatim or normalized" list="relation-list" autocomplete="off"><span class="hint" id="h-normalized"></span></div>${EMIT_QUOTE_SEARCH ? `
   <datalist id="concept-list"></datalist>
   <datalist id="relation-list">${QUERY_RELATIONS.map(r => `<option value="${esc(r)}">`).join('')}</datalist>

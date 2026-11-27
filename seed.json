@@ -1,6 +1,6 @@
 {
  "_about": "JungKG seed graph v1 — Jung's alchemy, grounded in Collected Works paragraphs.",
- "_citation_key": "Every § anchor was located in the actual text (see extract.py). 'verified' = human sign-off (Damian), starts false. 'confidence' = machine read (high/medium/low). 'claim_type' = provenance: jung-asserts (his own claim) | jung-reports-parallel (a cross-tradition parallel he draws) | jung-quotes-source (he quotes a named source, given in 'source'). Quotes kept <=15 words, safe to publish.",
+ "_citation_key": "Every § anchor was located in the actual text (see extract.py). 'verified' = the quote was found in its paragraph and a gate model of another family than the proposer passed the claim; 'verified_by' and 'verified_date' name the gate and the day. 'confidence' = machine read (high/medium/low). 'claim_type' = provenance: jung-asserts (his own claim) | jung-reports-parallel (a cross-tradition parallel he draws) | jung-quotes-source (he quotes a named source, given in 'source'). Quotes kept <=25 words, safe to publish.",
  "nodes": [
   {
    "id": "individuation",
