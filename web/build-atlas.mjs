@@ -137,7 +137,7 @@ const EMIT_ABOUT_PAGE = true
 // The latest release's version DOI, shown in the how-to-cite block on /about
 // beside the concept DOI. Update it at each release, once Zenodo has minted
 // the new version's DOI.
-const LATEST_RELEASE = { version: 'v2.4.1', doi: '10.5281/zenodo.24201995' }
+const LATEST_RELEASE = { version: 'v2.5.0', doi: '10.5281/zenodo.24580298' }
 const CONCEPT_DOI = '10.5281/zenodo.21631523'
 
 // The off switch for the /routes page (spec-instrument-v1, stage I3; own page
@@ -1001,7 +1001,7 @@ for (const e of atlasEdges) for (const r of e.refs) if (r.claim_type) voices[r.c
 // ------------------------------------------------------------- atlas.json ---
 const refCount = seed.edges.reduce((a, e) => a + (e.references || []).length, 0)
 const meta = {
-  version: 'v2.4.0',   // the release label; between releases the ceremony leaves it on the last tag
+  version: 'v2.5.0',   // the release label; between releases the ceremony leaves it on the last tag
   built: new Date().toISOString().slice(0, 10),
   // spec-orientation-v1, item 3: the forty most connected concepts by relation
   // count, named here so the atlas's "core" control is a build-time set

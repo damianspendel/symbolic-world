@@ -34,6 +34,82 @@ Each entry opens with the graph version, the ruleset version it shipped with
 (the two are deliberately separate numbers) and the calibration record in force
 when the release was cut.
 
+## v2.5.0: Wikidata links and a page for the concordance
+
+status: released 2026-11-27. Tag `v2.5.0`, GitHub Release, Zenodo record
+under the concept DOI.
+pin: graph v2.5.0 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
+
+### mining status
+
+- The data of v2.4.1, unchanged: {{nodes}} nodes, {{edges}} relations,
+  {{refs}} references over {{batches}} batches.
+
+### governance
+
+- The release has 208 links to Wikidata: 158 figures, 42 source authors and
+  8 source texts.
+- `tools/linking/wikidata_links.json` keeps a record of each link.
+
+### core build
+
+- The RDF export links figures, source authors and source texts to Wikidata
+  by `skos:closeMatch`. Authors and texts have IRIs of their own; claims
+  point to them. [/vocabulary](/vocabulary) lists the three new terms.
+- Addresses under `https://w3id.org/symbolicworld/` answer a request for
+  Turtle with the RDF file. Claim, reference and edge addresses open their
+  record page.
+- Concept titles no longer repeat a Latin name. The lapis philosophorum page
+  adds its English name, philosophers' stone.
+
+### UI
+
+- The concept page of each linked figure names its Wikidata entry.
+- [/concordance](/concordance) is a page of its own: the alchemical terms A
+  to Z, each beside the concepts of Jung's psychology that he reads through
+  it.
+- [/opus](/opus) opens on the first picture; the concept pages of the
+  figures in the pictures link to it.
+- Changes to the dispute form
+- [/about](/about) ends with a homage to the Buddha and a dedication.
+
+## v2.4.1: corrections to the method page
+
+status: released 2026-11-13. Tag `v2.4.1`, GitHub Release, Zenodo record
+under the concept DOI.
+pin: graph v2.4.1 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
+
+### mining status
+
+- A patch release on the data of v2.4.0, unchanged: {{nodes}} nodes,
+  {{edges}} relations, {{refs}} references over {{batches}} batches. This
+  release mines nothing new.
+
+### governance
+
+- [/method](/method) now claims only what the records show. The family-gate
+  figures pool every calibration run at the ruleset in force, failed runs
+  included, and the page says that check is not cross-vendor. The audit step
+  says how adjudication settled the auditor's findings. The page states the
+  quote cap, the seeded corrupted claims, the human rulings and the proposer
+  as the records support them.
+
+### core build
+
+- [/record](/record) gives each claim, edge and reference in the RDF export a
+  page of its own, so their IRIs resolve.
+- The site check after a deploy finds Cloudflare's injected script by its
+  opening. It had cut the inline script at the end of /opus and reported a
+  false difference.
+
+### UI
+
+- [/opus](/opus) has a night mode: true black for the nigredo, with a lighter
+  rule above it.
+- /opus has its own title and description, and a link to one of its pictures
+  scrolls to that picture.
+- On a desktop screen, no panel on /opus scrolls inside itself.
+
 ## v2.4.0: the alchemical trilogy, mined a second time
 
 status: released 2026-11-13. Tag `v2.4.0`, GitHub Release, Zenodo record
