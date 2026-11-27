@@ -4004,9 +4004,11 @@ ${[...(yellow ? [yellow] : []), ...OPUS_PICKS.close.map(x => findPick(x))].map((
 .opus-pinned .opus-close { display: flex; flex-direction: column; justify-content: center; }
 /* picture 7 has the most text: three claims and the §480 quote. Pinned, the quote
    sits under the woodcut, the woodcut column is narrower and the claims closer, so
-   the panel needs no taller a window than picture 2 (2026-11-27). On a phone the
-   quote follows the claims as before */
-.opus-pinned #picture-7 { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: center; }
+   the panel needs no taller a window than picture 2 (2026-11-27). The panel takes
+   its content's height and auto margins centre it in the stage, as the one-row
+   grids of the other pictures are centred. On a phone the quote follows the
+   claims as before */
+.opus-pinned #picture-7 { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; height: fit-content; max-height: 100%; margin-block: auto; }
 .opus-pinned #picture-7 > .opus-cut { grid-column: 1; grid-row: 1; }
 .opus-pinned #picture-7 > .opus-text { grid-column: 2; grid-row: 1 / span 2; }
 .opus-pinned #picture-7 > .opus-outside { grid-column: 1; grid-row: 2; }
