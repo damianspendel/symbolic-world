@@ -127,6 +127,10 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 - List the service where scholars look for datasets; the research note of 29 Nov on getting the most from a SPARQL endpoint names the candidates.
 - Done when: the article can point to at least five examples, each answering a stated scholarly question.
 
+### P2. Private details in files already public (added 2026-11-29; a later release)
+
+**Private details in files already public.** `tools/pages/RUNBOOK.md` names the Mac mini's Cloudflare tunnel, and `docs/experiments/query_layer_build_report_2026-08-13.md` holds local folder paths (/Users/...). Both have been public since earlier releases, so history stays as it is; clean the current files in a later release and add the patterns to the content gate so they do not come back. Done when: neither pattern appears in the tip and the gate fails on them.
+
 ### P1. A ruling sitting aimed at the identity finding (v3.0.0 item 14)
 
 14. **A ruling sitting aimed at the identity finding.** Owner: Damian, with the existing ruling page. Done when the pending relations where the two arms split between `archetypal-identity` and another family have a ruling. Counted 2026-11-13 from `pipeline/work/family_pending_queue.json`: 102 relations (114 references), 17 of them split against `symbolization`.
@@ -221,6 +225,10 @@ it is not inspectable or tunable as a *thing*. Backlog: a small declarative laye
    without us distributing copyrighted text.
 
 ## Core build
+
+### P2. Leaner repository: generated pages out of git (added 2026-11-29; v4.0.0)
+
+**Leaner repository: generated pages out of git.** 1,476 of the 1,926 files in v3.0.0 (41 MB) are pages the build generates (concept, batch and family pages), and each release rewrites many of them, so the history grows by thousands of blobs per release. Stop tracking the generated pages; build them from seed.json on deploy and in CI; attach a zipped site snapshot to each GitHub release (and so to Zenodo), so any version's site stays recoverable. Also fold the 16 check queries under tools/sparql/queries into the 12 examples, and retire web/public/v1.3/. Done when: the tip tracks no generated page, CI and the Pages deploy build them, and the release carries the site snapshot.
 
 ### P2. A SPARQL query page (v3.0.0 item 2)
 
