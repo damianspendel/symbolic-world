@@ -114,6 +114,18 @@ const EXAMPLES_CSS = QUERY_EXAMPLES ? '\n.examples { font: .66rem/1.8 var(--mono
 // page carries noindex. Off, the sitemap lists them again.
 const NOINDEX_PROVENANCE = true
 
+// Thin concept pages, decided on 28 Nov 2026 (rule B with the click exception):
+// a concept page whose references cite fewer than MIN_PASSAGES distinct
+// passages, counted as distinct (volume, paragraph) pairs, carries noindex,
+// follow and leaves the sitemap, as the provenance pages above do. The page
+// itself stays, with every link to it. A slug on THIN_CONCEPT_KEEP stays in
+// search whatever its count: concept-round-table is the one page under the
+// threshold that had a search click from 1 Sep to 28 Nov 2026. Off, every
+// concept page is listed again.
+const NOINDEX_THIN_CONCEPTS = true
+const MIN_PASSAGES = 3
+const THIN_CONCEPT_KEEP = ['concept-round-table']
+
 // spec-seo-minor-v1, item 4: the Dataset JSON-LD on the landing page names the
 // concept DOI as its identifier and the release as its version.
 const DATASET_LD_IDENTIFIER = true
@@ -1584,7 +1596,7 @@ function registerExternalPage(p) {
 function registerPage(p) {
   NEW_PAGES.push(p)
   SITE_PAGES.push({ slug: p.slug, title: p.title, nav: p.nav || null, changefreq: p.changefreq || 'weekly', priority: p.priority || '0.5',
-    ...(p.lastmod ? { lastmod: p.lastmod } : {}) })
+    ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.noindex ? { noindex: true } : {}) })
   return p
 }
 // B1: the newest verified_date among a page's references
@@ -1663,7 +1675,7 @@ function renderPage(p) {
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${p.notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="https://symbolicworld.observer/${p.slug}">`}
-${p.description ? `<meta name="description" content="${escAttr(p.description)}">\n` : ''}${OG_IMAGE_META}<title>${esc(p.titleFull || (p.title + ' · The Symbolic World'))}</title>
+${p.noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}${p.description ? `<meta name="description" content="${escAttr(p.description)}">\n` : ''}${OG_IMAGE_META}<title>${esc(p.titleFull || (p.title + ' · The Symbolic World'))}</title>
 <link rel="stylesheet" href="/chrome.css">
 ${THEME_SNIPPET}
 <style>${V2_STYLE}${p.style || ''}</style>
@@ -2144,6 +2156,7 @@ if (EMIT_CONCORDANCE_PAGE) {
   for (const id of bridges) CONCORDANCE_TERMS.add(concordanceSides(bridgeEdge.get(id)).lab)
 }
 if (EMIT_CONCEPT_PAGES) {
+  const thinOut = [], thinKept = []
   const conceptFamIds = new Set(families.map(f => f.id))
   const conceptFamName = new Map(families.map(f => [f.id, f.name]))
   const conceptLabel = new Map(atlasNodes.map(n => [n.id, n.label]))
@@ -2477,7 +2490,13 @@ ${groupBlocks}
       url: `https://symbolicworld.observer/concept-${node.id}`,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Concepts in The Symbolic World', url: 'https://symbolicworld.observer/concepts' }
     }).replace(/</g, '\\u003c')}</script>` : ''
+    const conceptSlug = 'concept-' + node.id
+    const thin = NOINDEX_THIN_CONCEPTS && passages < MIN_PASSAGES
+    const kept = thin && THIN_CONCEPT_KEEP.includes(conceptSlug)
+    if (thin && !kept) thinOut.push(conceptSlug)
+    if (kept) thinKept.push(conceptSlug)
     registerPage({
+      ...(thin && !kept ? { noindex: true } : {}),
       ...(SITEMAP_LASTMOD ? { lastmod: latestVerified(edges) } : {}),
       ...(CONCEPT_JSONLD ? { head: conceptLd } : {}),
       slug: 'concept-' + node.id,
@@ -2496,6 +2515,12 @@ ${groupBlocks}
     conceptCount++
   }
   console.log(`concept pages: ${conceptCount} written, one per atlas node`)
+  if (NOINDEX_THIN_CONCEPTS) {
+    const ids = new Set(atlasNodes.map(n => 'concept-' + n.id))
+    const stray = THIN_CONCEPT_KEEP.filter(s => !ids.has(s))
+    if (stray.length) throw new Error(`THIN_CONCEPT_KEEP names no concept page: ${stray.join(', ')}`)
+    console.log(`thin concepts: ${conceptCount - thinOut.length} in search, ${thinOut.length} noindex (under ${MIN_PASSAGES} passages), ${thinKept.length} kept by the list (${thinKept.join(', ') || 'none'})`)
+  }
   if (CONCEPT_SEARCH_HEAD) {
     writeFileSync(here('./src/concept-head-overflow.json'), JSON.stringify(headOverflow, null, 1) + '\n')
     console.log(`concept heads: ${headOverflow.titles.length} titles over 60 after shortening` +

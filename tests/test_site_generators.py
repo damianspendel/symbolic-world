@@ -2316,9 +2316,42 @@ def test_the_sitemap_dates_each_page_from_its_own_record():
             by_family[f["value"]] = max(by_family.get(f["value"], ""), *dates)
     dated = dict(rows)
     for nid, d in newest.items():
+        # a thin concept page carries noindex and is out of the sitemap (28 Nov 2026)
+        if 'name="robots" content="noindex' in read(os.path.join(PUBLIC, f"concept-{nid}.html")):
+            assert f"concept-{nid}" not in dated, nid
+            continue
         assert dated.get(f"concept-{nid}") == d, nid
     for fid, d in by_family.items():
         assert dated.get(f"family-{fid}") == d, fid
+
+
+def test_thin_concept_pages_carry_noindex_by_the_passage_rule():
+    """The thin-page rule (28 Nov 2026): a concept page citing fewer than
+    MIN_PASSAGES distinct (volume, paragraph) pairs carries noindex, follow
+    and is out of the sitemap, unless its slug is on THIN_CONCEPT_KEEP. Every
+    page is still written; only the tag differs."""
+    if not _gate_on("NOINDEX_THIN_CONCEPTS"):
+        pytest.skip("NOINDEX_THIN_CONCEPTS is off")
+    src = read(os.path.join(ROOT, "web", "build-atlas.mjs"))
+    min_p = int(re.search(r"^const MIN_PASSAGES = (\d+)$", src, re.M).group(1))
+    keep = set(re.findall(r"'([^']+)'", re.search(r"^const THIN_CONCEPT_KEEP = \[(.*)\]$", src, re.M).group(1)))
+    atlas = json.loads(read(os.path.join(SRC, "atlas.json")))
+    passages = {n["id"]: set() for n in atlas["nodes"]}
+    for e in atlas["edges"]:
+        for nid in {e["source"], e["target"]}:
+            if nid in passages:
+                passages[nid].update((r["volume"], r["paragraph"]) for r in e.get("refs") or [])
+    listed = set(re.findall(r"<loc>https://symbolicworld\.observer/([^<]*)</loc>", read(os.path.join(PUBLIC, "sitemap.xml"))))
+    out = 0
+    for nid, ps in passages.items():
+        slug = f"concept-{nid}"
+        page = read(os.path.join(PUBLIC, slug + ".html"))
+        thin = len(ps) < min_p and slug not in keep
+        tagged = '<meta name="robots" content="noindex, follow">' in page
+        assert tagged == thin, (slug, len(ps))
+        assert (slug in listed) != thin, (slug, len(ps))
+        out += thin
+    assert 0 < out < len(passages)
 
 
 def test_concept_pages_carry_a_defined_term_and_no_quotation():
