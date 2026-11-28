@@ -890,9 +890,12 @@ def test_each_human_review_is_its_own_statement(parsed):
                 rdflib.URIRef(export_rdf.NS["swg"] + export_rdf.REVIEWER)) in g
 
 
-def test_the_rung_marks_every_reviewed_claim_whatever_the_verdict(parsed):
+def test_the_rung_marks_every_reviewed_claim_whatever_the_verdict(graph, parsed):
+    """Every reviewed claim still in the graph reaches the rung. A claim a later
+    correction retired keeps its review statement and no longer counts."""
     g, sw, reviews = _reviews(parsed)
-    claims = set(export_rdf.human_reviews())
+    present = {local for e in graph.edges for _, local in export_rdf.claim_ids(e)}
+    claims = set(export_rdf.human_reviews()) & present
     rung = {str(c).rsplit("/", 1)[1] for c in g.subjects(sw.reachedRung, sw.HumanReviewed)}
     assert rung == claims
     verdicts = {str(v) for v in g.objects(None, sw.reviewVerdict)}
