@@ -76,6 +76,45 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p>The paper, <em>Trust, Layered</em>, describes v2.0.0.</p>
 <p>Each entry opens with the graph version, the ruleset version it shipped with (the two are deliberately separate numbers) and the calibration record in force when the release was cut.</p>
 <section class="rel-entry">
+<h2>v3.0.0: a person reads the graph, and a query service</h2>
+<div class="meta">frozen 2026-11-28, not yet released. Tag <code>v3.0.0</code>, GitHub Release, Zenodo record under the concept DOI.</div>
+<div class="pin">graph <span class="v">v3.0.0</span> · ruleset <span class="v">v0.7.2</span> · calibration record of 2026-08-13, run 4 (PASS)</div>
+<h4>mining status</h4>
+<ul>
+<li>No new mining. After the corrections below the graph holds 1243 nodes, 5134 relations, 6882 references.</li>
+</ul>
+<h4>governance</h4>
+<ul>
+<li>A person read 100 references drawn from v2.4.0, under rules registered on 13 November 2026 before any reading. 80 are supported, 16 partly supported and 4 not supported. Weighted to the graph, 84.6% are supported (95% interval 76.9 to 91.3).</li>
+<li>The same reader re-read 25 of them two weeks later. The two readings agree on "supported or partly" in 24 of 25.</li>
+<li>The registration note, its addenda, the reading records and the reading tools are published, under <code>pipeline/review/</code> and <code>tools/review/</code>.</li>
+<li>The faults the reading found are corrected in this release: 19 of 20 items, retiring 17 identifiers. Each retired address leads to a record of what replaced it. The last item follows in a later release.</li>
+<li>Every reference now carries an audit stamp, and the release records which stamps were added afterwards.</li>
+<li>The build refuses a release in which any volume's share of quoted words passes its cap, or any note quotes more than 25 words.</li>
+<li>A takedown request is acknowledged within five business days and decided within 30 days.</li>
+<li>Each finding in the article has one command that reproduces it from the release tag, checked on every push.</li>
+</ul>
+<h4>linked data</h4>
+<ul>
+<li>A SPARQL query service at sparql.symbolicworld.observer, described on <a href="https://symbolicworld.observer/sparql">/sparql</a>. It holds the graph and its vocabulary, the same data as the Turtle files. /sparql gives 10 example questions, each with a link that runs it. The Zenodo record stays the permanent copy.</li>
+<li>The RDF export records each human review: 175 reviews of 147 claims, each with reviewer, date, verdict and the record it comes from. The 136 of these claims still in the graph reach the human-reviewed rung.</li>
+<li>The export marks claims whose check record carries a correction note.</li>
+<li>The VoID file names the query service.</li>
+<li>Retired concept addresses, under w3id too, lead to a record of what became of the concept.</li>
+</ul>
+<h4>UI</h4>
+<ul>
+<li>Concept pages and claim records show the correction note beside an audit stamp.</li>
+<li>The relations waiting for a family ruling say why each one waits.</li>
+<li>"Verified" now appears only where a quote was checked against its paragraph, not for a model's verdict.</li>
+<li>/method lists each of its claims with the record behind it.</li>
+<li>/opus-claims explains how it groups its claims.</li>
+<li>/about says how to cite the atlas, with the concept DOI and the version DOI.</li>
+<li>/evidence has a tile for the query service.</li>
+<li>/opus: the seventh picture fits the screen, so the panels fade on laptop windows too.</li>
+</ul>
+</section>
+<section class="rel-entry">
 <h2>v2.5.0: Wikidata links and a page for the concordance</h2>
 <div class="meta">released 2026-11-27. Tag <code>v2.5.0</code>, GitHub Release, Zenodo record under the concept DOI.</div>
 <div class="pin">graph <span class="v">v2.5.0</span> · ruleset <span class="v">v0.7.2</span> · calibration record of 2026-08-13, run 4 (PASS)</div>

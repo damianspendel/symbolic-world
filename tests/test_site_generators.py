@@ -377,6 +377,8 @@ def test_no_family_page_calls_a_family_verified():
 # may still carry the word is listed here, each with the reason it stays; a new
 # use fails until it is either reworded or added with its reason.
 VERIFIED_KEPT = [
+    # the v3.0.0 release note that describes the wording rule itself
+    ("only where a quote was checked against its paragraph", "releases.html: the v3.0.0 note on where the word now appears"),
     # Damian kept these (the mechanical-check sentence and the family-layer sentences)
     ("mechanically verified against the", "method.html: a script compares strings; no model gives a verdict"),
     ("assigned, not verified", "family pages: the family-layer chip, kept by ruling"),
@@ -501,6 +503,10 @@ def test_every_release_entry_has_the_same_four_sections_in_order():
     assert len(entries) >= 2, "expected the pending v2.0 entry and the frozen baseline"
     for entry in entries:
         headings = re.findall(r"<h4>(.*?)</h4>", entry)
+        # v3.0.0 names its third section "linked data", on the maintainer's word
+        # (29 Nov 2026), in place of "core build"
+        if "linked data" in headings:
+            headings = [("core build" if h == "linked data" else h) for h in headings]
         assert headings == list(RELEASE_SECTIONS), (
             re.search(r"<h2>(.*?)</h2>", entry, re.S).group(1).strip()[:40], headings)
 

@@ -7,6 +7,9 @@
 # relation or family, nothing inferred from a node's type. NO TRANSITIVITY AXIOM
 # APPEARS IN THIS FILE. The families are object properties; the verbatim relations
 # are leaf properties under them in the graph file, for strings in exactly one family.
+#
+# The graph file links nodes to Wikidata by skos:closeMatch. No term in this file
+# is linked.
 
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -15,6 +18,8 @@
 @prefix swf: <https://w3id.org/symbolicworld/family/> .
 @prefix swr: <https://w3id.org/symbolicworld/relation/> .
 @prefix swn: <https://w3id.org/symbolicworld/node/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -23,6 +28,8 @@
 @prefix swt: <https://w3id.org/symbolicworld/reference/> .
 @prefix swk: <https://w3id.org/symbolicworld/stage/> .
 @prefix swg: <https://w3id.org/symbolicworld/agent/> .
+@prefix swauthor: <https://w3id.org/symbolicworld/author/> .
+@prefix swtext: <https://w3id.org/symbolicworld/text/> .
 
 <https://w3id.org/symbolicworld/ns> a owl:Ontology ;
     rdfs:label "The Symbolic World: claims and warrants" ;
@@ -71,6 +78,11 @@ sw:CrossVendorAudit a owl:Class ;
     rdfs:label "Cross-vendor audit" ;
     rdfs:comment "A model from another company judged the work again. The verdict is the one the record gives. Where the record gives none, the export gives none." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:HumanReview a owl:Class ;
+    rdfs:subClassOf sw:Stage ;
+    rdfs:label "Human review" ;
+    rdfs:comment "A person read the claim against its paragraph and gave a verdict. The verdict, the date and the record are the reviewer's." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:FamilyAssignment a owl:Class ;
     rdfs:subClassOf sw:Stage ;
     rdfs:label "Family assignment" ;
@@ -95,6 +107,11 @@ sw:FamilyState a owl:Class ;
     owl:oneOf ( sw:StateAssigned sw:StatePendingAdjudication sw:StateNoFamily sw:StateTextUndecided ) ;
     rdfs:label "Family state" ;
     rdfs:comment "Where a relation stands in the family layer." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:SourceText a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Source text" ;
+    rdfs:comment "A text a claim names as its source, one per title as the record spells it. Two spellings of one work are not merged." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 
 sw:JungAsserts a owl:NamedIndividual ;
@@ -156,7 +173,7 @@ sw:Normalized a owl:NamedIndividual ;
 sw:FamilyAssigned a owl:NamedIndividual ;
     a sw:Rung ;
     rdfs:label "Family-assigned" ;
-    rdfs:comment "The relation is filed under a family. It inherits nothing from the verification of the claim beneath it." ;
+    rdfs:comment "The relation is filed under a family. It inherits nothing from the check of the claim beneath it." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:Derived a owl:NamedIndividual ;
     a sw:Rung ;
@@ -166,7 +183,7 @@ sw:Derived a owl:NamedIndividual ;
 sw:HumanReviewed a owl:NamedIndividual ;
     a sw:Rung ;
     rdfs:label "Human-reviewed" ;
-    rdfs:comment "One person judged it. The review records sit outside the graph's source data, so this export reports no instances." ;
+    rdfs:comment "One person read the claim against its paragraph: the 50 claims of the gold set of 29 July 2026 and the 100 of reading A, registered 13 November 2026. Each reading is a sw:HumanReview with its verdict, date and record. Read the verdict beside this rung." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:HumanAgreed a owl:NamedIndividual ;
     a sw:Rung ;
@@ -183,7 +200,7 @@ sw:StatePendingAdjudication a owl:NamedIndividual ;
     a sw:FamilyState ;
     sw:recordedAs "pending-adjudication" ;
     rdfs:label "Pending adjudication" ;
-    rdfs:comment "The arms disagreed, and the relation waits for a person to rule." ;
+    rdfs:comment "The relation waits for a person to rule on its family. For most such relations the two model arms disagreed. A calibration flag, a gate dispute of an agreed family, or a corrected relation queues the rest." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:StateNoFamily a owl:NamedIndividual ;
     a sw:FamilyState ;
@@ -248,10 +265,28 @@ sw:familyState a owl:ObjectProperty ;
     rdfs:label "family state" ;
     rdfs:comment "Where the relation stands in the family layer." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:sourceAuthor a owl:ObjectProperty ;
+    rdfs:domain sw:Claim ;
+    rdfs:range prov:Agent ;
+    rdfs:label "source author" ;
+    rdfs:comment "The author a claim names as its source, one per name as the record spells it. Group names such as the alchemists have none." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:sourceText a owl:ObjectProperty ;
+    rdfs:domain sw:Claim ;
+    rdfs:range sw:SourceText ;
+    rdfs:label "source text" ;
+    rdfs:comment "The text a claim names as its source." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:verbatimRelation a owl:ObjectProperty ;
     rdfs:domain sw:Relation ;
     rdfs:label "verbatim relation" ;
     rdfs:comment "The frozen wording the gate judged, where a normalized form replaced it as the effective relation. The export does not carry it, because a long predicate can repeat the source's words." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:rereadOf a owl:ObjectProperty ;
+    rdfs:domain sw:HumanReview ;
+    rdfs:range sw:HumanReview ;
+    rdfs:label "reread of" ;
+    rdfs:comment "The earlier review this one read again. The same person read both, and the first reading stays the record." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 sw:nodeType a owl:DatatypeProperty ;
     rdfs:domain sw:Node ;
@@ -331,106 +366,130 @@ sw:familyAudit a owl:DatatypeProperty ;
     rdfs:label "family audit" ;
     rdfs:comment "The calibrated gate's audit of the assignment, as recorded." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:reviewVerdict a owl:DatatypeProperty ;
+    rdfs:domain sw:HumanReview ;
+    rdfs:range xsd:string ;
+    rdfs:label "review verdict" ;
+    rdfs:comment "The reviewer's answer to whether the paragraph supports the claim as stated: supported, partly or not-supported, as recorded." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:reviewRecord a owl:DatatypeProperty ;
+    rdfs:domain sw:HumanReview ;
+    rdfs:range xsd:string ;
+    rdfs:label "review record" ;
+    rdfs:comment "The record the review comes from: its file and its name." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:reviewedRelease a owl:DatatypeProperty ;
+    rdfs:domain sw:HumanReview ;
+    rdfs:range xsd:string ;
+    rdfs:label "reviewed release" ;
+    rdfs:comment "The graph release the reviewer read, where the record names it. A claim corrected later keeps the review of the form that was read." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
+sw:hasCorrectionNote a owl:DatatypeProperty ;
+    rdfs:domain sw:Stage ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "has correction note" ;
+    rdfs:comment "The reference has a correction note on record. It sits on the audit stage, or on the gate stage where the reference has no audit. The note shows beside the stamps on the claim's /record page. This file does not carry its text, which can quote the paragraph." ;
+    rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 
 # ---- the relation families ------------------------------------------------
 
 swf:amplification a owl:ObjectProperty ;
     rdfs:label "amplification" ;
-    rdfs:comment "Relation family amplification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family amplification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:archetypal-identity a owl:ObjectProperty ;
     rdfs:label "archetypal-identity" ;
-    rdfs:comment "Relation family archetypal-identity, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family archetypal-identity, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:classification a owl:ObjectProperty ;
     rdfs:label "classification" ;
-    rdfs:comment "Relation family classification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family classification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:composition a owl:ObjectProperty ;
     rdfs:label "composition" ;
-    rdfs:comment "Relation family composition, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family composition, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:correspondence a owl:ObjectProperty ;
     rdfs:label "correspondence" ;
-    rdfs:comment "Relation family correspondence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family correspondence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:dependence a owl:ObjectProperty ;
     rdfs:label "dependence" ;
-    rdfs:comment "Relation family dependence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family dependence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:derivation a owl:ObjectProperty ;
     rdfs:label "derivation" ;
-    rdfs:comment "Relation family derivation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family derivation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:doctrinal-attribution a owl:ObjectProperty ;
     rdfs:label "doctrinal-attribution" ;
-    rdfs:comment "Relation family doctrinal-attribution, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family doctrinal-attribution, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:generation a owl:ObjectProperty ;
     rdfs:label "generation" ;
-    rdfs:comment "Relation family generation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family generation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:instrumentality a owl:ObjectProperty ;
     rdfs:label "instrumentality" ;
-    rdfs:comment "Relation family instrumentality, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family instrumentality, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:kinship a owl:ObjectProperty ;
     rdfs:label "kinship" ;
-    rdfs:comment "Relation family kinship, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family kinship, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:manifestation a owl:ObjectProperty ;
     rdfs:label "manifestation" ;
-    rdfs:comment "Relation family manifestation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family manifestation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:opposition a owl:ObjectProperty ;
     rdfs:label "opposition" ;
-    rdfs:comment "Relation family opposition, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family opposition, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:personification a owl:ObjectProperty ;
     rdfs:label "personification" ;
-    rdfs:comment "Relation family personification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family personification, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:prefiguration a owl:ObjectProperty ;
     rdfs:label "prefiguration" ;
-    rdfs:comment "Relation family prefiguration, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family prefiguration, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:privation a owl:ObjectProperty ;
     rdfs:label "privation" ;
-    rdfs:comment "Relation family privation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family privation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:projection a owl:ObjectProperty ;
     rdfs:label "projection" ;
-    rdfs:comment "Relation family projection, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family projection, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:psychic-effect a owl:ObjectProperty ;
     rdfs:label "psychic-effect" ;
-    rdfs:comment "Relation family psychic-effect, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family psychic-effect, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:separation a owl:ObjectProperty ;
     rdfs:label "separation" ;
-    rdfs:comment "Relation family separation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family separation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:sequence a owl:ObjectProperty ;
     rdfs:label "sequence" ;
-    rdfs:comment "Relation family sequence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family sequence, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:structural-position a owl:ObjectProperty ;
     rdfs:label "structural-position" ;
-    rdfs:comment "Relation family structural-position, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family structural-position, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:symbolization a owl:ObjectProperty ;
     rdfs:label "symbolization" ;
-    rdfs:comment "Relation family symbolization, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family symbolization, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:telos a owl:ObjectProperty ;
     rdfs:label "telos" ;
-    rdfs:comment "Relation family telos, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family telos, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:transformation a owl:ObjectProperty ;
     rdfs:label "transformation" ;
-    rdfs:comment "Relation family transformation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family transformation, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
 swf:union a owl:ObjectProperty ;
     rdfs:label "union" ;
-    rdfs:comment "Relation family union, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a verified fact." ;
+    rdfs:comment "Relation family union, as defined in docs/FAMILY_DEFINITIONS.md. An assignment on record, not a checked fact." ;
     rdfs:isDefinedBy <https://w3id.org/symbolicworld/ns> .
