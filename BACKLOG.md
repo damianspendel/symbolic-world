@@ -118,6 +118,15 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 
 5. **A recall measurement.** Owner: build makes the sampler, the reading form and the protocol for what counts as a missed relation. Damian reads. Done when a seeded sample of mined paragraphs, a committed record, a number with its interval and the method page's recall row are all in place.
 
+### P1. SPARQL for academics, for the article (added 2026-11-29)
+
+**SPARQL for academics, for the article.** Make the query service answer the questions Jung scholars ask, so the article's linked-data section can show it in use.
+- One example per article finding that reproduces it from the live service.
+- Examples framed as research questions: who Jung cites on a concept and where, how his voice shifts by volume, which concepts travel together across volumes.
+- Every example carries the release and DOI it answers from, so a result can be cited.
+- List the service where scholars look for datasets; the research note of 29 Nov on getting the most from a SPARQL endpoint names the candidates.
+- Done when: the article can point to at least five examples, each answering a stated scholarly question.
+
 ### P1. A ruling sitting aimed at the identity finding (v3.0.0 item 14)
 
 14. **A ruling sitting aimed at the identity finding.** Owner: Damian, with the existing ruling page. Done when the pending relations where the two arms split between `archetypal-identity` and another family have a ruling. Counted 2026-11-13 from `pipeline/work/family_pending_queue.json`: 102 relations (114 references), 17 of them split against `symbolization`.
