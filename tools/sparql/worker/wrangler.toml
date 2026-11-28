@@ -19,5 +19,7 @@ custom_domain = true
 [observability]
 enabled = false
 
-[vars]
-ORIGIN = "https://symbolicworld-sparql-PROJECT.europe-west1.run.app"
+# The Cloud Run address it forwards to is a secret, so the repository does not
+# name the Google Cloud project. Set it once, before the first deploy with this
+# file, and paste the Cloud Run service's address when asked:
+#   npx wrangler secret put SPARQL_ORIGIN

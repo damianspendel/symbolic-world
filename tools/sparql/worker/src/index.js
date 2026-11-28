@@ -7,8 +7,10 @@ const PASSED = ['accept', 'content-type', 'origin',
 
 export default {
   async fetch(request, env) {
+    // SPARQL_ORIGIN, a Worker secret, is the Cloud Run address (see wrangler.toml)
+    if (!env.SPARQL_ORIGIN) return new Response('The service is not configured.', { status: 503 })
     const url = new URL(request.url)
-    const target = new URL(url.pathname + url.search, env.ORIGIN)
+    const target = new URL(url.pathname + url.search, env.SPARQL_ORIGIN)
     const headers = new Headers({ 'user-agent': 'symbolicworld-sparql-proxy' })
     for (const name of PASSED) {
       const value = request.headers.get(name)

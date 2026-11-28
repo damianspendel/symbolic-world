@@ -67,14 +67,9 @@ const HOME_SEARCH = true
 const MENU_READER = true
 
 // The SPARQL service (v3.0.0): a tile on /evidence and the /sparql page of example
-// questions. The tile and the page name the service's own address. SPARQL_PREVIEW
-// sends the run links to the Cloud Run address and names the release it holds,
-// for a local preview while the own address is not yet live; the release build
-// sets it to false, so the links use the own address and the build's version.
-const SPARQL_PREVIEW = false
+// questions. The tile, the page and the run links name the service's own
+// address, and the release they name is the build's version.
 const SPARQL_ADDRESS = 'https://sparql.symbolicworld.observer'
-const SPARQL_PREVIEW_ORIGIN = 'https://symbolicworld-sparql-PROJECT.europe-west1.run.app'
-const SPARQL_PREVIEW_RELEASE = 'v2.5.0'
 
 // spec-reader-v1, item A6: three worked examples on /routes and on /query,
 // each a link that fills the form and runs it, and plain words for the hints
@@ -3518,6 +3513,33 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
   })
   V2_COPY.push(['public/vocabulary.html (generated)', stripEvidence(vocabBody)])
 
+  // The SPARQL service's example questions (v3.0.0): one .rq file each in
+  // tools/sparql/examples/ (the folder's top level only), its question and what it returns in its first two
+  // lines, the row counts from tools/sparql/run_examples.py's last run. The
+  // query timeout is read from the service's Dockerfile, so the page states the
+  // figure the service runs with.
+  // /about names the counts too, so the examples are read before it.
+  const SPARQL_RUN_ORIGIN = SPARQL_ADDRESS
+  const SPARQL_RELEASE = meta.version
+  const SPARQL_DIR = here('../tools/sparql/examples/')
+  const SPARQL_RESULTS = JSON.parse(readFileSync(new URL('results.json', SPARQL_DIR), 'utf8'))
+  const SPARQL_TIMEOUT = Number((readFileSync(here('../tools/sparql/Dockerfile'), 'utf8').match(/"--timeout-s", "(\d+)"/) || [])[1])
+  if (!SPARQL_TIMEOUT) { console.error('tools/sparql/Dockerfile: no --timeout-s found'); process.exit(1) }
+  const SPARQL_EXAMPLES = readdirSync(SPARQL_DIR).filter(f => f.endsWith('.rq')).sort().map(f => {
+    const text = readFileSync(new URL(f, SPARQL_DIR), 'utf8')
+    const question = (text.match(/^# question: (.+)$/m) || [])[1]
+    const returns = (text.match(/^# returns: (.+)$/m) || [])[1]
+    if (!question || !returns) { console.error(`tools/sparql/examples/${f}: a question and a returns line are required`); process.exit(1) }
+    const slug = f.replace(/^\d+-/, '').replace(/\.rq$/, '')
+    const query = text.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()
+    const run = SPARQL_RESULTS.examples[f.replace(/\.rq$/, '')] || {}
+    const link = `${SPARQL_RUN_ORIGIN}/#` + new URLSearchParams({ query, endpoint: `${SPARQL_RUN_ORIGIN}/query`, requestMethod: 'POST', outputFormat: 'table' })
+    return { slug, question, returns, query, rows: run.rows, wikidata: /SERVICE <https:\/\/query\.wikidata\.org/.test(query), link }
+  })
+  const capital = (w) => w.charAt(0).toUpperCase() + w.slice(1)
+  const numberWord = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n] || String(n)
+
   // ------------------------------------------------ /about ------------------
   // Who the atlas is for and what each can do with it (spec-orientation-v1,
   // item 4). The text is final wording from the outreach review, 2026-10-22,
@@ -3528,6 +3550,7 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <p class="sub">The purpose of the atlas.</p></div>
 <p>The Symbolic World helps analysts, students, readers of alchemy and scholars of Jung find what Jung wrote and check it. Each connection between concepts carries a verbatim quote from the Collected Works, with its volume and paragraph, so any reader can test a claim against the book.</p>
 <p>Analysts and trainees can look up where Jung treats a concept and follow it across volumes, with a citation ready to carry into their own work. The <a href="/query">query page</a> filters by volume, family and claim type, and it searches the words inside the quotes.</p>
+<p>Further, we offer the graph as linked data, for readers who want to ask their own questions of it. The <a href="/sparql">query service</a> answers questions written in SPARQL, with ${numberWord(SPARQL_EXAMPLES.length)} worked examples, ${numberWord(SPARQL_EXAMPLES.filter(x => x.wikidata).length)} of which join the atlas with Wikidata. The graph and its vocabulary can also be downloaded as Turtle files from the <a href="/evidence">evidence page</a>.</p>
 <p>Students can start from the <a href="/concepts">ranked concepts index</a> to see which ideas Jung returns to most, then open any concept's page for everything the graph holds on it. The <a href="/routes">routes page</a> traces how one concept reaches another.</p>
 <p>Readers of alchemy can follow Jung's reading of the ten Rosarium pictures in <a href="/opus">the opus</a>, and use the <a href="/concordance">concordance</a>, which sets his psychological concepts beside the alchemical figures and operations he reads them through, with the citation for each pairing.</p>
 <p>Scholars can treat the atlas as an inspectable index to the Collected Works. Every link names its source paragraph, says whether Jung asserts the claim, reports a doctrine or quotes a source, and records who checked it. Disputes sit on the <a href="/disputes">public log</a>. The original structure and metadata are open for reuse under CC BY 4.0, and the quotations stay with their rights holders.</p>
@@ -3600,31 +3623,6 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
   // of landing cards. Each card restates its page's own description, so the
   // page adds no claim. The RDF export has no page of its own: its card
   // opens the export section at the top of /vocabulary.
-  // The SPARQL service's example questions (v3.0.0): one .rq file each in
-  // tools/sparql/examples/ (the folder's top level only), its question and what it returns in its first two
-  // lines, the row counts from tools/sparql/run_examples.py's last run. The
-  // query timeout is read from the service's Dockerfile, so the page states the
-  // figure the service runs with.
-  const SPARQL_RUN_ORIGIN = SPARQL_PREVIEW ? SPARQL_PREVIEW_ORIGIN : SPARQL_ADDRESS
-  const SPARQL_RELEASE = SPARQL_PREVIEW ? SPARQL_PREVIEW_RELEASE : meta.version
-  const SPARQL_DIR = here('../tools/sparql/examples/')
-  const SPARQL_RESULTS = JSON.parse(readFileSync(new URL('results.json', SPARQL_DIR), 'utf8'))
-  const SPARQL_TIMEOUT = Number((readFileSync(here('../tools/sparql/Dockerfile'), 'utf8').match(/"--timeout-s", "(\d+)"/) || [])[1])
-  if (!SPARQL_TIMEOUT) { console.error('tools/sparql/Dockerfile: no --timeout-s found'); process.exit(1) }
-  const SPARQL_EXAMPLES = readdirSync(SPARQL_DIR).filter(f => f.endsWith('.rq')).sort().map(f => {
-    const text = readFileSync(new URL(f, SPARQL_DIR), 'utf8')
-    const question = (text.match(/^# question: (.+)$/m) || [])[1]
-    const returns = (text.match(/^# returns: (.+)$/m) || [])[1]
-    if (!question || !returns) { console.error(`tools/sparql/examples/${f}: a question and a returns line are required`); process.exit(1) }
-    const slug = f.replace(/^\d+-/, '').replace(/\.rq$/, '')
-    const query = text.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()
-    const run = SPARQL_RESULTS.examples[f.replace(/\.rq$/, '')] || {}
-    const link = `${SPARQL_RUN_ORIGIN}/#` + new URLSearchParams({ query, endpoint: `${SPARQL_RUN_ORIGIN}/query`, requestMethod: 'POST', outputFormat: 'table' })
-    return { slug, question, returns, query, rows: run.rows, wikidata: /SERVICE <https:\/\/query\.wikidata\.org/.test(query), link }
-  })
-  const capital = (w) => w.charAt(0).toUpperCase() + w.slice(1)
-  const numberWord = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
-    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n] || String(n)
   const sparqlNumber = (n) => { derived(n); return n }
   const sparqlExample = (x) => {
     for (const n of (x.question + ' ' + x.returns).match(/\d+/g) || []) derived(Number(n))
@@ -3670,7 +3668,7 @@ ${SPARQL_EXAMPLES.filter(x => x.wikidata).map(sparqlExample).join('\n')}` : ''}`
     style: SPARQL_CSS, body: sparqlBody
   })
   V2_COPY.push(['public/sparql.html (generated)', stripEvidence(sparqlBody)])
-  console.log(`sparql page: ${SPARQL_EXAMPLES.length} examples, run links to ${SPARQL_RUN_ORIGIN}${SPARQL_PREVIEW ? ' (PREVIEW: set SPARQL_PREVIEW = false for the release build)' : ''}`)
+  console.log(`sparql page: ${SPARQL_EXAMPLES.length} examples, run links to ${SPARQL_RUN_ORIGIN}`)
 
   if (MENU_READER) {
     const EVIDENCE_GROUPS = [

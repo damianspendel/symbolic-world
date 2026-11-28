@@ -396,11 +396,8 @@ def graph_json_complete():
 # The register tells the reader the record path and field, or the script
 # command and output key; this table is where the check computes it.
 def sparql_release():
-    """The release the SPARQL tile names: SPARQL_PREVIEW_RELEASE while the build's
-    SPARQL_PREVIEW is true, else the build's version (web/build-atlas.mjs)."""
+    """The release the SPARQL tile names: the build's version (web/build-atlas.mjs)."""
     src = open(os.path.join(ROOT, "web", "build-atlas.mjs"), encoding="utf-8").read()
-    if re.search(r"^const SPARQL_PREVIEW = true$", src, re.M):
-        return re.search(r"^const SPARQL_PREVIEW_RELEASE = '([^']+)'$", src, re.M).group(1)
     return re.search(r"^  version: '([^']+)',", src, re.M).group(1)
 
 
