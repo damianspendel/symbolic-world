@@ -84813,7 +84813,8 @@
      "verified_by": "claude-fable-5",
      "verified_date": "2026-10-20",
      "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw11-7, PASS, 2026-10-20)",
-     "source": "Wölflin's biography of Brother Klaus"
+     "source": "Wölflin's biography of Brother Klaus",
+     "audit_note": "reading A, item 36: answered Not supported on 2026-11-26. The maintainer ruled on 2026-11-28 to keep the reference, after checking that the essay names Nicholas of Flüe in paragraph 474 and calls him Brother Klaus from then on, so the paragraph's 'he' is Nicholas of Flüe."
     }
    ],
    "relation_family": {
@@ -107986,6 +107987,20 @@
     "state": "pending-adjudication",
     "by": "arms-disagree",
     "date": "2026-11-04"
+   },
+   "relation_normalized": {
+    "relation": "appears-in",
+    "qualifiers": {
+     "carrier": null,
+     "scope": "in twenty-six dreams of one patient's dream series over two months",
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 94"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   },
   {
@@ -111449,7 +111464,7 @@
      "paragraph": 240,
      "quote": "neuroses or psychotic borderline states in complicated and intelligent people frequently require what is called “major” psychotherapy, that is, the dialectical procedure",
      "claim_type": "jung-asserts",
-     "confidence": "medium",
+     "confidence": "medium -> high",
      "verified": true,
      "verified_by": "claude-fable-5",
      "verified_date": "2026-11-05",
@@ -111462,6 +111477,20 @@
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-11-05"
+   },
+   "relation_normalized": {
+    "relation": "requires",
+    "qualifiers": {
+     "carrier": null,
+     "scope": "frequently, in complicated and intelligent people, as major psychotherapy",
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 27"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   },
   {
