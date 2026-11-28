@@ -20,6 +20,8 @@ web/public/graph.json
 web/public/pages.json
 # the RDF export, written into public by web/build-atlas.mjs on every build
 web/public/symbolicworld-*.ttl
+# the same export, copied into the SPARQL image's build folder by tools/sparql/prepare.sh
+tools/sparql/data/
 
 # runtime artifacts
 web/serve.log

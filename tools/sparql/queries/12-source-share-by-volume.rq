@@ -1,0 +1,10 @@
+# 12. Share of claims per volume where Jung quotes or reports a source
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?vol (COUNT(?c) AS ?n) (SUM(IF(?v = sw:JungAsserts, 0, 1)) AS ?src) WHERE {
+      ?c sw:voice ?v ; sw:hasEvidence ?r . ?r sw:volume ?vol } GROUP BY ?vol ORDER BY DESC(?src / ?n)

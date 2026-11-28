@@ -1,0 +1,11 @@
+# 10. The sources Jung speaks through most (v2.5.0)
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?l ?wd (COUNT(?c) AS ?n) WHERE {
+      ?c sw:sourceAuthor ?a . ?a rdfs:label ?l . OPTIONAL { ?a skos:closeMatch ?wd }
+    } GROUP BY ?l ?wd ORDER BY DESC(?n) LIMIT 6

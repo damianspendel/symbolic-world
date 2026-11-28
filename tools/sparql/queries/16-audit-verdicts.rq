@@ -1,0 +1,9 @@
+# 16. What the checks did: audit verdicts over all claims
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?v (COUNT(?k) AS ?n) WHERE { ?k sw:verdict ?v } GROUP BY ?v ORDER BY DESC(?n)

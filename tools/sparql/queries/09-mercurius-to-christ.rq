@@ -1,0 +1,12 @@
+# 9. Two steps from Mercurius to Christ: the concepts in between
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?p1 ?l ?p2 WHERE {
+      ?a rdf:subject swn:mercurius ; rdf:predicate ?p1 ; rdf:object ?m .
+      ?b rdf:subject ?m ; rdf:predicate ?p2 ; rdf:object swn:christ .
+      ?m rdfs:label ?l } ORDER BY ?l LIMIT 8

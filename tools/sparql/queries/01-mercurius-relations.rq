@@ -1,0 +1,13 @@
+# 1. What Jung says Mercurius does, with the place
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?rel ?other ?vol ?par WHERE {
+  ?e rdf:subject swn:mercurius ; rdf:predicate ?p ; rdf:object ?o .
+  ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume ?vol ; sw:paragraph ?par .
+  ?o rdfs:label ?other . BIND(REPLACE(STR(?p), "^.*/", "") AS ?rel)
+} ORDER BY ?vol ?par LIMIT 6

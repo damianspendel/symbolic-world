@@ -1,0 +1,12 @@
+# 15. The Rosarium pictures: the concepts with the most claims in CW 16, paragraphs 402 to 539
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?l (COUNT(DISTINCT ?c) AS ?n) WHERE {
+      ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume "16" ; sw:paragraph ?par . FILTER(?par >= 402 && ?par <= 539)
+      { ?e rdf:subject ?x } UNION { ?e rdf:object ?x } ?x rdfs:label ?l
+    } GROUP BY ?l ORDER BY DESC(?n) LIMIT 6

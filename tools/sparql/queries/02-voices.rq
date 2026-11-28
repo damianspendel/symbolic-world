@@ -1,0 +1,9 @@
+# 2. Who is speaking, over all claims
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?voice (COUNT(?c) AS ?n) WHERE { ?c a sw:Claim ; sw:voice ?voice } GROUP BY ?voice ORDER BY DESC(?n)

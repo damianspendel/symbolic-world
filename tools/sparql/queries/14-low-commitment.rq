@@ -1,0 +1,13 @@
+# 14. Where Jung hedges: claims marked low commitment
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?sl ?p ?ol ?vol ?par WHERE {
+      ?c sw:commitment sw:CommitmentLow ; sw:ofRelation ?e ; sw:hasEvidence ?r .
+      ?e rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o .
+      ?s rdfs:label ?sl . ?o rdfs:label ?ol . ?r sw:volume ?vol ; sw:paragraph ?par
+    } ORDER BY ?vol ?par LIMIT 6

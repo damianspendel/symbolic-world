@@ -1,0 +1,12 @@
+# 13. The order of the work: what precedes or leads to what, among operations
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swauthor: <https://w3id.org/symbolicworld/author/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?sl ?p ?ol WHERE {
+      ?e rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o . FILTER(?p IN (swr:precedes, swr:followed-by, swr:leads-to))
+      ?s sw:nodeType "Operation" ; rdfs:label ?sl . ?o sw:nodeType "Operation" ; rdfs:label ?ol
+    } ORDER BY ?sl LIMIT 10

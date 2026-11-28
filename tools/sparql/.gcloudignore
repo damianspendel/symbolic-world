@@ -1,0 +1,8 @@
+# gcloud run deploy --source uploads this folder. Send only what the image
+# needs: the Dockerfile and the three export files.
+*
+!Dockerfile
+!data/
+!data/symbolicworld-graph.ttl
+!data/symbolicworld-ontology.ttl
+!data/symbolicworld-void.ttl
