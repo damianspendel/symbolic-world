@@ -129,7 +129,7 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 
 ### P2. Private details in files already public (added 2026-11-29; a later release)
 
-**Private details in files already public.** `tools/pages/RUNBOOK.md` names the Mac mini's Cloudflare tunnel, and `docs/experiments/query_layer_build_report_2026-08-13.md` holds local folder paths (/Users/...). Both have been public since earlier releases, so history stays as it is; clean the current files in a later release and add the patterns to the content gate so they do not come back. Done when: neither pattern appears in the tip and the gate fails on them.
+**Private details in files already public.** `tools/pages/RUNBOOK.md` names the Mac mini's Cloudflare tunnel, and `docs/experiments/query_layer_build_report_2026-08-13.md` and `pipeline/family/OPUS_ARM_PROMPT.md` (line 15) hold local folder paths (/Users/...), and `manage.sh` (line 189) names the same tunnel. All of them have been public since earlier releases, so history stays as it is; clean the current files in a later release and add the patterns to the content gate so they do not come back. Done when: neither pattern appears in the tip and the gate fails on them.
 
 ### P1. A ruling sitting aimed at the identity finding (v3.0.0 item 14)
 
@@ -329,19 +329,18 @@ Damian's decision: "add to backlog for 2.3.0 to run vale over the glossary entri
 - The glossary's opening says the entries keep the words Damian got at the time. So the pass proposes each rewrite to him, old wording beside new, and changes an entry only on his yes.
 - A passive stays where the entry does not care who acts. Those hits get a note saying why, and no edit.
 - No definition changes meaning. The pass is wording only, and it ends with the hook run again and the remaining hits listed.
-- 2026-11-10, Damian: "update to 3, the vale pass, this skill https://github.com/oaustegard/claude-skills/tree/main/declauding". The pass now runs Vale and the declauding skill. Install and run the skill as the section "Prose review by Fable 5.2 with the declauding skill" sets out.
+- 2026-11-10, Damian: the pass also runs the declauding skill (github.com/oaustegard/claude-skills, folder `declauding`) beside Vale. Install and run the skill as the section "Prose review by Fable 5.2 with the declauding skill" sets out.
 
 ### P2. Prose review by Fable 5.2 with the declauding skill (added 2026-11-10)
 
-Damian's words: "apparently Fable 5.2 has better prose. add to the backlog, for Fable 5.2 to install the skill 'declauding' and review AI generated text." Backlog entry only. Nothing installed, no review started.
+Damian, 2026-11-10: a Fable 5.2 session installs the declauding skill and reviews the AI-generated text. Nothing installed, no review started.
 
 - A Fable 5.2 session installs the declauding skill and reviews the AI-generated prose. On the site that is `docs/METHOD_COPY.md`, the concept-page template in `web/build-atlas.mjs`, the vocabulary page and `docs/GLOSSARY.md`. In the docs it is `README.md` and the release notes (`docs/RELEASES.md`, `docs/releases/`).
-- Nobody has found the skill yet. It is not in `~/.claude/skills`, and a search of the claude.ai skills catalog for "declauding" returns nothing. Before any session installs it, Damian names its source and someone reads the skill in full.
-  - Answered 2026-11-10. Damian named the source: github.com/oaustegard/claude-skills, folder `declauding`, MIT licence, latest commit 6baa7290 (10 Nov 2026). The summary chat read its README and hook that day, and these points come from that reading.
+- The skill's source, named by Damian on 2026-11-10: github.com/oaustegard/claude-skills, folder `declauding`, MIT licence, latest commit 6baa7290 (10 Nov 2026). The points below come from a reading of its README and hook that day.
   - The folder holds `SKILL.md`, references, five Python scripts and `hooks/hooks.json`. The hook is a Stop hook that runs `scripts/fresh_eyes.py hook` when someone installs the folder as a plugin. Install the skill folder alone, without the hook, unless Damian decides otherwise.
   - `declaude_review.py` sends headers and opening and closing sentences to Gemini when `GEMINI_API_KEY` is set, or to Claude when `ANTHROPIC_API_KEY` is set. With neither set, it prints the prompt for an agent to answer. Run it with neither key set.
   - `declaude_rank.py` needs torch and transformers. Leave it out.
-  - Pin the commit you install. Read `SKILL.md` and every script in full before installing: the summary chat has not read them.
+  - Pin the commit you install. Read `SKILL.md` and every script in full before installing: nobody has read them yet.
 - Fable 5.2 reviewing text Opus wrote keeps proposer and verifier in different model families. Text Fable wrote needs a reviewer from another family. `docs/METHOD_COPY.md` is one such file: the Fable session authored it, per the comment beside `methodPath` in `web/build-atlas.mjs`.
 - The review proposes edits only. Damian approves each change, and the approved set comes with a "Changes in this pass" list.
 

@@ -11,7 +11,7 @@ Live atlas: [symbolicworld.observer](https://symbolicworld.observer). Method pap
 
 ![The atlas, showing the graph and a selected concept](docs/img/atlas.png)
 
-The graph holds 1244 concepts, 5132 relations and 6887 citations as of release v2.5.0. Mining of the eleven volumes the graph covers finished in November 2026. The maintainer's rulings of 26 November 2026 on nine audit findings bring the working graph to 1244 concepts, 5133 relations and 6887 citations. The maintainer's rulings of 28 November 2026 on nineteen findings of the first human reading bring it to 1243 concepts, 5134 relations and 6882 citations.
+The graph holds 1243 concepts, 5134 relations and 6882 citations as of release v3.0.0. Mining of the eleven volumes the graph covers finished in November 2026.
 
 ### Three ways in
 
@@ -59,6 +59,6 @@ commitment, is in [docs/LEGAL.md](docs/LEGAL.md).
 ## Authorship
 
 Damian Spendel, with AI collaborators: Claude Opus 4.8 and Opus 5 (proposal),
-Claude Fable 5 (claim checking, and the drafting of the paper), Gemini 3.1 Pro
+Claude Fable 5.x (claim checking, and a draft structure of the paper), Gemini 3.1 Pro
 (cross-vendor audit, and the checking of the paper's claims), Claude Code
 (orchestration). See the AI-use disclosure on the paper's title page.

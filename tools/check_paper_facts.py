@@ -397,6 +397,11 @@ _znorm = sum(1 for e in _zseed['edges'] if e.get('relation_normalized'))
 if _zm and int(_zm.group(1)) != _znorm:
     failures.append(f"STALE DOC: .zenodo.json says {_zm.group(1)} normalized relations; the seed has {_znorm}")
 
+# README's opening states the release it describes with that release's counts
+_rd = (ROOT / 'README.md').read_text()
+if f"{_zn} concepts, {_ze} relations and {_zf} citations as of release v{_zv}" not in _rd:
+    failures.append(f"STALE DOC: README.md lacks '{_zn} concepts, {_ze} relations and {_zf} citations as of release v{_zv}'")
+
 refs_live = sum(len(e['references']) for e in seed_live['edges'])
 for doc in ['README.md', 'docs/ABSTRACT.md', 'docs/REVIEW.md']:
     dt = (ROOT / doc).read_text()
