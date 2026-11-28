@@ -77,7 +77,7 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <section class="sq" id="rosarium-voices">
 <h2 class="ev">In the Rosarium commentary (CW 16, paragraphs 402 to 539), who is speaking: Jung, a tradition he reports, or a source he quotes?</h2>
 <p class="ev">The number of claims in each voice, with the source named where Jung reports or quotes one. <span class="meta">11 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvoice+%3Fsource+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29+WHERE+%7B%0A++%3Fref+sw%3Avolume+%2216%22+%3B+sw%3Aparagraph+%3Fpar+.%0A++FILTER%28%3Fpar+%3E%3D+402+%26%26+%3Fpar+%3C%3D+539%29%0A++%3Fclaim+sw%3AhasEvidence+%3Fref+%3B+sw%3Avoice+%3Fvoice+.%0A++OPTIONAL+%7B+%3Fclaim+sw%3AvoiceSource+%3Fsource+%7D%0A%7D%0AGROUP+BY+%3Fvoice+%3Fsource%0AORDER+BY+%3Fvoice+DESC%28%3Fclaims%29+%3Fsource&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvoice+%3Fsource+%28STR%28COUNT%28%3Fclaim%29%29+AS+%3Fclaims%29+WHERE+%7B%0A++%3Fref+sw%3Avolume+%2216%22+%3B+sw%3Aparagraph+%3Fpar+.%0A++FILTER%28%3Fpar+%3E%3D+402+%26%26+%3Fpar+%3C%3D+539%29%0A++%3Fclaim+sw%3AhasEvidence+%3Fref+%3B+sw%3Avoice+%3Fvoice+.%0A++OPTIONAL+%7B+%3Fclaim+sw%3AvoiceSource+%3Fsource+%7D%0A%7D%0AGROUP+BY+%3Fvoice+%3Fsource%0AORDER+BY+%3Fvoice+DESC%28COUNT%28%3Fclaim%29%29+%3Fsource&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -90,19 +90,19 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?voice ?source (COUNT(?claim) AS ?claims) WHERE {
+SELECT ?voice ?source (STR(COUNT(?claim)) AS ?claims) WHERE {
   ?ref sw:volume "16" ; sw:paragraph ?par .
   FILTER(?par &gt;= 402 &amp;&amp; ?par &lt;= 539)
   ?claim sw:hasEvidence ?ref ; sw:voice ?voice .
   OPTIONAL { ?claim sw:voiceSource ?source }
 }
 GROUP BY ?voice ?source
-ORDER BY ?voice DESC(?claims) ?source</code></pre></details>
+ORDER BY ?voice DESC(COUNT(?claim)) ?source</code></pre></details>
 </section>
 <section class="sq" id="mercurius-authors">
 <h2 class="ev">Which named authors stand behind what Jung says about Mercurius, and where?</h2>
 <p class="ev">Each author with the number of claims, the volumes and paragraphs, and the author's Wikidata item where one is linked. <span class="meta">15 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fwikidata+%28COUNT%28DISTINCT+%3Fclaim%29+AS+%3Fclaims%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+CONCAT%28%22CW+%22%2C+%3Fvol%2C+%22+par.+%22%2C+STR%28%3Fpar%29%29%3B+separator%3D%22%3B+%22%29+AS+%3Fplaces%29%0AWHERE+%7B%0A++%7B+%3Fedge+rdf%3Asubject+swn%3Amercurius+%7D+UNION+%7B+%3Fedge+rdf%3Aobject+swn%3Amercurius+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AsourceAuthor+%3Fa+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fa+rdfs%3Alabel+%3Fauthor+.%0A++OPTIONAL+%7B+%3Fa+skos%3AcloseMatch+%3Fwikidata+%7D%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fpar+.%0A%7D%0AGROUP+BY+%3Fauthor+%3Fwikidata%0AORDER+BY+DESC%28%3Fclaims%29+%3Fauthor&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fwikidata+%28STR%28COUNT%28DISTINCT+%3Fclaim%29%29+AS+%3Fclaims%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+CONCAT%28%22CW+%22%2C+%3Fvol%2C+%22+par.+%22%2C+STR%28%3Fpar%29%29%3B+separator%3D%22%3B+%22%29+AS+%3Fplaces%29%0AWHERE+%7B%0A++%7B+%3Fedge+rdf%3Asubject+swn%3Amercurius+%7D+UNION+%7B+%3Fedge+rdf%3Aobject+swn%3Amercurius+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AsourceAuthor+%3Fa+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fa+rdfs%3Alabel+%3Fauthor+.%0A++OPTIONAL+%7B+%3Fa+skos%3AcloseMatch+%3Fwikidata+%7D%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fpar+.%0A%7D%0AGROUP+BY+%3Fauthor+%3Fwikidata%0AORDER+BY+DESC%28COUNT%28DISTINCT+%3Fclaim%29%29+%3Fauthor&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -115,7 +115,7 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?author ?wikidata (COUNT(DISTINCT ?claim) AS ?claims)
+SELECT ?author ?wikidata (STR(COUNT(DISTINCT ?claim)) AS ?claims)
        (GROUP_CONCAT(DISTINCT CONCAT("CW ", ?vol, " par. ", STR(?par)); separator="; ") AS ?places)
 WHERE {
   { ?edge rdf:subject swn:mercurius } UNION { ?edge rdf:object swn:mercurius }
@@ -125,12 +125,12 @@ WHERE {
   ?ref sw:volume ?vol ; sw:paragraph ?par .
 }
 GROUP BY ?author ?wikidata
-ORDER BY DESC(?claims) ?author</code></pre></details>
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?author</code></pre></details>
 </section>
 <section class="sq" id="self-by-volume">
 <h2 class="ev">How is the Self spread over the volumes?</h2>
 <p class="ev">The number of claims about the Self in each volume. <span class="meta">11 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvol+%28COUNT%28DISTINCT+%3Fclaim%29+AS+%3Fclaims%29+%28COUNT%28DISTINCT+%3Fother%29+AS+%3Fpartners%29%0A+++++++%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungAsserts%2C+0%2C+1%29%29+AS+%3FnotInJungsOwnVoice%29%0AWHERE+%7B%0A++%7B+%3Fedge+rdf%3Asubject+swn%3Athe-self+%3B+rdf%3Aobject+%3Fother+%7D%0A++UNION%0A++%7B+%3Fedge+rdf%3Aobject+swn%3Athe-self+%3B+rdf%3Asubject+%3Fother+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3Avoice+%3Fvoice+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+.%0A%7D%0AGROUP+BY+%3Fvol%0AORDER+BY+DESC%28%3Fclaims%29+%3Fvol&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvol+%28STR%28COUNT%28DISTINCT+%3Fclaim%29%29+AS+%3Fclaims%29+%28STR%28COUNT%28DISTINCT+%3Fother%29%29+AS+%3Fpartners%29%0A+++++++%28STR%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungAsserts%2C+0%2C+1%29%29%29+AS+%3FnotInJungsOwnVoice%29%0AWHERE+%7B%0A++%7B+%3Fedge+rdf%3Asubject+swn%3Athe-self+%3B+rdf%3Aobject+%3Fother+%7D%0A++UNION%0A++%7B+%3Fedge+rdf%3Aobject+swn%3Athe-self+%3B+rdf%3Asubject+%3Fother+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3Avoice+%3Fvoice+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+.%0A%7D%0AGROUP+BY+%3Fvol%0AORDER+BY+DESC%28COUNT%28DISTINCT+%3Fclaim%29%29+%3Fvol&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -143,8 +143,8 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?vol (COUNT(DISTINCT ?claim) AS ?claims) (COUNT(DISTINCT ?other) AS ?partners)
-       (SUM(IF(?voice = sw:JungAsserts, 0, 1)) AS ?notInJungsOwnVoice)
+SELECT ?vol (STR(COUNT(DISTINCT ?claim)) AS ?claims) (STR(COUNT(DISTINCT ?other)) AS ?partners)
+       (STR(SUM(IF(?voice = sw:JungAsserts, 0, 1))) AS ?notInJungsOwnVoice)
 WHERE {
   { ?edge rdf:subject swn:the-self ; rdf:object ?other }
   UNION
@@ -153,12 +153,12 @@ WHERE {
   ?ref sw:volume ?vol .
 }
 GROUP BY ?vol
-ORDER BY DESC(?claims) ?vol</code></pre></details>
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?vol</code></pre></details>
 </section>
 <section class="sq" id="alchemy-and-psychology">
 <h2 class="ev">Which alchemical substances and operations does Jung read as which psychological concepts?</h2>
 <p class="ev">Pairs of an alchemical term and a psychological concept, with the number of claims, counted in the four alchemical volumes, CW 12, 13, 14 and 16. <span class="meta">20 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3FalchemicalTerm+%3Frelation+%3Fconcept+%28COUNT%28DISTINCT+%3Fclaim%29+AS+%3Fclaims%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fvol%3B+separator%3D%22%2C+%22%29+AS+%3Fvolumes%29%0AWHERE+%7B%0A++%3Fedge+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+%3B+sw%3Afamily+%3Ffamily+.%0A++FILTER%28%3Ffamily+IN+%28swf%3Asymbolization%2C+swf%3Acorrespondence%2C+swf%3Aprojection%29%29%0A++%3Fs+sw%3AnodeType+%3Ftype+%3B+rdfs%3Alabel+%3FalchemicalTerm+.%0A++FILTER%28%3Ftype+IN+%28%22Substance%22%2C+%22Operation%22%29%29%0A++%3Fo+sw%3AnodeType+%22Concept%22+%3B+rdfs%3Alabel+%3Fconcept+.%0A++%3Fp+rdfs%3Alabel+%3Frelation+.%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+.%0A++FILTER%28%3Fvol+IN+%28%2212%22%2C+%2213%22%2C+%2214%22%2C+%2216%22%29%29%0A%7D%0AGROUP+BY+%3FalchemicalTerm+%3Frelation+%3Fconcept%0AORDER+BY+DESC%28%3Fclaims%29+%3FalchemicalTerm+%3Fconcept%0ALIMIT+20&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3FalchemicalTerm+%3Frelation+%3Fconcept+%28STR%28COUNT%28DISTINCT+%3Fclaim%29%29+AS+%3Fclaims%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fvol%3B+separator%3D%22%2C+%22%29+AS+%3Fvolumes%29%0AWHERE+%7B%0A++%3Fedge+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+%3B+sw%3Afamily+%3Ffamily+.%0A++FILTER%28%3Ffamily+IN+%28swf%3Asymbolization%2C+swf%3Acorrespondence%2C+swf%3Aprojection%29%29%0A++%3Fs+sw%3AnodeType+%3Ftype+%3B+rdfs%3Alabel+%3FalchemicalTerm+.%0A++FILTER%28%3Ftype+IN+%28%22Substance%22%2C+%22Operation%22%29%29%0A++%3Fo+sw%3AnodeType+%22Concept%22+%3B+rdfs%3Alabel+%3Fconcept+.%0A++%3Fp+rdfs%3Alabel+%3Frelation+.%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+.%0A++FILTER%28%3Fvol+IN+%28%2212%22%2C+%2213%22%2C+%2214%22%2C+%2216%22%29%29%0A%7D%0AGROUP+BY+%3FalchemicalTerm+%3Frelation+%3Fconcept%0AORDER+BY+DESC%28COUNT%28DISTINCT+%3Fclaim%29%29+%3FalchemicalTerm+%3Fconcept%0ALIMIT+20&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -171,7 +171,7 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?alchemicalTerm ?relation ?concept (COUNT(DISTINCT ?claim) AS ?claims)
+SELECT ?alchemicalTerm ?relation ?concept (STR(COUNT(DISTINCT ?claim)) AS ?claims)
        (GROUP_CONCAT(DISTINCT ?vol; separator=", ") AS ?volumes)
 WHERE {
   ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o ; sw:family ?family .
@@ -185,13 +185,13 @@ WHERE {
   FILTER(?vol IN ("12", "13", "14", "16"))
 }
 GROUP BY ?alchemicalTerm ?relation ?concept
-ORDER BY DESC(?claims) ?alchemicalTerm ?concept
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?alchemicalTerm ?concept
 LIMIT 20</code></pre></details>
 </section>
 <section class="sq" id="voice-by-family">
 <h2 class="ev">In which kinds of relation does Jung speak for himself, and in which does he report others?</h2>
 <p class="ev">For each relation family, the number of its claims in Jung's own voice and the number that report others. <span class="meta">25 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Ffamily+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29%0A+++++++%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungAsserts%2C+1%2C+0%29%29+AS+%3FjungAsserts%29%0A+++++++%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungReportsParallel%2C+1%2C+0%29%29+AS+%3FreportsParallel%29%0A+++++++%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungQuotesSource%2C+1%2C+0%29%29+AS+%3FquotesSource%29%0A+++++++%28SUM%28IF%28%3Fcommitment+%3D+sw%3ACommitmentHigh%2C+0%2C+1%29%29+AS+%3FbelowHighCommitment%29%0AWHERE+%7B%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3Avoice+%3Fvoice+%3B+sw%3Acommitment+%3Fcommitment+.%0A++%3Fedge+sw%3Afamily+%3Ff+.%0A++%3Ff+rdfs%3Alabel+%3Ffamily+.%0A%7D%0AGROUP+BY+%3Ffamily%0AORDER+BY+DESC%28%3Fclaims%29+%3Ffamily&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Ffamily+%28STR%28COUNT%28%3Fclaim%29%29+AS+%3Fclaims%29%0A+++++++%28STR%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungAsserts%2C+1%2C+0%29%29%29+AS+%3FjungAsserts%29%0A+++++++%28STR%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungReportsParallel%2C+1%2C+0%29%29%29+AS+%3FreportsParallel%29%0A+++++++%28STR%28SUM%28IF%28%3Fvoice+%3D+sw%3AJungQuotesSource%2C+1%2C+0%29%29%29+AS+%3FquotesSource%29%0A+++++++%28STR%28SUM%28IF%28%3Fcommitment+%3D+sw%3ACommitmentHigh%2C+0%2C+1%29%29%29+AS+%3FbelowHighCommitment%29%0AWHERE+%7B%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3Avoice+%3Fvoice+%3B+sw%3Acommitment+%3Fcommitment+.%0A++%3Fedge+sw%3Afamily+%3Ff+.%0A++%3Ff+rdfs%3Alabel+%3Ffamily+.%0A%7D%0AGROUP+BY+%3Ffamily%0AORDER+BY+DESC%28COUNT%28%3Fclaim%29%29+%3Ffamily&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -204,18 +204,18 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?family (COUNT(?claim) AS ?claims)
-       (SUM(IF(?voice = sw:JungAsserts, 1, 0)) AS ?jungAsserts)
-       (SUM(IF(?voice = sw:JungReportsParallel, 1, 0)) AS ?reportsParallel)
-       (SUM(IF(?voice = sw:JungQuotesSource, 1, 0)) AS ?quotesSource)
-       (SUM(IF(?commitment = sw:CommitmentHigh, 0, 1)) AS ?belowHighCommitment)
+SELECT ?family (STR(COUNT(?claim)) AS ?claims)
+       (STR(SUM(IF(?voice = sw:JungAsserts, 1, 0))) AS ?jungAsserts)
+       (STR(SUM(IF(?voice = sw:JungReportsParallel, 1, 0))) AS ?reportsParallel)
+       (STR(SUM(IF(?voice = sw:JungQuotesSource, 1, 0))) AS ?quotesSource)
+       (STR(SUM(IF(?commitment = sw:CommitmentHigh, 0, 1))) AS ?belowHighCommitment)
 WHERE {
   ?claim sw:ofRelation ?edge ; sw:voice ?voice ; sw:commitment ?commitment .
   ?edge sw:family ?f .
   ?f rdfs:label ?family .
 }
 GROUP BY ?family
-ORDER BY DESC(?claims) ?family</code></pre></details>
+ORDER BY DESC(COUNT(?claim)) ?family</code></pre></details>
 </section>
 <section class="sq" id="lapis-self-checks">
 <h2 class="ev">What happened to each claim behind "the Lapis symbolizes the Self" on its way into the graph?</h2>
@@ -322,7 +322,7 @@ SELECT DISTINCT ?l WHERE {
 <section class="sq" id="symbols-of-the-self">
 <h2 class="ev">What symbolizes the Self, and with how many references?</h2>
 <p class="ev">The concepts said to symbolize the Self, ordered by their number of references. <span class="meta">6 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fl+%28COUNT%28%3Fc%29+AS+%3Fn%29+WHERE+%7B%0A++++++%3Fe+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+swr%3Asymbolizes+%3B+rdf%3Aobject+swn%3Athe-self+.%0A++++++%3Fc+sw%3AofRelation+%3Fe+.+%3Fs+rdfs%3Alabel+%3Fl+%7D+GROUP+BY+%3Fl+ORDER+BY+DESC%28%3Fn%29+LIMIT+6&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fl+%28STR%28COUNT%28%3Fc%29%29+AS+%3Fn%29+WHERE+%7B%0A++++++%3Fe+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+swr%3Asymbolizes+%3B+rdf%3Aobject+swn%3Athe-self+.%0A++++++%3Fc+sw%3AofRelation+%3Fe+.+%3Fs+rdfs%3Alabel+%3Fl+%7D+GROUP+BY+%3Fl+ORDER+BY+DESC%28COUNT%28%3Fc%29%29+LIMIT+6&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -335,16 +335,16 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?l (COUNT(?c) AS ?n) WHERE {
+SELECT ?l (STR(COUNT(?c)) AS ?n) WHERE {
       ?e rdf:subject ?s ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
-      ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(?n) LIMIT 6</code></pre></details>
+      ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(COUNT(?c)) LIMIT 6</code></pre></details>
 </section>
 <h2 class="sq-group">With Wikidata</h2>
 <p>These ask Wikidata live, through its query service at <code>query.wikidata.org</code>, so they depend on it being up. They were last checked on <span class="ev">2026-11-28</span>. Wikidata is moving to a new query service, which this one cannot yet read, and plans to close the old one by <span class="ev">June 2027</span>, so these may need rewriting then.</p>
 <section class="sq" id="authors-born">
 <h2 class="ev">When and where were the authors born whom Jung cites?</h2>
 <p class="ev">Each linked author's dates and place of birth, asked live from Wikidata, with the number of claims that rest on them. <span class="meta">34 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fclaims+%3Fborn+%3Fdied+%3Fbirthplace+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++SELECT+%3Fwd+%28MIN%28%3Fb%29+AS+%3Fborn%29+%28MIN%28%3Fd%29+AS+%3Fdied%29+%28SAMPLE%28%3FplaceName%29+AS+%3Fbirthplace%29+WHERE+%7B%0A++++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++++%7D%0A++++++%3Fwd+wdt%3AP569+%3Fb+.%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP570+%3Fd+.+FILTER%28isLiteral%28%3Fd%29%29+%7D%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP19+%3Fplace+.+%3Fplace+rdfs%3Alabel+%3FplaceName+.+FILTER%28LANG%28%3FplaceName%29+%3D+%22en%22%29+%7D%0A++++%7D%0A++++GROUP+BY+%3Fwd%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Fborn&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%28STR%28%3Fn%29+AS+%3Fclaims%29+%3Fborn+%3Fdied+%3Fbirthplace+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++SELECT+%3Fwd+%28MIN%28%3Fb%29+AS+%3Fborn%29+%28MIN%28%3Fd%29+AS+%3Fdied%29+%28SAMPLE%28%3FplaceName%29+AS+%3Fbirthplace%29+WHERE+%7B%0A++++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++++%7D%0A++++++%3Fwd+wdt%3AP569+%3Fb+.%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP570+%3Fd+.+FILTER%28isLiteral%28%3Fd%29%29+%7D%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP19+%3Fplace+.+%3Fplace+rdfs%3Alabel+%3FplaceName+.+FILTER%28LANG%28%3FplaceName%29+%3D+%22en%22%29+%7D%0A++++%7D%0A++++GROUP+BY+%3Fwd%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fn%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Fborn&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -357,7 +357,7 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?author ?claims ?born ?died ?birthplace WHERE {
+SELECT ?author (STR(?n) AS ?claims) ?born ?died ?birthplace WHERE {
   SERVICE &lt;https://query.wikidata.org/sparql&gt; {
     SELECT ?wd (MIN(?b) AS ?born) (MIN(?d) AS ?died) (SAMPLE(?placeName) AS ?birthplace) WHERE {
       VALUES ?wd {
@@ -374,7 +374,7 @@ SELECT ?author ?claims ?born ?died ?birthplace WHERE {
     GROUP BY ?wd
   }
   {
-    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+    SELECT ?wd ?author (COUNT(?claim) AS ?n) WHERE {
       ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
       ?claim sw:sourceAuthor ?a .
     }
@@ -386,7 +386,7 @@ ORDER BY ?born</code></pre></details>
 <section class="sq" id="sources-on-wikipedia">
 <h2 class="ev">Which of Jung's sources does Wikipedia cover poorly, compared with how much he draws on them?</h2>
 <p class="ev">Each linked author with the number of claims and the number of Wikimedia sites that have an article on them, asked live from Wikidata. <span class="meta">42 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fclaims+%3Fsitelinks+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++%7D%0A++++%3Fwd+wikibase%3Asitelinks+%3Fsitelinks+.%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Fsitelinks+DESC%28%3Fclaims%29&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%28STR%28%3Fn%29+AS+%3Fclaims%29+%28STR%28%3Flinks%29+AS+%3Fsitelinks%29+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++%7D%0A++++%3Fwd+wikibase%3Asitelinks+%3Flinks+.%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fn%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Flinks+DESC%28%3Fn%29&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -399,7 +399,7 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?author ?claims ?sitelinks WHERE {
+SELECT ?author (STR(?n) AS ?claims) (STR(?links) AS ?sitelinks) WHERE {
   SERVICE &lt;https://query.wikidata.org/sparql&gt; {
     VALUES ?wd {
       wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
@@ -408,16 +408,16 @@ SELECT ?author ?claims ?sitelinks WHERE {
       wd:Q552684 wd:Q57330 wd:Q580267 wd:Q60059 wd:Q631738 wd:Q63484 wd:Q73366 wd:Q740989 wd:Q7499
       wd:Q76568 wd:Q77017 wd:Q8011 wd:Q8018 wd:Q810169 wd:Q83428 wd:Q900717 wd:Q901303 wd:Q93265708
     }
-    ?wd wikibase:sitelinks ?sitelinks .
+    ?wd wikibase:sitelinks ?links .
   }
   {
-    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+    SELECT ?wd ?author (COUNT(?claim) AS ?n) WHERE {
       ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
       ?claim sw:sourceAuthor ?a .
     }
     GROUP BY ?wd ?author
   }
 }
-ORDER BY ?sitelinks DESC(?claims)</code></pre></details>
+ORDER BY ?links DESC(?n)</code></pre></details>
 </section>
 </main></body></html>

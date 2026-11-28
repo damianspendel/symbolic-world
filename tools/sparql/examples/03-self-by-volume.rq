@@ -12,8 +12,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?vol (COUNT(DISTINCT ?claim) AS ?claims) (COUNT(DISTINCT ?other) AS ?partners)
-       (SUM(IF(?voice = sw:JungAsserts, 0, 1)) AS ?notInJungsOwnVoice)
+SELECT ?vol (STR(COUNT(DISTINCT ?claim)) AS ?claims) (STR(COUNT(DISTINCT ?other)) AS ?partners)
+       (STR(SUM(IF(?voice = sw:JungAsserts, 0, 1))) AS ?notInJungsOwnVoice)
 WHERE {
   { ?edge rdf:subject swn:the-self ; rdf:object ?other }
   UNION
@@ -22,4 +22,4 @@ WHERE {
   ?ref sw:volume ?vol .
 }
 GROUP BY ?vol
-ORDER BY DESC(?claims) ?vol
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?vol

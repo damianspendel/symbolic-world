@@ -12,7 +12,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?alchemicalTerm ?relation ?concept (COUNT(DISTINCT ?claim) AS ?claims)
+SELECT ?alchemicalTerm ?relation ?concept (STR(COUNT(DISTINCT ?claim)) AS ?claims)
        (GROUP_CONCAT(DISTINCT ?vol; separator=", ") AS ?volumes)
 WHERE {
   ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o ; sw:family ?family .
@@ -26,5 +26,5 @@ WHERE {
   FILTER(?vol IN ("12", "13", "14", "16"))
 }
 GROUP BY ?alchemicalTerm ?relation ?concept
-ORDER BY DESC(?claims) ?alchemicalTerm ?concept
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?alchemicalTerm ?concept
 LIMIT 20

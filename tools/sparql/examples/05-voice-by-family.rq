@@ -12,15 +12,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?family (COUNT(?claim) AS ?claims)
-       (SUM(IF(?voice = sw:JungAsserts, 1, 0)) AS ?jungAsserts)
-       (SUM(IF(?voice = sw:JungReportsParallel, 1, 0)) AS ?reportsParallel)
-       (SUM(IF(?voice = sw:JungQuotesSource, 1, 0)) AS ?quotesSource)
-       (SUM(IF(?commitment = sw:CommitmentHigh, 0, 1)) AS ?belowHighCommitment)
+SELECT ?family (STR(COUNT(?claim)) AS ?claims)
+       (STR(SUM(IF(?voice = sw:JungAsserts, 1, 0))) AS ?jungAsserts)
+       (STR(SUM(IF(?voice = sw:JungReportsParallel, 1, 0))) AS ?reportsParallel)
+       (STR(SUM(IF(?voice = sw:JungQuotesSource, 1, 0))) AS ?quotesSource)
+       (STR(SUM(IF(?commitment = sw:CommitmentHigh, 0, 1))) AS ?belowHighCommitment)
 WHERE {
   ?claim sw:ofRelation ?edge ; sw:voice ?voice ; sw:commitment ?commitment .
   ?edge sw:family ?f .
   ?f rdfs:label ?family .
 }
 GROUP BY ?family
-ORDER BY DESC(?claims) ?family
+ORDER BY DESC(COUNT(?claim)) ?family

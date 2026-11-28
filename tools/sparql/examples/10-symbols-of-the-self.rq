@@ -12,6 +12,6 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?l (COUNT(?c) AS ?n) WHERE {
+SELECT ?l (STR(COUNT(?c)) AS ?n) WHERE {
       ?e rdf:subject ?s ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
-      ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(?n) LIMIT 6
+      ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(COUNT(?c)) LIMIT 6

@@ -12,11 +12,11 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?voice ?source (COUNT(?claim) AS ?claims) WHERE {
+SELECT ?voice ?source (STR(COUNT(?claim)) AS ?claims) WHERE {
   ?ref sw:volume "16" ; sw:paragraph ?par .
   FILTER(?par >= 402 && ?par <= 539)
   ?claim sw:hasEvidence ?ref ; sw:voice ?voice .
   OPTIONAL { ?claim sw:voiceSource ?source }
 }
 GROUP BY ?voice ?source
-ORDER BY ?voice DESC(?claims) ?source
+ORDER BY ?voice DESC(COUNT(?claim)) ?source

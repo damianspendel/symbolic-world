@@ -12,7 +12,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?author ?claims ?sitelinks WHERE {
+SELECT ?author (STR(?n) AS ?claims) (STR(?links) AS ?sitelinks) WHERE {
   SERVICE <https://query.wikidata.org/sparql> {
     VALUES ?wd {
       wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
@@ -21,14 +21,14 @@ SELECT ?author ?claims ?sitelinks WHERE {
       wd:Q552684 wd:Q57330 wd:Q580267 wd:Q60059 wd:Q631738 wd:Q63484 wd:Q73366 wd:Q740989 wd:Q7499
       wd:Q76568 wd:Q77017 wd:Q8011 wd:Q8018 wd:Q810169 wd:Q83428 wd:Q900717 wd:Q901303 wd:Q93265708
     }
-    ?wd wikibase:sitelinks ?sitelinks .
+    ?wd wikibase:sitelinks ?links .
   }
   {
-    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+    SELECT ?wd ?author (COUNT(?claim) AS ?n) WHERE {
       ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
       ?claim sw:sourceAuthor ?a .
     }
     GROUP BY ?wd ?author
   }
 }
-ORDER BY ?sitelinks DESC(?claims)
+ORDER BY ?links DESC(?n)

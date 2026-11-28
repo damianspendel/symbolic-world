@@ -12,7 +12,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?author ?wikidata (COUNT(DISTINCT ?claim) AS ?claims)
+SELECT ?author ?wikidata (STR(COUNT(DISTINCT ?claim)) AS ?claims)
        (GROUP_CONCAT(DISTINCT CONCAT("CW ", ?vol, " par. ", STR(?par)); separator="; ") AS ?places)
 WHERE {
   { ?edge rdf:subject swn:mercurius } UNION { ?edge rdf:object swn:mercurius }
@@ -22,4 +22,4 @@ WHERE {
   ?ref sw:volume ?vol ; sw:paragraph ?par .
 }
 GROUP BY ?author ?wikidata
-ORDER BY DESC(?claims) ?author
+ORDER BY DESC(COUNT(DISTINCT ?claim)) ?author
