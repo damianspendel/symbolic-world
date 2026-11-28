@@ -60259,17 +60259,6 @@
      "verified_by": "claude-fable-5",
      "verified_date": "2026-08-13",
      "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-1, PASS, 2026-08-13)"
-    },
-    {
-     "volume": "8",
-     "paragraph": 35,
-     "quote": "Freud’s very understandable over-valuation of sexuality led him to reduce transformations of other specific psychic forces co-ordinated with sexuality to sexuality",
-     "claim_type": "jung-reports-parallel",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-08-13",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-1, PASS, 2026-08-13)"
     }
    ],
    "relation_family": {
@@ -60277,6 +60266,20 @@
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-08-13"
+   },
+   "relation_normalized": {
+    "relation": "restricts",
+    "qualifiers": {
+     "carrier": "the concept of libido, restricted to sexuality",
+     "scope": null,
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 35"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   },
   {
@@ -161950,6 +161953,46 @@
     "by": "relation-corrected",
     "date": "2026-11-28",
     "note": "made when the maintainer corrected a reference after reading A (relation overwhelms -> swamps, the paragraph's verb); no family arm has judged it"
+   }
+  },
+  {
+   "subject": "freud",
+   "relation": "reduces-to",
+   "object": "sexuality",
+   "references": [
+    {
+     "volume": "8",
+     "paragraph": 35,
+     "quote": "Freud’s very understandable over-valuation of sexuality led him to reduce transformations of other specific psychic forces co-ordinated with sexuality to sexuality",
+     "claim_type": "jung-asserts",
+     "confidence": "high",
+     "verified": true,
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-11-28",
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-1, PASS, 2026-08-13)",
+     "correction_note": "maintainer ruling on reading A, item 35 (2026-11-28): split: par. 35 says Freud reduced other psychic forces to sexuality; claim_type jung-reports-parallel -> jung-asserts, as the gate corrected it; the Fable gate checked the new claim on 2026-11-28 and corrected its claim_type to jung-asserts"
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (split: par. 35 says Freud reduced other psychic forces to sexuality; claim_type jung-reports-parallel -> jung-asserts, as the gate corrected it); no family arm has judged it"
+   },
+   "relation_normalized": {
+    "relation": "reduces-to",
+    "qualifiers": {
+     "carrier": "transformations of other psychic forces co-ordinated with sexuality",
+     "scope": null,
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 35"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   }
  ]

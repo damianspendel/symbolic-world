@@ -111,7 +111,7 @@ table.findings .src { font: .58rem var(--mono); }
 <div class="ofig-quote ev">&ldquo;we would say that the stone is a projection of the unified self&rdquo;</div>
 <figcaption>One relation as the graph stores it: subject, the relation in Jung's own phrasing, object, the source quote, and the paragraph it came from.</figcaption>
 </figure>
-<p>Where a relation was a whole clause, a normalization layer records a cleaned verb phrase beside the frozen original. 265 relations carry that layer. The family layer classifies the normalized form where it exists.</p>
+<p>Where a relation was a whole clause, a normalization layer records a cleaned verb phrase beside the frozen original. 267 relations carry that layer. The family layer classifies the normalized form where it exists.</p>
 
 <figure class="ofig">
 <div class="ofig-tier">
@@ -198,7 +198,7 @@ table.findings .src { font: .58rem var(--mono); }
 <h2>What the scan found</h2>
 <p>The scan runs at every build. The table gives each finding and our answer to it.</p>
 <div class="qa">
-  <div class="fig"><span class="figv ev">68.8%</span><span class="figl">of relation strings are used exactly once <span class="ev">(1155 of 1679)</span></span></div>
+  <div class="fig"><span class="figv ev">68.7%</span><span class="figl">of relation strings are used exactly once <span class="ev">(1154 of 1679)</span></span></div>
   <div class="fig"><span class="figv ev">270</span><span class="figl">sentence-shaped relation strings, on <span class="ev">271</span> relations</span></div>
   <div class="fig"><span class="figv ev">2/9</span><span class="figl">inverse pairs present in the vocabulary have a declaration <span class="ev">(474</span> relations carry a declared string)</span></div>
   <div class="fig"><span class="figv ev">7</span><span class="figl">components detached; the main graph holds <span class="ev">1229</span> of 1243 nodes</span></div>
@@ -208,7 +208,7 @@ table.findings .src { font: .58rem var(--mono); }
 <div class="tw"><table class="findings"><thead><tr><th>severity</th><th>the scan's finding</th><th>stance</th></tr></thead><tbody>
 <tr class="st-design">
 <td class="sev">critical</td>
-<td><div class="ev tag">P22 no naming/vocabulary regularity</div><div class="ev fmsg">1155/1679 relation strings (69%) are used exactly once. The relation set is an open vocabulary.</div></td>
+<td><div class="ev tag">P22 no naming/vocabulary regularity</div><div class="ev fmsg">1154/1679 relation strings (69%) are used exactly once. The relation set is an open vocabulary.</div></td>
 <td><span class="chip st-design">recorded design decision</span><div class="why">The relation slot holds Jung’s own predication, frozen verbatim. A closed property set would mean editing the claim to fit the schema, so the vocabulary stays open and the family layer classifies over it. An open vocabulary is hard to query by predicate, which is why the family layer and the routes exist.</div></td>
 </tr>
 <tr class="st-open">
@@ -223,7 +223,7 @@ table.findings .src { font: .58rem var(--mono); }
 </tr>
 <tr class="st-design">
 <td class="sev">critical</td>
-<td><div class="ev tag">P06/no backbone: taxonomy is vestigial</div><div class="ev fmsg">Only 99/5133 edges (1.9%) are taxonomic and only 81/1243 nodes (7%) have any parent. There is no subsumption hierarchy to inherit or reason over. The graph is an associative network with a 6-way type tag.</div></td>
+<td><div class="ev tag">P06/no backbone: taxonomy is vestigial</div><div class="ev fmsg">Only 99/5134 edges (1.9%) are taxonomic and only 81/1243 nodes (7%) have any parent. There is no subsumption hierarchy to inherit or reason over. The graph is an associative network with a 6-way type tag.</div></td>
 <td><span class="chip st-design">recorded design decision</span><div class="why">By design. The paper describes the graph as an associative network with a type tag.</div></td>
 </tr>
 <tr class="st-declared">
@@ -295,8 +295,8 @@ table.findings .src { font: .58rem var(--mono); }
 
 
 <div class="receipts"><b>receipts</b>
-external-validity result from <code>docs/experiments/external_validity_2026-08/results.json</code> (report v3, closed 2026-08-12);<br>scan output from <code>tools/ontology_qa/quality.py --json</code> over seed.json <span class="hash">sha256:a2230693f07f</span>, run at build;<br>
+external-validity result from <code>docs/experiments/external_validity_2026-08/results.json</code> (report v3, closed 2026-08-12);<br>scan output from <code>tools/ontology_qa/quality.py --json</code> over seed.json <span class="hash">sha256:af78b7d9faee</span>, run at build;<br>
 declarations from <code>pipeline/family/relation_declarations.json</code>, transcribed from FAMILY_DEFINITIONS v0.7.1;<br>
-built 2026-11-28 at commit 79f4cefac
+built 2026-11-28 at commit 3df153a4a
 </div>
 </main></body></html>
