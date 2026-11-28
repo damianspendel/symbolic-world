@@ -552,7 +552,11 @@ def test_released_entries_state_their_own_figures():
         text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
         t = rec["tokens"]
         if "nodes" in t:
-            assert f"{t['nodes']} nodes, {t['edges']} relations, {t['refs']} references" in text, rec["tag"]
+            # either form: "1243 nodes, 5134 relations, 6882 references", or with
+            # thousands separators and "and", as the v3.0.0 entry writes it
+            plain = f"{t['nodes']} nodes, {t['edges']} relations, {t['refs']} references"
+            grouped = f"{t['nodes']:,} nodes, {t['edges']:,} relations and {t['refs']:,} references"
+            assert plain in text or grouped in text, rec["tag"]
         if "frozen_nodes" in t and "nodes" not in t:
             assert str(t["frozen_nodes"]) in text, rec["tag"]
 

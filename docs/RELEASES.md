@@ -36,77 +36,38 @@ when the release was cut.
 
 ## v3.0.0: a person reads the graph, and a query service
 
-<!-- PLACEHOLDER: a draft, to be replaced by the maintainer's own words. Swap the text below this comment up to the next "## "
-     heading; keep the status and pin lines and the {{tokens}}, which the build binds
-     from docs/releases/v3.0.0.json. Two draft lines wait for confirmation and stay
-     out of the rendered page until then:
-     - linked data: the atlas's concepts in Wikidata's Mix'n'match tool (catalogue
-       8685), with the 28 person-checked concept links entered as confirmed; the
-       check of 29 Nov found them not yet recorded.
-     - pin: the calibration record is the binding one at the freeze; confirm it. -->
+<!-- The maintainer's text of 29 Nov 2026. The figures are {{tokens}}, bound from
+     docs/releases/v3.0.0.json; {{name:,}} prints a whole number with thousands
+     separators. Two items wait for confirmation and stay out of the rendered page:
+     - pin: "calibration record [to confirm]". Until confirmed, the pin names the
+       record binding at the freeze, as before.
+     - linked data: "The atlas's concepts are in Wikidata's Mix'n'match tool
+       (catalogue 8685). [to confirm: the 28 checked links]" -->
 
-status: frozen 2026-11-28, not yet released. Tag `v3.0.0`, GitHub Release,
-Zenodo record under the concept DOI.
+status: released [date]. Tag `v3.0.0`, GitHub Release, Zenodo record under the concept DOI.
 pin: graph v3.0.0 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
 
 ### mining status
 
-- No new mining. After the corrections below the graph holds {{nodes}} nodes,
-  {{edges}} relations, {{refs}} references.
+- No new mining. The graph holds {{nodes:,}} nodes, {{edges:,}} relations and {{refs:,}} references.
 
 ### governance
 
-- A person read {{reading_a_n}} references drawn from v2.4.0, under rules
-  registered on 13 November 2026 before any reading. {{reading_a_supported}} are
-  supported, {{reading_a_partly}} partly supported and {{reading_a_not_supported}}
-  not supported. Weighted to the graph, {{reading_a_weighted_pct}}% are supported
-  (95% interval {{reading_a_ci_low}} to {{reading_a_ci_high}}).
-- The same reader re-read {{reading_d_n}} of them two weeks later. The two
-  readings agree on "supported or partly" in {{reading_d_agree_supported_or_partly}}
-  of {{reading_d_n}}.
-- The registration note, its addenda, the reading records and the reading tools
-  are published, under `pipeline/review/` and `tools/review/`.
-- The faults the reading found are corrected in this release:
-  {{corrections_applied}} of {{corrections_flagged}} items, retiring
-  {{corrections_retired}} identifiers. Each retired address leads to a record of
-  what replaced it. The last item follows in a later release.
-- Every reference now carries an audit stamp, and the release records which
-  stamps were added afterwards.
-- The build refuses a release in which any volume's share of quoted words passes
-  its cap, or any note quotes more than 25 words.
-- A takedown request is acknowledged within five business days and decided
-  within 30 days.
-- Each finding in the article has one command that reproduces it from the release
-  tag, checked on every push.
+- The author, following pre-agreed rules, read {{reading_a_n}} references from mining: {{reading_a_supported}} supported, {{reading_a_partly}} partly, {{reading_a_not_supported}} not. Weighted to the graph: {{reading_a_weighted_pct}}% are supported (95% interval {{reading_a_ci_low}} to {{reading_a_ci_high}}). A re-read of {{reading_d_n}} two weeks later agrees in {{reading_d_agree_supported_or_partly}}.
+- {{corrections_applied}} of the {{corrections_flagged}} faults found are corrected, retiring {{corrections_retired}} identifiers. 1 fault is under assessment.
+- The reading's registration, records and tools are published. Every reference carries an audit stamp.
+- The build refuses a release that breaks the quotation caps. Takedown requests are answered within five business days.
 
 ### linked data
 
-- A SPARQL query service at sparql.symbolicworld.observer, described on
-  [/sparql](https://symbolicworld.observer/sparql). It holds the graph and its
-  vocabulary, the same data as the Turtle files. /sparql gives
-  {{sparql_examples}} example questions, each with a link that runs it. The
-  Zenodo record stays the permanent copy.
-- The RDF export records each human review: {{human_reviews}} reviews of
-  {{human_reviewed_claims}} claims, each with reviewer, date, verdict and the
-  record it comes from. The {{human_reviewed_claims_in_graph}} of these claims
-  still in the graph reach the human-reviewed rung.
-- The export marks claims whose check record carries a correction note.
-- The VoID file names the query service.
-- Retired concept addresses, under w3id too, lead to a record of what became of
-  the concept.
+- A SPARQL query service at sparql.symbolicworld.observer, with twelve example questions on /sparql, two of them joined with Wikidata.
+- The RDF export records the {{human_reviews}} human reviews of {{human_reviewed_claims}} claims.
 
 ### UI
 
-- Concept pages and claim records show the correction note beside an audit stamp.
-- The relations waiting for a family ruling say why each one waits.
-- "Verified" now appears only where a quote was checked against its paragraph,
-  not for a model's verdict.
-- /method lists each of its claims with the record behind it.
-- /opus-claims explains how it groups its claims.
-- /about says how to cite the atlas, with the concept DOI and the version DOI.
-- /evidence has a tile for the query service.
-- /opus: the seventh picture fits the screen, so the panels fade on laptop
-  windows too.
+- Concept pages and claim records show correction notes.
+- "Verified" appears only where a quote was checked against its paragraph.
+- /about says how to cite the atlas. /evidence links to the query service.
 
 ## v2.5.0: Wikidata links and a page for the concordance
 
