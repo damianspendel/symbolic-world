@@ -14,6 +14,11 @@ history and the release notes record them.
 
 ## Mining status
 
+### P3. Mining at 20% quote coverage (added 2026-11-29; v4.0.0, an idea to assess)
+
+**Mining at 20% quote coverage (v4.0.0, idea).** Assess mining with quoted words up to 20% of a volume, against today's cap of 9% per volume and in aggregate. Before any mining: the legal basis for that share under the quotation exceptions the atlas relies on (`docs/LEGAL.md`), the effect on the build's quote-share gate and the takedown terms, and what the extra coverage would add for readers (recall, citations per concept). Decide only after that assessment.
+Done when: a written assessment exists and the maintainer has decided yes or no.
+
 ### P2. For the mining record after the trilogy pass (v2.4.0 scope)
 
 - For the mining record after the trilogy pass, not this build: whether v0.7.2 changed any declaration (receipts cite v0.7.1); the edge with no reference (albedo precedes rubedo), a design decision on the design page and a defect in the definitions document; the definitions document's "Twenty-five candidates" against "The 24 families"; why 103 citations have no audit stamp.
