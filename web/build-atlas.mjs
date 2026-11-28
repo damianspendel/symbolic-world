@@ -3564,6 +3564,7 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <h2 id="cite">How to cite</h2>
 <p>Cite the version DOI to reproduce a number, and the concept DOI to refer to the resource.</p>
 <ul class="about-cite">
+<li>Author: Damian Spendel, ORCID <a class="ev" href="https://orcid.org/0009-0000-7576-8223">0009-0000-7576-8223</a></li>
 <li>Concept DOI, all versions: <a href="https://doi.org/${CONCEPT_DOI}">${CONCEPT_DOI}</a></li>
 <li>Version DOI, ${LATEST_RELEASE.version}: <a href="https://doi.org/${LATEST_RELEASE.doi}">${LATEST_RELEASE.doi}</a></li>
 </ul>
