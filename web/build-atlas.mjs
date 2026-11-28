@@ -3655,7 +3655,8 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <h1>Asking the graph in SPARQL</h1>
 <p class="sub">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions for the query service, each with a link that runs it.</p></div>
 <p>${esc(sparqlWikidataLine)}</p>
-<p>The address is <code class="ev">${esc(sparqlAddress)}</code>. It answers SPARQL queries sent by GET or POST, with results as JSON, CSV or XML.</p>
+<p><a href="${esc(SPARQL_ADDRESS)}/">Open the query editor</a>.</p>
+<p>Address for programs: <code class="ev">${esc(sparqlAddress)}</code>. It answers SPARQL queries sent by GET or POST, with results as JSON, CSV or XML.</p>
 <p>It holds release ${esc(SPARQL_RELEASE)}. A link run after the next release may return other rows.</p>
 <p>It is read-only. A query stops after ${sparqlNumber(SPARQL_TIMEOUT)} seconds, and the first query after a quiet spell waits a few seconds while the service starts. The <a href="https://doi.org/${CONCEPT_DOI}">Zenodo record</a> is the permanent copy of the data, and this service may change or pause.</p>
 <h2 class="sq-group">About the graph</h2>
@@ -3704,7 +3705,8 @@ ${SPARQL_EXAMPLES.filter(x => x.wikidata).map(sparqlExample).join('\n')}` : ''}`
         // the SPARQL service (v3.0.0): its address as text, since a bare GET answers
         // with JSON, and the examples page, which opens each question in the editor
         [null, 'The query service', `Ask the graph questions in SPARQL. It holds the graph and its vocabulary from release ${SPARQL_RELEASE}, the same data as the Turtle files.`, null,
-          [`<span class="ev">${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</span>`,
+          [`<a href="${esc(SPARQL_ADDRESS)}/">Open the query editor</a>`,
+           `Address for programs: <span class="ev">${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</span>`,
            `<a href="/sparql">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions</a>, each with a link that runs it.`,
            esc(sparqlWikidataLine),
            `The <a href="https://doi.org/${CONCEPT_DOI}">Zenodo record</a> is the permanent copy. This service may change or pause.`]]

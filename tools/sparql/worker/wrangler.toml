@@ -1,7 +1,8 @@
 # The SPARQL service's own address, sparql.symbolicworld.observer (decided 2026-11-28).
 # This Worker answers there and forwards each request to the Cloud Run service,
-# returning its answer unchanged: Oxigraph still sets CORS, refuses writes with
-# 403 and stops a query after 30 s. Deploy from this folder: npx wrangler deploy.
+# returning its answer with its own host in place of the Cloud Run host in text
+# answers: Oxigraph still sets CORS, refuses writes with 403 and stops a query
+# after 30 s. Deploy from this folder: npx wrangler deploy.
 # Cloudflare then creates the DNS record and the certificate for the address.
 name = "symbolicworld-sparql-proxy"
 main = "src/index.js"
