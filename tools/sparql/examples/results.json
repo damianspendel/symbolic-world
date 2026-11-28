@@ -1,54 +1,54 @@
 {
- "endpoint": "https://symbolicworld-sparql-PROJECT.europe-west1.run.app/query",
+ "endpoint": "exports/rdf/symbolicworld-graph.ttl, with rdflib",
  "date": "2026-11-28",
  "examples": {
   "01-rosarium-voices": {
    "rows": 11,
-   "seconds": 0.09
+   "seconds": 0.11
   },
   "02-mercurius-authors": {
    "rows": 15,
-   "seconds": 18.11
+   "seconds": 0.57
   },
   "03-self-by-volume": {
    "rows": 11,
-   "seconds": 0.11
+   "seconds": 0.03
   },
   "04-alchemy-and-psychology": {
    "rows": 20,
-   "seconds": 0.18
+   "seconds": 0.41
   },
   "05-voice-by-family": {
    "rows": 25,
-   "seconds": 0.31
+   "seconds": 0.53
   },
   "06-lapis-self-checks": {
-   "rows": 33,
-   "seconds": 0.25
+   "rows": 35,
+   "seconds": 6.1
   },
   "07-audit-findings": {
-   "rows": 66,
-   "seconds": 0.16
+   "rows": 67,
+   "seconds": 1.35
   },
   "08-mercurius-relations": {
    "rows": 6,
-   "seconds": 0.09
+   "seconds": 0.02
   },
   "09-sol-and-luna": {
    "rows": 12,
-   "seconds": 0.11
+   "seconds": 0.25
   },
   "10-symbols-of-the-self": {
    "rows": 6,
-   "seconds": 0.07
+   "seconds": 0.01
   },
   "11-authors-born": {
    "rows": 34,
-   "seconds": 0.71
+   "seconds": 0.75
   },
   "12-sources-on-wikipedia": {
    "rows": 42,
-   "seconds": 0.51
+   "seconds": 0.23
   }
  }
 }

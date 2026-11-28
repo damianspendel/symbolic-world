@@ -2,6 +2,11 @@
 each one's row count, as the /sparql page states them.
 
   python3 tools/sparql/run_examples.py https://ENDPOINT/query
+  python3 tools/sparql/run_examples.py exports/rdf/symbolicworld-graph.ttl
+
+The second form runs the examples with rdflib on the graph file, the default
+graph the service loads: the counts a release's export gives before the
+service holds it. The Wikidata examples still ask Wikidata live.
 
 Writes tools/sparql/examples/results.json: the address, the date, and per example
 its rows and seconds, or the error it gave. Exit status 1 if any example fails.
@@ -28,13 +33,21 @@ def run(url, query):
         return len(json.load(r)["results"]["bindings"])
 
 
+def file_runner(path):
+    import rdflib
+    g = rdflib.Graph()
+    g.parse(path)
+    return lambda query: len(list(g.query(query)))
+
+
 def main(url):
-    out, failed = {"endpoint": url, "date": datetime.date.today().isoformat(), "examples": {}}, 0
+    runner = file_runner(url) if url.endswith(".ttl") else (lambda query: run(url, query))
+    out, failed = {"endpoint": url if not url.endswith(".ttl") else f"{url}, with rdflib", "date": datetime.date.today().isoformat(), "examples": {}}, 0
     for path in sorted(glob.glob(os.path.join(EXAMPLES, "*.rq")) + glob.glob(os.path.join(EXAMPLES, "held", "*.rq"))):
         name = os.path.basename(path)[:-3]
         t = time.time()
         try:
-            rows = run(url, open(path).read())
+            rows = runner(open(path).read())
             out["examples"][name] = {"rows": rows, "seconds": round(time.time() - t, 2)}
             print(f"{name:28s} {rows:4d} rows  {time.time() - t:5.2f} s")
         except Exception as e:  # recorded, not hidden
