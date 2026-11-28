@@ -408,6 +408,9 @@ SOURCES = {
     # the SPARQL service's tile on /evidence (v3.0.0)
     "sparql.examples": lambda: len(glob.glob(os.path.join(ROOT, "tools", "sparql", "examples", "*.rq"))),
     "sparql.release": sparql_release,
+    "sparql.wikidata_examples": lambda: sum(
+        "SERVICE <https://query.wikidata.org/" in open(f, encoding="utf-8").read()
+        for f in glob.glob(os.path.join(ROOT, "tools", "sparql", "examples", "*.rq"))),
     # the graph, seed.json
     "graph.nodes": lambda: len(seed()["nodes"]),
     "graph.edges": lambda: len(seed()["edges"]),

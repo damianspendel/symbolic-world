@@ -1498,15 +1498,30 @@
    "id": "evidence-sparql-examples",
    "page": "/evidence",
    "section": "Data",
-   "sentence": "Ten example questions, each with a link that runs it.",
+   "sentence": "Twelve example questions, each with a link that runs it.",
    "figures": [
     {
      "source": "sparql.examples",
      "as_word": true,
-     "shown": "ten",
+     "shown": "twelve",
      "binding": "computed by web/build-atlas.mjs (numberWord of the example files)"
     }
    ]
+  },
+  {
+   "id": "evidence-sparql-wikidata",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "Two of them join the atlas with Wikidata, to add when and where the authors Jung cites were born and on how many Wikimedia sites each has an article.",
+   "figures": [
+    {
+     "source": "sparql.wikidata_examples",
+     "as_word": true,
+     "shown": "two",
+     "binding": "computed by web/build-atlas.mjs (numberWord of the examples whose query calls query.wikidata.org)"
+    }
+   ],
+   "note": "tools/sparql/examples/11-authors-born.rq asks Wikidata for dates and places of birth (P569, P19); 12-sources-on-wikipedia.rq asks for each author's Wikimedia sitelinks. Kept on 2026-11-28 as an exception to the ruling of 2026-11-26 on source-author items (tests/test_wikidata_links.py)."
   }
  ],
  "non_factual": [

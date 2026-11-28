@@ -196,6 +196,21 @@ def test_source_counts_agree_with_the_links_file(graph, links, parsed, export, s
     assert f"{n_auth} of the authors and {n_text} of the texts carry skos:closeMatch" in head
 
 
+# The one exception (Damian, 2026-11-28: "yes, keep them", on the two SPARQL examples
+# that join the atlas with Wikidata): the ruling of 2026-11-26 keeps the source authors'
+# and texts' Wikidata items off the site's pages, and these two examples on /sparql name
+# them in their query text and run links. Only those two sections are exempt; the rest of
+# /sparql and every other page keep the rule.
+SPARQL_WIKIDATA_EXAMPLES = ("authors-born", "sources-on-wikipedia")
+
+
+def without_wikidata_examples(text):
+    for slug in SPARQL_WIKIDATA_EXAMPLES:
+        text, n = re.subn(r'<section class="sq" id="%s">.*?</section>' % re.escape(slug), "", text, flags=re.S)
+        assert n == 1, ("sparql.html", slug, n)
+    return text
+
+
 def test_no_author_or_text_link_appears_on_a_page_of_the_site(links):
     """The source links are data only. No generated page, script or
     data file the site serves names one; the Turtle downloads are the export."""
@@ -210,6 +225,8 @@ def test_no_author_or_text_link_appears_on_a_page_of_the_site(links):
                 continue
             path = os.path.join(base, name)
             text = open(path, encoding="utf-8", errors="replace").read()
+            if name == "sparql.html" and base == PUBLIC:
+                text = without_wikidata_examples(text)
             seen += 1
             found = set(pattern.findall(text)) & source_qids
             assert not found, (os.path.relpath(path, ROOT), sorted(found))

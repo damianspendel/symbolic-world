@@ -68,7 +68,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <main class="page-main prose">
 <div class="titleband"><p class="eyebrow"><a href="/evidence">evidence</a></p>
 <h1>Asking the graph in SPARQL</h1>
-<p class="sub">Ten example questions for the query service, each with a link that runs it.</p></div>
+<p class="sub">Twelve example questions for the query service, each with a link that runs it.</p></div>
+<p>Two of them join the atlas with Wikidata, to add when and where the authors Jung cites were born and on how many Wikimedia sites each has an article.</p>
 <p>The address is <code class="ev">sparql.symbolicworld.observer/query</code>. It answers SPARQL queries sent by GET or POST, with results as JSON, CSV or XML.</p>
 <p>It holds release v3.0.0. A link run after the next release may return other rows.</p>
 <p>It is read-only. A query stops after 30 seconds, and the first query after a quiet spell waits a few seconds while the service starts. The <a href="https://doi.org/10.5281/zenodo.24580298">Zenodo record</a> is the permanent copy of the data, and this service may change or pause.</p>
@@ -338,5 +339,85 @@ SELECT ?l (COUNT(?c) AS ?n) WHERE {
       ?e rdf:subject ?s ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
       ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(?n) LIMIT 6</code></pre></details>
 </section>
-
+<h2 class="sq-group">With Wikidata</h2>
+<p>These ask Wikidata live, through its query service at <code>query.wikidata.org</code>, so they depend on it being up. They were last checked on <span class="ev">2026-11-28</span>. Wikidata is moving to a new query service, which this one cannot yet read, and plans to close the old one by <span class="ev">June 2027</span>, so these may need rewriting then.</p>
+<section class="sq" id="authors-born">
+<h2 class="ev">When and where were the authors born whom Jung cites?</h2>
+<p class="ev">Each linked author's dates and place of birth, asked live from Wikidata, with the number of claims that rest on them. <span class="meta">34 rows when last run, on 2026-11-28.</span></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fclaims+%3Fborn+%3Fdied+%3Fbirthplace+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++SELECT+%3Fwd+%28MIN%28%3Fb%29+AS+%3Fborn%29+%28MIN%28%3Fd%29+AS+%3Fdied%29+%28SAMPLE%28%3FplaceName%29+AS+%3Fbirthplace%29+WHERE+%7B%0A++++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++++%7D%0A++++++%3Fwd+wdt%3AP569+%3Fb+.%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP570+%3Fd+.+FILTER%28isLiteral%28%3Fd%29%29+%7D%0A++++++OPTIONAL+%7B+%3Fwd+wdt%3AP19+%3Fplace+.+%3Fplace+rdfs%3Alabel+%3FplaceName+.+FILTER%28LANG%28%3FplaceName%29+%3D+%22en%22%29+%7D%0A++++%7D%0A++++GROUP+BY+%3Fwd%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Fborn&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
+PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
+PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
+PREFIX swf: &lt;https://w3id.org/symbolicworld/family/&gt;
+PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX prov: &lt;http://www.w3.org/ns/prov#&gt;
+PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
+PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
+SELECT ?author ?claims ?born ?died ?birthplace WHERE {
+  SERVICE &lt;https://query.wikidata.org/sparql&gt; {
+    SELECT ?wd (MIN(?b) AS ?born) (MIN(?d) AS ?died) (SAMPLE(?placeName) AS ?birthplace) WHERE {
+      VALUES ?wd {
+      wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
+      wd:Q201484 wd:Q207113 wd:Q226868 wd:Q2753613 wd:Q2853512 wd:Q313922 wd:Q3147460 wd:Q3180527
+      wd:Q3216690 wd:Q3351663 wd:Q3377681 wd:Q3523646 wd:Q364379 wd:Q367422 wd:Q3801927 wd:Q4165518
+      wd:Q552684 wd:Q57330 wd:Q580267 wd:Q60059 wd:Q631738 wd:Q63484 wd:Q73366 wd:Q740989 wd:Q7499
+      wd:Q76568 wd:Q77017 wd:Q8011 wd:Q8018 wd:Q810169 wd:Q83428 wd:Q900717 wd:Q901303 wd:Q93265708
+      }
+      ?wd wdt:P569 ?b .
+      OPTIONAL { ?wd wdt:P570 ?d . FILTER(isLiteral(?d)) }
+      OPTIONAL { ?wd wdt:P19 ?place . ?place rdfs:label ?placeName . FILTER(LANG(?placeName) = "en") }
+    }
+    GROUP BY ?wd
+  }
+  {
+    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+      ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
+      ?claim sw:sourceAuthor ?a .
+    }
+    GROUP BY ?wd ?author
+  }
+}
+ORDER BY ?born</code></pre></details>
+</section>
+<section class="sq" id="sources-on-wikipedia">
+<h2 class="ev">Which of Jung's sources does Wikipedia cover poorly, compared with how much he draws on them?</h2>
+<p class="ev">Each linked author with the number of claims and the number of Wikimedia sites that have an article on them, asked live from Wikidata. <span class="meta">42 rows when last run, on 2026-11-28.</span></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fauthor+%3Fclaims+%3Fsitelinks+WHERE+%7B%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++VALUES+%3Fwd+%7B%0A++++++wd%3AQ111738+wd%3AQ120588948+wd%3AQ122863751+wd%3AQ170472+wd%3AQ182123+wd%3AQ182128+wd%3AQ192358+wd%3AQ193660%0A++++++wd%3AQ201484+wd%3AQ207113+wd%3AQ226868+wd%3AQ2753613+wd%3AQ2853512+wd%3AQ313922+wd%3AQ3147460+wd%3AQ3180527%0A++++++wd%3AQ3216690+wd%3AQ3351663+wd%3AQ3377681+wd%3AQ3523646+wd%3AQ364379+wd%3AQ367422+wd%3AQ3801927+wd%3AQ4165518%0A++++++wd%3AQ552684+wd%3AQ57330+wd%3AQ580267+wd%3AQ60059+wd%3AQ631738+wd%3AQ63484+wd%3AQ73366+wd%3AQ740989+wd%3AQ7499%0A++++++wd%3AQ76568+wd%3AQ77017+wd%3AQ8011+wd%3AQ8018+wd%3AQ810169+wd%3AQ83428+wd%3AQ900717+wd%3AQ901303+wd%3AQ93265708%0A++++%7D%0A++++%3Fwd+wikibase%3Asitelinks+%3Fsitelinks+.%0A++%7D%0A++%7B%0A++++SELECT+%3Fwd+%3Fauthor+%28COUNT%28%3Fclaim%29+AS+%3Fclaims%29+WHERE+%7B%0A++++++%3Fa+a+prov%3AAgent+%3B+skos%3AcloseMatch+%3Fwd+%3B+rdfs%3Alabel+%3Fauthor+.%0A++++++%3Fclaim+sw%3AsourceAuthor+%3Fa+.%0A++++%7D%0A++++GROUP+BY+%3Fwd+%3Fauthor%0A++%7D%0A%7D%0AORDER+BY+%3Fsitelinks+DESC%28%3Fclaims%29&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
+PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
+PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
+PREFIX swf: &lt;https://w3id.org/symbolicworld/family/&gt;
+PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX prov: &lt;http://www.w3.org/ns/prov#&gt;
+PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
+PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
+SELECT ?author ?claims ?sitelinks WHERE {
+  SERVICE &lt;https://query.wikidata.org/sparql&gt; {
+    VALUES ?wd {
+      wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
+      wd:Q201484 wd:Q207113 wd:Q226868 wd:Q2753613 wd:Q2853512 wd:Q313922 wd:Q3147460 wd:Q3180527
+      wd:Q3216690 wd:Q3351663 wd:Q3377681 wd:Q3523646 wd:Q364379 wd:Q367422 wd:Q3801927 wd:Q4165518
+      wd:Q552684 wd:Q57330 wd:Q580267 wd:Q60059 wd:Q631738 wd:Q63484 wd:Q73366 wd:Q740989 wd:Q7499
+      wd:Q76568 wd:Q77017 wd:Q8011 wd:Q8018 wd:Q810169 wd:Q83428 wd:Q900717 wd:Q901303 wd:Q93265708
+    }
+    ?wd wikibase:sitelinks ?sitelinks .
+  }
+  {
+    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+      ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
+      ?claim sw:sourceAuthor ?a .
+    }
+    GROUP BY ?wd ?author
+  }
+}
+ORDER BY ?sitelinks DESC(?claims)</code></pre></details>
+</section>
 </main></body></html>

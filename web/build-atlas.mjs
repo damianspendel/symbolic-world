@@ -3601,9 +3601,7 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
   // page adds no claim. The RDF export has no page of its own: its card
   // opens the export section at the top of /vocabulary.
   // The SPARQL service's example questions (v3.0.0): one .rq file each in
-  // tools/sparql/examples/ (the folder's top level only: the two Wikidata examples
-  // wait in held/, because their queries name source authors' Wikidata items,
-  // which the ruling of 2026-11-26 keeps off every page), its question and what it returns in its first two
+  // tools/sparql/examples/ (the folder's top level only), its question and what it returns in its first two
   // lines, the row counts from tools/sparql/run_examples.py's last run. The
   // query timeout is read from the service's Dockerfile, so the page states the
   // figure the service runs with.
@@ -3638,16 +3636,25 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 </section>`
   }
   const sparqlAddress = `${SPARQL_ADDRESS.replace(/^https:\/\//, '')}/query`
+  // The two examples that join the atlas with Wikidata (Damian, 2026-11-28: "yes, keep them"):
+  // their queries name source authors' Wikidata items, an exception to the ruling of
+  // 2026-11-26 that keeps those items off the site's pages. tests/test_wikidata_links.py
+  // allows them in these two examples only. The sentence below names what they add.
+  const SPARQL_WIKIDATA = SPARQL_EXAMPLES.filter(x => x.wikidata)
+  const sparqlWikidataLine = SPARQL_WIKIDATA.length === 2
+    ? `${capital(numberWord(SPARQL_WIKIDATA.length))} of them join the atlas with Wikidata, to add when and where the authors Jung cites were born and on how many Wikimedia sites each has an article.`
+    : (() => { console.error(`tools/sparql/examples: the Wikidata sentence names two examples, found ${SPARQL_WIKIDATA.length}`); process.exit(1) })()
   const sparqlBody = `<div class="titleband"><p class="eyebrow"><a href="/evidence">evidence</a></p>
 <h1>Asking the graph in SPARQL</h1>
 <p class="sub">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions for the query service, each with a link that runs it.</p></div>
+<p>${esc(sparqlWikidataLine)}</p>
 <p>The address is <code class="ev">${esc(sparqlAddress)}</code>. It answers SPARQL queries sent by GET or POST, with results as JSON, CSV or XML.</p>
 <p>It holds release ${esc(SPARQL_RELEASE)}. A link run after the next release may return other rows.</p>
 <p>It is read-only. A query stops after ${sparqlNumber(SPARQL_TIMEOUT)} seconds, and the first query after a quiet spell waits a few seconds while the service starts. The <a href="https://doi.org/${LATEST_RELEASE.doi}">Zenodo record</a> is the permanent copy of the data, and this service may change or pause.</p>
 <h2 class="sq-group">About the graph</h2>
 ${SPARQL_EXAMPLES.filter(x => !x.wikidata).map(sparqlExample).join('\n')}
 ${SPARQL_EXAMPLES.some(x => x.wikidata) ? `<h2 class="sq-group">With Wikidata</h2>
-<p>These ask Wikidata live, through its query service at <code>query.wikidata.org</code>, so they depend on it being up. Wikidata is moving to a new query service, which this one cannot yet read, and plans to close the old one in <span class="ev">June 2027</span>. These will need rewriting by then.</p>
+<p>These ask Wikidata live, through its query service at <code>query.wikidata.org</code>, so they depend on it being up. They were last checked on <span class="ev">${esc(SPARQL_RESULTS.date)}</span>. Wikidata is moving to a new query service, which this one cannot yet read, and plans to close the old one by <span class="ev">June 2027</span>, so these may need rewriting then.</p>
 ${SPARQL_EXAMPLES.filter(x => x.wikidata).map(sparqlExample).join('\n')}` : ''}`
   const SPARQL_CSS = `
 .sq { margin: 1.6rem 0; }
@@ -3692,6 +3699,7 @@ ${SPARQL_EXAMPLES.filter(x => x.wikidata).map(sparqlExample).join('\n')}` : ''}`
         [null, 'The query service', `Ask the graph questions in SPARQL. It holds the graph and its vocabulary from release ${SPARQL_RELEASE}, the same data as the Turtle files.`, null,
           [`<span class="ev">${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</span>`,
            `<a href="/sparql">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions</a>, each with a link that runs it.`,
+           esc(sparqlWikidataLine),
            `The <a href="https://doi.org/${LATEST_RELEASE.doi}">Zenodo record</a> is the permanent copy. This service may change or pause.`]]
       ]]
     ]
