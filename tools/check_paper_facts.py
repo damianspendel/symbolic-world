@@ -390,6 +390,13 @@ if f"{_zn} nodes, {_ze} edges, {_zf} references" not in zd:
     failures.append(f"STALE DOC: .zenodo.json version {_zv} lacks its release counts {_zn}/{_ze}/{_zf} "
                     f"({'tag v' + _zv if _zr.returncode == 0 else 'working tree, untagged'})")
 
+# ...and its normalization layer: the count of edges with a normalized relation, at
+# the same pin, so the description does not go stale again (2026-11-29)
+_zm = re.search(r"normalization layer \((\d+) relations\)", zd)
+_znorm = sum(1 for e in _zseed['edges'] if e.get('relation_normalized'))
+if _zm and int(_zm.group(1)) != _znorm:
+    failures.append(f"STALE DOC: .zenodo.json says {_zm.group(1)} normalized relations; the seed has {_znorm}")
+
 refs_live = sum(len(e['references']) for e in seed_live['edges'])
 for doc in ['README.md', 'docs/ABSTRACT.md', 'docs/REVIEW.md']:
     dt = (ROOT / doc).read_text()

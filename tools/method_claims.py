@@ -581,7 +581,7 @@ SOURCES = {
     "export.graph_json": lambda: file_size_label("web/public/graph.json"),
     "export.graph_json_complete": graph_json_complete,
     # the citation block: .zenodo.json and CITATION.cff
-    "cite.title": lambda: _json(".zenodo.json")["title"],
+    "cite.title": lambda: re.sub(r"\*", "", _read("docs/PAPER.md").split("\n")[0][2:]).strip(),
     "cite.creators": lambda: "; ".join(c["name"] for c in _json(".zenodo.json")["creators"]),
     "cite.concept_doi": lambda: re.search(r"10\.5281/zenodo\.\d+", _read("CITATION.cff")).group(0),
 }

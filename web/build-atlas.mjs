@@ -1524,9 +1524,12 @@ if (existsSync(methodPath)) {
     <figcaption>The works bar from the foot of the atlas: one segment per volume, its width set by the volume's citations.</figcaption>
   </figure>`
 
+  // the block in "The paper" names the paper by its own title, the heading of
+  // docs/PAPER.md; the creators still come from the Zenodo record
   const cit = JSON.parse(readFileSync(here('../.zenodo.json'), 'utf8'))
+  const paperTitle = readFileSync(here('../docs/PAPER.md'), 'utf8').split('\n')[0].replace(/^#\s+/, '').replace(/\*/g, '').trim()
   const figCite = `<div class="cite-block">
-    <div class="cite-title">${esc(cit.title)}</div>
+    <div class="cite-title">${esc(paperTitle)}</div>
     <div class="cite-meta">${esc((cit.creators || []).map(c => c.name).join('; '))}</div>
     <div class="cite-doi">DOI <a href="https://doi.org/10.5281/zenodo.21631523">10.5281/zenodo.21631523</a> · concept DOI, resolves to the latest release</div>
   </div>`

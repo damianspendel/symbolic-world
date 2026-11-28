@@ -22,7 +22,7 @@
   "ev.*": "docs/experiments/external_validity_2026-08/results.json; web/public/ontology.html id=\"checked\"",
   "v130.*": "git show v1.3.0:seed.json; web/public/v1.3/",
   "export.*": "tools/query/export_rdf.py LICENSE; the sizes of the generated files under web/public/ (build output, not in CI)",
-  "cite.*": ".zenodo.json title and creators; CITATION.cff"
+  "cite.*": "the title: the heading of docs/PAPER.md; the creators: .zenodo.json; the concept DOI: CITATION.cff"
  },
  "pages": {
   "/method": "web/public/method.html",
@@ -1339,11 +1339,11 @@
    "id": "paper-cite-title",
    "page": "/method",
    "section": "The paper",
-   "sentence": "The Symbolic World: a knowledge graph of C. G. Jung's Collected Works",
+   "sentence": "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works",
    "facts": [
     {
      "source": "cite.title",
-     "equals": "The Symbolic World: a knowledge graph of C. G. Jung's Collected Works",
+     "equals": "Trust, Layered: Warranted AI Knowledge Extraction for Interpretive Corpora, Demonstrated on Jung's Collected Works",
      "in_sentence": true
     }
    ]
