@@ -127,6 +127,11 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 - List the service where scholars look for datasets; the research note of 29 Nov on getting the most from a SPARQL endpoint names the candidates.
 - Done when: the article can point to at least five examples, each answering a stated scholarly question.
 
+### P2. Dispute function uplift (added 2026-11-29; v4.0.0, a proposal)
+
+**Dispute function uplift (v4.0.0), proposal.** The design choices are open. Replace the hand-kept dispute log with one generated record per dispute: stable id and IRI, target claim id, aspect, source, status, outcome, decider, dates and credit. Add an intake path that needs no GitHub account. Add a different-family model pre-check that recommends and never decides. Show open disputes on the claim. Export disputes in RDF without objection or quote text, linked to retired ids. Publish one service level. Open choices: eleven decisions in the maintainer's design note of 29 Nov (intake, aspects, appeal, credit, backfill, and whether the paper counts it as a check stage).
+Done when: a test dispute filed without a GitHub account appears as open on its claim, is decided, shows on /disputes and /record, is returned by a SPARQL example query, and the tests bind the counts.
+
 ### P2. Private details in files already public (added 2026-11-29; a later release)
 
 **Private details in files already public.** `tools/pages/RUNBOOK.md` names the Mac mini's Cloudflare tunnel, and `docs/experiments/query_layer_build_report_2026-08-13.md` and `pipeline/family/OPUS_ARM_PROMPT.md` (line 15) hold local folder paths (/Users/...), and `manage.sh` (line 189) names the same tunnel. All of them have been public since earlier releases, so history stays as it is; clean the current files in a later release and add the patterns to the content gate so they do not come back. Done when: neither pattern appears in the tip and the gate fails on them.
