@@ -75,6 +75,6 @@
     {"id": "reviewVerdict", "label": "review verdict", "domain": "HumanReview", "xsd": "string", "comment": "The reviewer's answer to whether the paragraph supports the claim as stated: supported, partly or not-supported, as recorded."},
     {"id": "reviewRecord", "label": "review record", "domain": "HumanReview", "xsd": "string", "comment": "The record the review comes from: its file and its name."},
     {"id": "reviewedRelease", "label": "reviewed release", "domain": "HumanReview", "xsd": "string", "comment": "The graph release the reviewer read, where the record names it. A claim corrected later keeps the review of the form that was read."},
-    {"id": "hasCorrectionNote", "label": "has correction note", "domain": "Stage", "xsd": "boolean", "comment": "The reference has a correction note on record. The note shows beside the audit stamp on the claim's /record page. This file does not carry its text, which can quote the paragraph."}
+    {"id": "hasCorrectionNote", "label": "has correction note", "domain": "Stage", "xsd": "boolean", "comment": "The reference has a correction note on record. It sits on the audit stage, or on the gate stage where the reference has no audit. The note shows beside the stamps on the claim's /record page. This file does not carry its text, which can quote the paragraph."}
   ]
 }

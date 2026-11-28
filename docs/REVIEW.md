@@ -7,9 +7,9 @@
 
 | | |
 |---|---|
-| Graph | **1244 nodes · 5133 edges · 6887 references**, 4043 distinct CW paragraphs, 11 volumes |
-| Verification | **6887/6887 (100%)** gate-verified with model+date provenance; 6887 (100%) also cross-vendor checked |
-| Claim provenance | 5336 jung-asserts · 1135 jung-reports-parallel · 416 jung-quotes-source (521 named-source strings) · 223 hedged |
+| Graph | **1243 nodes · 5133 edges · 6882 references**, 4039 distinct CW paragraphs, 11 volumes |
+| Verification | **6882/6882 (100%)** gate-verified with model+date provenance; 6882 (100%) also cross-vendor checked |
+| Claim provenance | 5333 jung-asserts · 1134 jung-reports-parallel · 415 jung-quotes-source (520 named-source strings) · 223 hedged |
 | Coverage | Eleven volumes end to end: CW 5 (740 refs), CW 6 (314), CW 7 (362), CW 8 (850), CW 9i (567), CW 9ii (386), CW 11 (906), CW 12 (632), CW 13 (583), CW 14 (1066), CW 16 (481) |
 | Human validation | **E10 gold set complete**: support 44/50 · voice agreement 40/50 (single-annotator, anchored — see caveats) |
 | Replication | James's *Varieties* pilot: 38 edges, full public package (`james/`) |

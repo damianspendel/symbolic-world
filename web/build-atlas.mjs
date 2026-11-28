@@ -4630,17 +4630,29 @@ emitPages()
   // Damian 2026-11-26): /record says what became of each, with its replacement
   const RETIRED = JSON.parse(readFileSync(here('./retired-ids.json'), 'utf8')).retired
   const retired = {}
+  const nodeIds = new Set(seed.nodes.map(n => n.id))
   for (const r of RETIRED) {
     if (r.kind === 'edge' && recordIndex[r.id] !== undefined) { console.error(`retired-ids.json: edge ${r.id} is still in the graph`); process.exit(1) }
+    if (r.kind === 'node' && nodeIds.has(r.id)) { console.error(`retired-ids.json: node ${r.id} is still in the graph`); process.exit(1) }
     if (r.now && recordIndex[r.now.id.slice(0, 16)] === undefined) { console.error(`retired-ids.json: ${r.id} names ${r.now.id}, which is not in the graph`); process.exit(1) }
     retired[r.id] = { date: r.date, why: r.why, ...(r.now ? { now: r.now } : {}) }
   }
   writeFileSync(here('./public/record-index.json'), JSON.stringify({
-    _about: 'Edge id (as in the RDF export) to the edge\'s position in /graph.json, and the retired ids a release published. Read by /record.',
+    _about: 'Edge id (as in the RDF export) to the edge\'s position in /graph.json, and the retired ids a release published, nodes included. Read by /record.',
     _seed_sha256: seedDigest,
     edges: recordIndex,
     retired,
   }) + '\n')
+  // A retired node's concept page answers 301 to its record, so the w3id node IRI
+  // (303 to /concept-<id>) still says what became of it. The rule is added to the
+  // redirects file once and kept; verify.py probes every rule after a deploy.
+  {
+    const rulesPath = here('./public/_redirects')
+    const rules = readFileSync(rulesPath, 'utf8')
+    const missing = RETIRED.filter(r => r.kind === 'node').map(r => `/concept-${r.id} /record?node=${r.id} 301`)
+      .filter(line => !rules.split('\n').includes(line))
+    if (missing.length) writeFileSync(rulesPath, rules.replace(/\n?$/, '\n') + missing.join('\n') + '\n')
+  }
   const recordBody = `<div class="titleband"><p class="eyebrow">record</p><h1 id="rec-title">Record</h1>
 <p class="sub">A relation, claim or reference in the graph, as the RDF export names it.</p></div>
 <div id="rec"><p>Looking up the record…</p></div>
@@ -4654,10 +4666,19 @@ const more = '<p>Or start from <a href="/concepts">the concept list</a> or <a hr
 const fail = msg => { out.innerHTML = '<p>' + msg + ' Open a claim from its address, or ' + example + '</p>' + more }
 const explain = () => { out.innerHTML = '<p>Every claim, relation and reference in the graph has its own address. This page shows the one the address names. Open it from a claim&#39;s address, or ' + example + '</p>' + more }
 const q = new URLSearchParams(location.search)
-const kind = ['claim', 'reference', 'edge'].find(k => q.has(k))
+const kind = ['claim', 'reference', 'edge', 'node'].find(k => q.has(k))
 const id = kind ? q.get(kind) : ''
 const m = /^([0-9a-f]{16})(?:-([0-9a-z]+)-([0-9]+)(?:-([0-9]+))?)?$/.exec(id || '')
 if (!kind) explain()
+else if (kind === 'node') {
+  // a concept: in the graph, its concept page; retired, the note that says why
+  const [idx, g] = await Promise.all([fetch('/record-index.json').then(r => r.json()), fetch('/graph.json').then(r => r.json())])
+  const gone = /^[a-z0-9-]+$/.test(id) ? (idx.retired || {})[id] : null
+  document.getElementById('rec-title').textContent = 'Concept'
+  if (gone) out.innerHTML = '<p>The concept <code>' + esc(id) + '</code> was retired on ' + esc(gone.date) + ', after ' + esc(gone.why) + '. Nothing replaced it.</p>' + more
+  else if ((g.nodes || []).some(n => n.id === id)) out.innerHTML = '<p>This concept is in the graph: <a href="/concept-' + esc(id) + '">its concept page</a>.</p>'
+  else fail('The graph has no concept with this id.')
+}
 else if (!m || (kind !== 'edge') !== Boolean(m[2])) fail('This address names no record.')
 else {
   const [idx, g] = await Promise.all([fetch('/record-index.json').then(r => r.json()), fetch('/graph.json').then(r => r.json())])

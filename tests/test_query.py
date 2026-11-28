@@ -927,6 +927,6 @@ def test_correction_notes_are_flagged_and_never_quoted(graph, parsed):
     flags = list(g.triples((None, sw.hasCorrectionNote, None)))
     assert len(flags) == len(noted) and all(o.toPython() is True for _, _, o in flags)
     for s, _, _ in flags:
-        assert (s, rdflib.RDF.type, sw.CrossVendorAudit) in g
+        assert (s, rdflib.RDF.type, sw.CrossVendorAudit) in g or (s, rdflib.RDF.type, sw.GateCheck) in g
     literals = {str(o) for o in g.objects() if isinstance(o, rdflib.Literal)}
     assert not any(r["correction_note"] in literals for r in noted)

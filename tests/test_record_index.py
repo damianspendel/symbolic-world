@@ -67,8 +67,12 @@ class RecordIndex(unittest.TestCase):
         retired = json.load(open(INDEX))["retired"]
         listed = json.load(open(os.path.join(ROOT, "web", "retired-ids.json")))["retired"]
         self.assertEqual(set(retired), {r["id"] for r in listed})
-        self.assertEqual((old_e - now_e) | (old_c - now_c), set(retired))
+        # retired nodes have their own test below
+        nodes = {r["id"] for r in listed if r["kind"] == "node"}
+        self.assertEqual((old_e - now_e) | (old_c - now_c), set(retired) - nodes)
         for rid, r in retired.items():
+            if rid in nodes:
+                continue
             self.assertNotIn(rid, now_e | now_c)
             if "now" in r:
                 self.assertIn(r["now"]["id"], now_e | now_c, rid)
@@ -77,6 +81,29 @@ class RecordIndex(unittest.TestCase):
         page = open(PAGE).read()
         self.assertIn(ID.pattern.replace("^", "").replace("$", ""), page)
         self.assertIn('content="noindex"', page)
+
+
+
+class RetiredNodes(unittest.TestCase):
+    """A node a release published and the graph no longer holds is retired as a
+    node, and its concept page answers 301 to its record (2026-11-28)."""
+
+    def test_every_published_node_resolves_or_is_retired(self):
+        import subprocess
+        raw = subprocess.run(["git", "show", "v2.4.0:seed.json"], cwd=ROOT, capture_output=True, text=True).stdout
+        if not raw:
+            self.skipTest("tag v2.4.0 not in this clone")
+        old = {n["id"] for n in json.loads(raw)["nodes"]}
+        now = {n["id"] for n in json.load(open(os.path.join(ROOT, "seed.json"), encoding="utf-8"))["nodes"]}
+        retired = {r["id"] for r in json.load(open(os.path.join(ROOT, "web", "retired-ids.json")))["retired"]
+                   if r["kind"] == "node"}
+        self.assertEqual(old - now, retired - now, "a published node is gone without a node entry in retired-ids.json")
+        self.assertFalse(retired & now, "a retired node is still in the graph")
+        rules = open(os.path.join(ROOT, "web", "public", "_redirects")).read().splitlines()
+        for nid in retired:
+            self.assertIn(f"/concept-{nid} /record?node={nid} 301", rules, nid)
+            self.assertFalse(os.path.exists(os.path.join(ROOT, "web", "public", f"concept-{nid}.html")),
+                             f"the page of retired node {nid} lingers")
 
 
 if __name__ == "__main__":

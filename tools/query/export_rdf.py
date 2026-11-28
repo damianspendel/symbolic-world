@@ -682,8 +682,11 @@ def build_claims(graph, sources=None):
                 pairs.append(("sw:reachedRung", "sw:CrossChecked"))
             stages = []
             if ref.get("verified_by") or ref.get("verified_date"):
+                # a reference with a correction note and no audit stage carries the
+                # flag on its gate stage instead (release decision 5)
+                flag = [("sw:hasCorrectionNote", "true")] if ref.get("correction_note") and not ref.get("crossvendor_checked") else []
                 stages.append(stage_block(f"{local}-gate", "GateCheck", claim,
-                                          ref.get("verified_by"), ref.get("verified_date")))
+                                          ref.get("verified_by"), ref.get("verified_date"), flag))
                 pairs.append(("sw:checkedBy", named("swk", f"{local}-gate")))
                 if ref.get("verified_by"):
                     agents.add(ref["verified_by"])

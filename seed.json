@@ -7446,11 +7446,6 @@
    "type": "Concept"
   },
   {
-   "id": "affectivity",
-   "label": "Affectivity (Bleuler)",
-   "type": "Concept"
-  },
-  {
    "id": "active-apperception",
    "label": "Active apperception",
    "type": "Concept"
@@ -14734,18 +14729,6 @@
    "relation": "prefigures",
    "object": "the-self",
    "references": [
-    {
-     "volume": "9i",
-     "paragraph": 282,
-     "quote": "child ... fates may be regarded as illustrating ... genesis of the ... self",
-     "confidence": "medium",
-     "verified": true,
-     "claim_type": "jung-asserts",
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25",
-     "modality_swept": true,
-     "crossvendor_checked": "gemini-3.1-pro (post-merge due diligence, xv-unstamped-103, PASS, 2026-11-26)"
-    },
     {
      "volume": "9i",
      "paragraph": 278,
@@ -24864,32 +24847,6 @@
    ],
    "relation_family": {
     "value": "archetypal-identity",
-    "state": "assigned",
-    "by": "opus+gemini-agreed",
-    "date": "2026-08-07",
-    "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
-   }
-  },
-  {
-   "subject": "luna",
-   "relation": "parallels",
-   "object": "the-assumption",
-   "references": [
-    {
-     "volume": "14",
-     "paragraph": 443,
-     "quote": "The sublimation of Luna ... is an unmistakable paraphrase ... of the Assumption of the Virgin",
-     "confidence": "high",
-     "verified": true,
-     "claim_type": "jung-asserts",
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-07-25",
-     "modality_swept": true,
-     "crossvendor_checked": "gemini-3.1-pro (E7 full-volume audit, rubric-free, 2026-07-27)"
-    }
-   ],
-   "relation_family": {
-    "value": "correspondence",
     "state": "assigned",
     "by": "opus+gemini-agreed",
     "date": "2026-08-07",
@@ -53975,6 +53932,20 @@
     "by": "opus+gemini-agreed (v0.5)",
     "date": "2026-08-09",
     "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
+   },
+   "relation_normalized": {
+    "relation": "appears-as",
+    "qualifiers": {
+     "carrier": null,
+     "scope": "in one dreamer's series of dreams",
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 47"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   },
   {
@@ -56225,31 +56196,6 @@
    }
   },
   {
-   "subject": "psychosis",
-   "relation": "overwhelms",
-   "object": "the-ego",
-   "references": [
-    {
-     "volume": "9i",
-     "paragraph": 495,
-     "quote": "Neurotic contents can be integrated without appreciable injury to the ego, but psychotic ideas cannot",
-     "claim_type": "jung-asserts",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-08-10",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw9i-7, PASS, 2026-08-10)"
-    }
-   ],
-   "relation_family": {
-    "value": "psychic-effect",
-    "state": "assigned",
-    "by": "opus+gemini-agreed (v0.5)",
-    "date": "2026-08-10",
-    "audit": "v0.7.1 gate SUPPORTED 2026-08-12"
-   }
-  },
-  {
    "subject": "emotion",
    "relation": "releases",
    "object": "the-unconscious",
@@ -57591,7 +57537,8 @@
      "verified": true,
      "verified_by": "claude-fable-5",
      "verified_date": "2026-08-12",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw9i-8, PASS, 2026-08-12)"
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw9i-8, PASS, 2026-08-12)",
+     "audit_note": "reading A, item 66, Partly, kept by the maintainer's ruling (2026-11-28); his note of 2026-11-27: \"It speaks of the dark nucleus, which may be the shadow.\""
     }
    ],
    "relation_family": {
@@ -63977,17 +63924,6 @@
      "verified_by": "claude-fable-5",
      "verified_date": "2026-08-16",
      "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-3, PASS, 2026-08-16)"
-    },
-    {
-     "volume": "8",
-     "paragraph": 209,
-     "quote": "The tendency to make complexes unreal by assimilation does not prove their nugatoriness but, on the contrary, their importance.",
-     "claim_type": "jung-asserts",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-08-16",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-3, PASS, 2026-08-16)"
     }
    ],
    "relation_family": {
@@ -66005,30 +65941,6 @@
    ],
    "relation_family": {
     "value": "instrumentality",
-    "state": "assigned",
-    "by": "opus+gemini-agreed (v0.7.2)",
-    "date": "2026-08-18"
-   }
-  },
-  {
-   "subject": "neurosis",
-   "relation": "attempts-to-heal",
-   "object": "psyche",
-   "references": [
-    {
-     "volume": "8",
-     "paragraph": 312,
-     "quote": "the symptomatology of an illness is at the same time a natural attempt at healing",
-     "claim_type": "jung-asserts",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-08-18",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-5, PASS, 2026-08-18)"
-    }
-   ],
-   "relation_family": {
-    "value": "psychic-effect",
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-08-18"
@@ -89597,17 +89509,6 @@
      "volume": "11",
      "paragraph": 770,
      "quote": "The East, however, insists that man is the sole cause of his higher development, for it believes in “self-liberation.”",
-     "claim_type": "jung-reports-parallel",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-10-23",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw11-11, PASS, 2026-10-23)"
-    },
-    {
-     "volume": "11",
-     "paragraph": 792,
-     "quote": "The “seeing of the Mind” implies self-liberation.",
      "claim_type": "jung-reports-parallel",
      "confidence": "high",
      "verified": true,
@@ -118470,18 +118371,6 @@
    "references": [
     {
      "volume": "7",
-     "paragraph": 77,
-     "quote": "the disposable energy, the so-called libido,",
-     "claim_type": "jung-asserts",
-     "confidence": "medium",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-11-08",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw7-2, PASS, 2026-11-08)",
-     "note": "'disposable energy' is the psychic energy of the preceding paragraph"
-    },
-    {
-     "volume": "7",
      "paragraph": 93,
      "quote": "the libido, as this psychic energy is technically called, already possesses its object unconsciously",
      "claim_type": "jung-asserts",
@@ -118877,7 +118766,8 @@
      "verified_by": "claude-fable-5",
      "verified_date": "2026-11-08",
      "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw7-2, PASS, 2026-11-08)",
-     "note": "inheritance of the possibility of ideas, not of ideas"
+     "note": "inheritance of the possibility of ideas, not of ideas",
+     "audit_note": "reading A, item 42, Partly, kept by the maintainer's ruling (2026-11-28); his note of 2026-11-26: \"it's implied, but a fair implication\""
     }
    ],
    "relation_family": {
@@ -122163,7 +122053,7 @@
      "paragraph": 280,
      "quote": "She appeared in the dreams as a witch, as a ghost, as a pursuing demon.",
      "claim_type": "jung-quotes-source",
-     "confidence": "medium",
+     "confidence": "medium -> high",
      "verified": true,
      "verified_by": "claude-fable-5",
      "verified_date": "2026-11-09",
@@ -122178,6 +122068,20 @@
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-11-09"
+   },
+   "relation_normalized": {
+    "relation": "appears-as",
+    "qualifiers": {
+     "carrier": null,
+     "scope": "in one patient's dreams",
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 12"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
    }
   },
   {
@@ -127532,31 +127436,6 @@
     "value": "transformation",
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
-    "date": "2026-11-10"
-   }
-  },
-  {
-   "subject": "affectivity",
-   "relation": "comprises",
-   "object": "emotion",
-   "references": [
-    {
-     "volume": "6",
-     "paragraph": 682,
-     "quote": "AFFECTIVITY is a term coined by Bleuler. ... “not only the affects proper, but also the slight feelings or feeling-tones of pain and pleasure.”",
-     "claim_type": "jung-quotes-source",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-11-10",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw6-3, PASS, 2026-11-10)",
-     "source": "Bleuler"
-    }
-   ],
-   "relation_family": {
-    "value": null,
-    "state": "pending-adjudication",
-    "by": "arms-disagree",
     "date": "2026-11-10"
    }
   },
@@ -151022,7 +150901,8 @@
      "verified_date": "2026-11-13",
      "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw12-6, PASS, 2026-11-13)",
      "source": "Libavius, Alchymia (1606), explicatio locorum signatorum of fig. 142",
-     "source_author": "other"
+     "source_author": "other",
+     "audit_note": "reading A, item 33, Partly, kept by the maintainer's ruling (2026-11-28); his note of 2026-11-26: \"it's implied in the sentence structure; he's asserting what it's a picture of, the picture is reported.\""
     }
    ],
    "relation_family": {
@@ -159365,21 +159245,6 @@
    "references": [
     {
      "volume": "13",
-     "paragraph": 354,
-     "quote": "Zosimos had said the transformation process was like “a well-tended tree, a watered plant",
-     "claim_type": "jung-quotes-source",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-11-13",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw13-6, FINDING-adjudicated, 2026-11-13)",
-     "source": "Zosimos as cited in the treatise of Pelagios",
-     "source_author": "Zosimos",
-     "source_text": "other",
-     "correction_note": "cross-vendor correction: Claim type should be jung-quotes-source because it relies on a direct quote from Zosimos."
-    },
-    {
-     "volume": "13",
      "paragraph": 355,
      "quote": "The whole opus is depicted as the sowing and nurturing of the tree in a well-tended garden",
      "claim_type": "jung-reports-parallel",
@@ -160277,32 +160142,6 @@
    ],
    "relation_family": {
     "value": "generation",
-    "state": "assigned",
-    "by": "opus+gemini-agreed (v0.7.2)",
-    "date": "2026-11-13"
-   }
-  },
-  {
-   "subject": "salt",
-   "relation": "signifies",
-   "object": "sophia-wisdom",
-   "references": [
-    {
-     "volume": "13",
-     "paragraph": 406,
-     "quote": "Salt and sea-water signify in Khunrath among other things the maternal Sophia from whose breasts the filii Sapientiae , the philosophers, drink.",
-     "claim_type": "jung-reports-parallel",
-     "confidence": "high",
-     "verified": true,
-     "verified_by": "claude-fable-5",
-     "verified_date": "2026-11-13",
-     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw13-6, PASS, 2026-11-13)",
-     "source": "Heinrich Khunrath",
-     "source_author": "Khunrath"
-    }
-   ],
-   "relation_family": {
-    "value": "doctrinal-attribution",
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-11-13"
@@ -161934,6 +161773,154 @@
     "state": "assigned",
     "by": "opus+gemini-agreed (v0.7.2)",
     "date": "2026-11-13"
+   }
+  },
+  {
+   "subject": "consciousness",
+   "relation": "assimilates",
+   "object": "complex",
+   "references": [
+    {
+     "volume": "8",
+     "paragraph": 209,
+     "quote": "The tendency to make complexes unreal by assimilation does not prove their nugatoriness but, on the contrary, their importance.",
+     "claim_type": "jung-asserts",
+     "confidence": "high",
+     "verified": true,
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-08-16",
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw8-3, PASS, 2026-08-16)",
+     "correction_note": "maintainer ruling on reading A, item 29 (2026-11-28): object splinter-psyche -> complex, the paragraph's word"
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (object splinter-psyche -> complex, the paragraph's word); no family arm has judged it"
+   }
+  },
+  {
+   "subject": "eastern-view",
+   "relation": "implies",
+   "object": "self-liberation",
+   "references": [
+    {
+     "volume": "11",
+     "paragraph": 792,
+     "quote": "The “seeing of the Mind” implies self-liberation.",
+     "claim_type": "jung-reports-parallel",
+     "confidence": "high",
+     "verified": true,
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-10-23",
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw11-11, PASS, 2026-10-23)",
+     "correction_note": "maintainer ruling on reading A, item 38 (2026-11-28): relation affirms -> implies, the paragraph's verb"
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (relation affirms -> implies, the paragraph's verb); no family arm has judged it"
+   }
+  },
+  {
+   "subject": "sublimatio",
+   "relation": "parallels",
+   "object": "the-assumption",
+   "references": [
+    {
+     "volume": "14",
+     "paragraph": 443,
+     "quote": "The sublimation of Luna ... is an unmistakable paraphrase ... of the Assumption of the Virgin",
+     "confidence": "high",
+     "verified": true,
+     "claim_type": "jung-asserts",
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-07-25",
+     "modality_swept": true,
+     "crossvendor_checked": "gemini-3.1-pro (E7 full-volume audit, rubric-free, 2026-07-27)",
+     "correction_note": "maintainer ruling on reading A, item 13 (2026-11-28): subject luna -> sublimatio: the sublimation of Luna"
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (subject luna -> sublimatio: the sublimation of Luna); no family arm has judged it"
+   },
+   "relation_normalized": {
+    "relation": "parallels",
+    "qualifiers": {
+     "carrier": "the sublimation of Luna",
+     "scope": null,
+     "condition": null,
+     "modality": null,
+     "note": "maintainer, reading A item 13"
+    },
+    "proposed_by": "author",
+    "proposed_date": "2026-11-28",
+    "verified_by": "claude-fable-5",
+    "verified_date": "2026-11-28"
+   }
+  },
+  {
+   "subject": "the-opus",
+   "relation": "is-likened-to",
+   "object": "tree",
+   "references": [
+    {
+     "volume": "13",
+     "paragraph": 354,
+     "quote": "Zosimos had said the transformation process was like “a well-tended tree, a watered plant",
+     "claim_type": "jung-quotes-source",
+     "confidence": "high",
+     "verified": true,
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-11-13",
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw13-6, FINDING-adjudicated, 2026-11-13)",
+     "source": "Zosimos as cited in the treatise of Pelagios",
+     "source_author": "Zosimos",
+     "source_text": "other",
+     "correction_note": "maintainer ruling on reading A, item 25 (2026-11-28): object philosophical-tree -> tree: a well-tended tree; earlier: cross-vendor correction: Claim type should be jung-quotes-source because it relies on a direct quote from Zosimos."
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (object philosophical-tree -> tree: a well-tended tree); no family arm has judged it"
+   }
+  },
+  {
+   "subject": "psychosis",
+   "relation": "swamps",
+   "object": "the-ego",
+   "references": [
+    {
+     "volume": "9i",
+     "paragraph": 495,
+     "quote": "Neurotic contents can be integrated without appreciable injury to the ego, but psychotic ideas cannot",
+     "claim_type": "jung-asserts",
+     "confidence": "high",
+     "verified": true,
+     "verified_by": "claude-fable-5",
+     "verified_date": "2026-08-10",
+     "crossvendor_checked": "gemini-3.1-pro (pre-merge, b-cw9i-7, PASS, 2026-08-10)",
+     "correction_note": "maintainer ruling on reading A, item 84 (2026-11-28): relation overwhelms -> swamps, the paragraph's verb"
+    }
+   ],
+   "relation_family": {
+    "value": null,
+    "state": "pending-adjudication",
+    "by": "relation-corrected",
+    "date": "2026-11-28",
+    "note": "made when the maintainer corrected a reference after reading A (relation overwhelms -> swamps, the paragraph's verb); no family arm has judged it"
    }
   }
  ]
