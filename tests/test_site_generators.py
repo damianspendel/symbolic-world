@@ -371,7 +371,7 @@ def test_no_family_page_calls_a_family_verified():
         assert not banned.search(read(path)), os.path.basename(path)
 
 
-# Backlog item 26 (Damian, 2026-11-26): "verified" comes out wherever it stands
+# The "checked by" wording (Damian, 2026-11-26): "verified" comes out wherever it stands
 # for a model's verdict. Each claim names its checker by family ("checked by a
 # Claude Fable 5 model on <date>"), and the site-level text drops the word. What
 # may still carry the word is listed here, each with the reason it stays; a new

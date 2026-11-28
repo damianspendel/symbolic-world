@@ -51,8 +51,8 @@ def esc(s):
 
 
 def checker_family(model_id):
-    """The checker named by family, as web/src/checker.js names it (backlog
-    item 26, Damian 2026-11-26): "claude-fable-5" is "Claude Fable 5". The
+    """The checker named by family, as web/src/checker.js names it (the
+    "checked by" wording, Damian 2026-11-26): "claude-fable-5" is "Claude Fable 5". The
     recorded id is never printed as the checker; an id with no family name
     stops the build."""
     m = re.match(r"^claude-([a-z]+)-(\d+)\b", str(model_id or ""))

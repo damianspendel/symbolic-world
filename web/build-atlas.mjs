@@ -16,7 +16,7 @@ import { familyMap, byKind } from './family-map.mjs'
 import { byVolume, select as querySelect, routesBetween } from './query-semantics.mjs'
 import { readQuoteShare, quoteShareTokens } from './quote-share.mjs'
 import { checkerName as _checkerName } from './src/checker.js'
-// a claim's checker by family (backlog item 26); an id the helper cannot name stops the build
+// a claim's checker by family (the "checked by" wording); an id the helper cannot name stops the build
 const checkerName = (id) => _checkerName(id) || (() => { console.error(`no family name for checker id ${id}: build refused`); process.exit(1) })()
 
 // The off switch for the per-concept static pages (spec-concept-pages-v1).
@@ -1742,7 +1742,7 @@ if (existsSync(releasesPath)) {
   }
   const state = JSON.parse(readFileSync(here('../pipeline/state.json'), 'utf8'))
   const mergedBatches = state.batches.filter(b => String(b.status || '').startsWith('merged')).length
-  // BACKLOG item 17 — the quoted share, from tools/findings/quote_share_report.py
+  // The quoted share, from tools/findings/quote_share_report.py
   // --json through web/quote-share.mjs. When the report does not run, the three
   // tokens stay unbound and an entry that uses one fails the build below.
   const quoteShareReport = readQuoteShare(repoDir)
@@ -4609,7 +4609,7 @@ emitPages()
   V2_COPY.push(['public/404.html (generated)', notFoundBody])
 }
 
-// ------------------------------------------------ /record (v3.0.0 item 7) ---
+// ------------------------------------------------------- /record (v3.0.0) ---
 // The RDF names every relation, claim and reference with an IRI under
 // https://w3id.org/symbolicworld/ (edge/<id>, claim/<id>, reference/<id>), and
 // the w3id rules send each to /record?<kind>=<id>. This page resolves the id

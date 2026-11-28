@@ -53,7 +53,7 @@ ALLOW = {
     'opus-rosarium-10.jpg',
     # the claims table for the ten pictures (v2.4.0) and its thumbnails
     'opus-claims.html',
-    # v3.0.0 item 7: the page the w3id claim, edge and reference IRIs resolve to
+    # the page the w3id claim, edge and reference IRIs resolve to (v3.0.0)
     'record.html', 'record-index.json',
     'opus-rosarium-01-thumb.jpg',
     'opus-rosarium-02-thumb.jpg',
@@ -299,7 +299,7 @@ else:
 # is near: it fails the deploy if the bundle crosses the ceiling, and prints the
 # actual against it either way so the trend is visible in the log.
 print('== record page ==')
-# /record resolves the RDF's claim, edge and reference ids (v3.0.0 item 7). Its
+# /record resolves the RDF's claim, edge and reference ids (v3.0.0). Its
 # index must come from this seed.json and cover every edge in the graph.json it
 # reads; tests/test_record_index.py checks each id against the exporter.
 rec_index = DIST / 'record-index.json'
@@ -378,9 +378,9 @@ check('repo /v1.3 == frozen baseline', proc.stdout.strip() == V13_BASELINE,
 print('== gates ==')
 for name, cmd in [('paper facts', 'python3 tools/check_paper_facts.py'),
                   ('test harness', 'python3 tests/test_graph.py'),
-                  # BACKLOG item 17: no volume over its quoted-share cap
+                  # the quoted-share gate: no volume over its cap
                   ('quoted share', 'python3 tools/findings/quote_share_report.py'),
-                  # BACKLOG v3.0.0 item 24: every /method statement agrees with its record or script
+                  # the /method claims register: every /method statement agrees with its record or script
                   ('method claims', 'python3 tools/method_claims.py')]:
     p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=ROOT)
     check(name, p.returncode == 0, (p.stdout + p.stderr).strip().splitlines()[-1] if (p.stdout or p.stderr) else '')

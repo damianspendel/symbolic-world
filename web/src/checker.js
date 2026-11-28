@@ -1,4 +1,4 @@
-// Backlog item 26, Damian 2026-11-26: a claim names the
+// The "checked by" wording, Damian 2026-11-26: a claim names the
 // model that checked it by FAMILY, never by the recorded id. The records carry
 // verified_by = "claude-fable-5" for every reference, while the gate's model
 // version changed during mining (Fable 5, then Fable 5.1 in pipeline/state.json); the id

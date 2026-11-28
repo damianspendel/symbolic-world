@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The quoted share of the graph, per volume and in aggregate, and the gate on it
-(BACKLOG item 17).
+"""The quoted share of the graph, per volume and in aggregate, and the gate on it.
 
   python3 tools/findings/quote_share_report.py               # report and gate; exit 1 on a breach
   python3 tools/findings/quote_share_report.py --markdown    # the table for a release entry
@@ -47,8 +46,8 @@ from test_graph import words  # noqa: E402
 from quote_share import CAP_PCT  # noqa: E402
 from corpus_token_counts import volume_key, OUT as COUNTS_PATH  # noqa: E402
 
-# The ceiling on the aggregate share, in percent of the mined volumes
-# (BACKLOG item 17). Damian's decision of 26 Nov 2026:
+# The ceiling on the aggregate share, in percent of the mined volumes.
+# Damian's decision of 26 Nov 2026:
 # 9.0, the same figure as the per-volume cap.
 AGGREGATE_CAP_PCT = 9.0
 

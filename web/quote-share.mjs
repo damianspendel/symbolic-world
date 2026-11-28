@@ -1,4 +1,4 @@
-// The quoted share of the graph, as release-note tokens (BACKLOG item 17).
+// The quoted share of the graph, as release-note tokens.
 //
 // tools/findings/quote_share_report.py is the reference: it computes the shares
 // and gates them. This file runs its --json mode and renders three tokens for

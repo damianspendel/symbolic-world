@@ -153,3 +153,12 @@ response to the inspection and binding from now on.
     pushes. Reason: on 2026-10-23 a review of docs/ found sixteen working
     notes and unused figures already public through v2.1.0, and ignoring
     them could only stop further versions (70d2467).
+26. **[STANDING, adopted 2026-11-28] Backlog numbers are immutable, and new
+    text does not cite them.** A backlog entry keeps its number for good: a
+    regroup moves an entry without renumbering it, and nobody reuses a number.
+    New code comments and commit messages say what the work is, not which
+    entry it was. A comment whose number resolves in the public backlog keeps
+    it. Reason: the regroup of 2026-11-27 removed done entries that comments
+    still cited, and the release graft publishes only the backlog's last
+    version, so four v3.0.0 numbers led nowhere in public. Those comments now
+    name the work.

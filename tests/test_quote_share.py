@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The quoted-share gate (BACKLOG item 17, tools/findings/quote_share_report.py).
+"""The quoted-share gate (tools/findings/quote_share_report.py).
 
 The live check fails when seed.json takes any volume over the per-volume cap,
 or the aggregate over Damian's threshold once he sets one. The remaining tests

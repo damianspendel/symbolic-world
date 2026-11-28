@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""/record resolves the RDF's own ids (v3.0.0, backlog item 7).
+"""/record resolves the RDF's own ids (v3.0.0).
 
 web/public/record-index.json maps each edge id to the edge's position in
 /graph.json. This checks every id against tools/query/export_rdf.py, and checks
