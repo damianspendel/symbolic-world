@@ -930,3 +930,12 @@ def test_correction_notes_are_flagged_and_never_quoted(graph, parsed):
         assert (s, rdflib.RDF.type, sw.CrossVendorAudit) in g or (s, rdflib.RDF.type, sw.GateCheck) in g
     literals = {str(o) for o in g.objects() if isinstance(o, rdflib.Literal)}
     assert not any(r["correction_note"] in literals for r in noted)
+
+
+def test_void_names_the_sparql_service_the_site_names(export):
+    """void:sparqlEndpoint and the site's SPARQL tile give one address (v3.0.0)."""
+    src = open(os.path.join(ROOT, "web", "build-atlas.mjs"), encoding="utf-8").read()
+    site = re.search(r"^const SPARQL_ADDRESS = '([^']+)'$", src, re.M).group(1)
+    assert export_rdf.SPARQL_ENDPOINT == site + "/query"
+    void = [text for name, text in export.items() if name.endswith("void.ttl")][0]
+    assert f"void:sparqlEndpoint <{export_rdf.SPARQL_ENDPOINT}>" in void

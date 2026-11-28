@@ -71,7 +71,7 @@ const MENU_READER = true
 // sends the run links to the Cloud Run address and names the release it holds,
 // for a local preview while the own address is not yet live; the release build
 // sets it to false, so the links use the own address and the build's version.
-const SPARQL_PREVIEW = true
+const SPARQL_PREVIEW = false
 const SPARQL_ADDRESS = 'https://sparql.symbolicworld.observer'
 const SPARQL_PREVIEW_ORIGIN = 'https://symbolicworld-sparql-PROJECT.europe-west1.run.app'
 const SPARQL_PREVIEW_RELEASE = 'v2.5.0'
@@ -3487,6 +3487,7 @@ table.findings .src { font: .58rem var(--mono); }
 ${exportFiles.map(([f, d], i) => `<li>${exportLinks[i]}: ${esc(d)}</li>`).join('\n')}
 </ul>
 <p>The <a href="/ontology">design page</a> explains why the graph has no class hierarchy over its nodes and no transitivity.</p>
+<p>The same data answers SPARQL queries at <code>${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</code>, with <a href="/sparql">example questions</a>.</p>
 </section>`
   const vocabBody = `<div class="titleband"><p class="eyebrow">Evidence</p>
 <h1>Vocabulary</h1>
@@ -3749,6 +3750,7 @@ else if(e.key==='Escape'){q.value='';show(box,[],'')}})})})()`
 <div class="titleband"><p class="eyebrow">The Symbolic World</p>
 <h1>An atlas of Jung's <em>Collected Works</em></h1></div>
 <p class="land-lead">The Symbolic World helps analysts, students, readers of alchemy and scholars of Jung find what Jung wrote and check it. Each connection between concepts carries a verbatim quote from the Collected Works, with its volume and paragraph, so any reader can test a claim against the book.</p>
+<a class="land-cta" href="/atlas">Explore the atlas</a>
 </section>
 <section class="land-tasks">
 <p class="eyebrow">Start with a question</p>
@@ -4661,6 +4663,7 @@ function emitPages() {
 
 - [The dataset](${site}/graph.json): the whole graph as one JSON file
 - [The RDF export](${site}/vocabulary#export): the graph as Turtle files with PROV-O provenance and no quotations, served from this site and carried by each release on the Zenodo record https://doi.org/10.5281/zenodo.21631523
+- [The query service](${site}/sparql): SPARQL queries over the same data at ${SPARQL_ADDRESS}/query, with example questions
 
 ## Licence
 

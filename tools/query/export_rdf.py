@@ -73,6 +73,9 @@ QUOTES_MODE = "omit"
 DOI = "10.5281/zenodo.21631523"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 GRAPH_FILE = "symbolicworld-graph.ttl"
+# The SPARQL service (v3.0.0): the release export, served read-only by Oxigraph at its
+# own address. web/build-atlas.mjs names the same address (SPARQL_ADDRESS).
+SPARQL_ENDPOINT = "https://sparql.symbolicworld.observer/query"
 QUOTES_FILE = "symbolicworld-quotes.ttl"
 ONTOLOGY_FILE = "symbolicworld-ontology.ttl"
 VOID_FILE = "symbolicworld-void.ttl"
@@ -938,6 +941,7 @@ def build_void(graph, graph_text, ontology_text, quotes_text, links, sources=Non
              # the file itself, as the site serves it (Damian, 2026-11-11, for v2.4.0):
              # the w3id data/ address answers 302 to the DOI landing page
              ("void:dataDump", f"<https://symbolicworld.observer/{GRAPH_FILE}>"),
+             ("void:sparqlEndpoint", f"<{SPARQL_ENDPOINT}>"),
              ("void:triples", f'{count_triples(graph_text)}'),
              ("void:entities", f"{sum(n for _, n in partitions)}")]
     pairs += [("void:classPartition", f"[ void:class {c} ; void:entities {n} ]") for c, n in partitions]
