@@ -13,11 +13,17 @@ Live atlas: [symbolicworld.observer](https://symbolicworld.observer). Method pap
 
 The graph holds 1243 concepts, 5134 relations and 6882 citations as of release v3.0.0. Mining of the eleven volumes the graph covers finished in November 2026.
 
-### Three ways in
+### Ways in
 
 - Explore the atlas at symbolicworld.observer, or start from the ranked concepts index.
 - Query the graph from the command line with `tools/query/kg_query.py`.
 - Dispute an edge: every citation in the atlas expands to a record and a button that copies a prefilled report. Open it as a [GitHub issue](https://github.com/damianspendel/symbolic-world/issues).
+- Read it as linked data: the Turtle files under `exports/rdf/` (graph, ontology and VoID, CC BY 4.0), in the namespace `https://w3id.org/symbolicworld/ns#`.
+- Ask it in SPARQL: the query editor at https://sparql.symbolicworld.observer/, the endpoint for programs at https://sparql.symbolicworld.observer/query, and twelve example questions on [/sparql](https://symbolicworld.observer/sparql) and in `tools/sparql/examples/`.
+
+A claim's IRI, `https://w3id.org/symbolicworld/claim/<id>`, opens its evidence page at `https://symbolicworld.observer/record?claim=<id>`, and reference and edge IRIs work the same way.
+
+To cite the atlas, use `CITATION.cff`.
 
 ### Project status
 
@@ -41,6 +47,10 @@ its edge, that finding falsifies the edge, publicly.
 | `docs/experiments/` | Every experiment: designs, keys, verdicts, adjudications |
 | `docs/ASSUMPTIONS.md` | 16-item assumptions register + community-verification protocol |
 | `docs/LEGAL.md` | Legal statement (quotation basis, licensing, takedown) |
+| `exports/rdf/` | The RDF export: graph, ontology and VoID as Turtle, CC BY 4.0 |
+| `tools/sparql/` | The query service: its image, the twelve example questions and their checks |
+| `tools/findings/` | The article's findings, one command each, from the release tags |
+| `tools/linking/` | The Wikidata links, and how two model families made and checked them |
 | `pipeline/` | Construction pipeline: runners, transaction ledger (`state.json`), batches |
 | `tests/test_graph.py` | Integrity validators + 7 self-testing corruption canaries |
 | `web/` | The atlas web app (Vite + Cytoscape) |

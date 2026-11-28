@@ -11,6 +11,10 @@ working tree, and prints JSON. tests/test_findings.py compares the output with
 tools/findings/expected_<release>.json on every push, so a number in the
 article can only change when a release changes it.
 
+The expected values stay pinned to v2.4.0 on purpose, in v3.0.0 too: reading A
+drew its 100 references from v2.4.0, so the findings it is set beside are
+measured on the same release. v3.0.0 adds no expected file.
+
 Definitions used throughout:
   reference  one entry in an edge's `references`; the unit of every count
   voice      the reference's claim_type; "other voice" is jung-reports-parallel

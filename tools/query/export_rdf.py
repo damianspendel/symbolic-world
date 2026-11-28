@@ -71,6 +71,14 @@ REGISTERED_NOTE = f"# The namespace {BASE} is registered at w3id.org."
 QUOTES_MODE = "omit"
 
 DOI = "10.5281/zenodo.21631523"
+# the author's ORCID iD, as the VoID file's creator (v3.0.0)
+CREATOR = "https://orcid.org/0009-0000-7576-8223"
+
+
+def release_version():
+    """The release the export belongs to: .zenodo.json's version, as the record states it."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".zenodo.json")
+    return json.load(open(path, encoding="utf-8"))["version"]
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 GRAPH_FILE = "symbolicworld-graph.ttl"
 # The SPARQL service (v3.0.0): the release export, served read-only by Oxigraph at its
@@ -852,6 +860,8 @@ def build_ontology(graph):
         ("owl:imports", "<http://www.w3.org/ns/prov-o#>"),
         ("dcterms:license", f"<{LICENSE}>"),
         ("dcterms:creator", literal("Damian Spendel")),
+        ("owl:versionInfo", literal(release_version())),
+        ("dcterms:modified", date_literal(datetime.date.today().isoformat())),
     ]), ""]
 
     def common(item):
@@ -930,9 +940,10 @@ def build_void(graph, graph_text, ontology_text, quotes_text, links, sources=Non
     pairs = [("a", "void:Dataset"),
              ("dcterms:title", literal("The Symbolic World: structure and provenance")),
              ("dcterms:description", literal(f"A knowledge graph of C. G. Jung's Collected Works, generated from seed.json sha256:{graph.digest[:12]}.")),
-             ("dcterms:creator", literal("Damian Spendel")),
+             ("dcterms:creator", f"<{CREATOR}>"),
              ("dcterms:license", f"<{LICENSE}>"),
              ("dcterms:identifier", literal(DOI)),
+             ("owl:versionInfo", literal(release_version())),
              ("dcterms:isPartOf", f"<https://doi.org/{DOI}>"),
              ("dcterms:modified", date_literal(today)),
              ("void:uriSpace", literal(BASE)),

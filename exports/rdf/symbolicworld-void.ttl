@@ -31,11 +31,12 @@
 <https://w3id.org/symbolicworld/data/graph> a void:Dataset ;
     dcterms:title "The Symbolic World: structure and provenance" ;
     dcterms:description "A knowledge graph of C. G. Jung's Collected Works, generated from seed.json sha256:af78b7d9faee." ;
-    dcterms:creator "Damian Spendel" ;
+    dcterms:creator <https://orcid.org/0009-0000-7576-8223> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:identifier "10.5281/zenodo.21631523" ;
+    owl:versionInfo "3.0.0" ;
     dcterms:isPartOf <https://doi.org/10.5281/zenodo.21631523> ;
-    dcterms:modified "2026-11-28"^^xsd:date ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
     void:uriSpace "https://w3id.org/symbolicworld/" ;
     void:vocabulary <https://w3id.org/symbolicworld/ns> ;
     void:vocabulary <http://www.w3.org/ns/prov#> ;
@@ -55,7 +56,7 @@
     dcterms:title "The Symbolic World: claims and warrants" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     void:dataDump <https://symbolicworld.observer/symbolicworld-ontology.ttl> ;
-    void:triples 492 .
+    void:triples 494 .
 
 <https://w3id.org/symbolicworld/data/graph-wikidata> a void:Linkset ;
     dcterms:title "The Symbolic World: links to Wikidata" ;

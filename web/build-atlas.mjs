@@ -3493,6 +3493,7 @@ ${exportFiles.map(([f, d], i) => `<li>${exportLinks[i]}: ${esc(d)}</li>`).join('
 </ul>
 <p>The <a href="/ontology">design page</a> explains why the graph has no class hierarchy over its nodes and no transitivity.</p>
 <p>The same data answers SPARQL queries at <code>${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</code>, with <a href="/sparql">example questions</a>.</p>
+<p>A claim's IRI, <code>https://w3id.org/symbolicworld/claim/&lt;id&gt;</code>, opens its evidence page at <code>/record?claim=&lt;id&gt;</code>, and reference and edge IRIs work the same way.</p>
 </section>`
   const vocabBody = `<div class="titleband"><p class="eyebrow">Evidence</p>
 <h1>Vocabulary</h1>

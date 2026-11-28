@@ -36,7 +36,9 @@
     rdfs:comment "These terms describe what the atlas records about a claim: where it rests, whose voice it is in, how much confidence its record carries, and which checks it passed. They build on PROV-O. They say nothing about Jung's concepts: there is no class hierarchy over the nodes, no domain or range on any relation of the graph, no transitivity, and nothing is inferred from a node's type." ;
     owl:imports <http://www.w3.org/ns/prov-o#> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:creator "Damian Spendel" .
+    dcterms:creator "Damian Spendel" ;
+    owl:versionInfo "3.0.0" ;
+    dcterms:modified "2026-11-29"^^xsd:date .
 
 sw:Node a owl:Class ;
     rdfs:label "Node" ;
