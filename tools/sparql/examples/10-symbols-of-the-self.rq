@@ -1,0 +1,17 @@
+# question: What symbolizes the Self, and with how many references?
+# returns: The concepts said to symbolize the Self, ordered by their number of references.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?l (COUNT(?c) AS ?n) WHERE {
+      ?e rdf:subject ?s ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
+      ?c sw:ofRelation ?e . ?s rdfs:label ?l } GROUP BY ?l ORDER BY DESC(?n) LIMIT 6

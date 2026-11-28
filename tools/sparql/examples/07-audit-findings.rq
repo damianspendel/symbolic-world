@@ -1,0 +1,25 @@
+# question: Which claims did the second auditor find wrong or only partly supported?
+# returns: Each claim the cross-vendor audit marked WRONG or PARTIAL, with its volume and paragraph.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?subject ?relation ?object ?vol ?par ?verdict ?auditor ?date WHERE {
+  ?audit a sw:CrossVendorAudit ; sw:verdict ?verdict ; prov:used ?claim .
+  FILTER(?verdict IN ("WRONG", "PARTIAL"))
+  OPTIONAL { ?audit prov:wasAssociatedWith ?a . ?a rdfs:label ?auditor }
+  OPTIONAL { ?audit dcterms:date ?date }
+  ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
+  ?ref sw:volume ?vol ; sw:paragraph ?par .
+  ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o .
+  ?s rdfs:label ?subject . ?o rdfs:label ?object . ?p rdfs:label ?relation .
+}
+ORDER BY DESC(?verdict) ?vol ?par ?subject

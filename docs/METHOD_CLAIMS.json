@@ -1480,6 +1480,33 @@
      "binding": "computed by web/build-atlas.mjs (fmtSize)"
     }
    ]
+  },
+  {
+   "id": "evidence-sparql-release",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "It holds the graph and its vocabulary from release v2.5.0, the same data as the Turtle files.",
+   "facts": [
+    {
+     "source": "sparql.release",
+     "equals": "v2.5.0"
+    }
+   ],
+   "note": "The service holds the v2.5.0 export, the files the site serves today, copied in by tools/sparql/prepare.sh. At the v3.0.0 redeploy the build's SPARQL_PREVIEW becomes false, the tile names the build's version, and this entry's sentence and value change with it."
+  },
+  {
+   "id": "evidence-sparql-examples",
+   "page": "/evidence",
+   "section": "Data",
+   "sentence": "Ten example questions, each with a link that runs it.",
+   "figures": [
+    {
+     "source": "sparql.examples",
+     "as_word": true,
+     "shown": "ten",
+     "binding": "computed by web/build-atlas.mjs (numberWord of the example files)"
+    }
+   ]
   }
  ],
  "non_factual": [
@@ -1984,6 +2011,36 @@
    "sentence": "The graph file",
    "kind": "heading",
    "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The query service",
+   "kind": "heading",
+   "why": "card title"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "Ask the graph questions in SPARQL.",
+   "kind": "navigation",
+   "why": "says what the service is for"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "sparql.symbolicworld.observer/query",
+   "kind": "navigation",
+   "why": "the service's address, from the build's SPARQL_ADDRESS"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "The Zenodo record is the permanent copy.",
+   "kind": "scope",
+   "why": "names which copy of the data is the archive"
+  },
+  {
+   "page": "/evidence",
+   "sentence": "This service may change or pause.",
+   "kind": "scope",
+   "why": "states that the service carries no promise of uptime"
   }
  ]
 }

@@ -66,6 +66,16 @@ const HOME_SEARCH = true
 // Off, the four-group menu returns.
 const MENU_READER = true
 
+// The SPARQL service (v3.0.0): a tile on /evidence and the /sparql page of example
+// questions. The tile and the page name the service's own address. SPARQL_PREVIEW
+// sends the run links to the Cloud Run address and names the release it holds,
+// for a local preview while the own address is not yet live; the release build
+// sets it to false, so the links use the own address and the build's version.
+const SPARQL_PREVIEW = true
+const SPARQL_ADDRESS = 'https://sparql.symbolicworld.observer'
+const SPARQL_PREVIEW_ORIGIN = 'https://symbolicworld-sparql-PROJECT.europe-west1.run.app'
+const SPARQL_PREVIEW_RELEASE = 'v2.5.0'
+
 // spec-reader-v1, item A6: three worked examples on /routes and on /query,
 // each a link that fills the form and runs it, and plain words for the hints
 // that named record fields. The build runs every example against the graph
@@ -3587,6 +3597,71 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
   // of landing cards. Each card restates its page's own description, so the
   // page adds no claim. The RDF export has no page of its own: its card
   // opens the export section at the top of /vocabulary.
+  // The SPARQL service's example questions (v3.0.0): one .rq file each in
+  // tools/sparql/examples/ (the folder's top level only: the two Wikidata examples
+  // wait in held/, because their queries name source authors' Wikidata items,
+  // which the ruling of 2026-11-26 keeps off every page), its question and what it returns in its first two
+  // lines, the row counts from tools/sparql/run_examples.py's last run. The
+  // query timeout is read from the service's Dockerfile, so the page states the
+  // figure the service runs with.
+  const SPARQL_RUN_ORIGIN = SPARQL_PREVIEW ? SPARQL_PREVIEW_ORIGIN : SPARQL_ADDRESS
+  const SPARQL_RELEASE = SPARQL_PREVIEW ? SPARQL_PREVIEW_RELEASE : meta.version
+  const SPARQL_DIR = here('../tools/sparql/examples/')
+  const SPARQL_RESULTS = JSON.parse(readFileSync(new URL('results.json', SPARQL_DIR), 'utf8'))
+  const SPARQL_TIMEOUT = Number((readFileSync(here('../tools/sparql/Dockerfile'), 'utf8').match(/"--timeout-s", "(\d+)"/) || [])[1])
+  if (!SPARQL_TIMEOUT) { console.error('tools/sparql/Dockerfile: no --timeout-s found'); process.exit(1) }
+  const SPARQL_EXAMPLES = readdirSync(SPARQL_DIR).filter(f => f.endsWith('.rq')).sort().map(f => {
+    const text = readFileSync(new URL(f, SPARQL_DIR), 'utf8')
+    const question = (text.match(/^# question: (.+)$/m) || [])[1]
+    const returns = (text.match(/^# returns: (.+)$/m) || [])[1]
+    if (!question || !returns) { console.error(`tools/sparql/examples/${f}: a question and a returns line are required`); process.exit(1) }
+    const slug = f.replace(/^\d+-/, '').replace(/\.rq$/, '')
+    const query = text.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()
+    const run = SPARQL_RESULTS.examples[f.replace(/\.rq$/, '')] || {}
+    const link = `${SPARQL_RUN_ORIGIN}/#` + new URLSearchParams({ query, endpoint: `${SPARQL_RUN_ORIGIN}/query`, requestMethod: 'POST', outputFormat: 'table' })
+    return { slug, question, returns, query, rows: run.rows, wikidata: /SERVICE <https:\/\/query\.wikidata\.org/.test(query), link }
+  })
+  const capital = (w) => w.charAt(0).toUpperCase() + w.slice(1)
+  const numberWord = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n] || String(n)
+  const sparqlNumber = (n) => { derived(n); return n }
+  const sparqlExample = (x) => {
+    for (const n of (x.question + ' ' + x.returns).match(/\d+/g) || []) derived(Number(n))
+    return `<section class="sq" id="${esc(x.slug)}">
+<h2 class="ev">${esc(x.question)}</h2>
+<p class="ev">${esc(x.returns)}${Number.isFinite(x.rows) ? ` <span class="meta">${sparqlNumber(x.rows)} ${x.rows === 1 ? 'row' : 'rows'} when last run, on ${esc(SPARQL_RESULTS.date)}.</span>` : ''}</p>
+<p><a class="ev" href="${esc(x.link)}">Run it in the query editor</a></p>
+<details class="sq-q"><summary>The query</summary><pre class="ev"><code>${esc(x.query)}</code></pre></details>
+</section>`
+  }
+  const sparqlAddress = `${SPARQL_ADDRESS.replace(/^https:\/\//, '')}/query`
+  const sparqlBody = `<div class="titleband"><p class="eyebrow"><a href="/evidence">evidence</a></p>
+<h1>Asking the graph in SPARQL</h1>
+<p class="sub">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions for the query service, each with a link that runs it.</p></div>
+<p>The address is <code class="ev">${esc(sparqlAddress)}</code>. It answers SPARQL queries sent by GET or POST, with results as JSON, CSV or XML.</p>
+<p>It holds release ${esc(SPARQL_RELEASE)}. A link run after the next release may return other rows.</p>
+<p>It is read-only. A query stops after ${sparqlNumber(SPARQL_TIMEOUT)} seconds, and the first query after a quiet spell waits a few seconds while the service starts. The <a href="https://doi.org/${LATEST_RELEASE.doi}">Zenodo record</a> is the permanent copy of the data, and this service may change or pause.</p>
+<h2 class="sq-group">About the graph</h2>
+${SPARQL_EXAMPLES.filter(x => !x.wikidata).map(sparqlExample).join('\n')}
+${SPARQL_EXAMPLES.some(x => x.wikidata) ? `<h2 class="sq-group">With Wikidata</h2>
+<p>These ask Wikidata live, through its query service at <code>query.wikidata.org</code>, so they depend on it being up. Wikidata is moving to a new query service, which this one cannot yet read, and plans to close the old one in <span class="ev">June 2027</span>. These will need rewriting by then.</p>
+${SPARQL_EXAMPLES.filter(x => x.wikidata).map(sparqlExample).join('\n')}` : ''}`
+  const SPARQL_CSS = `
+.sq { margin: 1.6rem 0; }
+.sq h2 { font-size: 1.12rem; line-height: 1.35; margin: 0 0 .35rem; }
+.sq-group { margin-top: 2.4rem; }
+.sq-q summary { cursor: pointer; font: .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dim); }
+.sq-q pre { overflow-x: auto; font-size: .74rem; line-height: 1.45; padding: .8rem; background: var(--paper-2, rgba(127,127,127,.08)); border-radius: 6px; }
+`
+  registerPage({
+    slug: 'sparql', title: 'Asking the graph in SPARQL', where: 'evidence · sparql', nav: null, kind: 'prose',
+    changefreq: 'monthly', priority: '0.4',
+    description: `Example questions for the SPARQL service of The Symbolic World, a knowledge graph of Jung’s Collected Works, each with a link that runs it.`,
+    style: SPARQL_CSS, body: sparqlBody
+  })
+  V2_COPY.push(['public/sparql.html (generated)', stripEvidence(sparqlBody)])
+  console.log(`sparql page: ${SPARQL_EXAMPLES.length} examples, run links to ${SPARQL_RUN_ORIGIN}${SPARQL_PREVIEW ? ' (PREVIEW: set SPARQL_PREVIEW = false for the release build)' : ''}`)
+
   if (MENU_READER) {
     const EVIDENCE_GROUPS = [
       ['How the checks work', [
@@ -3608,7 +3683,13 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
       ['Data', [
         [null, 'The RDF export', 'The graph as Turtle files, CC BY 4.0.', null, exportLinks],
         [null, 'The graph file', 'The whole graph as one JSON file.', null,
-          [`<a href="/graph.json" download>graph.json</a> <span class="ev">${fmtSize(statSync(here('./public/graph.json')).size)}</span>`]]
+          [`<a href="/graph.json" download>graph.json</a> <span class="ev">${fmtSize(statSync(here('./public/graph.json')).size)}</span>`]],
+        // the SPARQL service (v3.0.0): its address as text, since a bare GET answers
+        // with JSON, and the examples page, which opens each question in the editor
+        [null, 'The query service', `Ask the graph questions in SPARQL. It holds the graph and its vocabulary from release ${SPARQL_RELEASE}, the same data as the Turtle files.`, null,
+          [`<span class="ev">${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</span>`,
+           `<a href="/sparql">${esc(capital(numberWord(SPARQL_EXAMPLES.length)))} example questions</a>, each with a link that runs it.`,
+           `The <a href="https://doi.org/${LATEST_RELEASE.doi}">Zenodo record</a> is the permanent copy. This service may change or pause.`]]
       ]]
     ]
     const evidenceBody = `<div class="titleband"><p class="eyebrow">Overview</p>

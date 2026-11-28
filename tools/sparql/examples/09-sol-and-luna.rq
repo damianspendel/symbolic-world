@@ -1,0 +1,18 @@
+# question: Which concepts does the graph link to both Sol and Luna?
+# returns: The concepts that have a relation to Sol and a relation to Luna, the first twelve.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT DISTINCT ?l WHERE {
+      { ?a rdf:subject ?x ; rdf:object swn:sol } UNION { ?a rdf:subject swn:sol ; rdf:object ?x }
+      { ?b rdf:subject ?x ; rdf:object swn:luna } UNION { ?b rdf:subject swn:luna ; rdf:object ?x }
+      ?x rdfs:label ?l } ORDER BY ?l LIMIT 12

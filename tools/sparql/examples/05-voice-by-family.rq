@@ -1,0 +1,26 @@
+# question: In which kinds of relation does Jung speak for himself, and in which does he report others?
+# returns: For each relation family, the number of its claims in Jung's own voice and the number that report others.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?family (COUNT(?claim) AS ?claims)
+       (SUM(IF(?voice = sw:JungAsserts, 1, 0)) AS ?jungAsserts)
+       (SUM(IF(?voice = sw:JungReportsParallel, 1, 0)) AS ?reportsParallel)
+       (SUM(IF(?voice = sw:JungQuotesSource, 1, 0)) AS ?quotesSource)
+       (SUM(IF(?commitment = sw:CommitmentHigh, 0, 1)) AS ?belowHighCommitment)
+WHERE {
+  ?claim sw:ofRelation ?edge ; sw:voice ?voice ; sw:commitment ?commitment .
+  ?edge sw:family ?f .
+  ?f rdfs:label ?family .
+}
+GROUP BY ?family
+ORDER BY DESC(?claims) ?family

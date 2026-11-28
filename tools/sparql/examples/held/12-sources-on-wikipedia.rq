@@ -1,0 +1,34 @@
+# question: Which of Jung's sources does Wikipedia cover poorly, compared with how much he draws on them?
+# returns: Each linked author with the number of claims and the number of Wikimedia sites that have an article on them, asked live from Wikidata.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?author ?claims ?sitelinks WHERE {
+  SERVICE <https://query.wikidata.org/sparql> {
+    VALUES ?wd {
+      wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
+      wd:Q201484 wd:Q207113 wd:Q226868 wd:Q2753613 wd:Q2853512 wd:Q313922 wd:Q3147460 wd:Q3180527
+      wd:Q3216690 wd:Q3351663 wd:Q3377681 wd:Q3523646 wd:Q364379 wd:Q367422 wd:Q3801927 wd:Q4165518
+      wd:Q552684 wd:Q57330 wd:Q580267 wd:Q60059 wd:Q631738 wd:Q63484 wd:Q73366 wd:Q740989 wd:Q7499
+      wd:Q76568 wd:Q77017 wd:Q8011 wd:Q8018 wd:Q810169 wd:Q83428 wd:Q900717 wd:Q901303 wd:Q93265708
+    }
+    ?wd wikibase:sitelinks ?sitelinks .
+  }
+  {
+    SELECT ?wd ?author (COUNT(?claim) AS ?claims) WHERE {
+      ?a a prov:Agent ; skos:closeMatch ?wd ; rdfs:label ?author .
+      ?claim sw:sourceAuthor ?a .
+    }
+    GROUP BY ?wd ?author
+  }
+}
+ORDER BY ?sitelinks DESC(?claims)

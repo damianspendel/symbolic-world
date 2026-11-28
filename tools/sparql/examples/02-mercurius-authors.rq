@@ -1,0 +1,25 @@
+# question: Which named authors stand behind what Jung says about Mercurius, and where?
+# returns: Each author with the number of claims, the volumes and paragraphs, and the author's Wikidata item where one is linked.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?author ?wikidata (COUNT(DISTINCT ?claim) AS ?claims)
+       (GROUP_CONCAT(DISTINCT CONCAT("CW ", ?vol, " par. ", STR(?par)); separator="; ") AS ?places)
+WHERE {
+  { ?edge rdf:subject swn:mercurius } UNION { ?edge rdf:object swn:mercurius }
+  ?claim sw:ofRelation ?edge ; sw:sourceAuthor ?a ; sw:hasEvidence ?ref .
+  ?a rdfs:label ?author .
+  OPTIONAL { ?a skos:closeMatch ?wikidata }
+  ?ref sw:volume ?vol ; sw:paragraph ?par .
+}
+GROUP BY ?author ?wikidata
+ORDER BY DESC(?claims) ?author

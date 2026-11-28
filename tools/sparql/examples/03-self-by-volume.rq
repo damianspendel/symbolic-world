@@ -1,0 +1,25 @@
+# question: How is the Self spread over the volumes?
+# returns: The number of claims about the Self in each volume.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?vol (COUNT(DISTINCT ?claim) AS ?claims) (COUNT(DISTINCT ?other) AS ?partners)
+       (SUM(IF(?voice = sw:JungAsserts, 0, 1)) AS ?notInJungsOwnVoice)
+WHERE {
+  { ?edge rdf:subject swn:the-self ; rdf:object ?other }
+  UNION
+  { ?edge rdf:object swn:the-self ; rdf:subject ?other }
+  ?claim sw:ofRelation ?edge ; sw:voice ?voice ; sw:hasEvidence ?ref .
+  ?ref sw:volume ?vol .
+}
+GROUP BY ?vol
+ORDER BY DESC(?claims) ?vol

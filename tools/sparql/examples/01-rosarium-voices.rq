@@ -1,0 +1,22 @@
+# question: In the Rosarium commentary (CW 16, paragraphs 402 to 539), who is speaking: Jung, a tradition he reports, or a source he quotes?
+# returns: The number of claims in each voice, with the source named where Jung reports or quotes one.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?voice ?source (COUNT(?claim) AS ?claims) WHERE {
+  ?ref sw:volume "16" ; sw:paragraph ?par .
+  FILTER(?par >= 402 && ?par <= 539)
+  ?claim sw:hasEvidence ?ref ; sw:voice ?voice .
+  OPTIONAL { ?claim sw:voiceSource ?source }
+}
+GROUP BY ?voice ?source
+ORDER BY ?voice DESC(?claims) ?source

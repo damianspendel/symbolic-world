@@ -1,0 +1,28 @@
+# question: What happened to each claim behind "the Lapis symbolizes the Self" on its way into the graph?
+# returns: Each claim with its stages: the proposal, the gate check and the audit, with the model, the date and the verdict.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?vol ?par ?step ?agent ?date ?detail WHERE {
+  ?edge rdf:subject swn:lapis ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
+  ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
+  ?ref sw:volume ?vol ; sw:paragraph ?par .
+  { ?claim prov:wasGeneratedBy ?stage } UNION { ?claim sw:checkedBy ?stage }
+  ?stage a ?type .
+  BIND(REPLACE(STR(?type), "^.*#", "") AS ?step)
+  OPTIONAL { ?stage prov:wasAssociatedWith ?a . ?a rdfs:label ?agent }
+  OPTIONAL { ?stage dcterms:date ?date }
+  OPTIONAL { ?stage sw:verdict ?verdict }
+  OPTIONAL { ?stage sw:proposerAsRecorded ?proposer }
+  BIND(COALESCE(?verdict, ?proposer, "") AS ?detail)
+}
+ORDER BY ?vol ?par ?date ?step

@@ -395,7 +395,19 @@ def graph_json_complete():
 # Every source the register may name, as a function of the tracked records.
 # The register tells the reader the record path and field, or the script
 # command and output key; this table is where the check computes it.
+def sparql_release():
+    """The release the SPARQL tile names: SPARQL_PREVIEW_RELEASE while the build's
+    SPARQL_PREVIEW is true, else the build's version (web/build-atlas.mjs)."""
+    src = open(os.path.join(ROOT, "web", "build-atlas.mjs"), encoding="utf-8").read()
+    if re.search(r"^const SPARQL_PREVIEW = true$", src, re.M):
+        return re.search(r"^const SPARQL_PREVIEW_RELEASE = '([^']+)'$", src, re.M).group(1)
+    return re.search(r"^  version: '([^']+)',", src, re.M).group(1)
+
+
 SOURCES = {
+    # the SPARQL service's tile on /evidence (v3.0.0)
+    "sparql.examples": lambda: len(glob.glob(os.path.join(ROOT, "tools", "sparql", "examples", "*.rq"))),
+    "sparql.release": sparql_release,
     # the graph, seed.json
     "graph.nodes": lambda: len(seed()["nodes"]),
     "graph.edges": lambda: len(seed()["edges"]),

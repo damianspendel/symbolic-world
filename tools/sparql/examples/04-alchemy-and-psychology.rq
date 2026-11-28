@@ -1,0 +1,30 @@
+# question: Which alchemical substances and operations does Jung read as which psychological concepts?
+# returns: Pairs of an alchemical term and a psychological concept, with the number of claims, counted in the four alchemical volumes, CW 12, 13, 14 and 16.
+PREFIX sw: <https://w3id.org/symbolicworld/ns#>
+PREFIX swn: <https://w3id.org/symbolicworld/node/>
+PREFIX swr: <https://w3id.org/symbolicworld/relation/>
+PREFIX swf: <https://w3id.org/symbolicworld/family/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?alchemicalTerm ?relation ?concept (COUNT(DISTINCT ?claim) AS ?claims)
+       (GROUP_CONCAT(DISTINCT ?vol; separator=", ") AS ?volumes)
+WHERE {
+  ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o ; sw:family ?family .
+  FILTER(?family IN (swf:symbolization, swf:correspondence, swf:projection))
+  ?s sw:nodeType ?type ; rdfs:label ?alchemicalTerm .
+  FILTER(?type IN ("Substance", "Operation"))
+  ?o sw:nodeType "Concept" ; rdfs:label ?concept .
+  ?p rdfs:label ?relation .
+  ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
+  ?ref sw:volume ?vol .
+  FILTER(?vol IN ("12", "13", "14", "16"))
+}
+GROUP BY ?alchemicalTerm ?relation ?concept
+ORDER BY DESC(?claims) ?alchemicalTerm ?concept
+LIMIT 20
