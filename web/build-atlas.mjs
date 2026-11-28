@@ -730,9 +730,39 @@ if (existsSync(famPath)) {
 
 // The three administrative states get their explanations from the document's own
 // rule 4, so R4.3's hover text is sourced rather than invented.
+// Release decision 7 for v3.0.0 (28 Nov 2026, "precise"): not every queued
+// relation is an arms disagreement. Each pending record's `by` names why it is
+// queued; the counts come from seed.json at every build. A reason not in this
+// map is counted under "other reasons" and named as such.
+const PENDING_REASON = {
+  'arms-disagree': { one: 'the two model arms disagreed on its family', many: 'the two model arms disagreed on the family' },
+  'calibration-flag': { one: 'a calibration run of the family gate flagged it', many: 'a calibration run of the family gate flagged them' },
+  'gate-disputes-agreed': { one: 'the gate disputed the family both arms agreed on', many: 'the gate disputed a family both arms agreed on' },
+  'relation-corrected': { one: 'its relation was corrected and no arm has judged it yet', many: 'their relation was corrected and no arm has judged it yet' }
+}
+const pendingReasonOf = (fam) => String((fam && fam.by) || '').split(' (')[0]
+const pendingCounts = {}
+for (const e of seed.edges) {
+  const f = e.relation_family || {}
+  if (f.state !== 'pending-adjudication') continue
+  const k = PENDING_REASON[pendingReasonOf(f)] ? pendingReasonOf(f) : 'other'
+  pendingCounts[k] = (pendingCounts[k] || 0) + 1
+}
+const pendingTotal = Object.values(pendingCounts).reduce((a, b) => a + b, 0)
+const pendingSummary = (() => {
+  const arms = pendingCounts['arms-disagree'] || 0, rest = pendingTotal - arms
+  const head = `${arms} of the ${pendingTotal} queued relations are there because ${PENDING_REASON['arms-disagree'].many}.`
+  if (!rest) return head
+  if (pendingCounts.other) return `${head} The other ${rest} are queued for other reasons.`
+  const parts = Object.keys(PENDING_REASON).filter(k => k !== 'arms-disagree' && pendingCounts[k])
+    .map(k => `${PENDING_REASON[k].many} (${pendingCounts[k]})`)
+  const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ', or ' + parts[parts.length - 1] : parts[0]
+  return `${head} The other ${rest} are queued because ${list}.`
+})()
+console.log(`pending reasons: ${JSON.stringify(pendingCounts)} · ${pendingSummary}`)
 const STATE_NOTE = {
   family: 'Classified: this edge was assigned a relation family, checked by the calibrated gate.',
-  pending: 'Pending review: the two model arms disagreed, so a human ruling is queued. Not yet judged.',
+  pending: `Pending review: a human ruling is queued. Not yet judged. ${pendingSummary}`,
   unclassified: 'No family: a well-formed relation that the vocabulary does not cover. Counted, not hidden.',
   'not-a-relation': 'Not a relation: the relation slot holds a clause. Excluded from every family denominator.',
   absent: 'The family layer has not merged into this build. No edge carries a family yet.'
@@ -750,7 +780,9 @@ console.log(`family map: ${famMap.totals.families} families over ` +
 
 writeFileSync(here('./src/families.json'), JSON.stringify({
   version: famVersion, source: 'docs/FAMILY_DEFINITIONS.md', doc_url: './families',
-  state_note: STATE_NOTE, boundary_rules: boundaryRules, families, map: famMap
+  state_note: STATE_NOTE, boundary_rules: boundaryRules, families, map: famMap,
+  pending_summary: pendingSummary,
+  pending_reason: Object.fromEntries(Object.entries(PENDING_REASON).map(([k, v]) => [k, v.one]))
 }))
 
 // The families page: reader-facing exposition first, then the definitions

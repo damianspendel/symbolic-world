@@ -133,16 +133,26 @@ def top_menu(current=""):
 # R9.5 — family-assignment state, rendered as its own row class so a reader can
 # never mistake a classification for a gate against the text.
 FAM_STATE_NOTE = {
-    "pending-adjudication": "the two model arms disagreed — queued for Human review, not yet judged",
+    "pending-adjudication": "queued for Human review, not yet judged",
     "no-family": "a well-formed relation the family vocabulary does not cover",
     "text-undecided": "the paragraph itself hedges between families",
     "not-a-relation": "the relation slot holds a clause; excluded from every family denominator",
 }
 
 
+# Release decision 7 for v3.0.0 (28 Nov 2026): a pending record names its own
+# reason for the queue. web/build-atlas.mjs writes the reasons into
+# web/src/families.json, which runs before this generator.
+PENDING_REASON = json.load(open(ROOT / "web" / "src" / "families.json")).get("pending_reason", {})
+
+
 def fam_note(fstate, by):
     """RULES.md #10: the tooltip states what THIS edge's record says, never a
     blanket claim. 'Verified' belongs to the quote layer; families are assigned."""
+    if fstate == "pending-adjudication":
+        why = PENDING_REASON.get((by or "").split(" (")[0])
+        base = FAM_STATE_NOTE["pending-adjudication"]
+        return f"{why} — {base}" if why else base
     if fstate != "assigned":
         return FAM_STATE_NOTE.get(fstate, "")
     b = (by or "").lower()

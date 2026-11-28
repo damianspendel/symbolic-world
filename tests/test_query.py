@@ -864,3 +864,66 @@ def test_rulings_log_present_and_dated(declarations):
     assert declarations.get("rulings"), "an adopted declaration requires a logged ruling"
     for r in declarations["rulings"]:
         assert r.get("date") and r.get("ruled_by") and r.get("ruling")
+
+
+# ---- release decisions 4 and 5 for v3.0.0 (28 Nov 2026) ----------------------
+
+def _reviews(parsed):
+    g = parsed[export_rdf.GRAPH_FILE]
+    sw = rdflib.Namespace(export_rdf.NS["sw"])
+    return g, sw, set(g.subjects(rdflib.RDF.type, sw.HumanReview))
+
+
+def test_each_human_review_is_its_own_statement(parsed):
+    """One sw:HumanReview per review in the records: the gold set, reading A and
+    reading D. A claim read twice has two statements, never one merged."""
+    g, sw, reviews = _reviews(parsed)
+    expected = sum(len(rows) for rows in export_rdf.human_reviews().values())
+    assert len(reviews) == expected
+    by_set = {"gold": 50, "a": 100, "d": 25}
+    for name, n in by_set.items():
+        assert sum(1 for r in reviews if str(r).endswith(f"-review-{name}")) == n, name
+    for r in reviews:
+        assert len(list(g.objects(r, sw.reviewVerdict))) == 1
+        assert len(list(g.objects(r, sw.reviewRecord))) == 1
+        assert (r, rdflib.URIRef("http://www.w3.org/ns/prov#wasAssociatedWith"),
+                rdflib.URIRef(export_rdf.NS["swg"] + export_rdf.REVIEWER)) in g
+
+
+def test_the_rung_marks_every_reviewed_claim_whatever_the_verdict(parsed):
+    g, sw, reviews = _reviews(parsed)
+    claims = set(export_rdf.human_reviews())
+    rung = {str(c).rsplit("/", 1)[1] for c in g.subjects(sw.reachedRung, sw.HumanReviewed)}
+    assert rung == claims
+    verdicts = {str(v) for v in g.objects(None, sw.reviewVerdict)}
+    assert verdicts == {"supported", "partly", "not-supported"}
+
+
+def test_a_reread_points_at_the_first_reading(parsed):
+    g, sw, reviews = _reviews(parsed)
+    rereads = list(g.triples((None, sw.rereadOf, None)))
+    assert len(rereads) == 25
+    for d, _, a in rereads:
+        assert str(d).endswith("-review-d") and str(a).endswith("-review-a")
+        assert (a, rdflib.RDF.type, sw.HumanReview) in g
+
+
+def test_the_reviewer_is_a_person(parsed):
+    g = parsed[export_rdf.GRAPH_FILE]
+    agent = rdflib.URIRef(export_rdf.NS["swg"] + export_rdf.REVIEWER)
+    assert (agent, rdflib.RDF.type, rdflib.URIRef("http://www.w3.org/ns/prov#Person")) in g
+    assert str(g.value(agent, rdflib.RDFS.label)) == "Damian Spendel"
+
+
+def test_correction_notes_are_flagged_and_never_quoted(graph, parsed):
+    """Option c of 28 Nov: the audit stage says a note exists; the CC BY file
+    carries no note text."""
+    g = parsed[export_rdf.GRAPH_FILE]
+    sw = rdflib.Namespace(export_rdf.NS["sw"])
+    noted = [r for e in graph.edges for r in e["references"] if r.get("correction_note")]
+    flags = list(g.triples((None, sw.hasCorrectionNote, None)))
+    assert len(flags) == len(noted) and all(o.toPython() is True for _, _, o in flags)
+    for s, _, _ in flags:
+        assert (s, rdflib.RDF.type, sw.CrossVendorAudit) in g
+    literals = {str(o) for o in g.objects() if isinstance(o, rdflib.Literal)}
+    assert not any(r["correction_note"] in literals for r in noted)

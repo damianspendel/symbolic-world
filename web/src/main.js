@@ -382,7 +382,10 @@ function familyChip(e) {
     : f.state === 'pending' ? 'pending review'
     : f.state === 'not-a-relation' ? 'not a relation'
     : 'no family'
-  return `<button class="chip chip-${f.state}" data-fam="${esc(f.value)}" title="${esc(families.state_note[f.state] || '')}">${esc(text)}</button>`
+  // a pending edge's title names its own reason for the queue (release decision 7)
+  const why = f.state === 'pending' && (families.pending_reason || {})[String(f.assigned_by || '').split(' (')[0]]
+  const title = why ? `Pending review: ${why}, so a human ruling is queued. Not yet judged.` : (families.state_note[f.state] || '')
+  return `<button class="chip chip-${f.state}" data-fam="${esc(f.value)}" title="${esc(title)}">${esc(text)}</button>`
 }
 
 function openFamily(value) {
@@ -1117,7 +1120,7 @@ function openQueue() { openFamiliesPage({ scrollTo: 'queue-section' }) }
 function queueBody() {
   const items = pending.items || []
   const slice = items.slice(0, queueShown)
-  return `<p class="lede2">Edges where the two model arms disagreed on the relation family. A human adjudicates only genuine disagreement, not every edge. Both answers are shown as competing evidence with their stated reasons and neither is marked as the default — the interface must not suggest an answer.</p>
+  return `<p class="lede2">Edges whose relation family waits for a human ruling. ${esc(families.pending_summary || '')} A human rules on these, not on every edge. Both answers are shown as competing evidence with their stated reasons and neither is marked as the default — the interface must not suggest an answer.</p>
     ${pending.present ? `<p class="lede2"><b>${slice.length} of ${items.length}</b> shown · from <code>${esc(pending.source || '')}</code>, generated ${esc(pending.generated || '')}. Read-only in ${esc(META.version)}: rulings are entered through the adjudication tool, which lands with the assignment pass.</p>
       ${slice.map(queueRow).join('')}
       ${queueShown < items.length ? `<p style="margin-top:1rem"><button class="chip" id="q-more">show the next ${Math.min(TRANCHE, items.length - queueShown)} — ${items.length - queueShown} still queued</button></p>` : ''}`

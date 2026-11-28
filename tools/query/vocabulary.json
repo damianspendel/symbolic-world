@@ -13,6 +13,7 @@
     {"id": "Proposal", "label": "Proposal", "parents": ["Stage"], "comment": "The step in which a model drafted a claim or a normalized form. For a claim it is the mining batch, linked by prov:wasGeneratedBy, and sw:attributionSource says whether a batch record or the documented procedure names the proposer. Claims whose audit names no batch have none."},
     {"id": "GateCheck", "label": "Gate check", "parents": ["Stage"], "comment": "A model of a different family from the proposer judged the paragraph against the claim, or a normalized form against its claim."},
     {"id": "CrossVendorAudit", "label": "Cross-vendor audit", "parents": ["Stage"], "comment": "A model from another company judged the work again. The verdict is the one the record gives. Where the record gives none, the export gives none."},
+    {"id": "HumanReview", "label": "Human review", "parents": ["Stage"], "comment": "A person read the claim against its paragraph and gave a verdict. The verdict, the date and the record are the reviewer's."},
     {"id": "FamilyAssignment", "label": "Family assignment", "parents": ["Stage"], "comment": "An assignment of a relation to a family, or a record that none was settled. A family is assigned when the two arms agree or a person rules. Some assignments also carry an audit by the calibrated family gate, given in sw:familyAudit."},
     {"id": "Voice", "label": "Voice", "closed": true, "comment": "Whose voice the claim is in. This is a separate question from whether the claim is true."},
     {"id": "Commitment", "label": "Commitment", "closed": true, "comment": "The confidence recorded for the claim, from the confidence field of its reference: high, medium or low. The gate, an audit or a dispute can lower it, and the reference then keeps the original string."},
@@ -33,10 +34,10 @@
     {"id": "Normalized", "class": "Rung", "label": "Normalized", "comment": "The relation has a short normalized form beside the frozen wording."},
     {"id": "FamilyAssigned", "class": "Rung", "label": "Family-assigned", "comment": "The relation is filed under a family. It inherits nothing from the check of the claim beneath it."},
     {"id": "Derived", "class": "Rung", "label": "Derived", "comment": "A row produced at query time by a declared inverse or symmetry rule. Derived rows are never stored, so this rung has no instances in the export."},
-    {"id": "HumanReviewed", "class": "Rung", "label": "Human-reviewed", "comment": "One person judged it. The review records sit outside the graph's source data, so this export reports no instances."},
+    {"id": "HumanReviewed", "class": "Rung", "label": "Human-reviewed", "comment": "One person read the claim against its paragraph: the 50 claims of the gold set of 29 July 2026 and the 100 of reading A, registered 13 November 2026. Each reading is a sw:HumanReview with its verdict, date and record. Read the verdict beside this rung."},
     {"id": "HumanAgreed", "class": "Rung", "label": "Human-agreed", "comment": "Two people judged it independently. No item in the graph has reached this rung."},
     {"id": "StateAssigned", "class": "FamilyState", "label": "Assigned", "record": "assigned", "comment": "A family is on record."},
-    {"id": "StatePendingAdjudication", "class": "FamilyState", "label": "Pending adjudication", "record": "pending-adjudication", "comment": "The arms disagreed, and the relation waits for a person to rule."},
+    {"id": "StatePendingAdjudication", "class": "FamilyState", "label": "Pending adjudication", "record": "pending-adjudication", "comment": "The relation waits for a person to rule on its family. For most such relations the two model arms disagreed. A calibration flag, a gate dispute of an agreed family, or a corrected relation queues the rest."},
     {"id": "StateNoFamily", "class": "FamilyState", "label": "No family", "record": "no-family", "comment": "No family carries the relation."},
     {"id": "StateTextUndecided", "class": "FamilyState", "label": "Text undecided", "record": "text-undecided", "comment": "The text does not decide between families."}
   ],
@@ -54,7 +55,8 @@
     {"id": "familyState", "label": "family state", "domain": "Relation", "range": "FamilyState", "comment": "Where the relation stands in the family layer."},
     {"id": "sourceAuthor", "label": "source author", "domain": "Claim", "range": "prov:Agent", "comment": "The author a claim names as its source, one per name as the record spells it. Group names such as the alchemists have none."},
     {"id": "sourceText", "label": "source text", "domain": "Claim", "range": "SourceText", "comment": "The text a claim names as its source."},
-    {"id": "verbatimRelation", "label": "verbatim relation", "domain": "Relation", "comment": "The frozen wording the gate judged, where a normalized form replaced it as the effective relation. The export does not carry it, because a long predicate can repeat the source's words."}
+    {"id": "verbatimRelation", "label": "verbatim relation", "domain": "Relation", "comment": "The frozen wording the gate judged, where a normalized form replaced it as the effective relation. The export does not carry it, because a long predicate can repeat the source's words."},
+    {"id": "rereadOf", "label": "reread of", "domain": "HumanReview", "range": "HumanReview", "comment": "The earlier review this one read again. The same person read both, and the first reading stays the record."}
   ],
   "datatype_properties": [
     {"id": "nodeType", "label": "node type", "domain": "Node", "xsd": "string", "comment": "The node's coarse type label, as recorded."},
@@ -69,6 +71,10 @@
     {"id": "proposerAsRecorded", "label": "proposer as recorded", "domain": "Proposal", "xsd": "string", "comment": "The words that name the proposer, as the source gives them: a model id, or a family such as Opus-family miner subagent."},
     {"id": "attributionSource", "label": "attribution source", "domain": "Proposal", "xsd": "string", "comment": "Where the proposer comes from: record, when a batch record names it, or procedure, when only the documented mining procedure does."},
     {"id": "assignedBy", "label": "assigned by", "domain": "FamilyAssignment", "xsd": "string", "comment": "How the family was assigned, as recorded: the two arms agreeing, or a person ruling."},
-    {"id": "familyAudit", "label": "family audit", "domain": "FamilyAssignment", "xsd": "string", "comment": "The calibrated gate's audit of the assignment, as recorded."}
+    {"id": "familyAudit", "label": "family audit", "domain": "FamilyAssignment", "xsd": "string", "comment": "The calibrated gate's audit of the assignment, as recorded."},
+    {"id": "reviewVerdict", "label": "review verdict", "domain": "HumanReview", "xsd": "string", "comment": "The reviewer's answer to whether the paragraph supports the claim as stated: supported, partly or not-supported, as recorded."},
+    {"id": "reviewRecord", "label": "review record", "domain": "HumanReview", "xsd": "string", "comment": "The record the review comes from: its file and its name."},
+    {"id": "reviewedRelease", "label": "reviewed release", "domain": "HumanReview", "xsd": "string", "comment": "The graph release the reviewer read, where the record names it. A claim corrected later keeps the review of the form that was read."},
+    {"id": "hasCorrectionNote", "label": "has correction note", "domain": "Stage", "xsd": "boolean", "comment": "The reference has a correction note on record. The note shows beside the audit stamp on the claim's /record page. This file does not carry its text, which can quote the paragraph."}
   ]
 }

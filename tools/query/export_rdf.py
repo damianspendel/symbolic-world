@@ -41,6 +41,21 @@ BATCH_MODELS = {
     if (b.get("models") or {}).get("proposer")
 }
 
+# The human reviews (release decision 4 for v3.0.0, 28 Nov 2026): the gold set
+# of 29 July 2026 and the closed reading records. Each review is one
+# sw:HumanReview stage, and a claim read twice has two. The reviewer is the
+# person the records name "author".
+REPO = os.path.join(HERE, "..", "..")
+REVIEW_SETS = (
+    ("gold", os.path.join(REPO, "web", "public", "validations.json"), "web/public/validations.json (the gold set)"),
+    ("a", os.path.join(REPO, "pipeline", "review", "v3_refs_author.json"), "pipeline/review/v3_refs_author.json (reading A)"),
+    ("d", os.path.join(REPO, "pipeline", "review", "v3_refs_author-reread.json"),
+     "pipeline/review/v3_refs_author-reread.json (reading D, a re-read of reading A's first 25 items)"),
+)
+REVIEWER = "author"
+REVIEWER_PAIRS = [("a", "prov:Person"), ("rdfs:label", '"Damian Spendel"'),
+                  ("rdfs:comment", '"The author, who also built the pipeline. The review records name him author."')]
+
 # The namespace is the "namespace" line of vocabulary.json.
 BASE = VOCABULARY["namespace"]
 PROVISIONAL = VOCABULARY.get("namespace_provisional", True)
@@ -490,14 +505,47 @@ def stage_block(local, kind, target, agent=None, date=None, extra=()):
     return statement(named("swk", local), pairs)
 
 
-def audit_block(local, target, record):
+def audit_block(local, target, record, correction_note=False):
     parsed = parse_audit(record)
     extra = [("sw:auditRecord", literal(record))]
     if parsed["verdict"]:
         extra.append(("sw:verdict", literal(parsed["verdict"])))
     if parsed["batch"]:
         extra.append(("sw:batch", literal(parsed["batch"])))
+    # release decision 5 for v3.0.0: the reference has a correction note, which
+    # shows on /record beside this stamp. Its text can quote the paragraph, so
+    # the CC BY file carries the flag and not the words
+    if correction_note:
+        extra.append(("sw:hasCorrectionNote", "true"))
     return stage_block(local, "CrossVendorAudit", target, parsed["agent"], parsed["date"], extra), parsed["agent"]
+
+
+def human_reviews():
+    """{claim local id: [review]} in the order of REVIEW_SETS. A gold-set entry
+    names its claim by subject|relation|object and place, which gives the local id
+    of the first reference at that place; the readings store the id itself."""
+    out = {}
+    for name, path, record in REVIEW_SETS:
+        data = load_json(path)
+        rows = data["validations"] if name == "gold" else data
+        for row in rows:
+            if name == "gold":
+                key = hashlib.sha256(row["key"].encode("utf-8")).hexdigest()[:16]
+                local, date = f"{key}-{row['volume']}-{row['paragraph']}", row["date"]
+            else:
+                local, date = row["claim_id"], row["saved"][:10]
+            out.setdefault(local, []).append({"set": name, "date": date, "verdict": row["support"],
+                                              "record": record, "release": row.get("graph_release")})
+    return out
+
+
+def review_block(local, claim, review):
+    extra = [("sw:reviewVerdict", literal(review["verdict"])), ("sw:reviewRecord", literal(review["record"]))]
+    if review["release"]:
+        extra.append(("sw:reviewedRelease", literal(review["release"])))
+    if review["set"] == "d":
+        extra.append(("sw:rereadOf", named("swk", f"{local}-review-a")))
+    return stage_block(f"{local}-review-{review['set']}", "HumanReview", claim, REVIEWER, review["date"], extra)
 
 
 def proposer_for(batch):
@@ -539,6 +587,8 @@ def gate_family(agent):
 def agent_pairs(agent, gates):
     """A gate agent keeps its IRI, takes its family as its label, and says that the
     record names the family only. Other agents keep the id as recorded."""
+    if agent == REVIEWER:
+        return REVIEWER_PAIRS
     family = gate_family(agent) if agent in gates else None
     if not family:
         return [("a", "prov:SoftwareAgent"), ("rdfs:label", literal(agent))]
@@ -557,6 +607,7 @@ def build_claims(graph, sources=None):
     gates |= {edge["relation_normalized"]["verified_by"] for edge in graph.edges
               if isinstance(edge.get("relation_normalized"), dict) and edge["relation_normalized"].get("verified_by")}
 
+    reviews = human_reviews()
     for edge in graph.edges:
         eid = edge_id(edge)
         subject = named("swe", eid)
@@ -637,7 +688,8 @@ def build_claims(graph, sources=None):
                 if ref.get("verified_by"):
                     agents.add(ref["verified_by"])
             if ref.get("crossvendor_checked"):
-                block, agent = audit_block(f"{local}-audit", claim, ref["crossvendor_checked"])
+                block, agent = audit_block(f"{local}-audit", claim, ref["crossvendor_checked"],
+                                           bool(ref.get("correction_note")))
                 stages.append(block)
                 pairs.append(("sw:checkedBy", named("swk", f"{local}-audit")))
                 agents.add(agent)
@@ -646,11 +698,28 @@ def build_claims(graph, sources=None):
                 if proposer:
                     proposals[batch] = proposer
                     pairs.append(("prov:wasGeneratedBy", named("swk", f"proposal-{batch}")))
+            # a person read this claim: the rung, whatever the verdict, and one
+            # stage per review, the verdict beside it (release decision 4)
+            for review in reviews.pop(local, []):
+                if ("sw:reachedRung", "sw:HumanReviewed") not in pairs:
+                    pairs.append(("sw:reachedRung", "sw:HumanReviewed"))
+                stages.append(review_block(local, claim, review))
+                pairs.append(("sw:checkedBy", named("swk", f"{local}-review-{review['set']}")))
+                agents.add(REVIEWER)
             out.append(statement(claim, pairs))
             out.append(statement(reference, [("a", "sw:Reference"),
                                              ("sw:volume", literal(str(ref["volume"]))),
                                              ("sw:paragraph", str(ref["paragraph"]))]))
             out.extend(stages)
+
+    if reviews:
+        # reviews of claims a later correction retired: the review describes the
+        # claim as read, and its IRI resolves through /record to what became of it
+        out += ["", "# ---- reviews of claims no longer in the graph " + "-" * 30]
+        for local, rows in sorted(reviews.items()):
+            for review in rows:
+                out.append(review_block(local, named("swc", local), review))
+            agents.add(REVIEWER)
 
     out += ["", "# ---- one Proposal per mining batch " + "-" * 40]
     for batch in sorted(proposals):
@@ -673,7 +742,10 @@ def build_claims(graph, sources=None):
             "# mining procedure does). A claim whose audit names no batch, or whose batch",
             "# is excluded there, has no Proposal stage. No record gives a mining date.",
             "# Notes and normalization qualifiers are not exported: they can carry quoted",
-            "# words, and this file is under CC BY.", ""]
+            "# words, and this file is under CC BY. An audit stage carries",
+            "# sw:hasCorrectionNote where the reference has a correction note, which shows on",
+            "# the claim's /record page. A sw:HumanReview is one person's reading of a claim",
+            "# against its paragraph, with the verdict, the date and the record it comes from.", ""]
     for prefix, iri in PROVENANCE_PREFIXES:
         head.append(f"@prefix {prefix}: <{iri}> .")
     head.append("")
@@ -834,7 +906,8 @@ def build_void(graph, graph_text, ontology_text, quotes_text, links, sources=Non
     proposer, checker = link_families()
     references = sum(len(e.get("references") or []) for e in graph.edges)
     partitions = (("sw:Node", len(graph.nodes)), ("sw:Relation", len(graph.edges)),
-                  ("sw:Claim", references), ("sw:Reference", references))
+                  ("sw:Claim", references), ("sw:Reference", references),
+                  ("sw:HumanReview", sum(len(rows) for rows in human_reviews().values())))
     out = ["# The Symbolic World — VoID description. CC BY 4.0.",
            "#",
            *([f"# THE NAMESPACE IS PROVISIONAL: {BASE} is not registered, so the IRIs here",

@@ -74,8 +74,8 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p>The export is three Turtle files, served from this site and regenerated with every update of the graph. Each release since v2.3.0 also carries them on the dataset's Zenodo record, <a href="https://doi.org/10.5281/zenodo.21631523">10.5281/zenodo.21631523</a>. Their licence is CC BY 4.0.</p>
 <p>The files hold the nodes, the relations, one claim per citation, the references, and for each claim the stages that checked it, in PROV-O. They leave out the quotations, which stay on the concept pages, and any inference over the nodes.</p>
 <ul>
-<li><a href="/symbolicworld-graph.ttl" download>symbolicworld-graph.ttl</a> <span class="ev">10.8 MB</span>: the nodes, relations, claims, references and the stages that checked each claim</li>
-<li><a href="/symbolicworld-ontology.ttl" download>symbolicworld-ontology.ttl</a> <span class="ev">26 kB</span>: the terms on this page, as OWL</li>
+<li><a href="/symbolicworld-graph.ttl" download>symbolicworld-graph.ttl</a> <span class="ev">10.9 MB</span>: the nodes, relations, claims, references and the stages that checked each claim</li>
+<li><a href="/symbolicworld-ontology.ttl" download>symbolicworld-ontology.ttl</a> <span class="ev">28 kB</span>: the terms on this page, as OWL</li>
 <li><a href="/symbolicworld-void.ttl" download>symbolicworld-void.ttl</a> <span class="ev">5 kB</span>: a VoID description of the dataset: its counts, licence and source</li>
 </ul>
 <p>The <a href="/ontology">design page</a> explains why the graph has no class hierarchy over its nodes and no transitivity.</p>
@@ -104,6 +104,9 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p class="meta">subclass of <a href="#Stage"><code>sw:Stage</code></a></p></div>
 <div class="vterm" id="CrossVendorAudit"><p class="vname"><code>sw:CrossVendorAudit</code></p>
 <p>A model from another company judged the work again. The verdict is the one the record gives. Where the record gives none, the export gives none.</p>
+<p class="meta">subclass of <a href="#Stage"><code>sw:Stage</code></a></p></div>
+<div class="vterm" id="HumanReview"><p class="vname"><code>sw:HumanReview</code></p>
+<p>A person read the claim against its paragraph and gave a verdict. The verdict, the date and the record are the reviewer's.</p>
 <p class="meta">subclass of <a href="#Stage"><code>sw:Stage</code></a></p></div>
 <div class="vterm" id="FamilyAssignment"><p class="vname"><code>sw:FamilyAssignment</code></p>
 <p>An assignment of a relation to a family, or a record that none was settled. A family is assigned when the two arms agree or a person rules. Some assignments also carry an audit by the calibrated family gate, given in sw:familyAudit.</p>
@@ -147,14 +150,14 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <div class="vterm" id="Derived"><p class="vname"><code>sw:Derived</code></p>
 <p>A row produced at query time by a declared inverse or symmetry rule. Derived rows are never stored, so this rung has no instances in the export.</p></div>
 <div class="vterm" id="HumanReviewed"><p class="vname"><code>sw:HumanReviewed</code></p>
-<p>One person judged it. The review records sit outside the graph's source data, so this export reports no instances.</p></div>
+<p>One person read the claim against its paragraph: the 50 claims of the gold set of 29 July 2026 and the 100 of reading A, registered 13 November 2026. Each reading is a sw:HumanReview with its verdict, date and record. Read the verdict beside this rung.</p></div>
 <div class="vterm" id="HumanAgreed"><p class="vname"><code>sw:HumanAgreed</code></p>
 <p>Two people judged it independently. No item in the graph has reached this rung.</p></div>
 <h2>Family state</h2>
 <div class="vterm" id="StateAssigned"><p class="vname"><code>sw:StateAssigned</code></p>
 <p>A family is on record.</p></div>
 <div class="vterm" id="StatePendingAdjudication"><p class="vname"><code>sw:StatePendingAdjudication</code></p>
-<p>The arms disagreed, and the relation waits for a person to rule.</p></div>
+<p>The relation waits for a person to rule on its family. For most such relations the two model arms disagreed. A calibration flag, a gate dispute of an agreed family, or a corrected relation queues the rest.</p></div>
 <div class="vterm" id="StateNoFamily"><p class="vname"><code>sw:StateNoFamily</code></p>
 <p>No family carries the relation.</p></div>
 <div class="vterm" id="StateTextUndecided"><p class="vname"><code>sw:StateTextUndecided</code></p>
@@ -193,6 +196,9 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <div class="vterm" id="verbatimRelation"><p class="vname"><code>sw:verbatimRelation</code></p>
 <p>The frozen wording the gate judged, where a normalized form replaced it as the effective relation. The export does not carry it, because a long predicate can repeat the source's words.</p>
 <p class="meta">on <a href="#Relation"><code>sw:Relation</code></a></p></div>
+<div class="vterm" id="rereadOf"><p class="vname"><code>sw:rereadOf</code></p>
+<p>The earlier review this one read again. The same person read both, and the first reading stays the record.</p>
+<p class="meta">on <a href="#HumanReview"><code>sw:HumanReview</code></a> · takes <a href="#HumanReview"><code>sw:HumanReview</code></a></p></div>
 <div class="vterm" id="nodeType"><p class="vname"><code>sw:nodeType</code></p>
 <p>The node's coarse type label, as recorded.</p>
 <p class="meta">on <a href="#Node"><code>sw:Node</code></a> · takes <code>xsd:string</code></p></div>
@@ -232,6 +238,18 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <div class="vterm" id="familyAudit"><p class="vname"><code>sw:familyAudit</code></p>
 <p>The calibrated gate's audit of the assignment, as recorded.</p>
 <p class="meta">on <a href="#FamilyAssignment"><code>sw:FamilyAssignment</code></a> · takes <code>xsd:string</code></p></div>
+<div class="vterm" id="reviewVerdict"><p class="vname"><code>sw:reviewVerdict</code></p>
+<p>The reviewer's answer to whether the paragraph supports the claim as stated: supported, partly or not-supported, as recorded.</p>
+<p class="meta">on <a href="#HumanReview"><code>sw:HumanReview</code></a> · takes <code>xsd:string</code></p></div>
+<div class="vterm" id="reviewRecord"><p class="vname"><code>sw:reviewRecord</code></p>
+<p>The record the review comes from: its file and its name.</p>
+<p class="meta">on <a href="#HumanReview"><code>sw:HumanReview</code></a> · takes <code>xsd:string</code></p></div>
+<div class="vterm" id="reviewedRelease"><p class="vname"><code>sw:reviewedRelease</code></p>
+<p>The graph release the reviewer read, where the record names it. A claim corrected later keeps the review of the form that was read.</p>
+<p class="meta">on <a href="#HumanReview"><code>sw:HumanReview</code></a> · takes <code>xsd:string</code></p></div>
+<div class="vterm" id="hasCorrectionNote"><p class="vname"><code>sw:hasCorrectionNote</code></p>
+<p>The reference has a correction note on record. The note shows beside the audit stamp on the claim's /record page. This file does not carry its text, which can quote the paragraph.</p>
+<p class="meta">on <a href="#Stage"><code>sw:Stage</code></a> · takes <code>xsd:boolean</code></p></div>
 <div class="vterm" id="recordedAs"><p class="vname"><code>sw:recordedAs</code></p>
 <p>The string the graph's source data stores for this individual.</p></div>
 <h2>Relation families</h2>
