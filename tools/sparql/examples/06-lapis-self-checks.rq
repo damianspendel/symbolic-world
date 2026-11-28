@@ -12,7 +12,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?vol (STR(?paragraph) AS ?par) ?step ?agent ?date ?detail WHERE {
+SELECT ?vol (STR(?paragraph) AS ?par) ?step ?agent (STR(?when) AS ?date) ?detail WHERE {
   ?edge rdf:subject swn:lapis ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
   ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
   ?ref sw:volume ?vol ; sw:paragraph ?paragraph .
@@ -20,9 +20,9 @@ SELECT ?vol (STR(?paragraph) AS ?par) ?step ?agent ?date ?detail WHERE {
   ?stage a ?type .
   BIND(REPLACE(STR(?type), "^.*#", "") AS ?step)
   OPTIONAL { ?stage prov:wasAssociatedWith ?a . ?a rdfs:label ?agent }
-  OPTIONAL { ?stage dcterms:date ?date }
+  OPTIONAL { ?stage dcterms:date ?when }
   OPTIONAL { ?stage sw:verdict ?verdict }
   OPTIONAL { ?stage sw:proposerAsRecorded ?proposer }
   BIND(COALESCE(?verdict, ?proposer, "") AS ?detail)
 }
-ORDER BY ?vol ?paragraph ?date ?step
+ORDER BY ?vol ?paragraph ?when ?step

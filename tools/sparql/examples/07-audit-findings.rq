@@ -12,11 +12,11 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?subject ?relation ?object ?vol (STR(?paragraph) AS ?par) ?verdict ?auditor ?date WHERE {
+SELECT ?subject ?relation ?object ?vol (STR(?paragraph) AS ?par) ?verdict ?auditor (STR(?when) AS ?date) WHERE {
   ?audit a sw:CrossVendorAudit ; sw:verdict ?verdict ; prov:used ?claim .
   FILTER(?verdict IN ("WRONG", "PARTIAL"))
   OPTIONAL { ?audit prov:wasAssociatedWith ?a . ?a rdfs:label ?auditor }
-  OPTIONAL { ?audit dcterms:date ?date }
+  OPTIONAL { ?audit dcterms:date ?when }
   ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
   ?ref sw:volume ?vol ; sw:paragraph ?paragraph .
   ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o .

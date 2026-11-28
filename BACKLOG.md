@@ -391,7 +391,7 @@ how, headline number, and how much weight it can bear.
 
 ### P3 (to check). The evidence-page prose items (v2.4.0 scope)
 
-- The evidence-page prose items Damian deferred on 2026-11-11 ("Rest as per Friday"), with the summary chat's defaults: a limits row on /method saying that nothing measures what the map lacks (recall); the status-dot words stay as they are; "gold set" becomes "human-validated"; one terminology sweep across the evidence pages (claim, relation, edge, reference, record); the cuts on /ontology (the 15-row catalogue table into the fold) and /releases (toward about 700 words). The questions themselves are in the build chat's report on the evidence-page prose pass of 2026-11-11.
+- The evidence-page prose items Damian deferred on 2026-11-11 ("Rest as per Friday"), with these defaults: a limits row on /method saying that nothing measures what the map lacks (recall); the status-dot words stay as they are; "gold set" becomes "human-validated"; one terminology sweep across the evidence pages (claim, relation, edge, reference, record); the cuts on /ontology (the 15-row catalogue table into the fold) and /releases (toward about 700 words). The questions themselves are in the build chat's report on the evidence-page prose pass of 2026-11-11.
 
 ### P3 (to check). D. Latin names and aliases in titles, descriptions and search (concordance redesign)
 

@@ -12,9 +12,9 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?author (STR(?n) AS ?claims) ?born ?died ?birthplace WHERE {
+SELECT ?author (STR(?n) AS ?claims) (STR(?b1) AS ?born) (STR(?d1) AS ?died) ?birthplace WHERE {
   SERVICE <https://query.wikidata.org/sparql> {
-    SELECT ?wd (MIN(?b) AS ?born) (MIN(?d) AS ?died) (SAMPLE(?placeName) AS ?birthplace) WHERE {
+    SELECT ?wd (MIN(?b) AS ?b1) (MIN(?d) AS ?d1) (SAMPLE(?placeName) AS ?birthplace) WHERE {
       VALUES ?wd {
       wd:Q111738 wd:Q120588948 wd:Q122863751 wd:Q170472 wd:Q182123 wd:Q182128 wd:Q192358 wd:Q193660
       wd:Q201484 wd:Q207113 wd:Q226868 wd:Q2753613 wd:Q2853512 wd:Q313922 wd:Q3147460 wd:Q3180527
@@ -36,4 +36,4 @@ SELECT ?author (STR(?n) AS ?claims) ?born ?died ?birthplace WHERE {
     GROUP BY ?wd ?author
   }
 }
-ORDER BY ?born
+ORDER BY ?b1
