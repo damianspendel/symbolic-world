@@ -416,8 +416,11 @@ def test_verified_does_not_name_a_model_verdict():
                 os.path.join(ROOT, "web", "atlas.html")]
     found = []
     for path in sorted(set(targets)):
-        # Jung's quotations are evidence, not copy: they leave the scan
+        # Jung's quotations are evidence, not copy: they leave the scan. So do the
+        # correction notes shown beside an audit stamp (release decision 5, v3.0.0):
+        # they are the record's own words
         text = re.sub(r"“[^”]*”|&ldquo;.*?&rdquo;", "“”", re.sub(r"\s+", " ", read(path)))
+        text = re.sub(r"Correction: [^<]*", "Correction: ", text)
         for i in _verified_words(text):
             window = text[max(0, i - 80):i + 80]
             if not any(k in window for k in kept):

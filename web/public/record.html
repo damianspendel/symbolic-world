@@ -103,7 +103,8 @@ else {
         '<p class="meta">CW ' + esc(r.volume) + ', paragraph ' + esc(r.paragraph) + ' · ' + esc(VOICE[r.claim_type] || r.claim_type) +
         ' · confidence ' + esc(r.confidence) + '</p>' +
         '<p class="meta">Gate: checked by ' + esc(CHECKER[r.verified_by] || 'the gate model') + ' on ' + esc(r.verified_date) + '. Audit: ' +
-        (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p></li>'
+        (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p>' +
+        (r.correction_note ? '<p class="meta">Correction: ' + esc(r.correction_note) + '</p>' : '') + '</li>'
       out.innerHTML = '<p class="triple ev"><a href="/concept-' + esc(e.subject) + '">' + esc(e.subject) + '</a> <em>' + esc(e.relation) +
         '</em> <a href="/concept-' + esc(e.object) + '">' + esc(e.object) + '</a></p>' +
         '<p class="meta">' + famLine + '</p><ul class="refs">' + refs.map(item).join('') + '</ul>' +

@@ -2259,6 +2259,9 @@ if (EMIT_CONCEPT_PAGES) {
     const order = [...groups.keys()].sort((a, b) =>
       rank(a) - rank(b) || groups.get(b).length - groups.get(a).length || String(a).localeCompare(String(b)))
 
+    // Release decision 5 for v3.0.0 (28 Nov 2026): a reference's correction_note
+    // shows beside its audit stamp, in the atlas panel's words ("Correction: ..."),
+    // here, in the reader rows below and on /record. The data is unchanged.
     const row = (e) => {
       const out = e.source === node.id
       const otherId = out ? e.target : e.source
@@ -2268,7 +2271,8 @@ if (EMIT_CONCEPT_PAGES) {
       const cites = e.refs.map(r =>
         `<li class="ev">CW ${esc(r.volume)} §${esc(r.paragraph)} — “${esc(r.quote)}”` +
         `${NS ? ' ' : ''}<span class="cmeta"${NS}>${esc(r.claim_type)} · checked by ${esc(checkerName(r.verified_by))} on ${esc(r.verified_date)}` +
-        `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}</span></li>`).join('\n')
+        `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}` +
+        `${r.correction_note ? ` · Correction: ${esc(r.correction_note)}` : ''}</span></li>`).join('\n')
       return `<div class="crow">
 <div class="triple">${out ? self : other} <span class="rel ev">${esc(rel)}</span> ${out ? other : self} <span class="prov"${NS}>${esc(provLabel(e.family))}</span></div>
 ${e.refs.length ? `<ul class="cites">\n${cites}\n</ul>` : ''}
@@ -2383,7 +2387,8 @@ ${neighbours.map(nb => `<li><a class="ev" href="/concept-${nb.id}">${esc(labelOf
         return [...same.values()].map(rs => {
           const voices = [...new Set(rs.map(voiceOf))].join(' / ')
           const records = rs.map(r => `<span class="cmeta"${NS}>${esc(r.claim_type)} · checked by ${esc(checkerName(r.verified_by))} on ${esc(r.verified_date)}` +
-            `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}</span>`).join('')
+            `${r.crossvendor_checked ? ` · cross-checked: ${esc(r.crossvendor_checked)}` : ''}` +
+            `${r.correction_note ? ` · Correction: ${esc(r.correction_note)}` : ''}</span>`).join('')
           return `<li class="ev">${quoteHead(rs[0], voices)} <details class="chk"><summary>${ns('checked')}</summary>${records}</details></li>`
         }).join('\n')
       }
@@ -4648,7 +4653,8 @@ else {
         '<p class="meta">CW ' + esc(r.volume) + ', paragraph ' + esc(r.paragraph) + ' · ' + esc(VOICE[r.claim_type] || r.claim_type) +
         ' · confidence ' + esc(r.confidence) + '</p>' +
         '<p class="meta">Gate: checked by ' + esc(CHECKER[r.verified_by] || 'the gate model') + ' on ' + esc(r.verified_date) + '. Audit: ' +
-        (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p></li>'
+        (r.crossvendor_checked ? esc(r.crossvendor_checked) : 'none on record') + '.</p>' +
+        (r.correction_note ? '<p class="meta">Correction: ' + esc(r.correction_note) + '</p>' : '') + '</li>'
       out.innerHTML = '<p class="triple ev"><a href="/concept-' + esc(e.subject) + '">' + esc(e.subject) + '</a> <em>' + esc(e.relation) +
         '</em> <a href="/concept-' + esc(e.object) + '">' + esc(e.object) + '</a></p>' +
         '<p class="meta">' + famLine + '</p><ul class="refs">' + refs.map(item).join('') + '</ul>' +
