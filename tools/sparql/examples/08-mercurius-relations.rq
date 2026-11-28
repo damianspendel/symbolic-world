@@ -12,8 +12,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?rel ?other ?vol ?par WHERE {
+SELECT ?rel ?other ?vol (STR(?paragraph) AS ?par) WHERE {
   ?e rdf:subject swn:mercurius ; rdf:predicate ?p ; rdf:object ?o .
-  ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume ?vol ; sw:paragraph ?par .
+  ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume ?vol ; sw:paragraph ?paragraph .
   ?o rdfs:label ?other . BIND(REPLACE(STR(?p), "^.*/", "") AS ?rel)
-} ORDER BY ?vol ?par LIMIT 6
+} ORDER BY ?vol ?paragraph LIMIT 6

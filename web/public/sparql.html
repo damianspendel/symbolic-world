@@ -220,7 +220,7 @@ ORDER BY DESC(COUNT(?claim)) ?family</code></pre></details>
 <section class="sq" id="lapis-self-checks">
 <h2 class="ev">What happened to each claim behind "the Lapis symbolizes the Self" on its way into the graph?</h2>
 <p class="ev">Each claim with its stages: the proposal, the gate check and the audit, with the model, the date and the verdict. <span class="meta">35 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvol+%3Fpar+%3Fstep+%3Fagent+%3Fdate+%3Fdetail+WHERE+%7B%0A++%3Fedge+rdf%3Asubject+swn%3Alapis+%3B+rdf%3Apredicate+swr%3Asymbolizes+%3B+rdf%3Aobject+swn%3Athe-self+.%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fpar+.%0A++%7B+%3Fclaim+prov%3AwasGeneratedBy+%3Fstage+%7D+UNION+%7B+%3Fclaim+sw%3AcheckedBy+%3Fstage+%7D%0A++%3Fstage+a+%3Ftype+.%0A++BIND%28REPLACE%28STR%28%3Ftype%29%2C+%22%5E.*%23%22%2C+%22%22%29+AS+%3Fstep%29%0A++OPTIONAL+%7B+%3Fstage+prov%3AwasAssociatedWith+%3Fa+.+%3Fa+rdfs%3Alabel+%3Fagent+%7D%0A++OPTIONAL+%7B+%3Fstage+dcterms%3Adate+%3Fdate+%7D%0A++OPTIONAL+%7B+%3Fstage+sw%3Averdict+%3Fverdict+%7D%0A++OPTIONAL+%7B+%3Fstage+sw%3AproposerAsRecorded+%3Fproposer+%7D%0A++BIND%28COALESCE%28%3Fverdict%2C+%3Fproposer%2C+%22%22%29+AS+%3Fdetail%29%0A%7D%0AORDER+BY+%3Fvol+%3Fpar+%3Fdate+%3Fstep&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fvol+%28STR%28%3Fparagraph%29+AS+%3Fpar%29+%3Fstep+%3Fagent+%3Fdate+%3Fdetail+WHERE+%7B%0A++%3Fedge+rdf%3Asubject+swn%3Alapis+%3B+rdf%3Apredicate+swr%3Asymbolizes+%3B+rdf%3Aobject+swn%3Athe-self+.%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fparagraph+.%0A++%7B+%3Fclaim+prov%3AwasGeneratedBy+%3Fstage+%7D+UNION+%7B+%3Fclaim+sw%3AcheckedBy+%3Fstage+%7D%0A++%3Fstage+a+%3Ftype+.%0A++BIND%28REPLACE%28STR%28%3Ftype%29%2C+%22%5E.*%23%22%2C+%22%22%29+AS+%3Fstep%29%0A++OPTIONAL+%7B+%3Fstage+prov%3AwasAssociatedWith+%3Fa+.+%3Fa+rdfs%3Alabel+%3Fagent+%7D%0A++OPTIONAL+%7B+%3Fstage+dcterms%3Adate+%3Fdate+%7D%0A++OPTIONAL+%7B+%3Fstage+sw%3Averdict+%3Fverdict+%7D%0A++OPTIONAL+%7B+%3Fstage+sw%3AproposerAsRecorded+%3Fproposer+%7D%0A++BIND%28COALESCE%28%3Fverdict%2C+%3Fproposer%2C+%22%22%29+AS+%3Fdetail%29%0A%7D%0AORDER+BY+%3Fvol+%3Fparagraph+%3Fdate+%3Fstep&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -233,10 +233,10 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?vol ?par ?step ?agent ?date ?detail WHERE {
+SELECT ?vol (STR(?paragraph) AS ?par) ?step ?agent ?date ?detail WHERE {
   ?edge rdf:subject swn:lapis ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
   ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
-  ?ref sw:volume ?vol ; sw:paragraph ?par .
+  ?ref sw:volume ?vol ; sw:paragraph ?paragraph .
   { ?claim prov:wasGeneratedBy ?stage } UNION { ?claim sw:checkedBy ?stage }
   ?stage a ?type .
   BIND(REPLACE(STR(?type), "^.*#", "") AS ?step)
@@ -246,12 +246,12 @@ SELECT ?vol ?par ?step ?agent ?date ?detail WHERE {
   OPTIONAL { ?stage sw:proposerAsRecorded ?proposer }
   BIND(COALESCE(?verdict, ?proposer, "") AS ?detail)
 }
-ORDER BY ?vol ?par ?date ?step</code></pre></details>
+ORDER BY ?vol ?paragraph ?date ?step</code></pre></details>
 </section>
 <section class="sq" id="audit-findings">
 <h2 class="ev">Which claims did the second auditor find wrong or only partly supported?</h2>
 <p class="ev">Each claim the cross-vendor audit marked WRONG or PARTIAL, with its volume and paragraph. <span class="meta">67 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fsubject+%3Frelation+%3Fobject+%3Fvol+%3Fpar+%3Fverdict+%3Fauditor+%3Fdate+WHERE+%7B%0A++%3Faudit+a+sw%3ACrossVendorAudit+%3B+sw%3Averdict+%3Fverdict+%3B+prov%3Aused+%3Fclaim+.%0A++FILTER%28%3Fverdict+IN+%28%22WRONG%22%2C+%22PARTIAL%22%29%29%0A++OPTIONAL+%7B+%3Faudit+prov%3AwasAssociatedWith+%3Fa+.+%3Fa+rdfs%3Alabel+%3Fauditor+%7D%0A++OPTIONAL+%7B+%3Faudit+dcterms%3Adate+%3Fdate+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fpar+.%0A++%3Fedge+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+.%0A++%3Fs+rdfs%3Alabel+%3Fsubject+.+%3Fo+rdfs%3Alabel+%3Fobject+.+%3Fp+rdfs%3Alabel+%3Frelation+.%0A%7D%0AORDER+BY+DESC%28%3Fverdict%29+%3Fvol+%3Fpar+%3Fsubject&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Fsubject+%3Frelation+%3Fobject+%3Fvol+%28STR%28%3Fparagraph%29+AS+%3Fpar%29+%3Fverdict+%3Fauditor+%3Fdate+WHERE+%7B%0A++%3Faudit+a+sw%3ACrossVendorAudit+%3B+sw%3Averdict+%3Fverdict+%3B+prov%3Aused+%3Fclaim+.%0A++FILTER%28%3Fverdict+IN+%28%22WRONG%22%2C+%22PARTIAL%22%29%29%0A++OPTIONAL+%7B+%3Faudit+prov%3AwasAssociatedWith+%3Fa+.+%3Fa+rdfs%3Alabel+%3Fauditor+%7D%0A++OPTIONAL+%7B+%3Faudit+dcterms%3Adate+%3Fdate+%7D%0A++%3Fclaim+sw%3AofRelation+%3Fedge+%3B+sw%3AhasEvidence+%3Fref+.%0A++%3Fref+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fparagraph+.%0A++%3Fedge+rdf%3Asubject+%3Fs+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+.%0A++%3Fs+rdfs%3Alabel+%3Fsubject+.+%3Fo+rdfs%3Alabel+%3Fobject+.+%3Fp+rdfs%3Alabel+%3Frelation+.%0A%7D%0AORDER+BY+DESC%28%3Fverdict%29+%3Fvol+%3Fparagraph+%3Fsubject&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -264,22 +264,22 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?subject ?relation ?object ?vol ?par ?verdict ?auditor ?date WHERE {
+SELECT ?subject ?relation ?object ?vol (STR(?paragraph) AS ?par) ?verdict ?auditor ?date WHERE {
   ?audit a sw:CrossVendorAudit ; sw:verdict ?verdict ; prov:used ?claim .
   FILTER(?verdict IN ("WRONG", "PARTIAL"))
   OPTIONAL { ?audit prov:wasAssociatedWith ?a . ?a rdfs:label ?auditor }
   OPTIONAL { ?audit dcterms:date ?date }
   ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
-  ?ref sw:volume ?vol ; sw:paragraph ?par .
+  ?ref sw:volume ?vol ; sw:paragraph ?paragraph .
   ?edge rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o .
   ?s rdfs:label ?subject . ?o rdfs:label ?object . ?p rdfs:label ?relation .
 }
-ORDER BY DESC(?verdict) ?vol ?par ?subject</code></pre></details>
+ORDER BY DESC(?verdict) ?vol ?paragraph ?subject</code></pre></details>
 </section>
 <section class="sq" id="mercurius-relations">
 <h2 class="ev">What does Jung say Mercurius does, and where?</h2>
 <p class="ev">The first six relations from Mercurius, each with its volume and paragraph. <span class="meta">6 rows when last run, on 2026-11-28.</span></p>
-<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Frel+%3Fother+%3Fvol+%3Fpar+WHERE+%7B%0A++%3Fe+rdf%3Asubject+swn%3Amercurius+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+.%0A++%3Fc+sw%3AofRelation+%3Fe+%3B+sw%3AhasEvidence+%3Fr+.+%3Fr+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fpar+.%0A++%3Fo+rdfs%3Alabel+%3Fother+.+BIND%28REPLACE%28STR%28%3Fp%29%2C+%22%5E.*%2F%22%2C+%22%22%29+AS+%3Frel%29%0A%7D+ORDER+BY+%3Fvol+%3Fpar+LIMIT+6&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
+<p><a class="ev" href="https://sparql.symbolicworld.observer/#query=PREFIX+sw%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fns%23%3E%0APREFIX+swn%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Fnode%2F%3E%0APREFIX+swr%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Frelation%2F%3E%0APREFIX+swf%3A+%3Chttps%3A%2F%2Fw3id.org%2Fsymbolicworld%2Ffamily%2F%3E%0APREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dcterms%3A+%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wd%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+wikibase%3A+%3Chttp%3A%2F%2Fwikiba.se%2Fontology%23%3E%0ASELECT+%3Frel+%3Fother+%3Fvol+%28STR%28%3Fparagraph%29+AS+%3Fpar%29+WHERE+%7B%0A++%3Fe+rdf%3Asubject+swn%3Amercurius+%3B+rdf%3Apredicate+%3Fp+%3B+rdf%3Aobject+%3Fo+.%0A++%3Fc+sw%3AofRelation+%3Fe+%3B+sw%3AhasEvidence+%3Fr+.+%3Fr+sw%3Avolume+%3Fvol+%3B+sw%3Aparagraph+%3Fparagraph+.%0A++%3Fo+rdfs%3Alabel+%3Fother+.+BIND%28REPLACE%28STR%28%3Fp%29%2C+%22%5E.*%2F%22%2C+%22%22%29+AS+%3Frel%29%0A%7D+ORDER+BY+%3Fvol+%3Fparagraph+LIMIT+6&amp;endpoint=https%3A%2F%2Fsparql.symbolicworld.observer%2Fquery&amp;requestMethod=POST&amp;outputFormat=table">Run it in the query editor</a></p>
 <details class="sq-q"><summary>The query</summary><pre class="ev"><code>PREFIX sw: &lt;https://w3id.org/symbolicworld/ns#&gt;
 PREFIX swn: &lt;https://w3id.org/symbolicworld/node/&gt;
 PREFIX swr: &lt;https://w3id.org/symbolicworld/relation/&gt;
@@ -292,11 +292,11 @@ PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
 PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
 PREFIX wikibase: &lt;http://wikiba.se/ontology#&gt;
-SELECT ?rel ?other ?vol ?par WHERE {
+SELECT ?rel ?other ?vol (STR(?paragraph) AS ?par) WHERE {
   ?e rdf:subject swn:mercurius ; rdf:predicate ?p ; rdf:object ?o .
-  ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume ?vol ; sw:paragraph ?par .
+  ?c sw:ofRelation ?e ; sw:hasEvidence ?r . ?r sw:volume ?vol ; sw:paragraph ?paragraph .
   ?o rdfs:label ?other . BIND(REPLACE(STR(?p), "^.*/", "") AS ?rel)
-} ORDER BY ?vol ?par LIMIT 6</code></pre></details>
+} ORDER BY ?vol ?paragraph LIMIT 6</code></pre></details>
 </section>
 <section class="sq" id="sol-and-luna">
 <h2 class="ev">Which concepts does the graph link to both Sol and Luna?</h2>

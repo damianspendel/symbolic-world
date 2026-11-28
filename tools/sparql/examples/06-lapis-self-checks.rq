@@ -12,10 +12,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
-SELECT ?vol ?par ?step ?agent ?date ?detail WHERE {
+SELECT ?vol (STR(?paragraph) AS ?par) ?step ?agent ?date ?detail WHERE {
   ?edge rdf:subject swn:lapis ; rdf:predicate swr:symbolizes ; rdf:object swn:the-self .
   ?claim sw:ofRelation ?edge ; sw:hasEvidence ?ref .
-  ?ref sw:volume ?vol ; sw:paragraph ?par .
+  ?ref sw:volume ?vol ; sw:paragraph ?paragraph .
   { ?claim prov:wasGeneratedBy ?stage } UNION { ?claim sw:checkedBy ?stage }
   ?stage a ?type .
   BIND(REPLACE(STR(?type), "^.*#", "") AS ?step)
@@ -25,4 +25,4 @@ SELECT ?vol ?par ?step ?agent ?date ?detail WHERE {
   OPTIONAL { ?stage sw:proposerAsRecorded ?proposer }
   BIND(COALESCE(?verdict, ?proposer, "") AS ?detail)
 }
-ORDER BY ?vol ?par ?date ?step
+ORDER BY ?vol ?paragraph ?date ?step
