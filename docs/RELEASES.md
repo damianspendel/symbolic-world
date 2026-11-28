@@ -38,9 +38,9 @@ when the release was cut.
 
 <!-- The maintainer's text of 29 Nov 2026. The figures are {{tokens}}, bound from
      docs/releases/v3.0.0.json; {{name:,}} prints a whole number with thousands
-     separators. Two items wait for confirmation and stay out of the rendered page:
-     - pin: "calibration record [to confirm]". Until confirmed, the pin names the
-       record binding at the freeze, as before.
+     separators. The pin's calibration record is the binding one, confirmed by the
+     maintainer on 29 Nov. One item waits for confirmation and stays out of the
+     rendered page:
      - linked data: "The atlas's concepts are in Wikidata's Mix'n'match tool
        (catalogue 8685). [to confirm: the 28 checked links]" -->
 
