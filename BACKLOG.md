@@ -291,6 +291,22 @@ it is not inspectable or tunable as a *thing*. Backlog: a small declarative laye
 
 ## UI
 
+### P2. A favicon for the site (added 2026-11-29; the next minor release)
+
+**A favicon for the site.** Damian chose it on 2026-11-29, for the next minor release and not before. Today the site has none: `/favicon.ico` answers 404 and no page carries `link rel="icon"`. The design is a circumpunct, the sign for Sol, gold and the self, in the site's palette: `--ground` #191511 and `--gold` #d9b44a from `chrome.css`. The source, on a 64 by 64 viewBox:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#191511"/><circle cx="32" cy="32" r="21" fill="none" stroke="#d9b44a" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#d9b44a"/></svg>
+```
+
+- `web/public/favicon.svg`, as above.
+- `web/public/favicon.ico` at 16 and 32 px, for browsers and crawlers that ask for `/favicon.ico`.
+- `web/public/apple-touch-icon.png` at 180 px.
+- In the head of every page the build writes (both generators and the vite entry): `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`, `<link rel="icon" href="/favicon.ico" sizes="32x32">` and `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`.
+- Preflight and the manifest expect the three files.
+
+Done when: the three files ship in `dist`, every page links them, preflight fails on a page without the links or a missing file, and Damian has seen the icon on localhost before the deploy that carries it.
+
 ### P2. F. An index of the alchemists and texts Jung cites (concordance redesign)
 
 - **F. An index of the alchemists and texts Jung cites.** Medium. A section on `/concordance`, not a new page: Dorn, Maier, Khunrath, Zosimos, the Rosarium and others, each with the claims Jung quotes or reports from them. Needs a normalized source field. Today 383 of 5,292 references carry a free-text `source`. Low cost for the code, and the data comes from the re-mine.
