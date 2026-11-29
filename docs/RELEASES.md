@@ -39,14 +39,10 @@ when the release was cut.
 <!-- The maintainer's text of 29 Nov 2026. The figures are {{tokens}}, bound from
      docs/releases/v3.0.0.json; {{name:,}} prints a whole number with thousands
      separators. The pin's calibration record is the binding one, confirmed by the
-     maintainer on 29 Nov. One item waits for confirmation and stays out of the
-     rendered page:
-     - linked data: "The atlas's concepts are in Wikidata's Mix'n'match tool
-       (catalogue 8685). [to confirm: the 28 checked links]"
-     The findings' expected values (tools/findings/) stay pinned to v2.4.0 on
+     maintainer on 29 Nov. The findings' expected values (tools/findings/) stay pinned to v2.4.0 on
      purpose: reading A was drawn from v2.4.0. -->
 
-status: released [date]. Tag `v3.0.0`, GitHub Release, Zenodo record under the concept DOI.
+status: released 2026-11-29. Tag `v3.0.0`, GitHub Release, Zenodo record under the concept DOI.
 pin: graph v3.0.0 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
 
 ### mining status
