@@ -34,7 +34,7 @@ Each entry opens with the graph version, the ruleset version it shipped with
 (the two are deliberately separate numbers) and the calibration record in force
 when the release was cut.
 
-## v3.0.0: a person reads the graph, and a query service
+## v3.0.0: Query service and quality assurance
 
 <!-- The maintainer's text of 29 Nov 2026. The figures are {{tokens}}, bound from
      docs/releases/v3.0.0.json; {{name:,}} prints a whole number with thousands
