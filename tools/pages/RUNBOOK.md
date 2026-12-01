@@ -88,6 +88,14 @@ production URL. Data-only automatic redeploys after merged mining windows are
 covered by Damian's standing authorization of 2026-08-07, recorded in
 CLAUDE.md with its guardrails; UI changes still require his review first.
 
+## Where builds run (2026-12-01)
+
+Damian's rule: any build whose output goes into a commit or a deploy runs on the release branch, the branch the next release is cut from. This holds for the data-only redeploys above as well.
+
+A build on the mining branch is for local testing only. Its generated files stay out of every commit, and its `dist` is never deployed. Such a build sees commits that only the mining branch holds, which the batch pages then list, and local files the release branch does not have, so its output differs from the release build.
+
+After a test build on the mining branch, put the tracked generated files back with `git checkout -- web/public web/src`. The ignored outputs (`web/public/graph.json`, `web/dist/`) can stay, since some tests read them.
+
 ## URL convention — extensionless, always (2026-08-10)
 
 Cloudflare Pages serves "pretty URLs": every `.html` path 308-redirects to
