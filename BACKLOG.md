@@ -115,6 +115,16 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 
 ## Governance
 
+### P2. The reading registration addenda 7 to 9 in the release (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
+
+**The reading registration addenda 7 to 9 in the release.** Damian decided on 2026-12-01 to include them in v3.0.1. The published `docs/READING_REGISTRATION_v3_ADDENDA.md` stops at addendum 6. Addenda 7, 8 and 9 set the rules for reading B by pooling (tab P) and record how the creator used tab B's "withdrawn" mark.
+
+- The release carries the file as the mining branch holds it after addendum 9, byte for byte. No other file from the reading work comes with it: no reading records, no paper drafts, and no tab P code beyond what v3.0.0 published.
+- No tracked file refers to the addenda file by path, so it brings nothing else in.
+- Tab P is not read before v3.0.1 is public, so the rules are on the public record before any of reading B starts.
+
+Done when: the v3.0.1 tag carries the addenda file byte-identical to the mining branch's copy after addendum 9, and Damian has approved it in the list of files added since v3.0.0.
+
 ### P1. Human review of 100 references, with a ruling app (v3.0.0 item 6)
 
 6. **Human review of 100 references, with a ruling app.** Owner: build revives `tools/review_server.py`, Damian reads. Done when a seeded stratified sample from the pinned release, two questions per item, a committed record and a blind second-reader mode over the same sample exist. Done also means that the AI disclosure section of `docs/LEGAL.md` states the human reading with its numbers once it exists.
