@@ -236,9 +236,9 @@ it is not inspectable or tunable as a *thing*. Backlog: a small declarative laye
 
 ## Core build
 
-### P2. Bollingen page numbers back in the atlas (added 2026-12-01; the next minor release)
+### P2. Bollingen page numbers back in the atlas (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
 
-**Bollingen page numbers back in the atlas.** Damian decided on 2026-12-01 to bring them back in the next minor release. Releases v1.3.0 to v2.2.0 showed a page number on the references the page map covers, 525 of today's 6,882. Since v2.3.0 (2026-11-11) the atlas shows none, and nobody decided that. `web/build-atlas.mjs` reads the map from `app/Sources/Resources/pages.json`, a file git stopped tracking on 2026-07-27, and writes an empty map without a warning when the file is missing. Every build since 11 November ran in a checkout without it.
+**Bollingen page numbers back in the atlas.** Damian decided on 2026-12-01 to bring them back, in v3.0.1. Releases v1.3.0 to v2.2.0 showed a page number on the references the page map covers, 525 of today's 6,882. Since v2.3.0 (2026-11-11) the atlas shows none, and nobody decided that. `web/build-atlas.mjs` reads the map from `app/Sources/Resources/pages.json`, a file git stopped tracking on 2026-07-27, and writes an empty map without a warning when the file is missing. Every build since 11 November ran in a checkout without it.
 
 - Track the page file on the release branch: numbers only, 173 entries, 2.5 kB, the same bytes as its last tracked version.
 - The build stops with an error when the file is missing.
@@ -250,7 +250,7 @@ The map covers 173 paragraphs in CW 9i, 9ii, 11, 12, 13, 14 and 16, and none in 
 
 Done when: the release build's `atlas.json` holds the 173 entries, a build without the file fails, the atlas shows "Bollingen · p." on the references the map covers, and the two docs carry the wording Damian approved.
 
-### P2. A fixed length for commit hashes on batch pages (added 2026-12-01; the next minor release)
+### P2. A fixed length for commit hashes on batch pages (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
 
 **A fixed length for commit hashes on batch pages.** Damian decided on 2026-12-01 to pin it. `tools/build_ledger_page.py` prints `git log --pretty=%h`, and git picks that length from the size of the repository. The repository passed 65,536 objects on 2026-11-30, the hashes went from 8 to 9 characters, and one rebuild changed 131 batch pages that had nothing else to change.
 
@@ -259,21 +259,21 @@ Done when: the release build's `atlas.json` holds the 173 entries, a build witho
 
 Done when: two builds either side of a repack print the same hashes, and a test checks the length.
 
-### P2. Batch-page commit links that resolve on GitHub (added 2026-12-01; the next minor release)
+### P2. Batch-page commit links that resolve on GitHub (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
 
 **Batch-page commit links that resolve on GitHub.** Damian decided on 2026-12-01 how to fix them. Each batch page links its commits to `https://github.com/damianspendel/symbolic-world/commit/<hash>`, using the hash from the history the build runs in. The public history is a filtered rewrite with different hashes, so on the v3.0.0 pages 162 of 199 distinct link strings name a commit the public repository does not hold.
 
 - Where a commit has a public counterpart, link to the public hash. On 2026-12-01, 157 of the 162 had one: 133 match on author time and author, and 24 also need the subject to choose between candidates.
-- Where it has none, print the hash as plain text with no link. That is 5 link strings for 4 commits, all left out of the public history.
-- Open for Damian: whether a page prints the public subject of the counterpart or the local one, and whether the 4 commits without a counterpart stay listed at all.
+- Each row prints the public commit's subject, so the page and GitHub show the same title (Damian, 2026-12-01).
+- The 4 commits with no public counterpart (5 link strings) come off the pages (Damian, 2026-12-01). All 4 were left out of the public history.
 
-Done when: every commit link on every batch page resolves in the public repository, and a check fails the build on a link that does not.
+Done when: every commit link on every batch page resolves in the public repository and shows the public subject, the 4 commits are gone from the pages, and a check fails the build on a link that does not resolve.
 
-### P2. Release builds run from the release branch (added 2026-12-01; the next minor release)
+### P2. Release builds run from the release branch (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
 
 **Release builds run from the release branch.** Damian's rule of 2026-12-01: any build whose output goes into a commit or a deploy runs on the release branch only. A build on the mining branch is for local testing, and its output is never committed or deployed. A build there sees commits that only the mining branch holds, which the batch pages then list, and local files the release branch does not have, so its output differs from the release build. The rule stands in `tools/pages/RUNBOOK.md`, under "Where builds run".
 
-Done when: the next minor release's generated files and its deploy both come from a build on its release branch.
+Done when: v3.0.1's generated files and its deploy both come from a build on its release branch.
 
 ### P2. Leaner repository: generated pages out of git (added 2026-11-29; v4.0.0)
 
