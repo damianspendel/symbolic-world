@@ -154,7 +154,7 @@ const EMIT_ABOUT_PAGE = true
 // The latest release's version DOI, shown in the how-to-cite block on /about
 // beside the concept DOI. Update it at each release, once Zenodo has minted
 // the new version's DOI.
-const LATEST_RELEASE = { version: 'v3.0.0', doi: '10.5281/zenodo.24646260' }
+const LATEST_RELEASE = { version: 'v3.0.1', doi: '10.5281/zenodo.24730830' }
 const CONCEPT_DOI = '10.5281/zenodo.21631523'
 
 // The off switch for the /routes page (spec-instrument-v1, stage I3; own page
