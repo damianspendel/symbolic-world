@@ -57,7 +57,7 @@ tests/test_graph.py + tools/check_paper_facts.py   launchd service :8788
 ```
 
 - **Corpus:** paragraph records extracted mechanically from epub markup (§ numbers
-  never inferred); Bollingen page concordance carried per §; copyrighted text stays
+  never inferred); Bollingen page number given where available; copyrighted text stays
   local — only ≤25-word verified quotes ship.
 - **Atlas UI:** six typed regions; search; click-to-walk; **evidence view** (every
   citation expands to its verification record); RAG status dots

@@ -13,7 +13,7 @@ The dataset contains 6,882 references at release v3.0.0. Mining of the eleven vo
 
 - a verbatim quotation of at most 25 words from a single CW paragraph
 - the CW volume and paragraph number (§)
-- a Bollingen edition page number
+- a Bollingen edition page number, where available
 - scholarly metadata (claim type, verification provenance)
 
 The project does not contain the text of the *Collected Works*. It does not distribute the full source texts, commit them to this repository, or serve them from the web application. It publishes only the short quotations, § numbers, and page numbers described above.

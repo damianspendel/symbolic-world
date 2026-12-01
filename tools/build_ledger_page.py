@@ -437,16 +437,53 @@ def batch_page(batch, delta, commits):
 
 
 # ---------- section 2: batch history ----------
+# v3.0.1: a batch page links each commit to the public repository. The public history is a
+# filtered rewrite of the history this build runs in, with new hashes and some new subjects,
+# so each commit is matched to its public counterpart by author time and author email, the
+# subject breaking a tie. A row prints the public hash at a fixed length and the public subject.
+# A commit with no public counterpart (the filter left it out) is not listed.
+PUBLIC_REF = "origin/master"
+HASH_LEN = 9
+_PUBLIC = None
+
+
+def public_index():
+    global _PUBLIC
+    if _PUBLIC is None:
+        out = subprocess.run(["git", "log", "--format=%H%x09%at%x09%ae%x09%s", PUBLIC_REF],
+                             capture_output=True, text=True, cwd=ROOT)
+        if out.returncode:
+            raise SystemExit(f"batch pages: {PUBLIC_REF} is missing; fetch the public history before building")
+        _PUBLIC = {}
+        for line in out.stdout.splitlines():
+            full, at, ae, subject = line.split("\t", 3)
+            _PUBLIC.setdefault((at, ae), []).append((full, subject))
+    return _PUBLIC
+
+
+def to_public(at, ae, subject):
+    candidates = public_index().get((at, ae), [])
+    if len(candidates) == 1:
+        return candidates[0]
+    same = [c for c in candidates if c[1] == subject]
+    return same[0] if len(same) == 1 else None
+
+
 def commits_for(batch):
-    out = subprocess.run(["git", "log", "--reverse", "--date=short", "--pretty=%h\t%ad\t%s",
-                          "-F", "--grep", batch["id"]],
+    fmt = "--pretty=%ad%x09%at%x09%ae%x09%s"
+    out = subprocess.run(["git", "log", "--reverse", "--date=short", fmt, "-F", "--grep", batch["id"]],
                          capture_output=True, text=True, cwd=ROOT).stdout.strip()
-    rows = [line.split("\t", 2) for line in out.splitlines() if line]
-    if not rows and batch.get("candidates"):
-        out = subprocess.run(["git", "log", "--reverse", "--date=short", "--pretty=%h\t%ad\t%s",
-                              "--follow", "--", batch["candidates"]],
+    if not out and batch.get("candidates"):
+        out = subprocess.run(["git", "log", "--reverse", "--date=short", fmt, "--follow", "--", batch["candidates"]],
                              capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        rows = [line.split("\t", 2) for line in out.splitlines() if line]
+    rows = []
+    for line in out.splitlines():
+        if not line:
+            continue
+        date, at, ae, subject = line.split("\t", 3)
+        pub = to_public(at, ae, subject)
+        if pub:
+            rows.append((pub[0][:HASH_LEN], date, pub[1]))
     return rows
 
 

@@ -220,8 +220,14 @@ const seed = JSON.parse(readFileSync(here('../seed.json')))
 for (const e of seed.edges)
   for (const r of (e.references || []))
     if (!r.verified) { console.error(`UNVERIFIED ref in ${e.subject}->${e.object} (CW${r.volume} §${r.paragraph}) — build refused`); process.exit(1) }
-let pages = {}
-try { pages = JSON.parse(readFileSync(here('../app/Sources/Resources/pages.json'))) } catch {}
+// Bollingen page numbers, "<volume>:<paragraph>" to page (v3.0.1). The file is tracked and the
+// build stops without it: from v2.3.0 to v3.0.0 a missing file emptied the map without a warning.
+const PAGES_FILE = 'bollingen-pages.json'
+let pages
+try { pages = JSON.parse(readFileSync(here(PAGES_FILE))) } catch (err) {
+  console.error(`PAGE MAP: web/${PAGES_FILE} is missing or unreadable (${String(err.message).split('\n')[0]}), build refused`)
+  process.exit(1)
+}
 
 // ---------------------------------------------------------------- palette ---
 // R0.2 — the Seven Metals. Node type is coloured by its metal, so the legend is

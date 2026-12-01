@@ -2457,3 +2457,44 @@ def test_english_names_for_latin_labels():
         desc = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1))
         assert v["english"] in title and v["english"] in desc, nid
         assert len(title) <= 60 and len(desc) <= 155, nid
+
+
+def test_the_page_map_is_tracked_and_the_build_needs_it():
+    """v3.0.1: the Bollingen page map lives in web/bollingen-pages.json, tracked, and the
+    build refuses to run without it. From v2.3.0 to v3.0.0 the build read an untracked file
+    and wrote an empty map when it was missing."""
+    pages = json.load(open(os.path.join(ROOT, "web", "bollingen-pages.json")))
+    assert pages, "the page map is empty"
+    for key, page in pages.items():
+        assert re.fullmatch(r"[0-9]+i{0,2}:[0-9]+", key), key
+        assert isinstance(page, int) and page > 0, (key, page)
+    src = read(os.path.join(ROOT, "web", "build-atlas.mjs"))
+    assert "app/Sources" not in src, "the build still reads the untracked prototype file"
+    assert "const PAGES_FILE = 'bollingen-pages.json'" in src
+    loader = src[src.index("const PAGES_FILE"):src.index("const PAGES_FILE") + 600]
+    assert "process.exit(1)" in loader and "catch {}" not in loader, "a missing page map must stop the build"
+    atlas = json.load(open(os.path.join(SRC, "atlas.json")))
+    assert atlas["pages"] == pages, "the built atlas does not carry the tracked page map"
+
+
+def test_batch_page_commit_links_name_public_commits():
+    """v3.0.1: every commit link on a batch page names a commit of the public history, at a
+    fixed length of 9, and prints that commit's public subject."""
+    import pytest
+    out = subprocess.run(["git", "log", "--format=%H%x09%s", "origin/master"],
+                         capture_output=True, text=True, cwd=ROOT)
+    if out.returncode or not out.stdout.strip():
+        pytest.skip("origin/master is not available here")
+    public = dict(line.split("\t", 1) for line in out.stdout.splitlines())
+    rows = 0
+    for path in glob.glob(os.path.join(PUBLIC, "batch-*.html")):
+        page = read(path)
+        for sha, text, subject in re.findall(
+                r'<a href="https://github.com/damianspendel/symbolic-world/commit/([0-9a-f]+)">([0-9a-f]+)</a></td>'
+                r'<td class="n">[^<]*</td><td>([^<]*)</td>', page):
+            rows += 1
+            assert sha == text and len(sha) == 9, (path, sha)
+            full = [h for h in public if h.startswith(sha)]
+            assert len(full) == 1, f"{os.path.basename(path)}: {sha} is not one public commit"
+            assert html_lib.unescape(subject) == public[full[0]], (path, sha)
+    assert rows, "no commit rows found on the batch pages"
