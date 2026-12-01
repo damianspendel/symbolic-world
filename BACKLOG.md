@@ -344,6 +344,19 @@ Done when: the next minor release's generated files and its deploy both come fro
 
 Done when: the three files ship in `dist`, every page links them, preflight fails on a page without the links or a missing file, and Damian has seen the icon on localhost before the deploy that carries it.
 
+### P2. Related resources (added 2026-12-01; the next minor release)
+
+**Related resources.** Damian decided on 2026-12-01 to put it on the backlog for the next minor release. It is a short, curated list of other finding aids for Jung's *Collected Works*, one plain line per resource saying what a reader would use it for.
+
+- Why: it serves readers who want other ways into the *Collected Works*, and it is the place for the link to the ARAS concordance (<https://aras.org/concordance>), which the paper cites as reference 25. It also gives the libraries that list the atlas a page to point to.
+- The ARAS concordance is a keyword search over the *Collected Works*. Its line says so, and keeps it distinct from the atlas's own `/concordance`.
+- The list stays short and descriptive. Each line says what the resource is for, and the page carries no reciprocal-link wording. Links out do nothing for the site's own ranking.
+- Open for Damian: a page of its own or a section on `/about`.
+- Open for Damian: which resources go on it beyond the ARAS concordance.
+- Open for Damian: the wording of each line.
+
+Done when: the page or section is live with the resources Damian chose, the ARAS concordance among them, and Damian has seen it on localhost before the deploy that carries it.
+
 ### P2. F. An index of the alchemists and texts Jung cites (concordance redesign)
 
 - **F. An index of the alchemists and texts Jung cites.** Medium. A section on `/concordance`, not a new page: Dorn, Maier, Khunrath, Zosimos, the Rosarium and others, each with the claims Jung quotes or reports from them. Needs a normalized source field. Today 383 of 5,292 references carry a free-text `source`. Low cost for the code, and the data comes from the re-mine.
