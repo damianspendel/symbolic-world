@@ -246,7 +246,9 @@ it is not inspectable or tunable as a *thing*. Backlog: a small declarative laye
 
 The map covers 173 paragraphs in CW 9i, 9ii, 11, 12, 13, 14 and 16, and none in CW 5 to 8. Extending it is not part of this entry.
 
-Done when: the release build's `atlas.json` holds the 173 entries, a build without the file fails, and the atlas shows "Bollingen · p." on the references the map covers.
+- Correct the two docs that overstate the coverage, one line each, as part of the same work (Damian, 2026-12-01). `docs/LEGAL.md` line 16 lists "a Bollingen edition page number" among what each reference includes, and `docs/REVIEW.md` line 60 says the page concordance is "carried per §". Each should say that page numbers appear only for the references the page map covers. Damian approves the exact wording when the release work opens.
+
+Done when: the release build's `atlas.json` holds the 173 entries, a build without the file fails, the atlas shows "Bollingen · p." on the references the map covers, and the two docs carry the wording Damian approved.
 
 ### P2. A fixed length for commit hashes on batch pages (added 2026-12-01; the next minor release)
 
