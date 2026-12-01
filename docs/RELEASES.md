@@ -34,6 +34,33 @@ Each entry opens with the graph version, the ruleset version it shipped with
 (the two are deliberately separate numbers) and the calibration record in force
 when the release was cut.
 
+## v3.0.1: bug fixes and hygiene
+
+<!-- The maintainer's text of 1 Dec 2026. The mining status section is added so the entry
+     carries the four sections every entry has; its line repeats v3.0.0's. -->
+
+status: released 2026-12-01. Tag `v3.0.1`, GitHub Release, Zenodo record under the concept DOI.
+pin: graph v3.0.1 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
+
+### mining status
+
+- No new mining. The graph holds {{nodes:,}} nodes, {{edges:,}} relations and {{refs:,}} references.
+
+### governance
+
+- New in the registration note: addenda 7 to 9, on how recall is measured.
+- `docs/LEGAL.md` and `docs/REVIEW.md` now state that a Bollingen page number is given where available.
+
+### core build
+
+- The build stops when the page map is missing.
+- Commit links on the batch pages point at the public commits and print their titles. Four commits that the public repository does not hold come off the pages.
+- Commit hashes on the batch pages print at a fixed length.
+
+### UI
+
+- References show the Bollingen page where a page number is available: {{paged_refs:,}} of {{refs:,}} references, in CW 9i, 9ii, 11, 12, 13, 14 and 16.
+
 ## v3.0.0: Query service and quality assurance
 
 <!-- The maintainer's text of 29 Nov 2026. The figures are {{tokens}}, bound from

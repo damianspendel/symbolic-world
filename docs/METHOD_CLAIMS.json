@@ -1485,11 +1485,11 @@
    "id": "evidence-sparql-release",
    "page": "/evidence",
    "section": "Data",
-   "sentence": "It holds the graph and its vocabulary from release v3.0.0, the same data as the Turtle files.",
+   "sentence": "It holds the graph and its vocabulary from release v3.0.1, the same data as the Turtle files.",
    "facts": [
     {
      "source": "sparql.release",
-     "equals": "v3.0.0"
+     "equals": "v3.0.1"
     }
    ],
    "note": "The tile names the build's version. The service holds that release once the ceremony redeploys it with the release export; the ceremony runs that redeploy before the site deploy."

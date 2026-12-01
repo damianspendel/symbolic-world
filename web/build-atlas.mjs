@@ -1056,7 +1056,7 @@ for (const e of atlasEdges) for (const r of e.refs) if (r.claim_type) voices[r.c
 // ------------------------------------------------------------- atlas.json ---
 const refCount = seed.edges.reduce((a, e) => a + (e.references || []).length, 0)
 const meta = {
-  version: 'v3.0.0',   // the release label; between releases the ceremony leaves it on the last tag
+  version: 'v3.0.1',   // the release label; between releases the ceremony leaves it on the last tag
   built: new Date().toISOString().slice(0, 10),
   // spec-orientation-v1, item 3: the forty most connected concepts by relation
   // count, named here so the atlas's "core" control is a build-time set
@@ -1789,6 +1789,8 @@ if (existsSync(releasesPath)) {
     // do not move
     frozen_nodes: meta.frozen.nodes, frozen_edges: meta.frozen.edges,
     frozen_refs: meta.frozen.references,
+    // references whose paragraph the Bollingen page map covers (v3.0.1)
+    paged_refs: seed.edges.reduce((n, e) => n + (e.references || []).filter(r => pages[`${r.volume}:${r.paragraph}`]).length, 0),
     ...(quoteShare ? quoteShare.tokens : {}),
     // the human review and its corrections, from the committed records (v3.0.0)
     ...JSON.parse(execFileSync('python3', [`${repoDir}tools/review/release_figures.py`, '--json'], { encoding: 'utf8', cwd: repoDir })),

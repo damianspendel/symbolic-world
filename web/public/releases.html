@@ -76,6 +76,30 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p>The paper, <em>Trust, Layered</em>, describes v2.0.0.</p>
 <p>Each entry opens with the graph version, the ruleset version it shipped with (the two are deliberately separate numbers) and the calibration record in force when the release was cut.</p>
 <section class="rel-entry">
+<h2>v3.0.1: bug fixes and hygiene</h2>
+<div class="meta">released 2026-12-01. Tag <code>v3.0.1</code>, GitHub Release, Zenodo record under the concept DOI.</div>
+<div class="pin">graph <span class="v">v3.0.1</span> · ruleset <span class="v">v0.7.2</span> · calibration record of 2026-08-13, run 4 (PASS)</div>
+<h4>mining status</h4>
+<ul>
+<li>No new mining. The graph holds 1,243 nodes, 5,134 relations and 6,882 references.</li>
+</ul>
+<h4>governance</h4>
+<ul>
+<li>New in the registration note: addenda 7 to 9, on how recall is measured.</li>
+<li><code>docs/LEGAL.md</code> and <code>docs/REVIEW.md</code> now state that a Bollingen page number is given where available.</li>
+</ul>
+<h4>core build</h4>
+<ul>
+<li>The build stops when the page map is missing.</li>
+<li>Commit links on the batch pages point at the public commits and print their titles. Four commits that the public repository does not hold come off the pages.</li>
+<li>Commit hashes on the batch pages print at a fixed length.</li>
+</ul>
+<h4>UI</h4>
+<ul>
+<li>References show the Bollingen page where a page number is available: 525 of 6,882 references, in CW 9i, 9ii, 11, 12, 13, 14 and 16.</li>
+</ul>
+</section>
+<section class="rel-entry">
 <h2>v3.0.0: Query service and quality assurance</h2>
 <div class="meta">released 2026-11-29. Tag <code>v3.0.0</code>, GitHub Release, Zenodo record under the concept DOI.</div>
 <div class="pin">graph <span class="v">v3.0.0</span> · ruleset <span class="v">v0.7.2</span> · calibration record of 2026-08-13, run 4 (PASS)</div>
@@ -329,6 +353,6 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <div class="receipts"><b>receipts</b>
 prose from <code>docs/RELEASES.md</code>; counts read from seed.json <span class="hash">sha256:af78b7d9faee</span>;<br>
 ruleset v0.7.2 with calibration record <code>pipeline/family_calibration/records/2026-08-13_v072_run4.json</code> (PASS);<br>
-external-validity figures from <code>docs/experiments/external_validity_2026-08/results.json</code>; built 2026-11-29
+external-validity figures from <code>docs/experiments/external_validity_2026-08/results.json</code>; built 2026-12-01
 </div>
 </main></body></html>

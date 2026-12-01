@@ -11,7 +11,7 @@ Live atlas: [symbolicworld.observer](https://symbolicworld.observer). Method pap
 
 ![The atlas, showing the graph and a selected concept](docs/img/atlas.png)
 
-The graph holds 1243 concepts, 5134 relations and 6882 citations as of release v3.0.0. Mining of the eleven volumes the graph covers finished in November 2026.
+The graph holds 1243 concepts, 5134 relations and 6882 citations as of release v3.0.1. Mining of the eleven volumes the graph covers finished in November 2026.
 
 ### Ways in
 
