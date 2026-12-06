@@ -115,6 +115,17 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 
 ## Governance
 
+### P2. The identifier policy in words (added 2026-12-06; the next minor release)
+
+**The identifier policy in words.** Damian decided on 2026-12-06 to state it in a public doc, for the next minor release. The build already enforces most of it: `web/build-atlas.mjs` refuses a retired node or edge back in the graph and a replacement that does not exist, and writes a redirect from each retired node's concept page to `/record`. `tests/test_record_index.py` checks that `web/retired-ids.json` lists every node, edge and claim id of v2.4.0 that the graph no longer holds. No doc says any of this. A property proposal on Wikidata for the node identifier is in preparation, and its reviewers ask whether identifiers are stable.
+
+- Proposed sentence: "A published identifier is never reused. When the graph drops an identifier, `web/retired-ids.json` lists it with its replacement, if there is one, and its URL keeps resolving to a page that says what became of it."
+- Where: the "The RDF export" section of `/vocabulary`, which `web/build-atlas.mjs` writes. It is the page that documents the namespace the identifiers live in.
+- The sentence says "never reused" and not "never renamed". The data model handles a rename as a retirement that names its replacement, and the old URL keeps resolving.
+- The checks compare the graph with v2.4.0 only, so an identifier first published in v3.0.0 or later is not yet covered. The same work moves the comparison to every release tag, so the sentence covers all published identifiers. Only one identifier has left the graph so far: the node `affectivity`, in v3.0.0, listed with no replacement.
+
+Done when: `/vocabulary` carries the sentence, the checks compare against every release tag, and Damian has seen the page on localhost before the deploy that carries it.
+
 ### P2. The reading registration addenda 7 to 9 in the release (added 2026-12-01; v3.0.1, "bug fixes and hygiene")
 
 **The reading registration addenda 7 to 9 in the release.** Damian decided on 2026-12-01 to include them in v3.0.1. The published `docs/READING_REGISTRATION_v3_ADDENDA.md` stops at addendum 6. Addenda 7, 8 and 9 set the rules for reading B by pooling (tab P) and record how the creator used tab B's "withdrawn" mark.
