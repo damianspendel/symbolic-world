@@ -91,6 +91,8 @@ MENU = MENU_READER_LIST if MENU_READER else MENU_LEGACY
 
 
 THEME_SNIPPET = '<script src="/theme.js"></script>'
+# the site's icons and the web app manifest (v3.1.0); web/build-atlas.mjs carries the same tags
+ICON_HEAD = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon.ico" sizes="32x32">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">'
 THEME_BUTTON = ('<button class="themetoggle" type="button" '
                 'title="switch between day and night" aria-label="switch between day and night"></button>')
 
@@ -382,6 +384,7 @@ def batch_page(batch, delta, commits):
 {ROBOTS_NOINDEX}<title>{esc(batch["id"])} · a batch delta · The Symbolic World</title>
 <link rel="stylesheet" href="./chrome.css">
 {THEME_SNIPPET}
+{ICON_HEAD}
 <style>
   * {{ box-sizing:border-box; margin:0; padding:0; }}
   body {{ min-height:100vh; }}
@@ -664,6 +667,7 @@ def build():
 <title>Ledger · The Symbolic World</title>
 <link rel="stylesheet" href="./chrome.css">
 {THEME_SNIPPET}
+{ICON_HEAD}
 <style>
   /* R10.0 — palette and chrome come from chrome.css, generated from the one
      token table in web/build-atlas.mjs. No colour is restated here. */

@@ -22,6 +22,23 @@ PAGE = os.path.join(ROOT, "web", "public", "record.html")
 ID = re.compile(r"^([0-9a-f]{16})(?:-([0-9a-z]+)-([0-9]+)(?:-([0-9]+))?)?$")
 
 
+def release_seeds(since=None):
+    """seed.json at every release tag (v*), oldest first; from tag `since` on when given.
+    The policy on /vocabulary covers every published identifier, so the checks below
+    compare the graph with every release, not one."""
+    import subprocess
+    out = subprocess.run(["git", "for-each-ref", "--sort=creatordate", "--format=%(refname:short)", "refs/tags/v*"],
+                         cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if since in out:
+        out = out[out.index(since):]
+    seeds = []
+    for tag in out:
+        raw = subprocess.run(["git", "show", f"{tag}:seed.json"], cwd=ROOT, capture_output=True, text=True).stdout
+        if raw:
+            seeds.append((tag, json.loads(raw)))
+    return seeds
+
+
 @unittest.skipUnless(os.path.exists(INDEX), "record-index.json not built; run node web/build-atlas.mjs")
 class RecordIndex(unittest.TestCase):
     @classmethod
@@ -49,20 +66,23 @@ class RecordIndex(unittest.TestCase):
         self.assertEqual(n, sum(len(e["references"]) for e in self.graph))
 
     def test_every_published_id_resolves_or_is_retired(self):
-        """Every edge and claim id of the v2.4.0 graph (the data v2.4.1 and v2.5.0
-        carry) is in the graph or in web/retired-ids.json, and every listed id is
+        """Every edge and claim id of every release since v2.3.0, the first with the
+        RDF export, is in the graph or in web/retired-ids.json, and every listed id is
         gone from the graph with its replacement present."""
-        import subprocess
-        raw = subprocess.run(["git", "show", "v2.4.0:seed.json"], cwd=ROOT, capture_output=True, text=True).stdout
-        if not raw:
-            self.skipTest("tag v2.4.0 not in this clone")
+        seeds = release_seeds(since="v2.3.0")
+        if not seeds:
+            self.skipTest("no release tag in this clone")
         def ids(edges):
             e_ids, c_ids = set(), set()
             for e in edges:
                 e_ids.add(edge_id(e))
                 c_ids.update(local for _, local in claim_ids(e))
             return e_ids, c_ids
-        old_e, old_c = ids(json.loads(raw)["edges"])
+        old_e, old_c = set(), set()
+        for _, seed in seeds:
+            e_ids, c_ids = ids(seed["edges"])
+            old_e |= e_ids
+            old_c |= c_ids
         now_e, now_c = ids(self.graph)
         retired = json.load(open(INDEX))["retired"]
         listed = json.load(open(os.path.join(ROOT, "web", "retired-ids.json")))["retired"]
@@ -89,11 +109,10 @@ class RetiredNodes(unittest.TestCase):
     node, and its concept page answers 301 to its record (2026-11-28)."""
 
     def test_every_published_node_resolves_or_is_retired(self):
-        import subprocess
-        raw = subprocess.run(["git", "show", "v2.4.0:seed.json"], cwd=ROOT, capture_output=True, text=True).stdout
-        if not raw:
-            self.skipTest("tag v2.4.0 not in this clone")
-        old = {n["id"] for n in json.loads(raw)["nodes"]}
+        seeds = release_seeds()
+        if not seeds:
+            self.skipTest("no release tag in this clone")
+        old = {n["id"] for _, seed in seeds for n in seed["nodes"]}
         now = {n["id"] for n in json.load(open(os.path.join(ROOT, "seed.json"), encoding="utf-8"))["nodes"]}
         retired = {r["id"] for r in json.load(open(os.path.join(ROOT, "web", "retired-ids.json")))["retired"]
                    if r["kind"] == "node"}

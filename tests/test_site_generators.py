@@ -2498,3 +2498,29 @@ def test_batch_page_commit_links_name_public_commits():
             assert len(full) == 1, f"{os.path.basename(path)}: {sha} is not one public commit"
             assert html_lib.unescape(subject) == public[full[0]], (path, sha)
     assert rows, "no commit rows found on the batch pages"
+
+
+def test_every_head_source_carries_the_same_icon_tags():
+    """v3.1.0: the icons and the web app manifest are linked from the head of every page.
+    The two generators, the vite entry and the hand-kept dispute log carry the same four
+    tags, and the files they name are in web/public."""
+    tags = ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+            '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+            '<link rel="manifest" href="/site.webmanifest">']
+    js = read(os.path.join(ROOT, "web", "build-atlas.mjs"))
+    py = read(os.path.join(ROOT, "tools", "build_ledger_page.py"))
+    joined = "\\n".join(tags)
+    assert f"const ICON_HEAD = '{joined}'" in js
+    assert f"ICON_HEAD = '{joined}'" in py
+    assert js.count("${THEME_SNIPPET}\n${ICON_HEAD}") == 2
+    assert py.count("{THEME_SNIPPET}\n{ICON_HEAD}") == 2
+    for path in ("atlas.html", os.path.join("public", "disputes.html")):
+        page = read(os.path.join(ROOT, "web", path))
+        assert all(t in page for t in tags), path
+    for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
+              "icon-512-maskable.png", "site.webmanifest"):
+        assert os.path.isfile(os.path.join(PUBLIC, f)), f
+    manifest = json.load(open(os.path.join(PUBLIC, "site.webmanifest")))
+    assert manifest["display"] == "standalone" and manifest["start_url"] == "/atlas"
+    assert {i["sizes"] for i in manifest["icons"]} >= {"192x192", "512x512"}

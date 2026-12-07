@@ -70,6 +70,11 @@ ALLOW = {
     # what Pages serves, with a 404 status, for an unknown path. Its presence
     # also ends the single-page fallback to the homepage (2026-11-04)
     '404.html',
+    # the site's icons and the web app manifest (v3.1.0), from tools/pages/make_icons.py
+    'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
+    'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'site.webmanifest',
+    # other finding aids for the Collected Works (v3.1.0), outside the top menu
+    'resources.html',
 }
 ALLOW_DIRS = {'v1.3'}
 # Generated page families. A file matching one of these is allowed only if the
@@ -236,6 +241,45 @@ for p in sorted(DIST.rglob('*')):
 missing = ALLOW - seen
 check('all expected files present', not missing, f'missing: {sorted(missing)}' if missing else '')
 check('manifest clean', not any(f.startswith(('unexpected', 'forbidden')) for f in fails))
+
+print('== icons ==')
+# v3.1.0: every page the build writes links the icons and the manifest, and the
+# manifest holds what Chrome and Safari need to install the site. 404.html and
+# james.html are written by hand and /v1.3 is frozen, so they are left out.
+ICON_TAGS = ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+             '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+             '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+             '<link rel="manifest" href="/site.webmanifest">']
+_bare = [p.name for p in sorted(DIST.glob('*.html'))
+         if p.name not in ('404.html', 'james.html')
+         # vite writes the atlas's hrefs as ./favicon.svg (its base is './'); at the root that is the same file
+         and not all(t in p.read_text(encoding='utf-8', errors='replace')
+                     or t.replace('href="/', 'href="./') in p.read_text(encoding='utf-8', errors='replace')
+                     for t in ICON_TAGS)]
+check('every page links the icons and the manifest', not _bare,
+      f'{len(_bare)} without: {", ".join(_bare[:5])}')
+def _png_size(path):
+    head = path.read_bytes()[:24]
+    return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+try:
+    _man = json.loads((DIST / 'site.webmanifest').read_text())
+except (OSError, ValueError) as err:
+    _man = None
+    check('site.webmanifest parses', False, str(err))
+if _man is not None:
+    _sizes = set()
+    for icon in _man.get('icons', []):
+        f = DIST / icon['src'].lstrip('/')
+        w, h = _png_size(f) if f.is_file() else (0, 0)
+        check(f'manifest icon {icon["src"]} is {icon["sizes"]}', f'{w}x{h}' == icon['sizes'], f'found {w}x{h}')
+        _sizes.add(icon['sizes'])
+    check('manifest has the install fields',
+          bool(_man.get('name') or _man.get('short_name')) and _man.get('start_url')
+          and _man.get('display') in ('fullscreen', 'standalone', 'minimal-ui')
+          and {'192x192', '512x512'} <= _sizes and _man.get('prefer_related_applications') is not True,
+          'name, start_url, display, a 192 and a 512 icon')
+check('apple-touch-icon is 180x180', (DIST / 'apple-touch-icon.png').is_file()
+      and _png_size(DIST / 'apple-touch-icon.png') == (180, 180))
 
 print('== counts ==')
 seed = json.loads((ROOT / 'seed.json').read_text())

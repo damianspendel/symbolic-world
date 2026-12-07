@@ -351,6 +351,17 @@ Done when: v3.0.1's generated files and its deploy both come from a build on its
 
 ## UI
 
+### P2. An installable site (added 2026-12-07; v3.1.0)
+
+**An installable site.** Damian included it in v3.1.0 on 2026-12-07 ("installable site and connector included"; the connector is a separate repository and not this entry). A web app manifest and the favicon's circumpunct at 192 and 512 px, so that Chrome on Android and the desktop offers "Install app" and the iPhone's "Add to Home Screen" opens the atlas without browser bars.
+
+- `web/public/site.webmanifest`, as proposed for Damian's look: name "The Symbolic World", short name "Symbolic World", start and id `/atlas`, scope `/`, display `standalone`, background and theme colour `#191511` (the icon's ground), a one-sentence description, and three icons: 192 and 512 px with rounded corners, and a 512 px maskable one in a full square, its ring inside the 80% safe zone.
+- Every page head links the manifest beside the favicon tags. Preflight checks the links, the manifest's install fields and each icon's pixel size.
+- No service worker and no offline copy. The browser documentation, read on 2026-12-07: Chrome dropped the service-worker requirement for installing from the menu in version 108 on Android and 112 on the desktop, but its automatic install prompt still wants one, so the install sits in the browser menu and no banner appears. MDN: a service worker is "not a requirement for a PWA to be installable". WebKit: a manifest with `display` set to `standalone` makes a Home Screen web app, and `apple-touch-icon` takes precedence over the manifest's icons. Installing needs HTTPS, and `localhost` counts.
+- No `theme-color` meta on the pages: the site has a day theme, and a fixed dark browser bar would clash with it. The installed app takes the colour from the manifest.
+
+Done when: Damian has seen the manifest fields and icons on localhost, and after the deploy Chrome offers "Install app" from its menu and an iPhone's "Add to Home Screen" opens `/atlas` without browser bars.
+
 ### P2. A favicon for the site (added 2026-11-29; v3.1.0)
 
 **A favicon for the site.** Damian chose it on 2026-11-29, for the next minor release and not before. Today the site has none: `/favicon.ico` answers 404 and no page carries `link rel="icon"`. The design is a circumpunct, the sign for Sol, gold and the self, in the site's palette: `--ground` #191511 and `--gold` #d9b44a from `chrome.css`. The source, on a 64 by 64 viewBox:
