@@ -10,6 +10,10 @@
 <title>Vocabulary · The Symbolic World</title>
 <link rel="stylesheet" href="/chrome.css">
 <script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { min-height: 100vh; }
@@ -81,6 +85,7 @@ td.n { font-family: var(--mono); font-size: .78rem; }
 <p>The <a href="/ontology">design page</a> explains why the graph has no class hierarchy over its nodes and no transitivity.</p>
 <p>The same data answers SPARQL queries at <code>sparql.symbolicworld.observer/query</code>, with <a href="/sparql">example questions</a>.</p>
 <p>A claim's IRI, <code>https://w3id.org/symbolicworld/claim/&lt;id&gt;</code>, opens its evidence page at <code>/record?claim=&lt;id&gt;</code>, and reference and edge IRIs work the same way.</p>
+<p>A published identifier is never reused. When the graph drops an identifier, <a href="https://github.com/damianspendel/symbolic-world/blob/master/web/retired-ids.json"><code>web/retired-ids.json</code></a> lists it with its replacement, if there is one, and its URL keeps resolving to a page that says what became of it.</p>
 </section>
 <p class="meta">The prefix <code>sw:</code> stands for <code>https://w3id.org/symbolicworld/ns#</code>.</p>
 <h2>Classes</h2>
