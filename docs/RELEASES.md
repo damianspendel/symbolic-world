@@ -34,6 +34,31 @@ Each entry opens with the graph version, the ruleset version it shipped with
 (the two are deliberately separate numbers) and the calibration record in force
 when the release was cut.
 
+## v3.1.0: an installable site and other finding aids
+
+<!-- The maintainer's text of 7 Dec 2026, drafted for him and taken as drafted. -->
+
+status: released 2026-12-07. Tag `v3.1.0`, GitHub Release, Zenodo record under the concept DOI.
+pin: graph v3.1.0 · ruleset {{ruleset}} · calibration record {{calibration_record}} (PASS)
+
+### mining status
+
+- No new mining. The graph holds {{nodes:,}} nodes, {{edges:,}} relations and {{refs:,}} references.
+
+### governance
+
+- The vocabulary page states the identifier policy: a published identifier is never reused, and a dropped one keeps a page that says what became of it.
+- The checks behind that policy now compare the graph with every release.
+
+### core build
+
+- The site has a web app manifest. Chrome offers to install it from its menu, and an iPhone adds it to the Home Screen as an app.
+
+### UI
+
+- The site has an icon: the sign for Sol, gold on the site's dark ground.
+- A new page lists seven other finding aids for the Collected Works, from the ARAS Concordance to the General Index. The about page and the concordance link to it.
+
 ## v3.0.1: bug fixes and hygiene
 
 <!-- The maintainer's text of 1 Dec 2026. The mining status section is added so the entry
