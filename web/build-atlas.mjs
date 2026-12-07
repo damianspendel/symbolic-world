@@ -3507,7 +3507,7 @@ ${exportFiles.map(([f, d], i) => `<li>${exportLinks[i]}: ${esc(d)}</li>`).join('
 <p>The <a href="/ontology">design page</a> explains why the graph has no class hierarchy over its nodes and no transitivity.</p>
 <p>The same data answers SPARQL queries at <code>${esc(SPARQL_ADDRESS.replace(/^https:\/\//, ''))}/query</code>, with <a href="/sparql">example questions</a>.</p>
 <p>A claim's IRI, <code>https://w3id.org/symbolicworld/claim/&lt;id&gt;</code>, opens its evidence page at <code>/record?claim=&lt;id&gt;</code>, and reference and edge IRIs work the same way.</p>
-<p>A published identifier is never reused. When the graph drops an identifier, <a href="https://github.com/damianspendel/symbolic-world/blob/master/web/retired-ids.json"><code>web/retired-ids.json</code></a> lists it with its replacement, if there is one, and its URL keeps resolving to a page that says what became of it.</p>
+<p>A published identifier is never reused. When the graph drops an identifier, <a href="https://github.com/damianspendel/symbolic-world/blob/master/web/retired-ids.json">the list of retired identifiers</a> names it with its replacement, if there is one, and its URL keeps resolving to a page that says what became of it.</p>
 </section>`
   const vocabBody = `<div class="titleband"><p class="eyebrow">Evidence</p>
 <h1>Vocabulary</h1>
@@ -3578,7 +3578,7 @@ ${[...vocab.object_properties, ...vocab.datatype_properties, ...vocab.annotation
 <p>Readers of alchemy can follow Jung's reading of the ten Rosarium pictures in <a href="/opus">the opus</a>, and use the <a href="/concordance">concordance</a>, which sets his psychological concepts beside the alchemical figures and operations he reads them through, with the citation for each pairing.</p>
 <p>Scholars can treat the atlas as an inspectable index to the Collected Works. Every link names its source paragraph, says whether Jung asserts the claim, reports a doctrine or quotes a source, and records who checked it. Disputes sit on the <a href="/disputes">public log</a>. The original structure and metadata are open for reuse under CC BY 4.0, and the quotations stay with their rights holders.</p>
 <p>The atlas maps what Jung says. A machine checks every quotation against the text. A documented procedure assigns the relation families, and a person can rule where the procedure disagrees. Neither step replaces scholarly review. The <a href="/method">method page</a> sets out what the checks cover and what they leave out.</p>
-<p>Other finding aids answer other questions about the same books, from a word concordance to the General Index. They are listed on <a href="/resources">other finding aids</a>.</p>
+<p>A page of <a href="/resources">other finding aids</a> lists resources for other questions about the same books, from a word concordance to the General Index.</p>
 <p>In case of concerns, please contact <a href="mailto:damian.spendel@gmail.com">the author</a>.</p>
 <h2 id="cite">How to cite</h2>
 <p>Cite the version DOI to reproduce a number, and the concept DOI to refer to the resource.</p>
