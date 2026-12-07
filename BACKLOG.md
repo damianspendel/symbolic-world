@@ -400,9 +400,9 @@ Done when: the three files ship in `dist`, every page links them, preflight fail
 > Books
 >
 > - General Index, Collected Works volume 20 (book). The printed index to the whole edition, down to the paragraph number. Use it to find a name, a text or a subject across all volumes.
-> - General Bibliography, Collected Works volume 19 (book). A list of Jung's published writings, the originals and the translations. Use it to find when and where a work first appeared.
+> - General Bibliography, Collected Works volume 19 (book). A list of Jung's published writings. Use it to find when and where a work first appeared.
 > - The Collected Works, digital edition (book). Princeton's edition of all twenty volumes, with full-text search. Use it to read the paragraph a reference points to.
-> - A Critical Dictionary of Jungian Analysis, by Andrew Samuels, Bani Shorter and Fred Plaut (book). Short entries on the terms of Jungian analysis, with their history and the objections raised against them. Use it for a term's meaning after Jung as well as in Jung.
+> - A Critical Dictionary of Jungian Analysis, by Andrew Samuels, Bani Shorter and Fred Plaut (book). Short entries on the terms of Jungian analysis, written from a critical standpoint. Use it for a second view of a term beside Jung's own.
 
 - Links, checked on 2026-12-07 (200 and read unless noted), and all opened by Damian the same day:
   - ARAS Concordance: <https://aras.org/concordance>
@@ -410,9 +410,9 @@ Done when: the three files ship in `dist`, every page links them, preflight fail
   - Jung Lexicon: <https://innercitybooks.net/2015/12/09/free-ebook-jung-lexicon-a-primer-of-terms-and-concepts-by-daryl-sharp/>, the publisher's own post
   - Critical Dictionary: <https://www.routledge.com/A-Critical-Dictionary-of-Jungian-Analysis/Samuels-Shorter-Plaut/p/book/9780415059107> (200, not read)
   - Princeton: the press refuses automated requests. Damian opened the addresses himself on 2026-12-07 ("all links worked"): <https://press.princeton.edu/collected-works/collected-c-g-jung/> for the edition, <https://press.princeton.edu/node/50831> for volume 20, <https://press.princeton.edu/node/48862> for the digital edition, and <https://press.princeton.edu/isbn/9780691259437> for volume 19, which now has its link on the page.
-- To confirm against the books before the page goes live: "the originals and the translations" (volume 19) and "the objections raised against them" (the Critical Dictionary).
+- Two phrases that rested partly on memory went on 2026-12-07, by Damian's choice ("take both"): "the originals and the translations" (volume 19) and the Critical Dictionary's "with their history and the objections raised against them". The safer lines above replace them, so nothing is left to confirm against the books.
 
-Done when: `/resources` is live with the seven lines, every link opened by a person, the two phrases confirmed, the lines on `/about` and `/concordance` in place, and Damian has seen it on localhost before the deploy that carries it.
+Done when: `/resources` is live with the seven lines, every link opened by a person, the lines on `/about` and `/concordance` in place, and Damian has seen it on localhost before the deploy that carries it.
 
 ### P2. F. An index of the alchemists and texts Jung cites (concordance redesign)
 
