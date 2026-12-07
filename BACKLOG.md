@@ -115,7 +115,7 @@ Ruled and built (Damian, 2026-11-06: "yes to both proposer decisions"). The docu
 
 ## Governance
 
-### P2. The identifier policy in words (added 2026-12-06; the next minor release)
+### P2. The identifier policy in words (added 2026-12-06; v3.1.0)
 
 **The identifier policy in words.** Damian decided on 2026-12-06 to state it in a public doc, for the next minor release. The build already enforces most of it: `web/build-atlas.mjs` refuses a retired node or edge back in the graph and a replacement that does not exist, and writes a redirect from each retired node's concept page to `/record`. `tests/test_record_index.py` checks that `web/retired-ids.json` lists every node, edge and claim id of v2.4.0 that the graph no longer holds. No doc says any of this. A property proposal on Wikidata for the node identifier is in preparation, and its reviewers ask whether identifiers are stable.
 
@@ -351,7 +351,7 @@ Done when: v3.0.1's generated files and its deploy both come from a build on its
 
 ## UI
 
-### P2. A favicon for the site (added 2026-11-29; the next minor release)
+### P2. A favicon for the site (added 2026-11-29; v3.1.0)
 
 **A favicon for the site.** Damian chose it on 2026-11-29, for the next minor release and not before. Today the site has none: `/favicon.ico` answers 404 and no page carries `link rel="icon"`. The design is a circumpunct, the sign for Sol, gold and the self, in the site's palette: `--ground` #191511 and `--gold` #d9b44a from `chrome.css`. The source, on a 64 by 64 viewBox:
 
@@ -367,18 +367,41 @@ Done when: v3.0.1's generated files and its deploy both come from a build on its
 
 Done when: the three files ship in `dist`, every page links them, preflight fails on a page without the links or a missing file, and Damian has seen the icon on localhost before the deploy that carries it.
 
-### P2. Related resources (added 2026-12-01; the next minor release)
+### P2. Related resources (added 2026-12-01; v3.1.0)
 
-**Related resources.** Damian decided on 2026-12-01 to put it on the backlog for the next minor release. It is a short, curated list of other finding aids for Jung's *Collected Works*, one plain line per resource saying what a reader would use it for.
+**Related resources.** Damian decided on 2026-12-01 to put it on the backlog, and on 2026-12-07 he named the release v3.1.0 ("3.1. it is."), and settled the page and its lines: the ARAS concordance and the six resources beside it ("yes, /resources, draft the six lines"; "all of them"; "good"). It is a short, curated list of other finding aids for Jung's *Collected Works*, one plain line per resource saying what a reader would use it for.
 
 - Why: it serves readers who want other ways into the *Collected Works*, and it is the place for the link to the ARAS concordance (<https://aras.org/concordance>), which the paper cites as reference 25. It also gives the libraries that list the atlas a page to point to.
-- The ARAS concordance is a keyword search over the *Collected Works*. Its line says so, and keeps it distinct from the atlas's own `/concordance`.
+- Where: a page of its own at `/resources`, outside the top menu, which keeps its eight entries. A line on `/about` and a line at the foot of `/concordance` link to it.
 - The list stays short and descriptive. Each line says what the resource is for, and the page carries no reciprocal-link wording. Links out do nothing for the site's own ranking.
-- Open for Damian: a page of its own or a section on `/about`.
-- Open for Damian: which resources go on it beyond the ARAS concordance.
-- Open for Damian: the wording of each line.
+- The text, as Damian approved it on 2026-12-07:
 
-Done when: the page or section is live with the resources Damian chose, the ARAS concordance among them, and Damian has seen it on localhost before the deploy that carries it.
+> Other finding aids for the Collected Works
+>
+> The atlas shows how Jung relates one concept to another. These resources answer other questions about the same books.
+>
+> Free online
+>
+> - ARAS Concordance (free). A search of the Collected Works by word or topic, built by Thornton Ladd and kept by ARAS. Use it to find every place a word occurs. It is a different thing from the atlas's own concordance page, which pairs alchemical terms with Jung's concepts.
+> - Abstracts of the Collected Works of C. G. Jung (free). A short summary of each chapter and paper, volume by volume, on the IAAP site. Use it to see what a paper covers before you read it.
+> - Jung Lexicon, by Daryl Sharp (free ebook). Jung's terms in alphabetical order, each explained with extracts from the Collected Works. Use it for a definition in Jung's own usage.
+>
+> Books
+>
+> - General Index, Collected Works volume 20 (book). The printed index to the whole edition, down to the paragraph number. Use it to find a name, a text or a subject across all volumes.
+> - General Bibliography, Collected Works volume 19 (book). A list of Jung's published writings, the originals and the translations. Use it to find when and where a work first appeared.
+> - The Collected Works, digital edition (book). Princeton's edition of all twenty volumes, with full-text search. Use it to read the paragraph a reference points to.
+> - A Critical Dictionary of Jungian Analysis, by Andrew Samuels, Bani Shorter and Fred Plaut (book). Short entries on the terms of Jungian analysis, with their history and the objections raised against them. Use it for a term's meaning after Jung as well as in Jung.
+
+- Links, checked on 2026-12-07 (200 and read unless noted):
+  - ARAS Concordance: <https://aras.org/concordance>
+  - Abstracts: <https://iaap.org/resources/academic-resources/collected-works-abstracts/>
+  - Jung Lexicon: <https://innercitybooks.net/2015/12/09/free-ebook-jung-lexicon-a-primer-of-terms-and-concepts-by-daryl-sharp/>, the publisher's own post
+  - Critical Dictionary: <https://www.routledge.com/A-Critical-Dictionary-of-Jungian-Analysis/Samuels-Shorter-Plaut/p/book/9780415059107> (200, not read)
+  - Princeton: the press refuses automated requests, so nobody has confirmed an address yet. Search listings give <https://press.princeton.edu/collected-works/collected-c-g-jung/> for the edition, <https://press.princeton.edu/node/50831> for volume 20 and <https://press.princeton.edu/node/48862> for the digital edition, and nothing for volume 19. A person opens each before the page goes live.
+- To confirm against the books before the page goes live: "the originals and the translations" (volume 19) and "the objections raised against them" (the Critical Dictionary).
+
+Done when: `/resources` is live with the seven lines, every link opened by a person, the two phrases confirmed, the lines on `/about` and `/concordance` in place, and Damian has seen it on localhost before the deploy that carries it.
 
 ### P2. F. An index of the alchemists and texts Jung cites (concordance redesign)
 
