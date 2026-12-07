@@ -4593,7 +4593,7 @@ ${res('Jung Lexicon, by Daryl Sharp', 'https://innercitybooks.net/2015/12/09/fre
 <h2>Books</h2>
 <ul class="res-list">
 ${res('General Index, Collected Works volume 20', 'https://press.princeton.edu/node/50831', 'book', 'The printed index to the whole edition, down to the paragraph number. Use it to find a name, a text or a subject across all volumes.')}
-${res('General Bibliography, Collected Works volume 19', '', 'book', 'A list of Jung’s published writings, the originals and the translations. Use it to find when and where a work first appeared.')}
+${res('General Bibliography, Collected Works volume 19', 'https://press.princeton.edu/isbn/9780691259437', 'book', 'A list of Jung’s published writings, the originals and the translations. Use it to find when and where a work first appeared.')}
 ${res('The Collected Works, digital edition', 'https://press.princeton.edu/node/48862', 'book', 'Princeton’s edition of all twenty volumes, with full-text search. Use it to read the paragraph a reference points to.')}
 ${res('A Critical Dictionary of Jungian Analysis, by Andrew Samuels, Bani Shorter and Fred Plaut', 'https://www.routledge.com/A-Critical-Dictionary-of-Jungian-Analysis/Samuels-Shorter-Plaut/p/book/9780415059107', 'book', 'Short entries on the terms of Jungian analysis, with their history and the objections raised against them. Use it for a term’s meaning after Jung as well as in Jung.')}
 </ul>`

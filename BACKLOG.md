@@ -404,12 +404,12 @@ Done when: the three files ship in `dist`, every page links them, preflight fail
 > - The Collected Works, digital edition (book). Princeton's edition of all twenty volumes, with full-text search. Use it to read the paragraph a reference points to.
 > - A Critical Dictionary of Jungian Analysis, by Andrew Samuels, Bani Shorter and Fred Plaut (book). Short entries on the terms of Jungian analysis, with their history and the objections raised against them. Use it for a term's meaning after Jung as well as in Jung.
 
-- Links, checked on 2026-12-07 (200 and read unless noted):
+- Links, checked on 2026-12-07 (200 and read unless noted), and all opened by Damian the same day:
   - ARAS Concordance: <https://aras.org/concordance>
   - Abstracts: <https://iaap.org/resources/academic-resources/collected-works-abstracts/>
   - Jung Lexicon: <https://innercitybooks.net/2015/12/09/free-ebook-jung-lexicon-a-primer-of-terms-and-concepts-by-daryl-sharp/>, the publisher's own post
   - Critical Dictionary: <https://www.routledge.com/A-Critical-Dictionary-of-Jungian-Analysis/Samuels-Shorter-Plaut/p/book/9780415059107> (200, not read)
-  - Princeton: the press refuses automated requests, so nobody has confirmed an address yet. Search listings give <https://press.princeton.edu/collected-works/collected-c-g-jung/> for the edition, <https://press.princeton.edu/node/50831> for volume 20 and <https://press.princeton.edu/node/48862> for the digital edition, and nothing for volume 19. A person opens each before the page goes live.
+  - Princeton: the press refuses automated requests. Damian opened the addresses himself on 2026-12-07 ("all links worked"): <https://press.princeton.edu/collected-works/collected-c-g-jung/> for the edition, <https://press.princeton.edu/node/50831> for volume 20, <https://press.princeton.edu/node/48862> for the digital edition, and <https://press.princeton.edu/isbn/9780691259437> for volume 19, which now has its link on the page.
 - To confirm against the books before the page goes live: "the originals and the translations" (volume 19) and "the objections raised against them" (the Critical Dictionary).
 
 Done when: `/resources` is live with the seven lines, every link opened by a person, the two phrases confirmed, the lines on `/about` and `/concordance` in place, and Damian has seen it on localhost before the deploy that carries it.
